@@ -1,0 +1,112 @@
+{
+ "date": "2026-11-16",
+ "extension_of": "s117",
+ "post_hoc": true,
+ "measured_classes": {
+  "16": "TF32_TENSOROP",
+  "32": "WINOGRAD",
+  "64": "TF32_TENSOROP",
+  "256": "WINOGRAD"
+ },
+ "measured_extent": "H=W=4, one draw per cell (s117b)",
+ "n_failing_q_rows": 540,
+ "by_cell": {
+  "5|tf32": {
+   "SHARED": 5
+  },
+  "9|tf32": {
+   "SHARED": 5
+  },
+  "12|ieee": {
+   "REFERENCE_OWNED": 5
+  },
+  "12|tf32": {
+   "SHARED": 5
+  },
+  "16|ieee": {
+   "REFERENCE_OWNED": 60
+  },
+  "16|tf32": {
+   "SHARED": 60
+  },
+  "20|ieee": {
+   "REFERENCE_OWNED": 5
+  },
+  "20|tf32": {
+   "SHARED": 5
+  },
+  "32|ieee": {
+   "SHARED": 5,
+   "REFERENCE_OWNED": 10
+  },
+  "32|tf32": {
+   "SHARED": 20
+  },
+  "48|ieee": {
+   "SHARED": 5,
+   "REFERENCE_OWNED": 15
+  },
+  "48|tf32": {
+   "SHARED": 20
+  },
+  "64|ieee": {
+   "REFERENCE_OWNED": 25,
+   "SHARED": 30
+  },
+  "64|tf32": {
+   "SHARED": 60
+  },
+  "96|ieee": {
+   "SHARED": 5,
+   "REFERENCE_OWNED": 15
+  },
+  "96|tf32": {
+   "SHARED": 20
+  },
+  "128|ieee": {
+   "SHARED": 10,
+   "REFERENCE_OWNED": 10
+  },
+  "128|tf32": {
+   "SHARED": 20
+  },
+  "256|ieee": {
+   "SHARED": 30,
+   "REFERENCE_OWNED": 30
+  },
+  "256|tf32": {
+   "SHARED": 60
+  }
+ },
+ "by_measured_engine_ieee": {
+  "TF32_TENSOROP": {
+   "n_ieee_fail": 115,
+   "n_reference_owned": 85,
+   "frac": 0.7391304347826086
+  },
+  "WINOGRAD": {
+   "n_ieee_fail": 75,
+   "n_reference_owned": 40,
+   "frac": 0.5333333333333333
+  },
+  "UNMEASURED": {
+   "n_ieee_fail": 70,
+   "n_reference_owned": 50,
+   "frac": 0.7142857142857143
+  }
+ },
+ "diff_tf32_minus_winograd": 0.20579710144927532,
+ "z": 2.911812921154664,
+ "branch": "BRANCH_OWNERSHIP_ENGINE_KEYED",
+ "supersedes": {
+  "s117_branch": "BRANCH_OWNERSHIP_ENGINE_PARTIAL (borrowed key: FP32_SIMT 0.464 vs TF32 0.269)",
+  "reason": "s117b measured the s115 extents and found 3 of 4 borrowed cells wrong (C16 TF32 tensorop not FP32_SIMT; C32 and C256 winograd)"
+ },
+ "reading": "reference-owned failure is present in both measured engine classes and is higher in the TF32 tensorop cells; ownership is engine-keyed but not a TF32 artifact",
+ "non_claims": [
+  "4 of 11 C cells measured, one extent each; other extents at the same C are unmeasured",
+  "one draw per row",
+  "conv 3x3 s1 fp32 only",
+  "engine class measured on the reference path only"
+ ]
+}

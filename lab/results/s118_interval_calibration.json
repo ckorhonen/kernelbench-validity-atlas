@@ -1,0 +1,67 @@
+{
+ "date": "2026-11-16",
+ "prereg": "lab/s118_prereg.md",
+ "population": {
+  "cells": 368,
+  "tasks": 23,
+  "draws": 16
+ },
+ "K1": {
+  "sum_exceed_rate": 13.3125,
+  "published": 13.3125,
+  "ok": true
+ },
+ "K2": {
+  "construction": "69 + sum of per-row Wilson bounds (s110_analysis.py:29-31,71-72)",
+  "recomputed": [
+   79.33901651238318,
+   84.58413484637822
+  ],
+  "published": [
+   79.33901651238318,
+   84.58413484637822
+  ],
+  "rel": [
+   0.0,
+   0.0
+  ],
+  "ok": true,
+  "prereg_slip": "prereg assumed a single Wilson on n=191; shipped interval is a per-row sum. Declared, not repaired."
+ },
+ "K3": {
+  "ok": true
+ },
+ "per_draw_counts": [
+  14,
+  13,
+  13,
+  14,
+  12,
+  13,
+  13,
+  13,
+  13,
+  14,
+  13,
+  14,
+  13,
+  14,
+  13,
+  14
+ ],
+ "var_obs": 0.3625,
+ "var_binom": 0.73046875,
+ "design_effect": 0.4962566844919786,
+ "n_eff": 384.8814655172414,
+ "adjusted_interval": [
+  79.33901651238318,
+  84.58413484637822
+ ],
+ "reading": "DE < 1: measured draws are underdispersed vs independent Bernoulli rows, so the shipped interval is conservative and needs no widening",
+ "branch": "BRANCH_INTERVAL_CALIBRATED",
+ "non_claims": [
+  "DE measured on 23 selected rows only",
+  "rows were selected as exceeding or near-boundary, so DE is a lower bound if selection favoured stable rows",
+  "one procedure (B) only"
+ ]
+}

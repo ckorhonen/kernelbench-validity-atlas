@@ -430,3 +430,52 @@ BRANCH_SAME_ARCH_REPRODUCED at 10/10. Artifacts results/s116_bellatrix.jsonl, s1
 lab/s116_bellatrix_control.py; host bellatrix (GB10, sm_120). Non-claims: one draw per task, procedure B only, no timing
 claim (host ran a resident service at ~96% GPU util), same arch means same GPU model and same torch/CUDA stack, not
 identical driver state.
+
+## s117/s117b/s117c — whose engine owns the reference-owned failures (M2), and a retracted join
+
+Question: s115's ownership split was keyed on *declared arm precision* and listed "declared precision not named engine"
+as a non-claim. Which engine does the default reference actually dispatch on those 56 shapes, and does the reference-owned
+fraction follow that engine class?
+
+Result, in three steps. **s117** (prereg frozen pre-run) joined dispatch cells borrowed from s101b's 211x211 probe and
+reported reference-owned fractions 0.464 on the "FP32_SIMT" cells against 0.269 on "TF32_TENSOROP" — the opposite sign to
+its own prediction. **s117b** then profiled the s115 extents themselves (H=W=4, one draw per cell) and found the borrow
+wrong in three of four cells: C_in 16 dispatches `cutlass_tensorop_s1688fprop_optimized_tf32_64x64_16x10_nhwc_align4`
+(TF32 tensorop, not the probe's FP32_SIMT), and C_in 32 and 256 dispatch
+`cudnn::winograd_nonfused::winogradForwardData4x4` (winograd, not TF32 tensorop); only C_in 64 matched. So the s117 branch
+is superseded: engine class is a dispatch decision over (C, output extent) — the s51 correction — re-entering through a
+cross-artifact join instead of through a classifier. **s117c** re-keyed by the measured classes: of 115 failing ieee
+arm-checks on TF32-tensorop cells, 85 are reference-owned (0.739); of 75 on winograd cells, 40 are (0.533); difference
+0.206, z = 2.91, frozen rule BRANCH_OWNERSHIP_ENGINE_KEYED at its 0.20 bar. The tf32 arms remain 0 reference-owned in both
+classes.
+
+Reading: reference-owned failure is not a TF32 artifact — it is present in both measured engine classes, and it is *higher*
+where the reference runs a TF32 tensorop than where it runs winograd. The mechanism that fits is the one s108 found: a
+winograd reference deviates so far from the fp32 anchor that a failing ieee arm is also far from it, which reads as SHARED,
+while a TF32 tensorop reference sits close enough that the arm's agreement with the fp32 anchor dominates the ratio. So the
+published 82-task count is an accuracy statement whose carrier is the reference's realization in *both* engine classes, and
+s115's 175 reference-owned arm-checks are distributed across both, not concentrated in the tensorop one.
+
+Artifacts results/s117_engine_join.json (superseded), s117b_engine_probe.json (spark, one draw per cell),
+s117c_rekey.json; scripts lab/s117_engine_join.py, lab/s117b_engine_probe.py, lab/s117c_rekey.py. Non-claims: four of eleven
+C cells measured and one extent each, so rows at other extents are assigned by a prediction not a profile; one draw per row;
+conv 3x3 s1 fp32 only; engine class observed on the reference path only; the coded KEYED branch sits 0.006 above its bar.
+
+## s118 — is the shipped count interval calibrated against measured draw variation (M3)
+
+Question: post 11 ships 82/191 with [79.339, 84.584]. Is that band consistent with the draw-level variation s110 actually
+measured, or is it narrower than the data support?
+
+Result: the shipped band is not a Wilson interval on 191 rows; it is 69 fixed exceedances plus the sum of per-row Wilson
+bounds over the 23 measured rows (s110_analysis.py:29-31,71-72), and it recomputes exactly from the committed summary
+(relative 0.0 on both bounds) once the per-row clamps are ported correctly. On the 368 measured cells the per-draw count of
+exceeding rows ranges 12-14 (mean 13.3), variance 0.3625 against a binomial 0.7305 at the same per-row rates, giving a
+design effect of 0.496: the measured draws are *under*dispersed relative to independent Bernoulli rows, because one seed
+drives every row in a draw. So the shipped interval is conservative for the measured sub-population and needs no widening;
+the branch is BRANCH_INTERVAL_CALIBRATED. Two declared slips are recorded: the prereg assumed a single Wilson on n=191 (the
+shipped construction is a per-row sum), and the first port of the Wilson function passed (n,k) where s110_analysis takes
+(k,n), which produced a 1.7% discrepancy until fixed.
+
+Artifacts results/s118_interval_calibration.json; script lab/s118_interval_calibration.py; prereg lab/s118_prereg.md.
+Non-claims: design effect measured on 23 selected rows only, so it is a lower bound on the population design effect if
+selection favoured stable rows; procedure B only.

@@ -1,0 +1,80 @@
+{
+ "date": "2026-11-16",
+ "extension_of": "s117",
+ "post_hoc": true,
+ "flags": {
+  "cudnn_tf32": true,
+  "matmul_tf32": false
+ },
+ "device": "NVIDIA GB10",
+ "rows": [
+  {
+   "shape": [
+    1,
+    4,
+    4,
+    16,
+    16
+   ],
+   "class": "TF32_TENSOROP",
+   "top1": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_16x10_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_16x10_nhwc_align4::Params)",
+   "n_events": 9,
+   "events_head": [
+    "Activity Buffer Request",
+    "cudaLaunchKernel",
+    "cudaGetErrorString"
+   ]
+  },
+  {
+   "shape": [
+    1,
+    4,
+    4,
+    32,
+    32
+   ],
+   "class": "WINOGRAD",
+   "top1": "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+   "n_events": 10,
+   "events_head": [
+    "Activity Buffer Request",
+    "cudaLaunchKernel",
+    "cudaGetErrorString"
+   ]
+  },
+  {
+   "shape": [
+    1,
+    4,
+    4,
+    64,
+    64
+   ],
+   "class": "TF32_TENSOROP",
+   "top1": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "n_events": 9,
+   "events_head": [
+    "Activity Buffer Request",
+    "cudaLaunchKernel",
+    "cudaGetErrorString"
+   ]
+  },
+  {
+   "shape": [
+    1,
+    4,
+    4,
+    256,
+    256
+   ],
+   "class": "WINOGRAD",
+   "top1": "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+   "n_events": 10,
+   "events_head": [
+    "Activity Buffer Request",
+    "cudaLaunchKernel",
+    "cudaGetErrorString"
+   ]
+  }
+ ]
+}
