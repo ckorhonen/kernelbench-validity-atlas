@@ -13,7 +13,7 @@ MEASURED = {8: ("FP32_SIMT", "implicit_convolve_sgemm"),
             64: ("TF32_TENSOROP", "cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4"),
             192: ("TF32_TENSOROP", "cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4"),
             256: ("TF32_TENSOROP", "cutlass tensorop (s104b instance)")}
-BRACKETS = [(32, 64), (64, 192), (192, 256)]
+BRACKETS = [(8, 16), (32, 64), (64, 192), (192, 256)]  # mechanical fix pre-record: (8,16) omitted from the first listing
 
 def classify(cin):
     if cin in MEASURED:

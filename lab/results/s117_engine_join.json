@@ -1,0 +1,87 @@
+{
+ "date": "2026-11-16",
+ "artifact": "r1_conv_gated.jsonl",
+ "prereg": "lab/s117_prereg.md",
+ "K1": {
+  "n_rows": 56,
+  "arm_checks": 672,
+  "hand": 560,
+  "hand_fail": 540,
+  "n_q_rows": 540,
+  "class_counts": {
+   "REFERENCE_OWNED": 175,
+   "SHARED": 365
+  },
+  "rows_with_reference_owned_failure": 35
+ },
+ "K1_ok": true,
+ "K2_coverage": {
+  "MEASURED_EXACT": 400,
+  "MEASURED_BRACKET": 140,
+  "EXTRAPOLATED": 10,
+  "UNRESOLVED_GAP": 10
+ },
+ "K2_ok": true,
+ "by_engine": {
+  "FP32_SIMT": {
+   "n": 140,
+   "n_reference_owned": 65,
+   "reference_owned_frac": 0.4642857142857143,
+   "med_q": 0.7460720551809613,
+   "n_tasks": 15,
+   "n_tasks_ref_owned": 13
+  },
+  "TF32_TENSOROP": {
+   "n": 390,
+   "n_reference_owned": 105,
+   "reference_owned_frac": 0.2692307692307692,
+   "med_q": 0.9316322226517365,
+   "n_tasks": 40,
+   "n_tasks_ref_owned": 21
+  },
+  "UNRESOLVED": {
+   "n": 10,
+   "n_reference_owned": 5,
+   "reference_owned_frac": 0.5,
+   "med_q": 0.42170324346498267,
+   "n_tasks": 1,
+   "n_tasks_ref_owned": 1
+  }
+ },
+ "by_precision_engine": {
+  "ieee|FP32_SIMT": {
+   "n": 65,
+   "n_reference_owned": 65,
+   "frac": 1.0
+  },
+  "ieee|TF32_TENSOROP": {
+   "n": 190,
+   "n_reference_owned": 105,
+   "frac": 0.5526315789473685
+  },
+  "tf32|FP32_SIMT": {
+   "n": 75,
+   "n_reference_owned": 0,
+   "frac": 0.0
+  },
+  "tf32|TF32_TENSOROP": {
+   "n": 200,
+   "n_reference_owned": 0,
+   "frac": 0.0
+  }
+ },
+ "diff_tf32_minus_simt": -0.19505494505494508,
+ "branch": "BRANCH_OWNERSHIP_ENGINE_PARTIAL",
+ "join_table_provenance": {
+  "s101b_summary.json": "987a1a9f8b4e427a8446bf98cbc469b810eddbc78ef68530b12e9cf5957ded80",
+  "s103b_summary.json": "0e217f3ded23b4335afe92784604506f7bd3ed4931acdd3f0a46b4d15eea5da3",
+  "s104b_summary.json": "af8676fc3c0ed55d19d470ba9310fc930b8722568d02a98d2b55641126bec892",
+  "s115_ownership.json": "dfab899c85ae3e80796726f5eeb3ec07165192d604226cfef801e7a52fea58a5"
+ },
+ "non_claims": [
+  "one draw per row",
+  "conv 3x3 s1 fp32 only",
+  "engine class borrowed from sibling shapes at matched C_in, not a per-row profile",
+  "class is a dispatch observation, not an op-class property"
+ ]
+}
