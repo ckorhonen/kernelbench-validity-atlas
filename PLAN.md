@@ -1179,3 +1179,24 @@ Next: (1) LEAD bellatrix same-arch control on the 10 published task ids — the 
 (2) ncu tensor-pipe counter test on L2/48 if silence continues (the reflection's fallback); (3) affected-task count for dgrad
 non-determinism; (4) L1/95 dtype error; (5) membership stride variant; (6) split-K; (7) package repack when a submission
 reopens; (8) s51 covers §4.5-§4.5i not s97-s114 (declared); (9) 24h-E1/CTA-edge/bt parked. Reflection next 13:22Z.
+
+## DONE ~16:3xZ EST 11-16: s117/s117b/s117c/s118 — ownership is engine-keyed on the MEASURED class (the borrowed join was
+## wrong in 3 of 4 cells and is retracted); the shipped count interval is calibrated and conservative (DE 0.496)
+
+s117 (prereg b1e8477) borrowed dispatch cells from s101b's 211x211 probe: K1 green (56 rows/672 arm-checks/540 failing/
+175 REFERENCE_OWNED), borrowed-key fractions 0.464 FP32_SIMT vs 0.269 TF32 — opposite sign to the frozen prediction.
+s117b measured the s115 extents (H=W=4, one draw/cell, spark 22 s): C16 TF32 tensorop, C32 winograd, C64 TF32 tensorop,
+C256 winograd => 3 of 4 borrowed cells wrong; engine class is a dispatch decision over (C, output extent) re-entering
+through a cross-artifact join. s117c re-keyed: 0.739 reference-owned on TF32-tensorop cells (85/115) vs 0.533 on winograd
+(40/75), diff 0.206 z 2.91, BRANCH_OWNERSHIP_ENGINE_KEYED at its 0.20 bar (0.006 above it). Reference-owned failure is
+present in both classes, so the count's carrier is not a TF32 artifact. s118 (prereg frozen pre-run) recomputed the
+shipped [79.339,84.584] as 69 + sum of per-row Wilson bounds (exact reproduction, relative 0.0) and measured the draw
+design effect 0.496 (var_obs 0.3625 vs binomial 0.7305, counts 12-14) => underdispersed, interval conservative, no
+widening; BRANCH_INTERVAL_CALIBRATED. Two declared slips: prereg assumed a Wilson on n=191; a (n,k)/(k,n) port defect gave
+1.7% before the fix. Prose ATLAS_MAP s117/s117b/s117c + s118; comment 4Jzgyzo-T2czyCuM on post 11 (2,594 chars, verified
+newest, 26 comments); MANUSCRIPT untouched => s50-s54/provenance stand (declared).
+Next: (1) LEAD the extent sweep for the engine-class join (H=7/10/14/24/26 at fixed C, one draw/cell, ~40 s GPU) — the
+direct test of whether reference-owned share is keyed on engine class or on extent, and the s117c non-claim; (2) ncu
+counter on L2/48 if silence continues; (3) dgrad affected-task count; (4) L1/95 dtype error; (5) membership stride
+variant; (6) split-K; (7) package repack when a submission reopens; (8) s51 covers §4.5-§4.5i not s97-s118 (declared);
+(9) 24h-E1/CTA-edge/bt parked. Reflection next 22:57Z.
