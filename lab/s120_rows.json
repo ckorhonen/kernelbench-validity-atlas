@@ -1,0 +1,232 @@
+[
+ {
+  "pid": 81,
+  "level": 1,
+  "op_class": "conv_transpose",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.300849452697532,
+  "frac_meas": 3.3501286449399656e-06,
+  "maxabs_meas": 0.0001356887795643802,
+  "ref_max_abs": 0.39974767165497216
+ },
+ {
+  "pid": 15,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.6732870363824872,
+  "frac_meas": 0.00018423401319906697,
+  "maxabs_meas": 0.00018316760632203222,
+  "ref_max_abs": 0.5627769455231522
+ },
+ {
+  "pid": 48,
+  "level": 2,
+  "op_class": "conv",
+  "label": "OTHER",
+  "rho_ew": 1.1002360489260508,
+  "frac_meas": 1.8146322654972497e-08,
+  "maxabs_meas": 0.00016086892646172135,
+  "ref_max_abs": 0.7460706066659343
+ },
+ {
+  "pid": 13,
+  "level": 1,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.5418797615122362,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.05584980814614937,
+  "ref_max_abs": 1074.5240984992968
+ },
+ {
+  "pid": 8,
+  "level": 1,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.5843693654314694,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.04297608364026928,
+  "ref_max_abs": 807.6502091662692
+ },
+ {
+  "pid": 17,
+  "level": 1,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.7597366712670152,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.15606679200254803,
+  "ref_max_abs": 2153.0993699835476
+ },
+ {
+  "pid": 53,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.377986088113659,
+  "frac_meas": 0.00010204315185546875,
+  "maxabs_meas": 0.00018034719359560913,
+  "ref_max_abs": 0.7959736373908743
+ },
+ {
+  "pid": 81,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.4735331203961504,
+  "frac_meas": 0.00016009807586669922,
+  "maxabs_meas": 0.00016691300546764487,
+  "ref_max_abs": 0.6845727626565801
+ },
+ {
+  "pid": 98,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.8138242266857457,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.00010784194409496628,
+  "ref_max_abs": 0.41622186401832145
+ },
+ {
+  "pid": 95,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.9859459325148932,
+  "frac_meas": 0.0023113489151000977,
+  "maxabs_meas": 0.0002668778004131789,
+  "ref_max_abs": 0.8411266668981506
+ },
+ {
+  "pid": 77,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.1470089282607188,
+  "frac_meas": 0.03125,
+  "maxabs_meas": 0.00012392317015216814,
+  "ref_max_abs": 0.7661039047684038
+ },
+ {
+  "pid": 100,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "OTHER",
+  "rho_ew": 0.9444898440971159,
+  "frac_meas": 0.0,
+  "maxabs_meas": 9.810429168213841e-05,
+  "ref_max_abs": 0.30920967191426585
+ },
+ {
+  "pid": 68,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.862667844621947,
+  "frac_meas": 0.0013518333435058594,
+  "maxabs_meas": 0.0004368311135758418,
+  "ref_max_abs": 3.6116908405827663
+ },
+ {
+  "pid": 10,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.322703152852366,
+  "frac_meas": 0.03125,
+  "maxabs_meas": 0.00014570233773041064,
+  "ref_max_abs": 0.6395311345146785
+ },
+ {
+  "pid": 55,
+  "level": 2,
+  "op_class": "gemm",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.7263556976428817,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.109978804784987,
+  "ref_max_abs": 1545.629767923581
+ },
+ {
+  "pid": 1,
+  "level": 1,
+  "op_class": "elementwise",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.5633361309601264,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.0559955406941981,
+  "ref_max_abs": 1106.2127705244093
+ },
+ {
+  "pid": 35,
+  "level": 2,
+  "op_class": "conv",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.9283809228440052,
+  "frac_meas": 0.0003921689480190224,
+  "maxabs_meas": 0.00022089181492920829,
+  "ref_max_abs": 0.6377844311064006
+ },
+ {
+  "pid": 10,
+  "level": 1,
+  "op_class": "elementwise",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.5115328749604259,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.026638366206498176,
+  "ref_max_abs": 564.7402550022102
+ },
+ {
+  "pid": 25,
+  "level": 2,
+  "op_class": "conv",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.7572122943236397,
+  "frac_meas": 0.00045240715481430964,
+  "maxabs_meas": 0.00026025263832013534,
+  "ref_max_abs": 0.7166906296705333
+ },
+ {
+  "pid": 3,
+  "level": 1,
+  "op_class": "elementwise",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 0.6871297279797429,
+  "frac_meas": 0.0,
+  "maxabs_meas": 0.017506399676165074,
+  "ref_max_abs": 297.0394998338461
+ },
+ {
+  "pid": 93,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "OTHER",
+  "rho_ew": 1.541681398755662,
+  "frac_meas": 2.3113905325443787e-07,
+  "maxabs_meas": 0.0001551394457912662,
+  "ref_max_abs": 0.08191176063402567
+ },
+ {
+  "pid": 26,
+  "level": 2,
+  "op_class": "conv_transpose",
+  "label": "OTHER",
+  "rho_ew": 1.6617822488260856,
+  "frac_meas": 5.6546181440353394e-05,
+  "maxabs_meas": 0.00032062798673182513,
+  "ref_max_abs": 1.7710956088889802
+ },
+ {
+  "pid": 11,
+  "level": 1,
+  "op_class": "elementwise",
+  "label": "TF32_TENSOROP",
+  "rho_ew": 1.3652466808625843,
+  "frac_meas": 4.130105177561442e-06,
+  "maxabs_meas": 0.008614346578710297,
+  "ref_max_abs": 86.0163175868607
+ }
+]
