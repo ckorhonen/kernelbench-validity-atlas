@@ -1,0 +1,117 @@
+{
+ "label": "DECLARED POST-HOC diagnostic, no frozen verdict",
+ "rows": [
+  {
+   "level": 2,
+   "pid": 95,
+   "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+   "status": "ok",
+   "fp32_accum_rounded_vs_plain": {
+    "frac": 0.04849588871002197,
+    "n_over": 406813,
+    "max_ratio": 3.4733655495424234,
+    "maxabs_d": 0.0004895329475402832,
+    "n": 8388608
+   },
+   "fp64_accum_rounded_vs_plain": {
+    "frac": 0.0409696102142334,
+    "n_over": 343678,
+    "max_ratio": 3.0721577825889708,
+    "maxabs_d": 0.000402854340713632,
+    "n": 8388608
+   },
+   "fp64_vs_fp32_plain": {
+    "frac": 0.0,
+    "n_over": 0,
+    "max_ratio": 0.028024832454183465,
+    "maxabs_d": 3.596146157025526e-06,
+    "n": 8388608
+   },
+   "t_s": 2.2
+  },
+  {
+   "level": 2,
+   "pid": 25,
+   "task_file": "25_Conv2d_Min_Tanh_Tanh.py",
+   "status": "ok",
+   "fp32_accum_rounded_vs_plain": {
+    "frac": 3.6328197656395314e-07,
+    "n_over": 3,
+    "max_ratio": 1.1362687861840084,
+    "maxabs_d": 0.0001671910285949707,
+    "n": 8258048
+   },
+   "fp64_accum_rounded_vs_plain": {
+    "frac": 0.0,
+    "n_over": 0,
+    "max_ratio": 0.7804757457384343,
+    "maxabs_d": 0.00011445969394618949,
+    "n": 8258048
+   },
+   "fp64_vs_fp32_plain": {
+    "frac": 0.0,
+    "n_over": 0,
+    "max_ratio": 0.002028429177129938,
+    "maxabs_d": 3.2639011060542344e-07,
+    "n": 8258048
+   },
+   "t_s": 4.8
+  },
+  {
+   "level": 2,
+   "pid": 77,
+   "task_file": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "status": "ok",
+   "fp32_accum_rounded_vs_plain": {
+    "frac": 0.0078125,
+    "n_over": 16,
+    "max_ratio": 1.2811396591025406,
+    "maxabs_d": 0.00013043172657489777,
+    "n": 2048
+   },
+   "fp64_accum_rounded_vs_plain": {
+    "frac": 0.0078125,
+    "n_over": 16,
+    "max_ratio": 1.276168893428522,
+    "maxabs_d": 0.00012998974459970183,
+    "n": 2048
+   },
+   "fp64_vs_fp32_plain": {
+    "frac": 0.0,
+    "n_over": 0,
+    "max_ratio": 0.0005716307640915433,
+    "maxabs_d": 8.598039180629513e-08,
+    "n": 2048
+   },
+   "t_s": 17.5
+  },
+  {
+   "level": 2,
+   "pid": 81,
+   "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+   "status": "ok",
+   "fp32_accum_rounded_vs_plain": {
+    "frac": 0.0001704692840576172,
+    "n_over": 1430,
+    "max_ratio": 1.458878625620465,
+    "maxabs_d": 0.00016865134239196777,
+    "n": 8388608
+   },
+   "fp64_accum_rounded_vs_plain": {
+    "frac": 8.344650268554688e-07,
+    "n_over": 7,
+    "max_ratio": 1.0910744422852634,
+    "maxabs_d": 0.00013703129768943834,
+    "n": 8388608
+   },
+   "fp64_vs_fp32_plain": {
+    "frac": 0.0,
+    "n_over": 0,
+    "max_ratio": 0.020056229564734518,
+    "maxabs_d": 2.745164515260967e-06,
+    "n": 8388608
+   },
+   "t_s": 1.4
+  }
+ ]
+}

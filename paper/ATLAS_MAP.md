@@ -516,3 +516,34 @@ scripts lab/s119_engine_extent.py, lab/s119b_rekey_full.py, lab/s119c_tieout.py;
 b9a32c8 before the first row. Non-claims: one draw per tuple with no draw band; reference path only, candidate-arm engines
 unmeasured; no timing claimed; conv 3x3 s1 p1 fp32 only; covers the 56 s115 rows, not the benchmark; the pipeline label
 names the reference's dispatch choice, not which path is faster.
+
+## s120/s121 — the boundary rows: a composed fraction ranks, and its magnitude miss is accumulation order
+
+The 23 rows with rho_ew in [0.5,2] were the last place in this map where a point fraction was indefensible
+(s109b established those rows carry a rate). s120 (prereg frozen pre-run) predicted their frac_1e-4 from TF32
+input rounding on CPU with no fitted parameter: 23/23 rows, rank agreement 0.952, 8/8 zero-frac rows correct,
+3 of 11 positive-frac ratios outside [0.5,2] against a 4-of-11 kill => TAIL_COMPOSES. The misses are named:
+L2/95 21.0x over, L2/25 1250x under, L2/77 0.25x at n=2048.
+
+s121 decomposed the miss by operand (weights only, inputs only, both; K1 tie-out 0.0 on 6/6) and returned
+COMPONENT_UNEXPLAINED: no single operand explains any failing row. The table is the finding. On the control
+L2/81, rounding weights alone crosses the gate 6 times and rounding inputs alone once, while rounding both
+crosses 1,430 times and the GPU measured 1,341 — the fraction at a boundary is a tail statistic, so it is
+carried by the error distribution's mass just above the gate, not by the marginals. s121b (post-hoc,
+labelled) then separated rounding from accumulation order in fp64: rounding alone gives 7 crossings on
+L2/81 where rounding plus CPU accumulation order gives 1,430. On L2/95 rounding alone predicts 343,678
+crossings against 19,384 measured, so the GPU's effective operand perturbation is ~18x smaller than a
+10-bit round of both operands; on L2/25 and L2/77 the GPU exceeds what rounding can produce at all.
+
+What this changes for the column: frac_1e-4 is rank-composing with a stated per-row magnitude error (worst
+21x) inside the TF32-tensorop domain, and the magnitude error belongs to the engine's accumulation-order
+tail. Rows whose composed fraction lands inside 2x ship computed; the three named rows and every
+out-of-domain row ship measured-only. The out-of-domain mechanism is confirmed at operand level: L2/26's
+3861x over-prediction is entirely the activation term (V_x 0.218 vs V_w 2.2e-8), which is what a winograd
+pipeline multiplying in fp32 SIMT would not apply.
+
+Artifacts results/s120_tail_falsifier.jsonl, s120_tail_falsifier_summary.json, s121_component.jsonl,
+s121_component_summary.json, s121b_accum_split.json; scripts lab/s120_tail_falsifier.py, s121_component.py,
+s121b_accum_split.py; preregs lab/s120_prereg.md (e57d2f0), lab/s121_prereg.md (f08976c), both frozen before
+their runs. Non-claims: one draw per row; CPU prediction vs GPU measurement; the engine that emits the GPU
+tail is not identified here. Full entry ATLAS_A13.md.

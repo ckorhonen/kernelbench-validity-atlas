@@ -1,0 +1,136 @@
+{
+ "prereg": "lab/s121_prereg.md",
+ "n_ok": 6,
+ "k1_tieout": [
+  {
+   "row": "L2-95",
+   "rel": 0.0
+  },
+  {
+   "row": "L2-25",
+   "rel": 0.0
+  },
+  {
+   "row": "L2-77",
+   "rel": 0.0
+  },
+  {
+   "row": "L2-81",
+   "rel": 0.0
+  },
+  {
+   "row": "L1-81",
+   "rel": 0.0
+  },
+  {
+   "row": "L2-26",
+   "rel": 0.0
+  }
+ ],
+ "k1_fail": [],
+ "per_row": {
+  "L2-95": {
+   "V_w": {
+    "explains": false,
+    "ratio": 17.7274
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 0.0088
+   },
+   "V_b": {
+    "explains": false,
+    "ratio": 20.9816
+   }
+  },
+  "L2-25": {
+   "V_w": {
+    "explains": false,
+    "ratio": 0.0
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 0.0
+   },
+   "V_b": {
+    "explains": false,
+    "ratio": 0.0008
+   }
+  },
+  "L2-77": {
+   "V_w": {
+    "explains": false,
+    "ratio": 0.25
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 0.0
+   },
+   "V_b": {
+    "explains": false,
+    "ratio": 0.25
+   }
+  },
+  "L2-81": {
+   "V_w": {
+    "explains": false,
+    "ratio": 0.0045
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 0.0007
+   },
+   "V_b": {
+    "explains": true,
+    "ratio": 1.0648
+   }
+  },
+  "L1-81": {
+   "V_w": {
+    "explains": false,
+    "ratio": 0.0
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 0.0
+   },
+   "V_b": {
+    "explains": true,
+    "ratio": 1.1422
+   }
+  },
+  "L2-26": {
+   "V_w": {
+    "explains": false,
+    "ratio": 0.0004
+   },
+   "V_x": {
+    "explains": false,
+    "ratio": 3855.5438
+   },
+   "V_b": {
+    "explains": false,
+    "ratio": 3861.4604
+   }
+  }
+ },
+ "localised": [],
+ "mixed": [],
+ "unexplained": [
+  "L2-95",
+  "L2-25",
+  "L2-77"
+ ],
+ "controls": {
+  "L2-81": {
+   "explains": true,
+   "ratio": 1.0648
+  },
+  "L1-81": {
+   "explains": true,
+   "ratio": 1.1422
+  }
+ },
+ "verdict": "COMPONENT_UNEXPLAINED",
+ "errors": {}
+}
