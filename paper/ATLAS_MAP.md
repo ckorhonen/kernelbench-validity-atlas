@@ -460,6 +460,8 @@ Artifacts results/s117_engine_join.json (superseded), s117b_engine_probe.json (s
 s117c_rekey.json; scripts lab/s117_engine_join.py, lab/s117b_engine_probe.py, lab/s117c_rekey.py. Non-claims: four of eleven
 C cells measured and one extent each, so rows at other extents are assigned by a prediction not a profile; one draw per row;
 conv 3x3 s1 fp32 only; engine class observed on the reference path only; the coded KEYED branch sits 0.006 above its bar.
+**Superseded by s119** (below): keying one extent per C_in mislabels 13 of the 38 cells the rows actually use, and the
+fully measured re-key gives 0.971 against 0.059 at z 32.1.
 
 ## s118 — is the shipped count interval calibrated against measured draw variation (M3)
 
@@ -479,3 +481,38 @@ shipped construction is a per-row sum), and the first port of the Wilson functio
 Artifacts results/s118_interval_calibration.json; script lab/s118_interval_calibration.py; prereg lab/s118_prereg.md.
 Non-claims: design effect measured on 23 selected rows only, so it is a lower bound on the population design effect if
 selection favoured stable rows; procedure B only.
+
+## s119 — the reference's conv pipeline measured on all 38 s115 tuples, and the ownership column re-keyed (2026-11-17)
+
+Question: s117c's keying was one extent per C_in (H=W=4) and declared as its non-claim. Is the reference's engine class
+extent-stable at fixed C_in, and does the ownership split survive when every row carries its own measured class?
+
+Result: the class is NOT extent-stable. Profiling all 38 distinct (H, W, C, CO) tuples of the 56 s115 rows on GB10
+(torch 2.14.1+cu130, cudnn tf32 on, matmul tf32 off, one seed-0 draw, profiler only) gives 23 TF32-tensorop cells, 13
+winograd-pipeline cells, one cudnn direct kernel (C=5, H=3) and one fp32 SIMT (C=9, H=4). The split is at a boundary the
+prereg coded KEYED: C>=32 runs a winograd pipeline at small H and TF32 tensorop at large H, and C=64 is non-monotone
+(TF32 at H=4, winograd at 7-14, TF32 at 20+), so the dispatch is a heuristic table over the pair, not a threshold in H.
+Re-keying the 540 failing arm-checks by each row's own tuple class ties out to s115 exactly and gives 170/175
+reference-owned on TF32-tensorop cells (0.971) against 5/85 on winograd cells (0.059), difference 0.913, z 32.1:
+BRANCH_OWNERSHIP_CLASS_KEYED_FULL, well past the predeclared 0.15 bar. The mechanism is the s108 one and it now has a
+denominator: q is candidate error over reference error, a TF32 reference carries ~2.2e-4 relative error (A2) and pushes
+every ieee candidate's failure into the reference-owned band, while an fp32 winograd reference leaves the two errors
+comparable. The usable consequence is that ownership is a lookup on (C, H) at 91pp separation, and s115's aggregate 0.324
+is superseded because it averaged 23 TF32 cells against 13 winograd cells.
+
+Instrument finding, recorded because it changes the column's meaning: 14 of 38 cells have top-1 dominance != pipeline,
+since a winograd pipeline's multiply stage is itself a cutlass SIMT sgemm at 0.42-0.52 of device time. At both tie-out
+cells the dominance label flipped between two runs of the same cell ((4,4,32,32): WINOGRAD, then FP32_SIMT), while the
+pipeline rule — winogradForwardData4x4 AND winogradForwardOutput4x4 both present — matched s117b's independent run 2/2
+under refinement. Dominance-keyed classes are therefore withdrawn as the instrument of record; s117/s117b/s117c labels are
+relabelled from stored raw events under the pipeline rule, so any label can be audited without a GPU rerun.
+
+Negative cross-check: A5's 21 delivered-arm flips do not follow the pipeline class — 14/35 on TF32 rows (40%) against 7/19
+on winograd rows (37%) — so the class key explains ownership and not gate stability, and A5's reference-realization
+instability stands as its own effect.
+
+Artifacts results/s119_engine_extent.json (38 profiles, full event lists), s119b_rekey_full.json, s119c_tieout.json;
+scripts lab/s119_engine_extent.py, lab/s119b_rekey_full.py, lab/s119c_tieout.py; prereg lab/s119_prereg.md, committed as
+b9a32c8 before the first row. Non-claims: one draw per tuple with no draw band; reference path only, candidate-arm engines
+unmeasured; no timing claimed; conv 3x3 s1 p1 fp32 only; covers the 56 s115 rows, not the benchmark; the pipeline label
+names the reference's dispatch choice, not which path is faster.

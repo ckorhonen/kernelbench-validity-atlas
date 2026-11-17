@@ -1,0 +1,115 @@
+{
+ "date": "2026-11-17",
+ "leg": "s119c",
+ "purpose": "close s119 tie-out clause",
+ "device": "NVIDIA GB10",
+ "torch": "2.14.1+cu130",
+ "flags": {
+  "cudnn_tf32": true,
+  "matmul_tf32": false
+ },
+ "cells": [
+  {
+   "tuple": [
+    4,
+    4,
+    32,
+    32
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nn_align1>(cutlass_80_simt_sgemm_128x32_8x5_nn_align1::Params)",
+   "top1_share": 0.308,
+   "events": [
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nn_align1>(cutlass_80_simt_sgemm_128x32_8x5_nn_align1::Params)",
+     "share": 0.3084
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     "share": 0.2991
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     "share": 0.2368
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     "share": 0.1558
+    }
+   ]
+  },
+  {
+   "tuple": [
+    4,
+    4,
+    256,
+    256
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Params)",
+   "top1_share": 0.518,
+   "events": [
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Params)",
+     "share": 0.5183
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     "share": 0.3533
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     "share": 0.0696
+    },
+    {
+     "name": "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     "share": 0.0588
+    }
+   ]
+  }
+ ],
+ "tieout": [
+  {
+   "tuple": [
+    4,
+    4,
+    32,
+    32
+   ],
+   "s117b": "WINOGRAD",
+   "s119c_dominance": "FP32_SIMT",
+   "s119c_relabelled": "WINOGRAD_PIPELINE",
+   "match_dominance": false,
+   "match_relabelled": false,
+   "compatible_dominance": false,
+   "compatible_relabelled": true
+  },
+  {
+   "tuple": [
+    4,
+    4,
+    256,
+    256
+   ],
+   "s117b": "WINOGRAD",
+   "s119c_dominance": "FP32_SIMT",
+   "s119c_relabelled": "WINOGRAD_PIPELINE",
+   "match_dominance": false,
+   "match_relabelled": false,
+   "compatible_dominance": false,
+   "compatible_relabelled": true
+  }
+ ],
+ "tieout_criterion": "set-compatibility under refinement (WINOGRAD -> {WINOGRAD, WINOGRAD_PIPELINE})",
+ "tieout_ok_dominance": false,
+ "tieout_ok_relabelled": false,
+ "tieout_compatible_dominance": false,
+ "tieout_compatible_relabelled": true,
+ "non_claims": [
+  "one draw per cell",
+  "reference path only",
+  "no timing claimed"
+ ]
+}

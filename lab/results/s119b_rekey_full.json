@@ -1,0 +1,679 @@
+{
+ "date": "2026-11-17",
+ "prereg": "lab/s119_prereg.md",
+ "leg": "s119b",
+ "question": "Q2 of s119: ownership re-keyed by each row's own measured tuple class",
+ "tie_out_s115_failing_rows": 540,
+ "tie_out_ok": true,
+ "unmatched_rows": 0,
+ "relabel_rule": "WINOGRAD_PIPELINE when winogradForwardData4x4 AND winogradForwardOutput4x4 present; DIRECT_CUDNN when a cudnn direct kernel is the only compute kernel",
+ "relabel_counts": {
+  "DIRECT_CUDNN": 1,
+  "TF32_TENSOROP": 23,
+  "FP32_SIMT": 1,
+  "WINOGRAD_PIPELINE": 13
+ },
+ "dominance_vs_relabelled": [
+  {
+   "tuple": [
+    3,
+    3,
+    5,
+    5
+   ],
+   "dominance": "NO_ENGINE",
+   "relabelled": "DIRECT_CUDNN",
+   "shares": [
+    [
+     "void cudnn::cnn::conv2d_grouped_direct_kernel<false, true, false, false, false, false, 0, 0, int, float, float, float, float, float, float>(cudnn::cnn::GroupedDirectFpropParams, float const*, float const*, float*, float, float, float const*, float const*, float const*, float const*, cudnnActivationStruct)",
+     1.0
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    4,
+    4,
+    256,
+    256
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Params)",
+     0.5144
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.3585
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.0692
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.058
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    5,
+    5,
+    32,
+    32
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.4452
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.2191
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1696
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1661
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    5,
+    5,
+    96,
+    96
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.6023
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.1482
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1388
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1107
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    6,
+    6,
+    48,
+    48
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.5126
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.1718
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1656
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.15
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    6,
+    6,
+    128,
+    128
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Params)",
+     0.5096
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.234
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1507
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1058
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.5224
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1715
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.1609
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1451
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    7,
+    7,
+    256,
+    256
+   ],
+   "dominance": "WINOGRAD",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.439
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nn_align1>(cutlass_80_simt_sgemm_64x64_8x5_nn_align1::Params)",
+     0.421
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.0861
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.0538
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    8,
+    8,
+    32,
+    32
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.4312
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.2246
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1775
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1667
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    8,
+    8,
+    96,
+    96
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.6034
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.1546
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1341
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.108
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    10,
+    10,
+    64,
+    64
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.6256
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1588
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1167
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.0989
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    10,
+    10,
+    128,
+    128
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nn_align1>(cutlass_80_simt_sgemm_128x32_8x5_nn_align1::Params)",
+     0.6796
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.1293
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1099
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.0812
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    10,
+    10,
+    256,
+    256
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nn_align1>(cutlass_80_simt_sgemm_128x32_8x5_nn_align1::Params)",
+     0.6196
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.2283
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1219
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.0302
+    ]
+   ]
+  },
+  {
+   "tuple": [
+    14,
+    14,
+    64,
+    64
+   ],
+   "dominance": "FP32_SIMT",
+   "relabelled": "WINOGRAD_PIPELINE",
+   "shares": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     0.6218
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)",
+     0.1859
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     0.1128
+    ],
+    [
+     "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)",
+     0.0795
+    ]
+   ]
+  }
+ ],
+ "per_c_in_profile": {
+  "5": [
+   {
+    "H": 3,
+    "dominance": "NO_ENGINE",
+    "relabelled": "DIRECT_CUDNN",
+    "engine_share": 0.0
+   }
+  ],
+  "12": [
+   {
+    "H": 3,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.427
+   }
+  ],
+  "9": [
+   {
+    "H": 4,
+    "dominance": "FP32_SIMT",
+    "relabelled": "FP32_SIMT",
+    "engine_share": 1.0
+   }
+  ],
+  "16": [
+   {
+    "H": 4,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.37
+   },
+   {
+    "H": 7,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.434
+   },
+   {
+    "H": 10,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.452
+   },
+   {
+    "H": 14,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.45
+   },
+   {
+    "H": 20,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.439
+   },
+   {
+    "H": 28,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.459
+   }
+  ],
+  "20": [
+   {
+    "H": 4,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.496
+   }
+  ],
+  "64": [
+   {
+    "H": 4,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.473
+   },
+   {
+    "H": 7,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.522
+   },
+   {
+    "H": 10,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.626
+   },
+   {
+    "H": 14,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.622
+   },
+   {
+    "H": 20,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.614
+   },
+   {
+    "H": 28,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.594
+   }
+  ],
+  "256": [
+   {
+    "H": 4,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.514
+   },
+   {
+    "H": 7,
+    "dominance": "WINOGRAD",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.439
+   },
+   {
+    "H": 10,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.62
+   },
+   {
+    "H": 14,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.66
+   },
+   {
+    "H": 20,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.649
+   },
+   {
+    "H": 28,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.772
+   }
+  ],
+  "32": [
+   {
+    "H": 5,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.445
+   },
+   {
+    "H": 8,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.431
+   },
+   {
+    "H": 12,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.516
+   },
+   {
+    "H": 24,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.491
+   }
+  ],
+  "96": [
+   {
+    "H": 5,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.602
+   },
+   {
+    "H": 8,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.603
+   },
+   {
+    "H": 12,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.664
+   },
+   {
+    "H": 24,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.646
+   }
+  ],
+  "48": [
+   {
+    "H": 6,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.513
+   },
+   {
+    "H": 10,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.609
+   },
+   {
+    "H": 18,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.608
+   },
+   {
+    "H": 26,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.607
+   }
+  ],
+  "128": [
+   {
+    "H": 6,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.51
+   },
+   {
+    "H": 10,
+    "dominance": "FP32_SIMT",
+    "relabelled": "WINOGRAD_PIPELINE",
+    "engine_share": 0.68
+   },
+   {
+    "H": 18,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.668
+   },
+   {
+    "H": 26,
+    "dominance": "TF32_TENSOROP",
+    "relabelled": "TF32_TENSOROP",
+    "engine_share": 0.654
+   }
+  ]
+ },
+ "by_class_ieee": {
+  "TF32_TENSOROP": {
+   "n_ieee_fail": 175,
+   "n_reference_owned": 170,
+   "frac": 0.9714285714285714,
+   "n_rows": 23
+  },
+  "WINOGRAD_PIPELINE": {
+   "n_ieee_fail": 85,
+   "n_reference_owned": 5,
+   "frac": 0.058823529411764705,
+   "n_rows": 12
+  }
+ },
+ "diff_tf32_minus_winograd": 0.9126050420168067,
+ "z": 32.066983432308305,
+ "branch": "BRANCH_OWNERSHIP_CLASS_KEYED_FULL",
+ "supersedes": {
+  "s117c": "0.739 vs 0.533 (diff 0.206, z 2.91) keyed by ONE extent per C_in at H=W=4",
+  "s117": "borrowed 211x211 dispatch cells (3 of 4 wrong)"
+ },
+ "non_claims": [
+  "one draw per tuple",
+  "reference path only",
+  "no timing claimed",
+  "conv 3x3 s1 p1 fp32 only",
+  "covers the 56 s115 rows, not the benchmark",
+  "class is a pipeline observation on the reference path; the sgemm inside a winograd pipeline is its multiply stage"
+ ]
+}
