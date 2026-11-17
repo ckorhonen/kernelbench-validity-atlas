@@ -15,7 +15,9 @@ import traceback
 
 import torch
 
-KB = os.path.expanduser("~/kernelbench/KernelBench")
+KB = os.path.expanduser("~/kernelbench/KernelBench/KernelBench")
+if not os.path.isdir(KB):
+    KB = os.path.expanduser("~/kernelbench/KernelBench")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 ATOL = RTOL = 1e-4
 torch.set_num_threads(int(os.environ.get("S120_THREADS", "20")))
@@ -23,10 +25,13 @@ torch.set_num_threads(int(os.environ.get("S120_THREADS", "20")))
 
 def to_tf32(x):
     """Round fp32 tensor to TF32 (10 explicit mantissa bits) with RNE on the 13 dropped bits."""
-    xi = x.contiguous().view(torch.int32)
+    if x.dtype != torch.float32:
+        return x
+    flat = x.contiguous().reshape(-1)
+    xi = flat.view(torch.int32)
     lsb = (xi >> 13) & 1
     r = (xi + 0x0FFF + lsb) & ~0x1FFF
-    return r.view(torch.float32)
+    return r.view(torch.float32).reshape(x.shape)
 
 
 def load_task(level, pid):
