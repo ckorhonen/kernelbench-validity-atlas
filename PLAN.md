@@ -1200,3 +1200,23 @@ direct test of whether reference-owned share is keyed on engine class or on exte
 counter on L2/48 if silence continues; (3) dgrad affected-task count; (4) L1/95 dtype error; (5) membership stride
 variant; (6) split-K; (7) package repack when a submission reopens; (8) s51 covers §4.5-§4.5i not s97-s118 (declared);
 (9) 24h-E1/CTA-edge/bt parked. Reflection next 22:57Z.
+
+## DONE ~12:0xZ EST 11-17: s120/s121/s121b — the boundary fraction ranks but does not compose in magnitude, and the
+## magnitude miss is accumulation order (measured), not a mis-scaled rounding constant
+
+s120 (prereg e57d2f0 pre-run; run at 10:2xZ by an interrupted tick, prose written this tick): 23 boundary rows
+(rho_ew in [0.5,2], 19 TF32-tensorop / 4 OTHER), 23/23 ok, TAIL_COMPOSES at the frozen bars — rank 0.952, 8/8
+zero-frac rows correct, 3/11 ratios outside [0.5,2] vs a 4-of-11 kill. Misses named: L2/95 21.0x over, L2/25 1250x
+under, L2/77 0.25x (n=2048). s121 (prereg f08976c pre-run, 6 rows x 3 variants): COMPONENT_UNEXPLAINED, K1 0.0 on
+6/6 — no single operand explains any failing row (L2/95 V_w 343,716 over / V_x 171; L2/25 all ~0 vs 3,737 measured;
+L2/77 V_w 16 = V_b vs 64 measured); controls in band; L2/26's 3861x is entirely the activation term (0.218 vs 2.2e-8).
+The joint term is superlinear (L2/81: 6 and 1 individually, 1,430 jointly, 1,341 measured) => the boundary fraction is
+a tail statistic. s121b (post-hoc, labelled): L2/81 rounding alone 7 crossings vs 1,430 with accumulate order vs
+1,341 measured; L2/95 rounding alone 343,678 vs 19,384 measured; L2/25 rounding 0 vs 3,737 measured. Column ships
+rank-composing + measured magnitude (worst 21x), computed only where the composed value lands inside 2x, measured-only
+for the three named and every out-of-domain row.
+Next: (1) LEAD GPU attribution of the tail on L2/95 and L2/25 (per-element reference error vs chunked fp64 anchor;
+effective mantissa/accumulation scale) — the rescore of the 23 rows waits on it; (2) pipeline column for b1
+reduction/matmul rows; (3) A5 flip re-run at n>=5; (4) ncu counter on L2/48; (5) dgrad affected-task count; (6) L1/95
+dtype error; (7) membership stride variant; (8) split-K; (9) package repack when a submission reopens; (10) s51 covers
+§4.5-§4.5i not s97-s121 (declared); (11) 24h-E1/CTA-edge/bt parked.

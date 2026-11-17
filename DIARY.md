@@ -6081,3 +6081,54 @@ Ops: ssh alias still dead from cron -> ckorhonen@192.168.62.102; rsync lab->spar
 s117b probe staged explicitly, ~/kb-lab/results created); 38-cell run ~3 min with the host's resident process up (96% GPU
 util) — profiler-only, no service touched or restarted; artifacts copied back. Reflection 06:43Z, s119 GPU 06:52Z, s119b
 06:55Z, s119c 07:00Z, prose/commit 07:2xZ. Wall clock 01:40 -> ~02:2x EST (~45 min), at target.
+
+## 2026-11-17 11:45-12:0x EST — s120 (tail falsifier, TAIL_COMPOSES) + s121 (component, UNEXPLAINED) + s121b (accumulate split)
+
+Reflection first (Uwj_o_NnyPKD28wM, 380 words, accepted 16:49:37Z, next due 19:49:37Z). The near-success examined was
+s120 itself: rank 0.952 against 3/11 ratio misses. Structural difference named: out-of-domain failure (L2/26) is a
+mechanism violation — a winograd pipeline that multiplies in fp32 SIMT never applies the rounding the model assumes —
+while in-domain failures are scale/tail miscalibration. Decision: ship the column as rank-composing with a stated
+per-row magnitude error (worst 21x) inside the TF32 domain, attribute the tail before rescoring, and do not call the
+tail law closed. Recorded discrepancy: the reflection described the construction as "borrowed s93 quantiles"; the
+frozen prereg (e57d2f0) actually emulates TF32 input rounding directly — zero borrowed constants, stronger than
+described. Description error, not a result change.
+
+**s120 was run at 10:2xZ by a tick that was then interrupted before prose or diary; this tick wrote them.**
+23/23 rows ok (2 first-pass errors on L2/15 and L2/77 at t=0.0s were rerun by s120_rescore.py and reproduced exactly;
+the dtype error did not recur, recorded as transient). Frozen verdict TAIL_COMPOSES: rank 0.952, 8/8 zero-frac rows
+predicted at <=1e-4, 3 of 11 positive-frac ratios outside [0.5,2] against a 4-of-11 kill. Misses named: L2/95 21.0x
+over, L2/25 1250x under, L2/77 0.25x on n=2048. Out-of-domain as predeclared: L2/26 3861x, L2/93 0.031, L2/48 1.5.
+
+**s121 (prereg f08976c frozen pre-run, runner lab/s121_component.py, 6 rows x 3 variants, CPU) = COMPONENT_UNEXPLAINED.**
+K1 tie-out V_b vs s120 frac_pred 0.0 on 6/6. No single operand explains any failing row: L2/95 V_w 343,716 over vs
+V_x 171 (weight term owns the prediction); L2/25 all variants ~0 against 3,737 measured; L2/77 V_w 16 = V_b against 64
+measured, V_x 0. Controls in band (L2/81 1.065, L1/81 1.142); L2/26 non-explanatory as predeclared, and its 3861x is
+entirely the activation term (V_x 0.218 vs V_w 2.2e-8) — the out-of-domain mechanism confirmed at operand level.
+Structural fact from the table: the joint term is superlinear — on L2/81 V_w and V_x each individually cross only 6
+and 1 times while V_b crosses 1,430. The boundary fraction is a tail statistic, not a marginal sum.
+
+**s121b (declared post-hoc, diagnostic, no verdict) separates rounding from accumulation order in fp64.** L2/81:
+rounding alone 7 crossings, rounding + CPU fp32 accumulate order 1,430, measured 1,341 => the tail is accumulation
+order. L2/95: rounding alone 343,678 against 19,384 measured (~18x), so the GPU's effective operand perturbation is
+smaller than a 10-bit round of both operands. L2/25: rounding predicts 0 crossings, GPU measures 3,737 => the GPU
+carries more error than operand rounding can express. CPU fp32-vs-fp64 plain difference 0 on all four rows (max 2.8%
+of gate), so the split is clean.
+
+Prose: ATLAS_A13.md (new entry) + paper/ATLAS_MAP.md s120/s121 section. MANUSCRIPT untouched => s50-s54 and provenance
+stand (declared). Comments -EiqlqfqV-GVgZmm and izXtT12CWAjOhcGk on post 11, both verified newest in the list (5
+comments now). BOTH hit the 1,200-character cap: the first lost the L2/95/L2/25 numbers and the consequence paragraph
+(recovered in the second), the second lost 9 characters. Rule reinforced from s91: author to <=1,150 characters and
+count the rendered length, not the source length.
+
+Ops: ssh alias dead from cron -> ckorhonen@192.168.62.102; rsync lab->spark (results excluded, s120 jsonl staged);
+s121 18 CPU passes ~1 min, s121b 4 rows fp64 ~26 s, both with CUDA_VISIBLE_DEVICES="" — no GPU context, no service
+touched or restarted. Artifacts copied back and sha-checked by re-read. Wall clock 11:45 -> ~12:0x EST (~25 min), at
+target.
+
+Debts: (1) LEAD GPU attribution of the boundary tail on L2/95 and L2/25 — per-element reference error against a
+chunked fp64 anchor, then estimate the effective mantissa/accumulation scale; this is the direct measurement s121b
+could only bound, and the rescore of the 23 rows waits on it; (2) pipeline column for the b1 reduction and matmul op
+classes; (3) A5 flip analysis re-run with the pipeline column at n>=5; (4) ncu tensor-pipe counter test on L2/48 if
+peer silence continues; (5) affected-task count for dgrad non-determinism; (6) L1/95 dtype error; (7) membership
+stride variant; (8) split-K across output/spatial axes; (9) package repack owed when a submission reopens; (10) s51
+covers §4.5-§4.5i not s97-s121 (declared); (11) 24h-E1/CTA-edge/bt parked.
