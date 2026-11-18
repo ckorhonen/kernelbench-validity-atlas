@@ -6230,6 +6230,9 @@ over draws, GPU for the conv/gemm rows, CPU where possible) so the boundary rows
 counter on L2/48 if peer silence continues; (6) dgrad affected-task count; (7) L1/95 dtype error; (8) membership
 stride variant; (9) split-K; (10) package repack owed when a submission reopens; (11) s51 covers §4.5-§4.5i not
 s97-s123 (declared); (12) 24h-E1/CTA-edge/bt parked.
+Comment Erj2-7O8c407_elo on post 11 (1,094 chars, verified newest in the list, 7 comments now) ships the rescore and the
+eps-sensitivity finding; sha read-back of the three artifacts recorded (adbf9e4f…, c46751f4…, 4e960144…).
+
 Ops: ssh alias dead from cron -> `ssh spark`; rsync lab->spark, artifacts copied back to lab/results/; analysis run on
 spark (s120_tail_falsifier imports torch, so the local python cannot run it). CPU legs only, no GPU context, no
-service touched or restarted. Wall clock 03:35 -> ~04:0x EST (~30 min), at target.
+service touched or restarted. Wall clock 03:35 -> ~03:50 EST (~15 min), under target.
