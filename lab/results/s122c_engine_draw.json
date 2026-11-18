@@ -1,0 +1,410 @@
+[
+ {
+  "level": 2,
+  "pid": 25,
+  "draw": 0,
+  "seed": 0,
+  "task_file": "25_Conv2d_Min_Tanh_Tanh.py",
+  "top": [
+   [
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<flo",
+    41.4
+   ],
+   [
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_ten",
+    37.5
+   ],
+   [
+    "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, fl",
+    23.4
+   ],
+   [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(",
+    10.5
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+  "n_kernels": 6,
+  "frac": 2.421879843759688e-07,
+  "n_over": 2,
+  "n_elems": 8258048,
+  "rho_ew": 1.1413474451199868,
+  "status": "ok",
+  "t_s": 7.0
+ },
+ {
+  "level": 2,
+  "pid": 25,
+  "draw": 1,
+  "seed": 1,
+  "task_file": "25_Conv2d_Min_Tanh_Tanh.py",
+  "top": [
+   [
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_ten",
+    40.0
+   ],
+   [
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<flo",
+    37.9
+   ],
+   [
+    "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, fl",
+    25.6
+   ],
+   [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(",
+    10.4
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+  "n_kernels": 5,
+  "frac": 0.00011080100285200571,
+  "n_over": 915,
+  "n_elems": 8258048,
+  "rho_ew": 1.6546890610006386,
+  "status": "ok",
+  "t_s": 3.7
+ },
+ {
+  "level": 2,
+  "pid": 25,
+  "draw": 2,
+  "seed": 2,
+  "task_file": "25_Conv2d_Min_Tanh_Tanh.py",
+  "top": [
+   [
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<flo",
+    41.0
+   ],
+   [
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_ten",
+    40.6
+   ],
+   [
+    "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, fl",
+    24.1
+   ],
+   [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(",
+    10.4
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+  "n_kernels": 5,
+  "frac": 0.00020489103478206957,
+  "n_over": 1692,
+  "n_elems": 8258048,
+  "rho_ew": 1.6855264902346292,
+  "status": "ok",
+  "t_s": 3.8
+ },
+ {
+  "level": 2,
+  "pid": 77,
+  "draw": 0,
+  "seed": 0,
+  "task_file": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+  "top": [
+   [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x",
+    28.5
+   ],
+   [
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(",
+    4.8
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b",
+    4.4
+   ],
+   [
+    "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, c",
+    2.0
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+  "n_kernels": 11,
+  "frac": 0.0078125,
+  "n_over": 16,
+  "n_elems": 2048,
+  "rho_ew": 1.2763514962442195,
+  "status": "ok",
+  "t_s": 5.1
+ },
+ {
+  "level": 2,
+  "pid": 77,
+  "draw": 1,
+  "seed": 1,
+  "task_file": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+  "top": [
+   [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x",
+    31.0
+   ],
+   [
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(",
+    4.7
+   ],
+   [
+    "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, c",
+    4.5
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b",
+    4.4
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+  "n_kernels": 11,
+  "frac": 0.015625,
+  "n_over": 32,
+  "n_elems": 2048,
+  "rho_ew": 1.1550623035905245,
+  "status": "ok",
+  "t_s": 5.0
+ },
+ {
+  "level": 2,
+  "pid": 77,
+  "draw": 2,
+  "seed": 2,
+  "task_file": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+  "top": [
+   [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x",
+    13.3
+   ],
+   [
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(",
+    2.1
+   ],
+   [
+    "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, c",
+    2.1
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b",
+    1.8
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+  "n_kernels": 11,
+  "frac": 0.015625,
+  "n_over": 32,
+  "n_elems": 2048,
+  "rho_ew": 1.1218435092773829,
+  "status": "ok",
+  "t_s": 3.3
+ },
+ {
+  "level": 2,
+  "pid": 95,
+  "draw": 0,
+  "seed": 0,
+  "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    9.7
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    0.4
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kernel_cuda(at::TensorIteratorBase&)::{l",
+    0.4
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::",
+    0.3
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 7,
+  "frac": 0.002213120460510254,
+  "n_over": 18565,
+  "n_elems": 8388608,
+  "rho_ew": 1.9505549299893077,
+  "status": "ok",
+  "t_s": 2.3
+ },
+ {
+  "level": 2,
+  "pid": 95,
+  "draw": 1,
+  "seed": 1,
+  "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    9.8
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lamb",
+    2.8
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    0.4
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::",
+    0.3
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 7,
+  "frac": 0.002309441566467285,
+  "n_over": 19373,
+  "n_elems": 8388608,
+  "rho_ew": 2.0417240915904022,
+  "status": "ok",
+  "t_s": 1.7
+ },
+ {
+  "level": 2,
+  "pid": 95,
+  "draw": 2,
+  "seed": 2,
+  "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    10.1
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    2.9
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lamb",
+    0.3
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::",
+    0.3
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 7,
+  "frac": 0.002545475959777832,
+  "n_over": 21353,
+  "n_elems": 8388608,
+  "rho_ew": 2.064995220372215,
+  "status": "ok",
+  "t_s": 1.7
+ },
+ {
+  "level": 2,
+  "pid": 81,
+  "draw": 0,
+  "seed": 0,
+  "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    9.6
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lamb",
+    2.9
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::T",
+    0.6
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    0.5
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 6,
+  "frac": 0.00017142295837402344,
+  "n_over": 1438,
+  "n_elems": 8388608,
+  "rho_ew": 1.4750955911109411,
+  "status": "ok",
+  "t_s": 1.8
+ },
+ {
+  "level": 2,
+  "pid": 81,
+  "draw": 1,
+  "seed": 1,
+  "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    10.5
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    3.0
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::T",
+    0.6
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::b",
+    0.3
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 6,
+  "frac": 0.00014722347259521484,
+  "n_over": 1235,
+  "n_elems": 8388608,
+  "rho_ew": 1.4449729048486006,
+  "status": "ok",
+  "t_s": 1.8
+ },
+ {
+  "level": 2,
+  "pid": 81,
+  "draw": 2,
+  "seed": 2,
+  "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+  "top": [
+   [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x",
+    9.9
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::T",
+    3.2
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::b",
+    0.4
+   ],
+   [
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lamb",
+    0.3
+   ]
+  ],
+  "engine_class": "TF32_TENSOROP",
+  "engine_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+  "n_kernels": 6,
+  "frac": 0.00016486644744873047,
+  "n_over": 1383,
+  "n_elems": 8388608,
+  "rho_ew": 1.5509789918343315,
+  "status": "ok",
+  "t_s": 1.8
+ }
+]

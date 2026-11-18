@@ -547,3 +547,30 @@ s121_component_summary.json, s121b_accum_split.json; scripts lab/s120_tail_falsi
 s121b_accum_split.py; preregs lab/s120_prereg.md (e57d2f0), lab/s121_prereg.md (f08976c), both frozen before
 their runs. Non-claims: one draw per row; CPU prediction vs GPU measurement; the engine that emits the GPU
 tail is not identified here. Full entry ATLAS_A13.md.
+
+## s122 — the boundary rows' magnitude misses were a seed-protocol artifact; one miss survives and its scale is measured
+
+s122 measured the reference's own error against a chunked fp64 anchor on four boundary rows under two flag
+protocols, profiled the engine across three draws, reran the map producer's draw protocol verbatim, and
+evaluated s120's TF32-input model on that same draw. Artifacts: results/s122_fp64_anchor.json[l] (v0,
+harness-default flags), s122b_fp64_anchor.json[l] (map protocol, cudnn+matmul tf32 on), s122c_engine_draw.json[l]
+(3 draws), s122d_protocol.json[l], s122e_model_same_draw.json, s122_analysis.json; preregs s122_prereg.md and
+s122b_prereg.md frozen pre-run.
+
+The decisive result is a protocol defect, not a modelling one: s110_band.py draws under one manual_seed(d)
+(inputs, then weight init), while s120/s121/s122 reseed before get_inputs, so the same "draw 0" is a different
+(weights, inputs) pair. s122d reproduces all four recorded draw-0 fracs exactly (L2/95 2.3113e-3, L2/25 4.5241e-4,
+L2/77 3.125e-2, L2/81 1.6009e-4, ratio 1.0 on 4/4). On that shared draw s120's model gives 4.2165e-4 on L2/25
+(0.93x) and 3.125e-2 on L2/77 (1.00x) => the two published under-misses are WITHDRAWN as artifacts of scoring a
+model against another draw. s121's COMPONENT_UNEXPLAINED verdict is cross-protocol for the same reason; its
+superlinear joint-term observation stands as a property of its own draw.
+
+The surviving miss is L2/95 at 20.07x over. It is reference-owned under the map protocol (s122b frac 2.2131e-3 vs
+recorded 2.3113e-3, ratio 0.958) on one engine across 3/3 draws (cutlass_80_tensorop_s1688gemm 128x128x16x5,
+frac swing 1.15x), with measured effective mantissa 2^-14.01 — about 8x finer than the model's 2^-11 TF32 operand
+round. Since frac is a tail statistic, that scale error produces the 20x frac error. The conv rows' frac is
+draw-dependent on a single engine (L2/25 846x across draws), so no engine explanation of the misses is needed.
+
+Consequence for the column: model and measurement must share a draw. Computed values ship for the gemm rows
+(0.96-1.07x of recorded); conv rows stay measured-only until the depth-indexed eps version runs on the s110
+protocol; L2/95's correction is a scale term, not a mechanism change. GB10/sm_120, torch 2.14.1+cu130.

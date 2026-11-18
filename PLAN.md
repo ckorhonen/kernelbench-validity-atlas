@@ -1220,3 +1220,21 @@ effective mantissa/accumulation scale) — the rescore of the 23 rows waits on i
 reduction/matmul rows; (3) A5 flip re-run at n>=5; (4) ncu counter on L2/48; (5) dgrad affected-task count; (6) L1/95
 dtype error; (7) membership stride variant; (8) split-K; (9) package repack when a submission reopens; (10) s51 covers
 §4.5-§4.5i not s97-s121 (declared); (11) 24h-E1/CTA-edge/bt parked.
+
+
+## DONE ~22:1xZ EST 11-17: s122/s122b/s122c/s122d/s122e — the boundary rows' magnitude misses are a seed-protocol artifact
+## (withdrawn: L2/25 1250x, L2/77 0.25x); L2/95's 20x survives with a measured scale mechanism (effective mantissa 14.01)
+
+Preregs frozen pre-run (6ab4c5c s122, addendum before s122b). Reference-vs-chunked-fp64-anchor on L2/95, L2/25 + controls
+L2/81, L2/77: map-protocol fracs 2.2131e-3 (0.958 of recorded, reference-owned, cutlass TF32 tensorop, 3/3 draws, swing
+1.15x), 1.7142e-4 (1.07), 2.4219e-7 and 7.8125e-3 (not owned on a single draw). Engine identical across draws on every row;
+L2/25's frac swings 846x on ONE engine => conv frac is a data-draw property. s122d: the map producer draws with one seed and
+get_inputs() BEFORE Model(*init); s120/s121/s122 reseed before inputs => same "draw 0" is a different (weights, inputs) pair;
+reproduced the recorded fracs exactly 4/4 (ratio 1.0 to <=1e-16). s122e on that shared draw: V_b 0.93x (L2/25), 1.00x
+(L2/77), 0.99x (L2/81), 20.07x (L2/95) => the two under-misses are withdrawn as artifacts, s121's UNEXPLAINED verdict is
+cross-protocol, and the one real miss is a scale term (~3 bits too coarse) not a mechanism change.
+Next: (1) LEAD rescore prerequisite — run s120/s121 on the s110 draw protocol (shared-draw helper committed to lab/) and
+rescore the 23 rows; (2) depth-indexed eps from this tick's measured mantissa, same frozen clauses; (3) pipeline column for
+b1 reduction/matmul rows; (4) A5 flip analysis at n>=5; (5) ncu counter on L2/48 if silence; (6) dgrad affected-task count;
+(7) L1/95 dtype error; (8) membership stride variant; (9) split-K; (10) package repack when a submission reopens;
+(11) s51 covers §4.5-§4.5i not s97-s122 (declared); (12) 24h-E1/CTA-edge/bt parked. Reflection next 05:11Z 11-18.

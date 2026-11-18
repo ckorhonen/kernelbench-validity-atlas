@@ -1,0 +1,303 @@
+{
+ "note": "s122 analysis: reference-vs-chunked-fp64-anchor under two flag protocols and three draws",
+ "rows": {
+  "L2/95": {
+   "pid": 95,
+   "K": 8192,
+   "cfg": {
+    "cudnn_tf32": true,
+    "matmul_tf32": true
+   },
+   "verdict": "BRANCH_REFERENCE_OWNED_ACCUM",
+   "frac_ref": 0.002213120460510254,
+   "map_frac": 0.0023113489151000977,
+   "frac_ratio": 0.9575016762081593,
+   "bits_eff": 14.009576755183478,
+   "d_acc": 4.279701308754183,
+   "d_tf32": 17.279701308754184,
+   "spearman_rel_cond": 0.43304696487291366,
+   "K1": true,
+   "K2": 2.4082363732688654e-15,
+   "s120_pred": 0.0485
+  },
+  "L2/25": {
+   "pid": 25,
+   "K": 144,
+   "cfg": {
+    "cudnn_tf32": true,
+    "matmul_tf32": true
+   },
+   "verdict": "BRANCH_REFERENCE_NOT_OWNED",
+   "frac_ref": 2.421879843759688e-07,
+   "map_frac": 0.00045240715481430964,
+   "frac_ratio": 0.0005353319057815846,
+   "bits_eff": 16.176412410138948,
+   "d_acc": 2.0859368230724558,
+   "d_tf32": 10.914063176927543,
+   "spearman_rel_cond": 0.21300170135598154,
+   "K1": true,
+   "K2": 2.991988814508769e-16,
+   "s120_pred": 3.6e-07
+  },
+  "L2/81": {
+   "pid": 81,
+   "K": 8192,
+   "cfg": {
+    "cudnn_tf32": true,
+    "matmul_tf32": true
+   },
+   "verdict": "BRANCH_REFERENCE_OWNED_ACCUM",
+   "frac_ref": 0.00017142295837402344,
+   "map_frac": 0.00016009807586669922,
+   "frac_ratio": 1.0707371556217424,
+   "bits_eff": 11.824813525194884,
+   "d_acc": 3.010665573669896,
+   "d_tf32": 16.010665573669897,
+   "spearman_rel_cond": 0.6555814070824131,
+   "K1": true,
+   "K2": 2.332419209770598e-15,
+   "s120_pred": null
+  },
+  "L2/77": {
+   "pid": 77,
+   "K": 8000,
+   "cfg": {
+    "cudnn_tf32": true,
+    "matmul_tf32": true
+   },
+   "verdict": "BRANCH_REFERENCE_NOT_OWNED",
+   "frac_ref": 0.0078125,
+   "map_frac": 0.03125,
+   "frac_ratio": 0.25,
+   "bits_eff": 12.722321225560808,
+   "d_acc": 0.9237916229163143,
+   "d_tf32": 13.923791622916314,
+   "spearman_rel_cond": 0.6251889309364989,
+   "K1": true,
+   "K2": 4.883779513808655e-16,
+   "s120_pred": 0.0078
+  }
+ },
+ "draws": {
+  "L2/25": [
+   {
+    "draw": 0,
+    "frac": 2.421879843759688e-07,
+    "n_over": 2,
+    "rho": 1.1413474451199868,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_"
+   },
+   {
+    "draw": 1,
+    "frac": 0.00011080100285200571,
+    "n_over": 915,
+    "rho": 1.6546890610006386,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_"
+   },
+   {
+    "draw": 2,
+    "frac": 0.00020489103478206957,
+    "n_over": 1692,
+    "rho": 1.6855264902346292,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_"
+   }
+  ],
+  "L2/77": [
+   {
+    "draw": 0,
+    "frac": 0.0078125,
+    "n_over": 16,
+    "rho": 1.2763514962442195,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tenso"
+   },
+   {
+    "draw": 1,
+    "frac": 0.015625,
+    "n_over": 32,
+    "rho": 1.1550623035905245,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tenso"
+   },
+   {
+    "draw": 2,
+    "frac": 0.015625,
+    "n_over": 32,
+    "rho": 1.1218435092773829,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tenso"
+   }
+  ],
+  "L2/95": [
+   {
+    "draw": 0,
+    "frac": 0.002213120460510254,
+    "n_over": 18565,
+    "rho": 1.9505549299893077,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   },
+   {
+    "draw": 1,
+    "frac": 0.002309441566467285,
+    "n_over": 19373,
+    "rho": 2.0417240915904022,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   },
+   {
+    "draw": 2,
+    "frac": 0.002545475959777832,
+    "n_over": 21353,
+    "rho": 2.064995220372215,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   }
+  ],
+  "L2/81": [
+   {
+    "draw": 0,
+    "frac": 0.00017142295837402344,
+    "n_over": 1438,
+    "rho": 1.4750955911109411,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   },
+   {
+    "draw": 1,
+    "frac": 0.00014722347259521484,
+    "n_over": 1235,
+    "rho": 1.4449729048486006,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   },
+   {
+    "draw": 2,
+    "frac": 0.00016486644744873047,
+    "n_over": 1383,
+    "rho": 1.5509789918343315,
+    "engine_class": "TF32_TENSOROP",
+    "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_t"
+   }
+  ]
+ },
+ "v0_flags": [
+  {
+   "pid": 95,
+   "flags": {
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "cudnn_benchmark": false,
+    "deterministic": false
+   },
+   "frac": 0.0,
+   "status": "ok"
+  },
+  {
+   "pid": 25,
+   "flags": {
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "cudnn_benchmark": false,
+    "deterministic": false
+   },
+   "frac": 2.421879843759688e-07,
+   "status": "error"
+  },
+  {
+   "pid": 81,
+   "flags": {
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "cudnn_benchmark": false,
+    "deterministic": false
+   },
+   "frac": 0.0,
+   "status": "ok"
+  },
+  {
+   "pid": 77,
+   "flags": {
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "cudnn_benchmark": false,
+    "deterministic": false
+   },
+   "frac": 0.0078125,
+   "status": "error"
+  }
+ ],
+ "summary": [
+  {
+   "pid": 25,
+   "n_draws": 3,
+   "frac_min": 2.421879843759688e-07,
+   "frac_max": 0.00020489103478206957,
+   "swing": 846.0,
+   "n_distinct_engine": 1,
+   "engine_class": "TF32_TENSOROP",
+   "map_frac": 0.00045240715481430964,
+   "map_inside_draw_range": false,
+   "map_over_max": 2.2080378250591015,
+   "fracs": [
+    2.421879843759688e-07,
+    0.00011080100285200571,
+    0.00020489103478206957
+   ]
+  },
+  {
+   "pid": 77,
+   "n_draws": 3,
+   "frac_min": 0.0078125,
+   "frac_max": 0.015625,
+   "swing": 2.0,
+   "n_distinct_engine": 1,
+   "engine_class": "TF32_TENSOROP",
+   "map_frac": 0.03125,
+   "map_inside_draw_range": false,
+   "map_over_max": 2.0,
+   "fracs": [
+    0.0078125,
+    0.015625,
+    0.015625
+   ]
+  },
+  {
+   "pid": 95,
+   "n_draws": 3,
+   "frac_min": 0.002213120460510254,
+   "frac_max": 0.002545475959777832,
+   "swing": 1.1501750605978993,
+   "n_distinct_engine": 1,
+   "engine_class": "TF32_TENSOROP",
+   "map_frac": 0.0023113489151000977,
+   "map_inside_draw_range": true,
+   "map_over_max": 0.9080222919496089,
+   "fracs": [
+    0.002213120460510254,
+    0.002309441566467285,
+    0.002545475959777832
+   ]
+  },
+  {
+   "pid": 81,
+   "n_draws": 3,
+   "frac_min": 0.00014722347259521484,
+   "frac_max": 0.00017142295837402344,
+   "swing": 1.1643724696356275,
+   "n_distinct_engine": 1,
+   "engine_class": "TF32_TENSOROP",
+   "map_frac": 0.00016009807586669922,
+   "map_inside_draw_range": true,
+   "map_over_max": 0.9339360222531293,
+   "fracs": [
+    0.00017142295837402344,
+    0.00014722347259521484,
+    0.00016486644744873047
+   ]
+  }
+ ]
+}
