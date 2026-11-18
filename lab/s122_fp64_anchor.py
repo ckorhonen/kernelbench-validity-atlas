@@ -18,7 +18,7 @@ import torch
 import torch.nn.functional as F
 
 KB = os.path.expanduser("~/kernelbench/KernelBench")
-if not os.path.isdir(os.path.join(KB, "KernelBench")):
+if os.path.isdir(os.path.join(KB, "KernelBench", "level2")):
     KB = os.path.join(KB, "KernelBench")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 ATOL = RTOL = 1e-4

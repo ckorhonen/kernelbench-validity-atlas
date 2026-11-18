@@ -1,0 +1,219 @@
+[
+ {
+  "level": 2,
+  "pid": 95,
+  "role": "target",
+  "map_frac": 0.0023113489151000977,
+  "rho_ew": 1.9859459325148932,
+  "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+  "flags": {
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_benchmark": false,
+   "deterministic": false
+  },
+  "K": 8192,
+  "K_kind": "linear",
+  "K1_max_delta_ref2": 0.0,
+  "K1_pass": true,
+  "anchor_s": 2.0,
+  "anchor_shape": [
+   1024,
+   8192
+  ],
+  "K2_rel": 2.4082363732688654e-15,
+  "K2_pass": true,
+  "n_elems": 8388608,
+  "ref_max_abs": 0.8413447460685427,
+  "frac_ref_over_gate": 0.0,
+  "n_over_gate": 0,
+  "ratio_q": {
+   "0.5": 0.0003293035968696173,
+   "0.9": 0.001985434355137701,
+   "0.99": 0.005247109119755883,
+   "0.999": 0.009073631443175714
+  },
+  "ratio_max": 0.028519405945668395,
+  "rel_q": {
+   "0.5": 2.7237434627194166e-07,
+   "0.9": 2.805380452059362e-06,
+   "0.99": 2.7957379189625642e-05,
+   "0.999": 0.00028395170785619933
+  },
+  "rel_max": 66.90488175292964,
+  "bits_eff_raw": 21.807905835491226,
+  "cond_rel_q": {
+   "0.5": 218.30663730318696,
+   "0.9": 702.299933255416,
+   "0.99": 6857.800418710475
+  },
+  "spearman_rel_cond": 0.414419971706943,
+  "spearman_ratio_cond": -0.10077400143786686,
+  "M_tf32": 9.647881475944727,
+  "M_acc": 0.001177719906731534,
+  "d_tf32": 25.078118019354733,
+  "d_acc": 12.078118019354731,
+  "verdict": "BRANCH_REFERENCE_NOT_OWNED",
+  "status": "ok",
+  "t_s": 13.0
+ },
+ {
+  "level": 2,
+  "pid": 25,
+  "role": "target",
+  "map_frac": 0.00045240715481430964,
+  "rho_ew": 1.7572122943236397,
+  "task_file": "25_Conv2d_Min_Tanh_Tanh.py",
+  "flags": {
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_benchmark": false,
+   "deterministic": false
+  },
+  "K": 144,
+  "K_kind": "conv2d",
+  "K1_max_delta_ref2": 0.0,
+  "K1_pass": true,
+  "anchor_s": 0.1,
+  "anchor_shape": [
+   128,
+   1,
+   254,
+   254
+  ],
+  "K2_rel": 2.991988814508769e-16,
+  "K2_pass": true,
+  "n_elems": 8258048,
+  "ref_max_abs": 0.7474710756054743,
+  "frac_ref_over_gate": 2.421879843759688e-07,
+  "n_over_gate": 2,
+  "ratio_q": {
+   "0.5": 0.05434933060547804,
+   "0.9": 0.149796784563601,
+   "0.99": 0.2802414690650685,
+   "0.999": 0.4208524626291545
+  },
+  "ratio_max": 1.1413474451199868,
+  "rel_q": {
+   "0.5": 1.3502514188659176e-05,
+   "0.9": 3.7993450462644054e-05,
+   "0.99": 7.355246670567484e-05,
+   "0.999": 0.00011465964188945161
+  },
+  "rel_max": 0.00035625141929308867,
+  "bits_eff_raw": 16.176412410138948,
+  "status": "error",
+  "error": "RuntimeError: shape '[128, 1, 254, 254]' is invalid for input of size 528515072",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/ckorhonen/kb-lab/s122_fp64_anchor.py\", line 181, in run_row\n    cond = cond.reshape(anchor.shape)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: shape '[128, 1, 254, 254]' is invalid for input of size 528515072\n",
+  "t_s": 6.2
+ },
+ {
+  "level": 2,
+  "pid": 81,
+  "role": "control",
+  "map_frac": 0.00016009807586669922,
+  "rho_ew": 1.4735331203961504,
+  "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+  "flags": {
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_benchmark": false,
+   "deterministic": false
+  },
+  "K": 8192,
+  "K_kind": "linear",
+  "K1_max_delta_ref2": 0.0,
+  "K1_pass": true,
+  "anchor_s": 0.0,
+  "anchor_shape": [
+   1024,
+   8192
+  ],
+  "K2_rel": 2.332419209770598e-15,
+  "K2_pass": true,
+  "n_elems": 8388608,
+  "ref_max_abs": 0.7615941559557649,
+  "frac_ref_over_gate": 0.0,
+  "n_over_gate": 0,
+  "ratio_q": {
+   "0.5": 0.000575497537873171,
+   "0.9": 0.00190981360557845,
+   "0.99": 0.00472620713293539,
+   "0.999": 0.00796019950018328
+  },
+  "ratio_max": 0.020709397208488172,
+  "rel_q": {
+   "0.5": 1.26632393529136e-06,
+   "0.9": 5.866648915877072e-06,
+   "0.99": 5.4822956087292335e-05,
+   "0.999": 0.0005467498159610055
+  },
+  "rel_max": 54.494036502348116,
+  "bits_eff_raw": 19.590922064985428,
+  "cond_rel_q": {
+   "0.5": 411.8401695338971,
+   "0.9": 2156.172721955952,
+   "0.99": 21400.82886193828
+  },
+  "spearman_rel_cond": 0.4559548340020654,
+  "spearman_ratio_cond": -0.2716325391181188,
+  "M_tf32": 18.200936040152254,
+  "M_acc": 0.002221793950213898,
+  "d_tf32": 23.77686280731656,
+  "d_acc": 10.77686280731656,
+  "verdict": "BRANCH_REFERENCE_NOT_OWNED",
+  "status": "ok",
+  "t_s": 10.6
+ },
+ {
+  "level": 2,
+  "pid": 77,
+  "role": "control",
+  "map_frac": 0.03125,
+  "rho_ew": 1.1470089282607188,
+  "task_file": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+  "flags": {
+   "matmul_tf32": false,
+   "cudnn_tf32": true,
+   "cudnn_benchmark": false,
+   "deterministic": false
+  },
+  "K": 8000,
+  "K_kind": "ConvTranspose3d",
+  "K1_max_delta_ref2": 0.0,
+  "K1_pass": true,
+  "anchor_s": 0.0,
+  "anchor_shape": [
+   16,
+   128,
+   1,
+   1,
+   1
+  ],
+  "K2_rel": 4.883779513808655e-16,
+  "K2_pass": true,
+  "n_elems": 2048,
+  "ref_max_abs": 0.6842495290751409,
+  "frac_ref_over_gate": 0.0078125,
+  "n_over_gate": 16,
+  "ratio_q": {
+   "0.5": 0.26820269996549084,
+   "0.9": 0.661881767170188,
+   "0.99": 0.9559926736902603,
+   "0.999": 1.2710911646829572
+  },
+  "ratio_max": 1.2763514962442195,
+  "rel_q": {
+   "0.5": 0.00014797886659465882,
+   "0.9": 0.0015065904532365253,
+   "0.99": 0.006903989462870921,
+   "0.999": 0.1519811499069319
+  },
+  "rel_max": 2.089994608628996,
+  "bits_eff_raw": 12.722321225560808,
+  "status": "error",
+  "error": "RuntimeError: shape '[16, 128, 1, 1, 1]' is invalid for input of size 53084160",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/ckorhonen/kb-lab/s122_fp64_anchor.py\", line 181, in run_row\n    cond = cond.reshape(anchor.shape)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: shape '[16, 128, 1, 1, 1]' is invalid for input of size 53084160\n",
+  "t_s": 6.3
+ }
+]
