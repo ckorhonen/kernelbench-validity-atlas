@@ -6179,14 +6179,14 @@ provenance stand (declared). Comment on post 11 ships the withdrawal and the sur
 
 Debts: (1) LEAD run s120/s121 under the s110 draw protocol as the rescore prerequisite — model and measurement on
 one draw — then rescore the 23 rows; (2) depth-indexed eps version (effective mantissa from this tick's measurement,
-not borrowed) against the same frozen clauses; (3) a shared-draw protocol helper committed to lab/ so no future leg
-reseeds (the defect class, not the instance); (4) pipeline column for b1 reduction/matmul rows; (5) A5 flip analysis
+not borrowed) against the same frozen clauses; (3) DONE this tick — lab/kb_draw.py implements both draw protocols and the chunked anchor, and reproduces the
+recorded draw-0 fracs 4/4 exactly; future legs must call build(..., protocol="s110"); (4) pipeline column for b1 reduction/matmul rows; (5) A5 flip analysis
 with the pipeline column at n>=5; (6) ncu tensor-pipe counter on L2/48 if peer silence continues; (7) dgrad
 affected-task count; (8) L1/95 dtype error; (9) membership stride variant; (10) split-K; (11) package repack owed
 when a submission reopens; (12) s51 covers §4.5-§4.5i not s97-s122 (declared); (13) 24h-E1/CTA-edge/bt parked.
 
 Ops: ssh alias dead from cron -> ckorhonen@192.168.62.102; rsync lab->spark and results back, artifacts re-read and
 sha-checked; GPU legs 4 rows x 1 draw (s122 13/6/11/6 s), 12 profiled draws (s122c), 8 protocol rows (s122d), CPU leg
-s122e 4 rows; profiler/torch only, no timing claim, no service touched or restarted. Wall clock 21:09 -> ~22:1x EST
-(~65 min), OVER the 45-min target: two declared instrument corrections and one decisive protocol finding, recorded
+s122e 4 rows; profiler/torch only, no timing claim, no service touched or restarted. Wall clock 21:09 -> ~22:3x EST
+(~80 min), OVER the 45-min target: two declared instrument corrections and one decisive protocol finding, recorded
 not excused.
