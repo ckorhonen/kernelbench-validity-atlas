@@ -591,3 +591,19 @@ it, and L2/95's 2.3113e-3 sits between b=10 (4.6395e-2) and b=12 (0) — frac is
 it by 20x. The depth-indexed eps branch as a global rescale is therefore unnecessary; the column ships same-draw with
 the eps-sensitivity band stated and L2/95 named. The reflection's reconsider-if (">1/3 rows outside the clauses") did
 not fire at 1/11. GB10/sm_120, torch 2.14.1+cu130.
+
+
+## s124 — the computed column predicts the draw BAND, not just draw 0: 159/176 cells in band, exact gate-crossing classification on 304 cells
+
+Prereg frozen pre-run (a8067b8). 19 in-domain boundary rows x 16 draws = 304/304 cells built with
+`kb_draw.build(protocol="s110", seed=d)` on CPU, joined to the s110 band artifact so prediction and measurement share
+each draw. Frozen clauses all pass: cell band 159/176 = 0.9034 (bar 0.60; 0.99375 excluding L2/95, whose 16 cells are
+the only systematic misses at 18.1-23.4x, plus L2/98 draw 10 at 5.0x on a one-element difference at n=1024); cell rank
+0.9806 (bar 0.80); rate prediction exact (MAE 0.0 over 19 rows, no sign disagreements, fractional rates 1/16 and 15/16
+reproduced). Cell-level confusion for gate crossing: tp 176 / fp 0 / fn 0 / tn 128 — the model never misclassifies an
+exceedance on these cells. The draw-0 comparator is 10/11 = 0.909, so the column does not decay off draw 0. Within-row
+tracking is 0.85-1.00 on the 9 rows with >=6 nonzero draws, and the measured band's own width is reproduced rather than
+averaged (frac CV up to 1.04; L2/98 3.87). L2/95 is the one row whose magnitude is ~20x over on every draw while its
+exceedance call stays right: a stable row-level scale term (frac CV 0.065, the tightest in the set), not a draw artifact.
+=> COLUMN_BAND_VALIDATED; the row schema now carries a rate, measured + computed cross-check, for the 19 in-domain
+boundary rows. The count interval is untouched (82.3125, [79.339, 84.584], DE 0.496). GB10/sm_120, torch 2.14.1+cu130.

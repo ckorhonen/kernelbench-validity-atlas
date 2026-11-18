@@ -51,6 +51,11 @@ def main():
     ratios = [j["pred"] / j["meas_frac"] for j in pos]
     in_band = [r for r in ratios if 0.5 <= r <= 2.0]
     q1_frac = len(in_band) / len(ratios) if ratios else 0.0
+    oob = sorted([dict(row=f"L{j['level']}-{j['pid']}", draw=j["draw"],
+                       ratio=round(j["pred"] / j["meas_frac"], 4),
+                       pred=j["pred"], meas=j["meas_frac"])
+                  for j in pos if not (0.5 <= j["pred"] / j["meas_frac"] <= 2.0)],
+                 key=lambda x: -x["ratio"])
     q1_pass = q1_frac >= 0.60
 
     d0 = [j for j in pos if j["draw"] == 0]
@@ -77,8 +82,8 @@ def main():
     for k, r in rows.items():
         n = len(r["draws"])
         pr, mr = r["pred_rate"] / n, r["meas_rate"] / n
-        err = abs(pr - mr)
-        rate_err.append(err)
+        e = abs(pr - mr)
+        rate_err.append(e)
         if (mr in (0.0, 1.0) and pr != mr):
             sign_bad.append(k)
         row_spear = None
@@ -86,7 +91,7 @@ def main():
         if len(nz) >= 6:
             row_spear = spearman([p for p, _ in nz], [m for _, m in nz])
         per_row[k] = dict(label=r["label"], n=n, pred_rate=round(pr, 4), meas_rate=round(mr, 4),
-                          rate_err=round(err, 4), meas_cv=None, within_row_spearman=row_spear,
+                          rate_err=round(e, 4), meas_cv=None, within_row_spearman=row_spear,
                           meas_frac_mean=sum(r["meas_fracs"]) / n,
                           meas_frac_max=max(r["meas_fracs"]),
                           pred_frac_mean=sum(r["pred_fracs"]) / n,
@@ -99,8 +104,22 @@ def main():
     mae = sum(rate_err) / len(rate_err) if rate_err else float("nan")
     q3_pass = (mae <= 0.25) and (len(sign_bad) == 0)
 
-    k1 = [dict(row=f"L{c['level']}-{c['pid']}", rel=c.get("k1_rel_s123"))
-          for c in ok if c["draw"] == 0]
+    # K1 (declared post-hoc coding fix, v0 artifact kept): the runner stored rel=None when s123's
+    # reference frac was exactly 0.0 (falsy), so 8 zero rows read as instrument failures. Recompute
+    # here from the artifacts: ref==0 requires got==0, else rel = |got-ref|/ref.
+    k1 = []
+    for c in ok:
+        if c["draw"] != 0:
+            continue
+        ref = (s123.get((c["level"], c["pid"])) or {}).get("V_b10", {}).get("frac_pred")
+        got = (c.get("V_b10") or {}).get("frac_pred")
+        if ref is None or got is None:
+            rel = None
+        elif ref == 0:
+            rel = 0.0 if got == 0 else float("inf")
+        else:
+            rel = abs(got - ref) / ref
+        k1.append(dict(row=f"L{c['level']}-{c['pid']}", ref=ref, got=got, rel=rel))
     k1_bad = [x for x in k1 if x["rel"] is None or x["rel"] > 1e-6]
 
     if q1_pass and q3_pass:
@@ -120,6 +139,7 @@ def main():
         q1=dict(cells=len(ratios), in_band=len(in_band), frac=round(q1_frac, 4),
                 ratios_min=round(min(ratios), 4) if ratios else None,
                 ratios_max=round(max(ratios), 4) if ratios else None,
+                out_of_band=oob,
                 draw0=dict(cells=len(d0), in_band=len(d0_in),
                            frac=round(len(d0_in) / len(d0), 4) if d0 else None),
                 pass_=q1_pass),

@@ -1252,3 +1252,18 @@ vs computed-column agreement on the two s109b rows; (3) pipeline column for b1 r
 (5) ncu on L2/48 if silence; (6) dgrad affected count; (7) L1/95 dtype; (8) membership stride; (9) split-K; (10)
 package repack when a submission reopens; (11) s51 covers §4.5-§4.5i not s97-s123 (declared); (12) 24h-E1/CTA-edge/bt
 parked. Reflection next 11:38Z.
+
+## DONE ~07:2xZ EST 11-18: s124 — the computed column predicts the draw BAND (159/176 cells in band, cell rank .981, gate-crossing classification 176/0/0/128 exact)
+
+Prereg a8067b8 frozen pre-run; 19 in-domain boundary rows x 16 s110 draws = 304/304 cells (CPU, 4 shards, ~7 min), joined
+draw-for-draw to results/s110_band.jsonl. Q1 CELL_BAND .9034 (bar .60; .99375 excluding L2/95 whose 16 cells are the only
+systematic misses at 18-23x; 17th cell L2/98 draw10 5.0x on a 1-element diff at n=1024); draw-0 comparator 10/11. Q2 rank
+.9806. Q3 rate prediction EXACT (MAE 0.0, 19/19 rows, fractional 1/16 and 15/16 reproduced). Q4 within-row spearman
+.85-1.00 on 9 rows; band width reproduced (CV up to 1.04, L2/98 3.87). COLUMN_BAND_VALIDATED; reconsider-if did not fire.
+L2/95 = stable row-level ~3-bit scale term (CV .065), exceedance call still right. Ship table s124_ship_table.json; count
+interval untouched (82.3125 [79.339,84.584]). Also recorded: the previous tick's LEAD ("draw band") was a DUPLICATE of
+s110; the missing piece was the band-vs-column join, now done. Comment VYhxkomI2Co5WjO- on post 11 (938 chars, newest).
+Next: (1) LEAD rate monotonicity outside the window (rho .3-.5 and 2-3, ~12-15 rows x 8 draws, GPU) — does exceed rate
+decay monotonically with rho; (2) pipeline column b1 reduction/matmul; (3) A5 flip n>=5; (4) ncu L2/48; (5) dgrad affected
+count; (6) L1/95 dtype; (7) membership stride; (8) split-K; (9) package repack when a submission reopens; (10) s51 covers
+§4.5-§4.5i not s97-s124 (declared); (11) 24h-E1/CTA-edge/bt parked. Reflection next 14:53Z.
