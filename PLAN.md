@@ -1267,3 +1267,28 @@ Next: (1) LEAD rate monotonicity outside the window (rho .3-.5 and 2-3, ~12-15 r
 decay monotonically with rho; (2) pipeline column b1 reduction/matmul; (3) A5 flip n>=5; (4) ncu L2/48; (5) dgrad affected
 count; (6) L1/95 dtype; (7) membership stride; (8) split-K; (9) package repack when a submission reopens; (10) s51 covers
 §4.5-§4.5i not s97-s124 (declared); (11) 24h-E1/CTA-edge/bt parked. Reflection next 14:53Z.
+
+## DONE ~10:5xZ EST 11-18: REFRESH FCwgOZpXqqVtaRfH executed + s126 — the consequence is an INVERSION: at 1e-4 the
+## accurate arm is a false reject on 5/5 decidable non-low rows and the reference-matching arm a false accept on the
+## same rows; at the shipped 1e-2 the false rejects are exactly the two COMP rows
+
+Refresh: stage0-3 notes + plan under refresh_2026-11-18/, meta-reflection accepted 15:12:11Z (971 words, next
+18:12:11Z). Conclusions that changed the program: claim is a STABILITY statement (benchmark count moves 55/200 ->
+83/191 on one undeclared flag); scoping correction — 82/191 is at strict 1e-4, only 2/191 at the benchmark's own
+1e-2, so the effect is tolerance-dependent; bias = risk aversion as metric-chasing, countermeasure = every leg names
+the ship decision its clause can flip; 24h plan M1 consequence -> M2 reference cards -> M3 tolerance-aware
+admissibility -> M4 packaging; stop list = no more magnitude refinement on the 23 boundary rows.
+s126 (prereg a344aa8 frozen pre-run; results/s126_consequence.jsonl 14 rows 12 ok sha c20430e8..., s126_summary.json):
+BRANCH_CONSEQUENCE. compile_off (accurate, both flags off) = 6 false rejects / 0 false accepts at 1e-4 (HIGH 2/2,
+BND 3/4, COMP 1/2); compile_B (shared path) = 6 false accepts / 0 false rejects on the same rows. On L1/66 and
+L2/34 the accurate arm is 0.0082/0.0127 against the anchor vs the reference's 4.84/18.33, and the accurate arm is
+the one that fails. At 1e-2 the false rejects are exactly L2/14 and L2/18 (accurate arm fails vs a reference 16.5x/
+1.22x outside the anchor) => s108's procedure-carried finding now carries a consequence. Q4 replicated: ref_A vs
+ref_B 1413x/124x on COMP, 0.0 on conv. Instrument defects declared: kb_draw.fp64_anchor batch-chunks inputs[0] so
+2-D matmul rows (L1/9, L1/7) abort (2/14 instrument failures); L1/72 K1 non-identical; L2/57 compile_B deviates 2.44
+from both comparators. ATLAS_A17.md. MANUSCRIPT untouched => s50-s54/provenance stand.
+Next: (1) LEAD fix anchor batching + rerun L1/9 and L1/7 so HIGH is 4/4 and Q4 covers gemm; (2) M2 reference-card
+generator (CPU, independent); (3) M3 tolerance-aware admissibility (tf32 vs declared-order fp32 hand kernels,
+interleaved timing); (4) fold consequence into §4.5 + post-11 comment; (5) package repack when a submission reopens;
+(6) bellatrix arch control only if it does; (7) s51 covers §4.5-§4.5i not s97-s126 (declared); (8) 24h-E1/CTA-edge/bt
+parked. Reflection next 18:12Z.
