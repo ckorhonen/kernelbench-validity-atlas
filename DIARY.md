@@ -6332,3 +6332,4 @@ reopens; (6) bellatrix arch control only if it does; (7) s51 covers §4.5-§4.5i
 Ops: rsync lab->spark, results copied back and sha-checked; GPU legs compile arms only (no timing claim), no
 service touched or restarted. Wall clock 10:03 -> ~10:5x EST, at the 45-min target with the refresh lane
 inside it.
+Comment ZjzkhAny22CpOFST on post 11 (990 chars, verified newest in the list, 9 comments) ships the inversion and the gate dependence.
