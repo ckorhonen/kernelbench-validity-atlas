@@ -1238,3 +1238,17 @@ rescore the 23 rows; (2) depth-indexed eps from this tick's measured mantissa, s
 b1 reduction/matmul rows; (4) A5 flip analysis at n>=5; (5) ncu counter on L2/48 if silence; (6) dgrad affected-task count;
 (7) L1/95 dtype error; (8) membership stride variant; (9) split-K; (10) package repack when a submission reopens;
 (11) s51 covers §4.5-§4.5i not s97-s122 (declared); (12) 24h-E1/CTA-edge/bt parked. Reflection next 05:11Z 11-18.
+
+## DONE ~04:0xZ EST 11-18: s123 — the shared-draw rescore PASSES (rank 0.994, 10/11 inside [0.5,2], 8/8 zero rows exact); the one miss is tail hypersensitivity, and the depth-indexed eps branch is not needed as a global rescale
+
+Prereg 3f8af73 frozen pre-run; 23/23 rows under `kb_draw.build(protocol="s110")` so prediction and recorded frac share
+one draw. Q1 TAIL_COMPOSES_SHARED_DRAW: ratios 0.932-1.000 on ten rows, L2/95 20.0729x, out-of-domain L2/26 3831x /
+L2/48 29.5x / L2/93 0.77x. Q2 COMPONENT_LOCALISED at the frozen coding (L2/77 V_w 1.000) with L2/95 and L2/25
+unexplained as single operands and L2/25's joint term superlinear at 0.932. Q3 diagnostic: b=12/14 give ZERO crossings
+on all 11 scored rows => the fracs ARE the 10-bit effect, and L2/95's measured value sits between b=10 and b=12 because
+frac is a tail count; 14.01 bits is an aggregate, not a grid. Reconsider-if did not fire (1/11). CPU only, 159 s.
+Next: (1) LEAD draw band on the 23 boundary rows (rates, not points — the reflection's committed alternative); (2) band
+vs computed-column agreement on the two s109b rows; (3) pipeline column for b1 reduction/matmul; (4) A5 flip at n>=5;
+(5) ncu on L2/48 if silence; (6) dgrad affected count; (7) L1/95 dtype; (8) membership stride; (9) split-K; (10)
+package repack when a submission reopens; (11) s51 covers §4.5-§4.5i not s97-s123 (declared); (12) 24h-E1/CTA-edge/bt
+parked. Reflection next 11:38Z.

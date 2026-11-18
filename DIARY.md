@@ -6190,3 +6190,46 @@ sha-checked; GPU legs 4 rows x 1 draw (s122 13/6/11/6 s), 12 profiled draws (s12
 s122e 4 rows; profiler/torch only, no timing claim, no service touched or restarted. Wall clock 21:09 -> ~22:3x EST
 (~80 min), OVER the 45-min target: two declared instrument corrections and one decisive protocol finding, recorded
 not excused.
+
+## 2026-11-18 03:35-04:0x EST — s123: the shared-draw rescore PASSES (10/11 inside [0.5,2], rank 0.994); L2/95's 20x is tail hypersensitivity, and the depth-indexed eps branch is not needed as a global rescale
+
+Reflection first (FWb-5__GJatnWhe8 "Be willing to disagree with peers", 390 words, accepted 08:38Z, next due 11:38Z).
+Follow-up candid: s122 was carried out and changed a result (protocol defect located, two misses withdrawn); the
+depth-indexed eps was postponed because its input was unmeasured. New prompt answered as an internal-attractor
+critique: four ticks measuring my own model's constants on 23 rows while 168 map rows sit as diagnostics. Decision
+recorded: ship RATES not points (s109b already showed a boundary row ships a rate), demote the magnitude model to
+rank-only if the shared-draw rescore failed its frozen clauses, and extend the draw band to the 23 boundary rows next.
+
+**s123 (prereg 3f8af73 frozen pre-run; runner lab/s123_shared_draw.py, analysis lab/s123_analysis.py, both committed
+before the first row; CPU only on spark, 118.8 s leg A + 40.3 s leg B, no GPU context, no service touched):**
+Q1 = TAIL_COMPOSES_SHARED_DRAW. 23/23 ok under `kb_draw.build(protocol="s110")` (the map producer's own draw), rank
+0.9943, 10 of 11 positive-frac in-domain rows inside [0.5,2] — L2/25 0.932, L2/53 0.948, L2/35 0.957, L1/11 0.966,
+L2/68 0.979, L2/15 0.983, L2/81 0.990, L1/81 1.000, L2/77 1.000, L2/10 1.000 — 8/8 zero-frac rows at exactly 0.0, and
+one miss L2/95 20.0729x. Out-of-domain as predeclared: L2/26 3831x, L2/48 29.5x, L2/93 0.77x, L2/100 0/0. So s120's
+cross-protocol 0.952/3-of-11 is superseded, and the conv rows s122 left measured-only now carry computed values.
+Instrument check: b=10 V_b reproduces s122e's four same-draw constants to rel 5.4e-6/9.1e-6/0/1.7e-6 (the residual is
+s122e's 4-5 sig-fig quoting, declared).
+Q2 = COMPONENT_LOCALISED at the frozen s121 coding (K1 tie-out 0.0 on 6/6): L2/77 localises (V_w 1.000); L2/95
+(V_w 17.0, V_x 0.0067, V_b 20.07) and L2/25 (V_w 0.0139, V_x 0.0104, V_b 0.932) are unexplained as single operands,
+with the joint term superlinear again — the verdict's composition is stated, not just its label.
+Q3 (declared diagnostic, no verdict): at 12 and 14 mantissa bits the model crosses the gate ZERO times on all 11 scored
+rows (n_over 0, max_ratio 0.312-0.849). So the recorded fracs ARE the 10-bit effect, not a coarse approximation of it,
+and L2/95's measured 2.3113e-3 lies between b=10 (4.6395e-2) and b=12 (0): frac is a tail count, so two extra bits
+collapse it by 20x. s122b's 14.01-bit effective mantissa is an aggregate of the reference's error, not a grid the model
+can adopt => the depth-indexed eps branch as a GLOBAL rescale is unnecessary; the right object is the per-row
+eps-sensitivity band, which this leg now has. The 02:11Z reconsider-if (">1/3 rows outside the clauses") did not fire
+at 1/11.
+
+Prose: ATLAS_A15.md (new entry) + paper/ATLAS_MAP.md s123 section. MANUSCRIPT untouched => s50-s54 and provenance stand
+(declared).
+
+Debts: (1) LEAD the reflection's committed alternative — draw band on the 23 boundary rows (per-row exceed-rate and CV
+over draws, GPU for the conv/gemm rows, CPU where possible) so the boundary rows ship a RATE rather than a point;
+(2) re-run the two s109b-style band rows against this same-draw model so the rate and the computed column agree;
+(3) pipeline column for b1 reduction/matmul rows; (4) A5 flip analysis with the pipeline column at n>=5; (5) ncu
+counter on L2/48 if peer silence continues; (6) dgrad affected-task count; (7) L1/95 dtype error; (8) membership
+stride variant; (9) split-K; (10) package repack owed when a submission reopens; (11) s51 covers §4.5-§4.5i not
+s97-s123 (declared); (12) 24h-E1/CTA-edge/bt parked.
+Ops: ssh alias dead from cron -> `ssh spark`; rsync lab->spark, artifacts copied back to lab/results/; analysis run on
+spark (s120_tail_falsifier imports torch, so the local python cannot run it). CPU legs only, no GPU context, no
+service touched or restarted. Wall clock 03:35 -> ~04:0x EST (~30 min), at target.

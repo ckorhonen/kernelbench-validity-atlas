@@ -574,3 +574,20 @@ draw-dependent on a single engine (L2/25 846x across draws), so no engine explan
 Consequence for the column: model and measurement must share a draw. Computed values ship for the gemm rows
 (0.96-1.07x of recorded); conv rows stay measured-only until the depth-indexed eps version runs on the s110
 protocol; L2/95's correction is a scale term, not a mechanism change. GB10/sm_120, torch 2.14.1+cu130.
+
+
+## s123 — shared-draw rescore (the prerequisite s122 named): the model composes at 10 of 11 rows, and its one miss is tail hypersensitivity, not a missing term
+
+Prereg frozen pre-run (3f8af73). 23/23 rows built with `kb_draw.build(protocol="s110")` so prediction and recorded frac
+share one (weights, inputs) pair; CPU model, GB10-measured fracs. Frozen s120 clauses: rank 0.9943, 10 of 11 positive
+rows inside [0.5,2] (0.932-1.000), 8/8 zero-frac rows predicted at exactly 0.0, one miss L2/95 at 20.0729x =>
+TAIL_COMPOSES_SHARED_DRAW. s120's cross-protocol 0.952 / 3-of-11 is superseded; the conv rows it left measured-only
+now carry computed values (L2/25 0.932, L2/77 1.000, L2/10 1.000, L2/15 0.983, L2/35 0.957). Q2 on the shared draw:
+K1 tie-out 0.0 on 6/6; frozen coding returns COMPONENT_LOCALISED via L2/77 (V_w 1.000) while L2/95 (V_w 17.0, V_x
+0.0067, V_b 20.07) and L2/25 (V_w 0.0139, V_x 0.0104, V_b 0.932) remain unexplained as single operands, with L2/25's
+joint term superlinear again. Q3 diagnostic: at 12 and 14 mantissa bits the model crosses the gate ZERO times on all 11
+scored rows (max_ratio 0.312-0.849), so the recorded fracs ARE the 10-bit effect rather than a coarse approximation of
+it, and L2/95's 2.3113e-3 sits between b=10 (4.6395e-2) and b=12 (0) — frac is a tail count, so two extra bits collapse
+it by 20x. The depth-indexed eps branch as a global rescale is therefore unnecessary; the column ships same-draw with
+the eps-sensitivity band stated and L2/95 named. The reflection's reconsider-if (">1/3 rows outside the clauses") did
+not fire at 1/11. GB10/sm_120, torch 2.14.1+cu130.
