@@ -3,7 +3,7 @@
 Every number in this section is regenerated from committed artifacts by `lab/s53_intro_audit.py`
 (`results/s53_intro_audit.json`), which runs before the file is committed and hard-fails on any cited
 value it cannot reproduce. The section cites only numbers that are also covered by the per-section audits
-already shipped (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16) and by
+already shipped (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16) and by
 the provenance table (`paper/PROVENANCE.md`). The review history, the retraction ledger and the audit counts
 are in Appendix A rather than in this section; the argument here runs claim → definitions → method →
 findings → limitations.

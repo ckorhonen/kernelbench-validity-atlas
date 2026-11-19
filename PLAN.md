@@ -1317,3 +1317,23 @@ audits — the prose debt deferred twice; (2) s128 W4 revisit: extend the conseq
 96.4286% => dispatcher stays descriptive); (3) pipeline column for b1 reduction/matmul; (4) A5 flip at n>=5; (5) ncu on
 L2/48; (6) dgrad affected count; (7) L1/95 dtype; (8) membership stride; (9) split-K; (10) package repack when a submission
 reopens; (11) s51 covers §4.5-§4.5i not s97-s127 (declared); (12) 24h-E1/CTA-edge/bt parked.
+
+
+## DONE ~05:1xZ EST 11-19: s128 — the consequence is in the paper record and the audit chain covers it end to end (s51 57/57 incl. C52-C57; provenance 90/90/0 at a fixed point)
+
+Prereg = prose + s51 extension committed together at `9f9f9c0` before any audit ran. §4.5j added (s126/s127 matrix: 4
+arms x 2 gates x 7 decidable rows; gemm anchor repair; 99.85/99.72% matmul-TF32 share; 71,106,047 / 15,539,411 failing
+elements at 1e-4 -> exactly 0 at 1e-2; cost medians; the recorded sixth prereg slip; validity-domain statement; P2 row).
+Split body: §2.3 direction-of-movement paragraph, §3.6 frontier consequence, §4 population-scope sentence (seven rows,
+existence not rate). Regenerated MANUSCRIPT.md (46,941 B / 7,133 w / 30.1% of round-17), DETAIL_SECTIONS.md (193,674 B),
+PROVENANCE.md; fixed point verified (90/90/0, byte-identical across two cycles). Audits s50 19/19, s51 57/57, s52 16/16,
+s53 15/15, s54 6/6, exit 0. Debt "s51 covers §4.5-§4.5i only" CLOSED.
+Declared: (1) seventh prereg-coding slip — C56 said "both rows", coded "all rows", failed on the conv tie-outs where
+refA == refB; v0 56/57 recorded, repair scoped to kind=="repair"; rule: a scope word is a filter in the code.
+(2) hardcoded audit-count drift — A.3/s1/s8 typed 31/31 while the header read 57/57; all now 57/57, §8 names §4.5j;
+A.3 still typed => generate it next. (3) cosmetic CR in p3's $\rho_{\max}$ restored.
+Next: (1) LEAD s128 W4 revisit — extend the consequence matrix to a stratified sample of the 191 rows and score one
+frozen reference-conditional admissibility rule against s58's 96.4286% (kill: <= baseline => dispatcher descriptive);
+(2) generate A.3 counts from artifacts; (3) pipeline column for b1 reduction/matmul; (4) A5 flip at n>=5; (5) ncu on
+L2/48; (6) dgrad affected count; (7) L1/95 dtype; (8) membership stride; (9) split-K; (10) package repack when a
+submission reopens; (11) 24h-E1/CTA-edge/bt parked. Reflection next 12:53Z.

@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
- "date": "2026-10-24",
- "n_checks": 51,
- "n_pass": 51,
+ "date": "2026-11-19",
+ "n_checks": 57,
+ "n_pass": 57,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 88,
-    "found": 88,
+    "cited": 90,
+    "found": 90,
     "missing": []
    }
   },
@@ -665,6 +665,113 @@
      0.0009765625,
      "MECH_NOT_CANCELLATION"
     ]
+   }
+  },
+  {
+   "id": "C52",
+   "ok": true,
+   "detail": {
+    "n": 14,
+    "ok": 12,
+    "bad": [
+     7,
+     9
+    ],
+    "k1_fail": [
+     "L1/72"
+    ]
+   }
+  },
+  {
+   "id": "C53",
+   "ok": true,
+   "detail": {
+    "fa_B": [
+     18,
+     34,
+     48,
+     66,
+     77,
+     81
+    ],
+    "fr_off": [
+     18,
+     34,
+     48,
+     66,
+     77,
+     81
+    ],
+    "fr_B": [],
+    "fa_off": [],
+    "fr_off_1e2": [
+     14,
+     18
+    ],
+    "fa_B_1e2": [
+     14,
+     18
+    ]
+   }
+  },
+  {
+   "id": "C54",
+   "ok": true,
+   "detail": {
+    "n": 4,
+    "q1": "HIGH_CLOSURE",
+    "q2": "INSTRUMENT_TRUSTED",
+    "tieouts": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C55",
+   "ok": true,
+   "detail": {
+    "L1/9": {
+     "rho": 3.1427935007252423,
+     "frac": 0.06622266676276922,
+     "n_over": 71106047
+    },
+    "L1/7": {
+     "rho": 2.555501213817389,
+     "frac": 0.014472204260528088,
+     "n_over": 15539411
+    },
+    "cls": true
+   }
+  },
+  {
+   "id": "C56",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.9984999319983127,
+     0.9972091813258683
+    ],
+    "q4": "GEMM_PROCEDURE_ABSENT",
+    "ratio": [
+     1.0003920443071297,
+     1.0002885518851983
+    ]
+   }
+  },
+  {
+   "id": "C57",
+   "ok": true,
+   "detail": {
+    "s4j": true,
+    "p2": true,
+    "p3": true
    }
   }
  ]

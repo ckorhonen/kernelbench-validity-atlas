@@ -1,7 +1,7 @@
 {
- "date": "2026-11-15T16:55:00Z",
- "n_cited": 88,
- "n_found": 88,
+ "date": "2026-11-19T10:00:24Z",
+ "n_cited": 90,
+ "n_found": 90,
  "missing": [],
  "entries": [
   {
@@ -1306,6 +1306,128 @@
    "compressed": false
   },
   {
+   "artifact": "results/s126_consequence.jsonl",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/MANUSCRIPT.md",
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "c20430e8200ca5eb1ed77b45a6f91603d3c6ef3f73bccb0c80a69bc782e6a45a",
+   "bytes": 29510,
+   "mtime_utc": "2026-11-18T15:15:43Z",
+   "producers": [
+    "lab/s126_consequence.py"
+   ],
+   "content": {
+    "kind": "jsonl",
+    "rows": 14,
+    "row_keys": [
+     "K1_bit_identical",
+     "error",
+     "level",
+     "ok",
+     "pid",
+     "stratum",
+     "task_file",
+     "trace",
+     "wall_s"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s126_summary.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "85398256e2d21e916fa772859c5e498619a222710e3a5ea65276806e56e60c16",
+   "bytes": 1624,
+   "mtime_utc": "2026-11-18T15:16:45Z",
+   "producers": [
+    "lab/s51_prose_audit.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "failed_rows",
+     "false_accepts",
+     "false_rejects",
+     "k1_fail",
+     "k2_fail",
+     "n_failed",
+     "n_ok",
+     "n_rows"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s127_consequence_gemm.jsonl",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/MANUSCRIPT.md",
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "472f6950adf8ff9be28bd4c04c9f2beef8e292f1f325e015634e4730ae652a0b",
+   "bytes": 7507,
+   "mtime_utc": "2026-11-19T06:48:28Z",
+   "producers": [
+    "lab/s127_consequence_gemm.py"
+   ],
+   "content": {
+    "kind": "jsonl",
+    "rows": 4,
+    "row_keys": [
+     "K1_bit_identical",
+     "anchor",
+     "anchor_chunk_invariance",
+     "arms",
+     "classification",
+     "in_shapes",
+     "kind",
+     "level",
+     "ok",
+     "out_shape",
+     "pid",
+     "refA_dev",
+     "refA_time_med_s",
+     "refA_vs_refB",
+     "ref_dev",
+     "ref_time_med_s",
+     "stratum",
+     "task_file",
+     "wall_s"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s127_summary.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "5177503d06a0fe2e6451e752f8ea2ca696785e699ea47e358b1e6e90041fc3fd",
+   "bytes": 4773,
+   "mtime_utc": "2026-11-19T06:49:27Z",
+   "producers": [
+    "lab/s127_analysis.py",
+    "lab/s51_prose_audit.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "artifact",
+     "clauses",
+     "largest_populations",
+     "prereg",
+     "shipped_gate"
+    ]
+   },
+   "compressed": false
+  },
+  {
    "artifact": "results/s46_e2_recount.json",
    "sha256_note": null,
    "cited_in": [
@@ -1394,7 +1516,7 @@
    ],
    "sha256": "9d1c86ae0a795cf17471c5f2005f974446e95acc773d8db55d0ee88345513212",
    "bytes": 7782,
-   "mtime_utc": "2026-11-15T07:50:53Z",
+   "mtime_utc": "2026-11-19T10:00:23Z",
    "producers": [
     "lab/s50_prose_audit.py"
    ],
@@ -1425,9 +1547,9 @@
     "paper/sections/s5_tolerance.md",
     "paper/sections/s8_reproduction.md"
    ],
-   "sha256": "9913348a07b2ea655ac1517666272504d98814d9f9f186c54dad050080fd5dc3",
-   "bytes": 11689,
-   "mtime_utc": "2026-11-15T16:52:45Z",
+   "sha256": "dfb54c2b8fc74e3674b017a58ff03a180bf45e55710b74ff32599e3f76602eb9",
+   "bytes": 13043,
+   "mtime_utc": "2026-11-19T10:00:23Z",
    "producers": [
     "lab/s51_prose_audit.py"
    ],
@@ -1452,7 +1574,7 @@
    ],
    "sha256": "9fbcd0b3b68e5308b37c3844f1fa35dd6a046a13b9527bab7c82de86b2f02e6e",
    "bytes": 1764,
-   "mtime_utc": "2026-11-15T07:50:08Z",
+   "mtime_utc": "2026-11-19T10:00:23Z",
    "producers": [
     "lab/s53_intro_audit.py"
    ],
@@ -1770,73 +1892,9 @@
    "compressed": false
   },
   {
-   "artifact": "results/s88b_winograd_probe.json",
-   "sha256_note": null,
-   "cited_in": [
-    "paper/MANUSCRIPT.md"
-   ],
-   "sha256": "6b08dbdfaaf7856bbc1d4ab1b75614359acc04e94bf713d3be0c3de265365986",
-   "bytes": 2202,
-   "mtime_utc": "2026-11-13T04:04:37Z",
-   "producers": [
-    "lab/s88b_winograd_probe.py"
-   ],
-   "content": {
-    "kind": "json",
-    "keys": [
-     "note",
-     "post_hoc",
-     "rows"
-    ]
-   },
-   "compressed": false
-  },
-  {
-   "artifact": "results/s89b_tf32off_attrib.jsonl",
-   "sha256_note": null,
-   "cited_in": [
-    "paper/MANUSCRIPT.md"
-   ],
-   "sha256": "5e8156a5e9e8f3476d46784a59887b46aba0bcad2a9fb34d266740ad5b54757f",
-   "bytes": 7040,
-   "mtime_utc": "2026-11-03T02:33:39Z",
-   "producers": [
-    "lab/s89b_tf32off_attrib_v2.py"
-   ],
-   "content": {
-    "kind": "jsonl",
-    "rows": 4,
-    "row_keys": [
-     "arm",
-     "bit_AB",
-     "cands",
-     "class_change",
-     "date",
-     "engine_A",
-     "engine_A_name",
-     "engine_B",
-     "engine_B_name",
-     "engine_C1",
-     "idx",
-     "level",
-     "n_elem",
-     "name",
-     "op_class",
-     "problem_id",
-     "ref_stats_A",
-     "ref_stats_B",
-     "repeat",
-     "shape",
-     "wall_s"
-    ]
-   },
-   "compressed": false
-  },
-  {
    "artifact": "results/s91_analysis.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "244d272044c378fe0e27f3f09c846b48d04d9bc3bd794dc25f5690d04c6742e5",
@@ -2020,7 +2078,6 @@
    "artifact": "results/s92_analysis.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "8ae13c58f5a0ef44a4d1d86bcf38f26465e46a4942c2a44a646d9ca4474cbf6d",
@@ -2123,7 +2180,6 @@
    "artifact": "results/s92b_mechanism.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "550d154898b8665b637ab9e69acf4c9399146acde540a07ec4a83ad70a55c11e",
@@ -2146,7 +2202,6 @@
    "artifact": "results/s93_plateau_domain.jsonl",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "2571740a51bbdff6001b3a98a87f697d9c96c3205a1ea8488f8a8b372ed4c2ac",
@@ -2225,7 +2280,6 @@
    "artifact": "results/s93b_threshold_model.jsonl",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "746ffdf505c00ae0d6491cc1fb572c1bd782fe6721b0d5b4aa15d8a69dab2fb2",
@@ -2354,7 +2408,6 @@
    "artifact": "results/s94_nonconv_decomp_summary.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "abae58d85186dfacc101b88b8d20c146c50c6eddbb029ca4a3d382203d7bf11e",
@@ -2383,7 +2436,6 @@
    "artifact": "results/s95_analysis.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "7eaf433ca530726cf5e7183e66fa825c95313baf55ea6d739407eb2c52d0ab66",
@@ -2500,7 +2552,6 @@
    "artifact": "results/s96_analysis.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "7892f216144dd7bdd9cb2c9cbbee5c292fb5faba45888bfb235f3f34952cef52",
@@ -2569,7 +2620,6 @@
    "artifact": "results/s99_analysis.json",
    "sha256_note": null,
    "cited_in": [
-    "paper/MANUSCRIPT.md",
     "paper/sections/s4_certificates.md"
    ],
    "sha256": "53505db094b3e5fadc858957b766bd84ef64af05b7d9b4f1fcfdda263454aaa9",

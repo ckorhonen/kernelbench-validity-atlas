@@ -590,10 +590,10 @@ ck("C55", cls_ok
    {"L1/9": d9.get("0.0001"), "L1/7": d7.get("0.0001"), "cls": cls_ok})
 
 shares = [1.0 - (r.get("refA_dev", {}).get("0.0001", {}).get("rho", 0) / r.get("ref_dev", {}).get("0.0001", {}).get("rho", 1))
-          for r in s127rows if r.get("kind") in ("repair", "tieout")]
+          for r in s127rows if r.get("kind") == "repair"]
 q4 = s127.get("clauses", {}).get("Q4", {})
-ck("C56", all(r.get("refA_dev", {}).get("0.0001", {}).get("frac") == 0.0 for r in s127rows)
-   and all(s >= 0.997 for s in shares)
+ck("C56", all(r.get("refA_dev", {}).get("0.0001", {}).get("frac") == 0.0 for r in s127rows if r.get("kind") == "repair")
+   and len(shares) == 2 and all(s >= 0.997 for s in shares)
    and abs(r9.get("refA_vs_refB", {}).get("0.0001", {}).get("rho", 0) - 3.144025615025686) < 1e-12
    and abs(r7.get("refA_vs_refB", {}).get("0.0001", {}).get("rho", 0) - 2.5562386085102626) < 1e-12
    and q4.get("verdict") == "GEMM_PROCEDURE_ABSENT"

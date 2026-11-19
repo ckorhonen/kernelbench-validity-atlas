@@ -7,9 +7,9 @@ experiments, the retraction ledger and the repair history now ship as Appendix A
 than as body prose.
 
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (56 cited / 56 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (90 cited / 90 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
@@ -191,6 +191,17 @@ label on one arm — changes on 35/56 rows from an engine-class swap alone, and 
 is used. The earlier published figures of 48/56 and 15/56 were hand-only membership counts and are
 superseded by this table.
 
+**The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
+The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
+non-low tasks — five conv/convT compositions and two 32768x32768 matmuls — the arm whose arithmetic is closer
+to exact fp64 fails the check while the arm that shares the reference's TF32 path passes it
+(`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`; 7/7 rows, 0 counterexamples, one
+draw each, arms `compile_off` and `compile_B`). At 1e-2 both arms pass on those rows except the two COMP tasks
+(L2/14, L2/18), whose reference is itself outside the gate. The gemm rows make the scale measurable:
+71,106,047 and 15,539,411 failing elements at 1e-4, exactly zero at 1e-2. The cost side is an indication
+rather than a timing claim — the accurate arm is 1.5x on L1/66 and 3.9x on L2/34, and indistinguishable on
+pure matmul, measured while another tenant held the GPU at 96%.
+
 ## 2.4 What is certified rather than promised
 
 The evaluator-exact claim in §1.3 requires that the pass labels used here are the labels the evaluator would
@@ -202,61 +213,6 @@ all 2,016 cells, so the swap labels are predicate-invariant on this population.
 The scope of that certificate is exactly the population and revision it was computed on: this GB10, this
 torch build, these 56 shapes, this arm pool. It is not a general claim that any tolerance formulation agrees
 with any other.
-
-The scale scope is now measured rather than assumed. s91 locates where the default conv reference's worst
-element crosses the bar as a function of output magnitude: |A|max ~0.31 at 1e-4 and ~38-40 at the shipped 1e-2,
-agreeing to 1.7% and 5.1% across two tuples 4.88x apart in element count (§4.5b,
-`results/s91_analysis.json`). Benchmark-normalized conv outputs sit at |A|max 4.8-5.2, so the 0/24 result at
-1e-2 is a statement about that weight convention and about the extremum statistic allclose uses, not a general
-claim that the reference is accurate.
-
-The second statistic has its own boundary, and it is a plateau rather than a threshold. s92 extends the same sweep
-upward: the reference's failing fraction reaches 1% at |A|max ~371-415 (agreeing to 11.9% across the same two tuples,
-`results/s92_analysis.json`), then converges to ~1.85% and never reaches half the output even at |A|max 19,775.
-At that scale the predicate is effectively relative — the atol term contributes under 1% of the failing set — so the
-plateau is the reference's own relative-error tail, P(rel_err > 1e-2) = 1.83%, measured directly in
-`results/s92b_mechanism.json`. Admission (one element fails a tensor) and usability (how much of the output fails)
-are therefore separate surfaces with separate coordinates, and a bare "reference-clean" verdict that names neither
-statistic nor gate is not interpretable (§4.5c).
-
-That plateau now has a domain rather than a point. s93 measures it two decades higher and one decade lower on the
-same two tuples plus a fresh third shape: frac_over is 1.85-1.87% at |A|max ~4.8-5.2e5, agreeing to 0.9% across a
-13.6x element-count spread and two kernel sizes (`results/s93_plateau_domain.jsonl`), and the underlying relative
-error distribution is bit-identical under power-of-two rescaling (p50 2.9243e-4, p99 1.862e-2) because fp32 scaling
-is exponent-exact. Below |A|max ~80 the same reference fails only 0.03% of elements, and s93b shows why with no free
-parameter: the evaluator's absolute floor raises the effective relative threshold to rtol + atol/|X|, which
-reconstructs the measured failing fraction to 0.0 absolute on 8/8 points (`results/s93b_threshold_model.jsonl`).
-So the gate's own atol term can hide 98.5% of the reference's tail at small scales, and the population statistic is
-a shape-independent TF32 tail constant wherever that floor is negligible (§4.5d).
-
-The reference-induced share does not transfer outside conv, and that is now measured rather than assumed. s94 runs
-the deferred non-conv decomposition on fp32 matmul at the benchmark's own flags, with the population declared from
-the earlier K sweeps: the reference's extremum crosses 1e-4 between K=2048 and K=4096, bracketing A6d's bisected
-3608/3632 on a fresh draw, and across the three tuples that fail the split is 168 reference-induced against 132
-candidate-induced elements (share 0.560, per-tuple 0.541-0.600). The conv constant is therefore not a property of
-candidate-versus-reference comparison; what sets the share is which arm carries the coarse engine — 0.9985 when the
-reference carries TF32, 0.56 when both arms are fp32 with comparable extremum error (rho_cand/rho_ref 0.96-1.15), and
-7.0e-5 when the candidate carries TF32 (§4.5e, `results/s94_nonconv_decomp_summary.json`). An eight-draw repeat at
-fixed geometry then separates the depth readings: the non-monotone step appears in 1 of 8 draws and is retired as draw
-noise, while the per-draw depth slope is stable at 0.771 ± 0.081 across draws even though the amplitude at fixed K
-varies up to 1.53x (CV 6.6-14.3%), so the depth effect is carried as a scaling law with a draw-distributed amplitude
-rather than a piecewise floor, and a per-tuple $\rho_{ref}$ is a sample rather than a property of the tuple
-(§4.5f, `results/s95_analysis.json`). On this family the reference is clean at the shipped 1e-2 gate on every draw.
-
-A 32-draw probe at the same geometry then closes the "why" behind that amplitude and returns a negative result worth
-having. The extremum-to-budget ratio spans 1.05-1.47 at K=4096 (CV 9.0%), while operand conditioning moves by 0.2%
-(sigma_max), the output scale by 0.125% (median |X|), and the dispatch not at all — eight profiled draws return the same
-cutlass SIMT kernel (§4.5g, `results/s96_analysis.json`). Decomposing the ratio at its own argmax shows the variance is
-carried by the absolute rounding error at the worst-cancelled element (1.075e-4-1.738e-4, 1.62x, correlation 0.661 with
-the ratio) and not by cancellation depth (−0.021). The consequence for certification is a rule rather than a formula: a
-per-shape reference margin is quoted with its draw distribution, and the statistic to rely on is the reference-clean
-verdict at the shipped gate, whose population tail moves 2% where the extremum moves 41%.
-
-The caveat that conditioning was only sampled, not designed, is discharged by construction: with the right operand
-built to a prescribed singular spectrum (kappa swept 1→1e4 at fixed Frobenius norm, five draws per level, engine
-identity checked at every level), the level means of the ratio move only 1.17-1.36 while the within-level draw spread
-stays at 5-23% — the spectral-amplification explanation is retired rather than left untested (§4.5h,
-`results/s99_analysis.json`).
 
 ## 2.5 Figure 1 — the configuration-to-verdict chain
 
@@ -432,6 +388,13 @@ kernels faster. The five IEEE arms share one candidate-scaled ratio per shape, s
 conditioned precision-class rule reproduces every hand admission at 1e-4; "no arm-class rule can produce
 that movement" is therefore too strong a claim and is withdrawn.
 
+The frontier's movement has a direction at the strict gate, which is why the consequence is reported rather
+than the curve alone. On the seven rows where both arms are decidable, the 1e-4 frontier admits the
+reference-matching arm and rejects the accurate one, and at 1e-2 it admits both except where the reference is
+itself outside it (`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`, §2.3). A tolerance
+sweep on its own shows the frontier moving; the paired arms show which side of it the more accurate arithmetic
+lands on.
+
 ## 3.7 Delivery under one stated policy
 
 The held-out contract table (34 shapes, determinism 2/2) gives the delivery picture under one policy: hand
@@ -457,8 +420,7 @@ regret is bounded only once the reference configuration is fixed; under a differ
 can deliver a different arm without any change to the candidate pool.
 
 This is why the deliverable changed shape. The original spine hypothesis expected a *continuous* derived
-coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $
-ho_{\max}$
+coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $\rho_{\max}$
 compresses as a rank ordering and $	ext{frac\_over}$ does not compress at all without the engine class,
 while the class itself is categorical and only 0.6042-predictable from declared features. So the atlas is a
 calibration table for magnitude plus a measured per-shape cost for admission, not a band-global rule.
@@ -467,7 +429,7 @@ calibration table for magnitude plus a measured per-shape cost for admission, no
 
 # 4 — Limitations, and what a reader should not infer
 
-Seven limitations, each with the inference it blocks.
+Six limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
 (clock lock denied by permission). The engine map is a statement about one vendor library's dispatch table
@@ -489,22 +451,14 @@ run. A reader should not add the two rates, and should not treat either as "the"
 **Population scope.** The engine map and the admission model are 56 convolution shapes from the benchmark's
 contract set; the input-draw rate is 24 reduction shapes; the held-out contract table is 34 shapes. These are
 designed lattices, not samples from the benchmark's distribution. Conv conclusions do not automatically
-apply to reductions and vice versa; the one place the paper crosses families it says so.
+apply to reductions and vice versa; the one place the paper crosses families it says so. The consequence
+matrix of §2.3 crosses families deliberately — five conv/convT compositions and two matmul rows — and is
+seven rows at one draw each, so it is a measured existence claim, not a rate.
 
 **Determinism is repeat-consistency, not a proof.** "Deterministic" here means two repeats agree in one
 process, not that a fresh process reproduces the numbers. Fresh-process replication is named as the open
 condition and is the next measurement debt. The engine observation (§3.1) is a profiler read of one call per
 shape per flag set, so it establishes which engine ran, not that the same engine always runs.
-
-**Pass inheritance is reference-conditional, not just extent-conditional.** Where a compiled candidate lands
-inside budget of the default reference, that pass is inherited from a shared realization rather than earned:
-27 of 54 compiled rows are bit-identical to the reference, and all of them still fail against the fp64 anchor.
-The inheritance is not universal. On the smallest Winograd tuples the compiled conv picks a different engine
-class and fails the same gate with 100% candidate-induced error (1,170-5,623 elements, `results/s88b_winograd_probe.json`).
-And on the one row in the 192-task audit where disabling TF32 installs a worse engine (L2/11, `rho` 58.66), the
-compiled candidate is within budget of the default reference on all 18.94M elements while failing 61.9% of them
-against the tf32-off reference (`results/s89b_tf32off_attrib.jsonl`). A reader should not treat "the compiler
-matches the reference" as a property of the candidate; it is a property of the pair.
 
 **Timing.** Timing is interleaved with L2 flush and 12 repetitions, and the spread is carried with every
 number that depends on it (§3.5's resolution ladder exists because of it). Clocks are unlocked, so absolute
@@ -664,7 +618,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 
 ## A.3 Audit and provenance counts
 
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54` 6/6 — these are consistency checks that recompute cited values from committed artifacts, not independent
   regenerations. They catch transcription and drift; they cannot validate a measurement.
 - `paper/PROVENANCE.md` maps every cited number to its artifact and field (cited/found/missing counted at build

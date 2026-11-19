@@ -45,7 +45,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 
 ## A.3 Audit and provenance counts
 
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54` 6/6 — these are consistency checks that recompute cited values from committed artifacts, not independent
   regenerations. They catch transcription and drift; they cannot validate a measurement.
 - `paper/PROVENANCE.md` maps every cited number to its artifact and field (cited/found/missing counted at build

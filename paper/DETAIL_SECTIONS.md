@@ -1,9 +1,9 @@
 # A validity-domain atlas for GPU kernels: conditional certificates, not band-global rules
 
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 51/51, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (88 cited / 88 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (90 cited / 90 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -21,7 +21,7 @@ permission). H100 folklore is re-derived here, not cited.
 Every number in this section is regenerated from committed artifacts by `lab/s53_intro_audit.py`
 (`results/s53_intro_audit.json`), which runs before the file is committed and hard-fails on any cited
 value it cannot reproduce. The section cites only numbers that are also covered by the per-section audits
-already shipped (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16) and by
+already shipped (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16) and by
 the provenance table (`paper/PROVENANCE.md`). The review history, the retraction ledger and the audit counts
 are in Appendix A rather than in this section; the argument here runs claim → definitions → method →
 findings → limitations.
@@ -1235,6 +1235,68 @@ sum is small, so a gate pass certifies agreement with the recorded reference rea
 accuracy. Scoped to two tasks, one draw per task, no timing claims.
 
 
+## 4.5j The consequence is an inversion, and it scales with the declared tolerance (s126/s127, 2026-11-19)
+
+§4.5i established that the shipped gate can bind on the reference's arithmetic rather than on its algorithm. s126 and
+s127 ask the next question in the evaluator's own terms: given the reference as comparator, which candidate arm does
+the gate reward? Four arms per row — the reference under the benchmark's flags (ref_B), the reference with matmul TF32
+off (ref_A), `torch.compile` under the benchmark flags (compile_B), and `torch.compile` with both flags off
+(compile_off, the accurate and different-path arm) — scored at 1e-4 and 1e-2 both against the reference and against a
+per-draw chunked fp64 anchor. Fourteen rows were stratified on the map's recorded strict-gate deviation (HIGH 4, BND 4,
+LOW 4, COMP 2); prereg `lab/s126_prereg.md` was frozen at `a344aa8` before the first row, and s127's prereg `cabcb1b`
+was frozen together with the anchor repair and the runner (`results/s126_consequence.jsonl` 14 rows / 12 ok,
+`s126_summary.json`; `results/s127_consequence_gemm.jsonl` 4/4 ok sha 472f6950adf8, `s127_summary.json`).
+
+- **The matrix is a clean 2x2 with no exception on any decidable non-low row.** At 1e-4, compile_B is a false accept on
+  6 rows and a false reject on 0; compile_off is a false reject on 6 and a false accept on 0. The inversion is measured
+  rather than inferred: on L1/66 and L2/34 the accurate arm sits 0.0082 and 0.0127 against the anchor while the
+  reference sits 4.84 and 18.33, and the accurate arm is the one that fails. The two exceptions are informative rather
+  than noisy: L2/14's accurate arm is 6.7x outside the anchor and so fails both comparisons, and L2/57's compile_B
+  deviates 2.44 from both the reference and the anchor, so a flag setting does not guarantee a shared path.
+- **The gemm rows close s126's instrument debt and replicate the inversion.** s126 lost L1/9 and L1/7 instrument-side
+  because `fp64_anchor` sliced every input on dim 0, which breaks a matmul's second operand. The repair is a slicing
+  convention: slice a tensor only when dim0 equals the chunked batch count, verify the produced block against the fp32
+  probe, self-check an interior row against a direct fp64 call, and fall back to a whole-model anchor. On both rows the
+  anchor self-check and the chunk-16 versus chunk-64 invariance are rel 0.0, the s126 tie-outs reproduce to rel 0.0, and
+  HIGH is 4/4 decidable. At 1e-4 compile_B false-accepts and compile_off false-rejects on both gemm rows, so the
+  inversion now stands on 7/7 decidable non-low rows with 0 counterexamples.
+- **On gemm the reference's deviation is one undeclared flag.** refA (matmul TF32 off) sits 0.004714 and 0.007132 from
+  the anchor with a failing fraction of exactly 0.0, against 3.1428 and 2.5555 for refB; the matmul-TF32 share of the
+  reference's deviation is 0.99850 and 0.99721. rho(refA vs refB) is 3.1440 and 2.5562 — 3.1x and 2.6x the gate — with
+  6.62% and 1.45% of 1.07e9 elements crossing it. The flag-inertness recorded for conv in §4.5i therefore does not
+  transfer across families: on this family the procedure is the whole deviation.
+- **The consequence scales with the declared tolerance.** At 1e-2 both arms pass both comparisons on all four gemm rows,
+  and across the fourteen s126 rows the only false rejects left are the two COMP tasks (L2/14, L2/18) whose reference is
+  itself outside the gate. The magnitude of what disappears is the point: the gemm rows carry 71,106,047 and 15,539,411
+  failing elements at 1e-4 and exactly 0 at 1e-2 (rho 0.0314 and 0.0256). These are the largest failing-element
+  populations measured anywhere in this program, and they vanish at the benchmark's own gate — the tolerance-dependence
+  correction of §4.5i now has its strongest instance and a measured scale.
+- **Cost is an indication, not a claim.** The GPU was at 96% utilisation by another tenant during the run, so only
+  medians are reported: L1/66 0.0173 / 0.0176 / 0.0267 s (reference / compile_B / compile_off), L2/34 0.1450 / 0.0674 /
+  0.2628 s, and no difference on the two pure-matmul rows (0.0531 / 0.0530 / 0.0534 and 0.0530 / 0.0532 / 0.0541). The
+  accurate arm costs 1.5x on L1/66 and 3.9x on L2/34, and nothing where the row is a single matmul.
+- **Recorded slip (sixth of the prereg-coding class).** s127's Q4 coded rule compared rho(refA vs refB) divided by
+  rho(refB vs anchor) — 1.00039 and 1.00029 — so it printed `GEMM_PROCEDURE_ABSENT` and fired its 2x kill clause. That
+  denominator asks whether the procedure swap differs as much as the deviation it was measured against, not whether a
+  procedure effect exists. The intent-consistent reading is sensitivity at 3.1x/2.6x the gate; the predicted >=10x is
+  falsified and the kill did not fire in substance. Standing rule: a clause names its numerator and denominator and the
+  coded rule prints both.
+
+Validity-domain statement: on GB10 sm_120, fp32, seven decidable non-low benchmark tasks (five conv/convT compositions
+and two 32768x32768 matmuls) at one draw each, under the shipped evaluator's predicate, the arm numerically closer to
+exact fp64 is rejected and the arm sharing the reference's TF32 arithmetic is accepted at 1e-4; at 1e-2 the inversion
+survives only on the two tasks whose reference is itself outside the gate, and the gemm failing populations go to
+exactly zero. Scoped to compile arms, one draw per row, one torch build, no timing claim beyond indicative medians.
+
+**P2 row.** `{op_class: mixed (conv/convT compositions + pure matmul), rule: at the 1e-4 gate the accurate arm
+(compile_off) is rejected and the reference-sharing arm (compile_B) accepted on 7/7 decidable non-low rows; at 1e-2
+only the two COMP rows invert, domain_predicate: 14 stratified rows (HIGH/BND/LOW/COMP) + 2 gemm repair rows, one draw
+each, fp32, GB10 sm_120, shipped allclose predicate at 1e-4 and 1e-2, derived_coords: [rho_ref_strict, frac_over_ref,
+matmul_tf32_share], boundary_ref: results/s126_consequence.jsonl, results/s127_consequence_gemm.jsonl,
+results/s126_summary.json, results/s127_summary.json, variance: one draw per row; the 14-row partition is a
+stratified probe, not a rate; timing medians single-run under 96% external GPU utilisation, n_reps: 1 draw per row,
+date: 2026-11-19}`
+
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
 The result here is narrower than a predictive certificate and is stated that way. Admission is the
@@ -1886,7 +1948,7 @@ the class that let a unit error through — see the note above):
 |---|---|---|
 | `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, every cited artifact found, none missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
-| `s51_prose_audit.py` | every number cited in §4.5-§8 | exit 0, 31/31 |
+| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j | exit 0, 57/57 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |
@@ -2197,7 +2259,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 
 ## A.3 Audit and provenance counts
 
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 31/31, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54` 6/6 — these are consistency checks that recompute cited values from committed artifacts, not independent
   regenerations. They catch transcription and drift; they cannot validate a measurement.
 - `paper/PROVENANCE.md` maps every cited number to its artifact and field (cited/found/missing counted at build
