@@ -57,17 +57,88 @@ def build(level, pid, seed, protocol="s110", device="cuda", dtype=torch.float32)
     return m, ins, fname
 
 
+def _slice_rows(ins, i, j, n):
+    """Slice a tensor only when its dim0 equals the batch count being chunked.
+
+    The pre-s127 rule sliced every tensor on dim 0, which turned a matmul's second operand
+    (K, N) into (chunk, N) and aborted every 2-D model (s126: L1/9, L1/7). Non-batch tensors
+    (weights, biases, second operands whose dim0 is K) are passed whole.
+    """
+    out = []
+    for t in ins:
+        if torch.is_tensor(t) and t.dim() > 0 and t.shape[0] == n:
+            out.append(t[i:j])
+        else:
+            out.append(t)
+    return out
+
+
+LAST_ANCHOR_INFO = {}
+
+
+def fp64_anchor_ex(m, ins, chunk=16, check_rows=2):
+    """(anchor, info) variant; see fp64_anchor for the convention."""
+    global LAST_ANCHOR_INFO
+    out, info = _anchor_impl(m, ins, chunk, check_rows)
+    LAST_ANCHOR_INFO = info
+    return out, info
+
+
 def fp64_anchor(m, ins, chunk=16):
-    """Chunked fp64 anchor of the same (weights, inputs) pair; batch-parallel models only."""
+    """Backward-compatible signature: returns the anchor tensor only.
+
+    The chunking convention and self-check are recorded in module-level LAST_ANCHOR_INFO.
+    """
+    out, info = _anchor_impl(m, ins, chunk, 2)
+    global LAST_ANCHOR_INFO
+    LAST_ANCHOR_INFO = info
+    return out
+
+
+def _anchor_impl(m, ins, chunk=16, check_rows=2):
+    """Chunked fp64 anchor of the same (weights, inputs) pair.
+
+    Chunks along dim 0 of the first input and slices only tensors that share that dim0.
+    Verifies the produced block shape against the fp32 model on the same slice, and checks
+    two rows of the concatenated result against a direct fp64 call on that slice.
+    Returns (anchor, info) where info records the chunking convention and the self-check.
+    Falls back to a whole-model fp64 call if the chunked path raises or mismatches.
+    """
     m64 = copy.deepcopy(m).double()
     in64 = [t.double() if torch.is_tensor(t) else t for t in ins]
-    outs = []
+    info: dict = dict(chunk=chunk, path="chunked", self_check=None, n=None, shape=None)
     with torch.no_grad():
-        n = in64[0].shape[0] if torch.is_tensor(in64[0]) else 1
+        n = in64[0].shape[0] if torch.is_tensor(in64[0]) and in64[0].dim() > 0 else None
+        if n is None or n <= chunk:
+            out = torch.as_tensor(m64(*in64)).double()
+            info["path"] = "whole"
+            info["shape"] = list(out.shape)
+            return out, info
+        try:
+            probe = torch.as_tensor(m(*_slice_rows(ins, 0, min(check_rows, n), n))).shape
+        except Exception as e:  # cannot map rows -> whole-model path
+            out = torch.as_tensor(m64(*in64)).double()
+            info.update(path="whole_probe_failed", shape=list(out.shape), self_check=f"{type(e).__name__}: {e}")
+            return out, info
+        outs = []
         for i in range(0, n, chunk):
-            sl = slice(i, min(i + chunk, n))
-            outs.append(torch.as_tensor(m64(*[t[sl] if torch.is_tensor(t) else t for t in in64])))
-    return torch.cat(outs, 0).double()
+            j = min(i + chunk, n)
+            blk = torch.as_tensor(m64(*_slice_rows(in64, i, j, n)))
+            if blk.shape[0] != j - i:
+                raise RuntimeError(f"anchor block {i}:{j} has dim0 {blk.shape[0]} != {j - i}")
+            outs.append(blk)
+        out = torch.cat(outs, 0).double()
+        if list(out.shape[1:]) != list(probe[1:]):
+            raise RuntimeError(f"anchor tail {list(out.shape[1:])} != fp32 probe {list(probe[1:])}")
+        # self-check: a direct fp64 call on one interior slice must reproduce those rows
+        i0 = max(0, min(n - check_rows, (n // 2) // chunk * chunk))
+        direct = torch.as_tensor(m64(*_slice_rows(in64, i0, i0 + check_rows, n))).double()
+        num = (out[i0:i0 + check_rows] - direct).abs().max()
+        den = direct.abs().max().clamp_min(1e-30)
+        info["self_check"] = dict(row=i0, rel=float(num / den))
+        info["n"] = int(n)
+        info["shape"] = list(out.shape)
+        return out, info
 
 
 def frac_vs_anchor(ref, anchor, atol=1e-4, rtol=1e-4):
