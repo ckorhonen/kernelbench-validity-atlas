@@ -112,6 +112,13 @@ kernels faster. The five IEEE arms share one candidate-scaled ratio per shape, s
 conditioned precision-class rule reproduces every hand admission at 1e-4; "no arm-class rule can produce
 that movement" is therefore too strong a claim and is withdrawn.
 
+The frontier's movement has a direction at the strict gate, which is why the consequence is reported rather
+than the curve alone. On the seven rows where both arms are decidable, the 1e-4 frontier admits the
+reference-matching arm and rejects the accurate one, and at 1e-2 it admits both except where the reference is
+itself outside it (`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`, §2.3). A tolerance
+sweep on its own shows the frontier moving; the paired arms show which side of it the more accurate arithmetic
+lands on.
+
 ## 3.7 Delivery under one stated policy
 
 The held-out contract table (34 shapes, determinism 2/2) gives the delivery picture under one policy: hand
@@ -137,7 +144,7 @@ regret is bounded only once the reference configuration is fixed; under a differ
 can deliver a different arm without any change to the candidate pool.
 
 This is why the deliverable changed shape. The original spine hypothesis expected a *continuous* derived
-coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $ho_{\max}$
+coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $\rho_{\max}$
 compresses as a rank ordering and $	ext{frac\_over}$ does not compress at all without the engine class,
 while the class itself is categorical and only 0.6042-predictable from declared features. So the atlas is a
 calibration table for magnitude plus a measured per-shape cost for admission, not a band-global rule.

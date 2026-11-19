@@ -75,6 +75,17 @@ label on one arm — changes on 35/56 rows from an engine-class swap alone, and 
 is used. The earlier published figures of 48/56 and 15/56 were hand-only membership counts and are
 superseded by this table.
 
+**The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
+The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
+non-low tasks — five conv/convT compositions and two 32768x32768 matmuls — the arm whose arithmetic is closer
+to exact fp64 fails the check while the arm that shares the reference's TF32 path passes it
+(`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`; 7/7 rows, 0 counterexamples, one
+draw each, arms `compile_off` and `compile_B`). At 1e-2 both arms pass on those rows except the two COMP tasks
+(L2/14, L2/18), whose reference is itself outside the gate. The gemm rows make the scale measurable:
+71,106,047 and 15,539,411 failing elements at 1e-4, exactly zero at 1e-2. The cost side is an indication
+rather than a timing claim — the accurate arm is 1.5x on L1/66 and 3.9x on L2/34, and indistinguishable on
+pure matmul, measured while another tenant held the GPU at 96%.
+
 ## 2.4 What is certified rather than promised
 
 The evaluator-exact claim in §1.3 requires that the pass labels used here are the labels the evaluator would

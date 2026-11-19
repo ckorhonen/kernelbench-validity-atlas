@@ -58,6 +58,17 @@ Checks (fixed list, no post-hoc additions):
  C50 s108 shipped: compile vs ref rho 1e-2 .0275 / .0004 with allclose True on both, ref-vs-anchor rho 16.4779 / 1.2232
  C51 s108 mechanism: L2/14 spearman_x_rho -.6102859385420594, frac_pred .0185546875 vs meas .01953125; L2/18
      verdict MECH_NOT_CANCELLATION, frac_pred 0.0 vs meas .0009765625
+ C52 s126 population: 14 rows, 12 ok, 2 instrument failures (L1/9, L1/7 anchor slicing), K1 fail L1/72
+ C53 s126 consequence: at 1e-4 compile_B 6 false accepts / 0 false rejects and compile_off 6 false rejects / 0 false
+     accepts on the same six rows; at 1e-2 the only false rejects and false accepts are L2/14 and L2/18
+ C54 s127 HIGH closure: 4/4 decidable, both repair rows chunked with self_check 0.0 and chunk invariance 0.0,
+     tie-outs rel 0.0 on rho and frac
+ C55 s127 inversion: 4/4 rows compile_B false_accept and compile_off false_reject at 1e-4, pass_both at 1e-2;
+     L1/9 rho 3.1427935007252423 frac .06622266676276922 n_over 71106047; L1/7 2.555501213817389
+     .014472204260528088 15539411; frac exactly 0.0 at 1e-2 on both
+ C56 s127 procedure: refA frac 0.0 both rows, matmul-TF32 share >= .997 both, rho(refA vs refB) 3.1440/2.5562,
+     recorded coded verdict GEMM_PROCEDURE_ABSENT with ratio 1.00039/1.00029 (the declared slip)
+ C57 §4.5j present in s4_certificates.md, and §2.3 of the split body cites the s126/s127 artifacts
 """
 import gzip, json, os, re, sys
 
@@ -513,9 +524,101 @@ ck("C51", abs(r14.get("spearman_x_rho", 0) - -0.6102859385420594) < 1e-9
    {"14": [r14.get("spearman_x_rho"), r14.get("frac_pred"), r14.get("frac_meas"), r14.get("mechanism")],
     "18": [r18.get("frac_pred"), r18.get("frac_meas"), r18.get("mechanism")]})
 
+try:
+    s126rows = [json.loads(l) for l in open(os.path.join(RES, "s126_consequence.jsonl"))]
+except Exception:
+    s126rows = []
+s126 = load("s126_summary.json") or {}
+s126_ok = [r for r in s126rows if r.get("ok") is True]
+s126_bad = [r for r in s126rows if r.get("ok") is not True]
+ck("C52", len(s126rows) == 14 and len(s126_ok) == 12 and s126.get("n_ok") == 12 and s126.get("n_rows") == 14
+   and sorted(r.get("pid") for r in s126_bad) == [7, 9]
+   and s126.get("k1_fail") == ["L1/72"],
+   {"n": len(s126rows), "ok": len(s126_ok), "bad": sorted(r.get("pid") for r in s126_bad),
+    "k1_fail": s126.get("k1_fail")})
+
+def _arm(rows, arm, gate, key):
+    return {r.get("pid") for r in rows
+            if ((r.get("scoring") or {}).get(arm) or {}).get(gate, {}).get(key) is True}
+
+fa_B = _arm(s126_ok, "compile_B", "0.0001", "false_accept")
+fr_off = _arm(s126_ok, "compile_off", "0.0001", "false_reject")
+fr_B = _arm(s126_ok, "compile_B", "0.0001", "false_reject")
+fa_off = _arm(s126_ok, "compile_off", "0.0001", "false_accept")
+fr_off_2 = _arm(s126_ok, "compile_off", "0.01", "false_reject")
+fa_B_2 = _arm(s126_ok, "compile_B", "0.01", "false_accept")
+ck("C53", fa_B == fr_off and fa_B == {66, 34, 81, 48, 77, 18} and fr_B == set() and fa_off == set()
+   and fr_off_2 == {14, 18} and fa_B_2 == {14, 18},
+   {"fa_B": sorted(fa_B), "fr_off": sorted(fr_off), "fr_B": sorted(fr_B), "fa_off": sorted(fa_off),
+    "fr_off_1e2": sorted(fr_off_2), "fa_B_1e2": sorted(fa_B_2)})
+
+try:
+    s127rows = [json.loads(l) for l in open(os.path.join(RES, "s127_consequence_gemm.jsonl"))]
+except Exception:
+    s127rows = []
+s127 = load("s127_summary.json") or {}
+q1 = s127.get("clauses", {}).get("Q1", {})
+q2 = s127.get("clauses", {}).get("Q2", {})
+rep = [r for r in s127rows if r.get("kind") == "repair"]
+ck("C54", len(s127rows) == 4 and len(rep) == 2 and q1.get("verdict") == "HIGH_CLOSURE"
+   and q1.get("high_rows_decidable") == 4 and q1.get("high_rows_total") == 4
+   and all(r.get("anchor", {}).get("path") == "chunked" and r.get("anchor", {}).get("self_check", {}).get("rel") == 0.0
+           and r.get("anchor", {}).get("shape") == r.get("out_shape") for r in rep)
+   and all(r.get("anchor_chunk_invariance", {}).get("rel") == 0.0 for r in rep)
+   and q2.get("verdict") == "INSTRUMENT_TRUSTED"
+   and all(t.get("rel_rho") == 0.0 and t.get("rel_frac") == 0.0 for t in q2.get("tieout_rows", []))
+   and len(q2.get("tieout_rows", [])) == 2,
+   {"n": len(s127rows), "q1": q1.get("verdict"), "q2": q2.get("verdict"),
+    "tieouts": [(t.get("rel_rho"), t.get("rel_frac")) for t in q2.get("tieout_rows", [])]})
+
+by_pid = {r.get("pid"): r for r in s127rows}
+r9, r7 = by_pid.get(9, {}), by_pid.get(7, {})
+cls_ok = all(r.get("classification", {}).get("0.0001", {}).get("compile_B") == "false_accept"
+             and r.get("classification", {}).get("0.0001", {}).get("compile_off") == "false_reject"
+             and r.get("classification", {}).get("0.01", {}).get("compile_B") == "pass_both"
+             and r.get("classification", {}).get("0.01", {}).get("compile_off") == "pass_both" for r in s127rows)
+d9 = r9.get("ref_dev", {})
+d7 = r7.get("ref_dev", {})
+ck("C55", cls_ok
+   and abs(d9.get("0.0001", {}).get("rho", 0) - 3.1427935007252423) < 1e-12
+   and abs(d9.get("0.0001", {}).get("frac", 0) - 0.06622266676276922) < 1e-12
+   and d9.get("0.0001", {}).get("n_over") == 71106047
+   and abs(d7.get("0.0001", {}).get("rho", 0) - 2.555501213817389) < 1e-12
+   and abs(d7.get("0.0001", {}).get("frac", 0) - 0.014472204260528088) < 1e-12
+   and d7.get("0.0001", {}).get("n_over") == 15539411
+   and d9.get("0.01", {}).get("frac") == 0.0 and d7.get("0.01", {}).get("frac") == 0.0,
+   {"L1/9": d9.get("0.0001"), "L1/7": d7.get("0.0001"), "cls": cls_ok})
+
+shares = [1.0 - (r.get("refA_dev", {}).get("0.0001", {}).get("rho", 0) / r.get("ref_dev", {}).get("0.0001", {}).get("rho", 1))
+          for r in s127rows if r.get("kind") in ("repair", "tieout")]
+q4 = s127.get("clauses", {}).get("Q4", {})
+ck("C56", all(r.get("refA_dev", {}).get("0.0001", {}).get("frac") == 0.0 for r in s127rows)
+   and all(s >= 0.997 for s in shares)
+   and abs(r9.get("refA_vs_refB", {}).get("0.0001", {}).get("rho", 0) - 3.144025615025686) < 1e-12
+   and abs(r7.get("refA_vs_refB", {}).get("0.0001", {}).get("rho", 0) - 2.5562386085102626) < 1e-12
+   and q4.get("verdict") == "GEMM_PROCEDURE_ABSENT"
+   and abs(q4.get("rows", [{}])[0].get("ratio", 0) - 1.0003920443071297) < 1e-12,
+   {"shares": shares, "q4": q4.get("verdict"), "ratio": [x.get("ratio") for x in q4.get("rows", [])]})
+
+def _read(p):
+    try:
+        with open(p) as f:
+            return f.read()
+    except Exception:
+        return ""
+s4t = _read(os.path.join(PAPER, "sections", "s4_certificates.md"))
+p2t = _read(os.path.join(PAPER, "split", "p2_protocol.md"))
+p3t = _read(os.path.join(PAPER, "split", "p3_results.md"))
+ck("C57", "## 4.5j" in s4t and "results/s126_consequence.jsonl" in s4t and "results/s127_consequence_gemm.jsonl" in s4t
+   and "results/s126_consequence.jsonl" in p2t and "results/s127_consequence_gemm.jsonl" in p2t
+   and "7/7 rows" in p2t
+   and "results/s126_consequence.jsonl" in p3t and "results/s127_consequence_gemm.jsonl" in p3t,
+   {"s4j": "## 4.5j" in s4t, "p2": "results/s127_consequence_gemm.jsonl" in p2t,
+    "p3": "results/s126_consequence.jsonl" in p3t})
+
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
-       "date": "2026-10-24", "n_checks": len(checks), "n_pass": n_pass,
+       "date": "2026-11-19", "n_checks": len(checks), "n_pass": n_pass,
        "n_fail": len(checks) - n_pass, "checks": checks}
 with open(os.path.join(RES, "s51_prose_audit.json"), "w") as f:
     json.dump(out, f, indent=1)

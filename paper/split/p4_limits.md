@@ -22,7 +22,9 @@ run. A reader should not add the two rates, and should not treat either as "the"
 **Population scope.** The engine map and the admission model are 56 convolution shapes from the benchmark's
 contract set; the input-draw rate is 24 reduction shapes; the held-out contract table is 34 shapes. These are
 designed lattices, not samples from the benchmark's distribution. Conv conclusions do not automatically
-apply to reductions and vice versa; the one place the paper crosses families it says so.
+apply to reductions and vice versa; the one place the paper crosses families it says so. The consequence
+matrix of §2.3 crosses families deliberately — five conv/convT compositions and two matmul rows — and is
+seven rows at one draw each, so it is a measured existence claim, not a rate.
 
 **Determinism is repeat-consistency, not a proof.** "Deterministic" here means two repeats agree in one
 process, not that a fresh process reproduces the numbers. Fresh-process replication is named as the open
