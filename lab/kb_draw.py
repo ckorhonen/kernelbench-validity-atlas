@@ -141,6 +141,54 @@ def _anchor_impl(m, ins, chunk=16, check_rows=2):
         return out, info
 
 
+def anchor_rho_stream(m, ins, ref, atol=1e-4, rtol=1e-4, chunk=8, check_rows=2):
+    """Streamed reference-vs-fp64-anchor comparison for populations too large to hold an fp64 copy.
+
+    Computes the same statistic as frac_vs_anchor(fp64_anchor(m, ins), ref) but one chunk at a time,
+    so peak memory is the fp32 reference plus one fp64 chunk rather than the whole fp64 tensor.
+    Returns dict(path, rho_ew, frac, n_over, n_elems, self_check). Falls back to the whole-model
+    anchor when the output does not map row-wise onto dim0 of the first input.
+    """
+    m64 = copy.deepcopy(m).double()
+    in64 = [t.double() if torch.is_tensor(t) else t for t in ins]
+    ref = torch.as_tensor(ref)
+    n = in64[0].shape[0] if torch.is_tensor(in64[0]) and in64[0].dim() > 0 else None
+    info = dict(path="streamed", chunk=chunk, n=n, self_check=None)
+    with torch.no_grad():
+        if n is None or n <= chunk:
+            anchor, ainfo = _anchor_impl(m, ins, chunk, check_rows)
+            out = frac_vs_anchor(ref, anchor, atol, rtol)
+            out.update(path="whole", anchor_path=ainfo.get("path"), self_check=(ainfo.get("self_check") or {}).get("rel"))
+            return out
+        try:
+            probe = torch.as_tensor(m(*_slice_rows(ins, 0, min(check_rows, n), n))).shape
+        except Exception:
+            anchor, ainfo = _anchor_impl(m, ins, chunk, check_rows)
+            out = frac_vs_anchor(ref, anchor, atol, rtol)
+            out.update(path="whole_probe_failed", self_check=(ainfo.get("self_check") or {}).get("rel"))
+            return out
+        rho_max = 0.0; n_over = 0; n_elems = 0
+        for i in range(0, n, chunk):
+            j = min(i + chunk, n)
+            blk = torch.as_tensor(m64(*_slice_rows(in64, i, j, n))).double()
+            if blk.shape[0] != j - i:
+                raise RuntimeError(f"anchor block {i}:{j} dim0 {blk.shape[0]} != {j - i}")
+            if list(blk.shape[1:]) != list(probe[1:]):
+                raise RuntimeError(f"anchor tail {list(blk.shape[1:])} != probe {list(probe[1:])}")
+            r = (ref[i:j].double() - blk).abs() / (atol + rtol * blk.abs())
+            rho_max = max(rho_max, float(r.max()))
+            n_over += int((r > 1).sum()); n_elems += int(r.numel())
+            del blk, r
+        i0 = max(0, min(n - check_rows, (n // 2) // chunk * chunk))
+        direct = torch.as_tensor(m64(*_slice_rows(in64, i0, i0 + check_rows, n))).double()
+        num = (direct - ref[i0:i0 + check_rows].double()).abs().max()
+        den = direct.abs().max().clamp_min(1e-30)
+        info["self_check"] = dict(row=i0, rel=float(num / den))
+        return dict(path="streamed", rho_ew=rho_max, frac=n_over / max(n_elems, 1),
+                    n_over=n_over, n_elems=n_elems, self_check=info["self_check"]["rel"],
+                    chunk=chunk, n=int(n))
+
+
 def frac_vs_anchor(ref, anchor, atol=1e-4, rtol=1e-4):
     ref = torch.as_tensor(ref).double()
     d = (ref - anchor).abs()
