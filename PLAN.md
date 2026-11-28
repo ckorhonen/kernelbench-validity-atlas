@@ -1337,3 +1337,18 @@ frozen reference-conditional admissibility rule against s58's 96.4286% (kill: <=
 (2) generate A.3 counts from artifacts; (3) pipeline column for b1 reduction/matmul; (4) A5 flip at n>=5; (5) ncu on
 L2/48; (6) dgrad affected count; (7) L1/95 dtype; (8) membership stride; (9) split-K; (10) package repack when a
 submission reopens; (11) 24h-E1/CTA-edge/bt parked. Reflection next 12:53Z.
+
+
+## DONE 18:4xZ EST 11-28: s128 — the reference-conditional selector SCORED; the frozen kill fires (0.8765 <= 0.964286)
+## and the failure is one degenerate control arm, not the idea. Candidate-only 53/54 = 0.9815 vs B0 0.7593/B1 0.7284;
+## rho_cand tracks rho_ref at Spearman 0.99982 (32 cells); Q3 1e-2 agreement 25/27 fires reconsider-if (a);
+## inversion NOT family-scoped (elementwise L1/11 false-rejects both accurate arms, false-accepts compile_B).
+## Neither declared-procedure identity (0.8765) nor measured bit-identity (0.9136) is a usable axis — the margin is.
+## L1/63 excluded (whole-model fp64 anchor 17.1 GB > 11.7 GB free); 27 rows, 81 cells; K3 tie-out 4/4 rel 0.0;
+## K1 26/27 (L1/72 dGrad, known). New instrument: kb_draw.anchor_rho_stream + per-row process isolation (420 s cap).
+## DECISION: dispatcher does not ship as a selector. Ships as a diagnostic layer: margin identity at rank + the
+## gate-scoped negative. Next: (1) LEAD M2 reference cards (CPU, from committed rows: declared flag set, draw
+## protocol, per-task reference deviation, engine instance, verdict kind) — the benchmark-design contribution the
+## reflection named; (2) tolerance-aware admissibility on 3-4 gemm rows with interleaved timing (M3); (3) pipeline
+## column for b1 reduction/matmul; (4) A5 flip at n>=5; (5) package repack when a submission reopens;
+## (6) 24h-E1/CTA-edge/bt parked.

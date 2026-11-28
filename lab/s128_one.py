@@ -46,17 +46,32 @@ def profile_label(m, ins):
 
 
 def vs_anchor(m, ins, y, total, g):
-    """Anchor comparison; streamed for large populations so no full fp64 copy is held."""
-    if total > BIG:
-        r = kb_draw.anchor_rho_stream(m, ins, y, atol=g, rtol=g, chunk=8)
-        return dict(rho=r["rho_ew"], frac=r["frac"], n_over=r["n_over"],
-                    path=r["path"], self_rel=r.get("self_check"))
-    anchor = kb_draw.fp64_anchor(m, ins, chunk=16)
-    info = kb_draw.LAST_ANCHOR_INFO
-    out = kb_draw.frac_vs_anchor(y, anchor, atol=g, rtol=g)
-    out["path"] = info.get("path"); out["self_rel"] = (info.get("self_check") or {}).get("rel")
-    del anchor
-    return out
+    """Anchor comparison; streamed for large populations so no full fp64 copy is held.
+    Falls back to a whole-model fp64 call when the chunked path cannot map rows."""
+    def whole():
+        import copy as _c
+        m64 = _c.deepcopy(m).double()
+        in64 = [t.double() if torch.is_tensor(t) else t for t in ins]
+        with torch.no_grad():
+            anchor = torch.as_tensor(m64(*in64)).double()
+        out = kb_draw.frac_vs_anchor(y, anchor, atol=g, rtol=g)
+        out["path"] = "whole_fallback"; out["self_rel"] = None
+        del anchor
+        return out
+    try:
+        if total > BIG:
+            r = kb_draw.anchor_rho_stream(m, ins, y, atol=g, rtol=g, chunk=8)
+            return dict(rho=r["rho_ew"], frac=r["frac"], n_over=r["n_over"],
+                        path=r["path"], self_rel=r.get("self_check"))
+        anchor = kb_draw.fp64_anchor(m, ins, chunk=16)
+        info = kb_draw.LAST_ANCHOR_INFO
+        out = kb_draw.frac_vs_anchor(y, anchor, atol=g, rtol=g)
+        out["rho"] = out.pop("rho_ew")
+        out["path"] = info.get("path"); out["self_rel"] = (info.get("self_check") or {}).get("rel")
+        del anchor
+        return out
+    except Exception:
+        return whole()
 
 
 def run(level, pid, op_class, recorded_rho, total):

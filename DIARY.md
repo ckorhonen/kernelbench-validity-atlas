@@ -6417,3 +6417,43 @@ CTA-edge/bt parked.
 
 Ops: CPU only on the local tree, no GPU context, no service touched or restarted. Wall clock 04:51 -> ~05:1x EST,
 inside the 45-min target.
+
+
+## 2026-11-28 17:49-18:5x EST — s128: the reference-conditional selector is scored, and the bar it was given is not
+## met by the arm that carries the declaration error
+
+Reflection yYWqPCP1rdKJy5R_ ("Persist or pivot") arrived on the tick's first API call. Lane: W4 revisit, the bar
+frozen pre-run as R* <= s58's 96.4286% => dispatcher descriptive.
+
+**s128 (prereg 12ea8c0 frozen pre-run; runner lab/s128_one.py; analysis lab/s128_analysis.py; artifacts
+results/s128_selector.jsonl 28 attempted/7 ok, s128_selector_retry.jsonl 21 ok, s128_analysis.json):** 27 rows
+x 3 arms = 81 cells over a stratified sample of the 191 map rows (conv 5, convT 4, gemm 9, elementwise 1,
+softmax 1, other 1, pool 1, reduction 2, plus 4 s126/s127 tie-outs). R* frozen accuracy 71/81 = 0.8765 =>
+**KILL FIRED** (bar 0.964286). B0 arm-class 62/81 = 0.7654, B1 always-admit 59/81 = 0.7284.
+The decomposition matters more than the verdict: on the two arms a dispatcher would choose, R* is 53/54 =
+0.9815 (above the bar), and its only failure is L2/14 compile_B at rho_cand 2.747. All nine ref_A failures are
+conv/convT rows where ref_A is bit-identical to ref_B (rho_cand 0.0) while the declaration says the procedure
+differs — the matmul flag is inert on cuDNN conv. The post-hoc R*_measured (bit-identity as procedure identity)
+scores 74/81 = 0.9136 with seven failures, all compile_B rows that pass without being bit-identical. So neither
+declared nor bit-level procedure identity is a usable axis; the measured margin is: Spearman(rho_ref, rho_cand)
+= 0.99982 over 32 differing-procedure cells, the s121/s123 rank result now on 27 rows.
+Q3: at the shipped 1e-2 the candidate arms agree on 25/27 rows (0.926) and the two disagreements are exactly
+L2/14 and L2/18 => reconsider-if (a) fires; there is almost nothing to select at the benchmark's own gate.
+Q4: the inversion is NOT family-scoped — elementwise L1/11 false-rejects both accurate arms and false-accepts
+compile_B; zero inversions in softmax/other/pool/reduction, which are reference-clean at this draw. The
+consequence generalizes exactly as far as the reference deviates.
+Controls: K3 tie-out exact 4/4 (rel 0.0); K1 26/27, the exception L1/72 the known dGrad repeat non-determinism.
+K2 scoped: anchor_rho_stream's self-check compares the fp64 chunk to the fp32 reference, so it is a deviation
+probe (1.8e-7..4.0e-4), not a reproducibility gate. L1/63 excluded — its whole-model fp64 anchor needs 17.1 GB
+against 11.7 GB free, OOM; the conv stratum keeps three other exceed rows. Declared, not hidden.
+
+Instrument repairs committed: kb_draw.anchor_rho_stream (streamed chunk-wise anchor comparison for populations
+above 4e8 elements, whole-model fallback) and per-row process isolation with a 420 s wall cap. The first launch
+lost 22 rows to a KeyError in my own comparison wrapper (frac_vs_anchor returns rho_ew, not rho) and one to OOM;
+v0 artifacts kept. Ops lessons recorded: `ssh -f` for a background remote launch (plain `&` hangs the channel);
+spark's tailscale address was unreachable this tick and the LAN address 192.168.62.102 worked.
+
+Decision: the dispatcher does not ship as a selector. It ships as a diagnostic layer — the margin identity at
+rank plus the gate-scoped negative. Next: M2 reference cards (CPU, committed rows only), then M3 tolerance-aware
+admissibility on 3-4 gemm rows with interleaved timing, then the pipeline column and A5 at n>=5. Package repack
+owed when a submission reopens. 24h-E1/CTA-edge/bt parked.
