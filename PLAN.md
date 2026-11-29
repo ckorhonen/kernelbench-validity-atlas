@@ -1425,3 +1425,23 @@ extension to the remaining 23 gemm rows (optional, same runner); (4) pipeline co
 (5) A5 flip at n>=5; (6) ncu on L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K;
 (11) package repack when a submission reopens; (12) kb_draw._slice_rows square-operand ambiguity; (13) 24h-E1/
 CTA-edge/bt parked.
+
+## s132 DONE 2026-11-29 07:3xZ EST — audit-count blocks generated from audit artifacts (A.3, s8); the ungated-count class is closed
+
+lab/s132_audit_counts.py (prereg = docstring, dba35bf pre-run; artifact lab/results/s132_audit_counts.json)
+rewrites the two typed blocks between BEGIN/END GENERATED markers from the audit records: s50 19/19, s51 62/62,
+s52 16/16, s53 15/15, s54 6/6, provenance 97/97/0. Refuses to write unless every input is green; `--check`
+reports drift; `--selftest` rejects red inputs 6/6; idempotent (drift: none on second run). Removed the
+s52_manuscript byte count from the block (non-fixed-point), row now reads "exit 0 (prints the assembled byte
+count)". Chain verified after rewrite: audits s50-s54 exit 0, DETAIL_SECTIONS 202,667 B, MANUSCRIPT 48,224 B /
+7,326 w / 0.309 of r17, provenance 97/97/0.
+Reflection -tgH2OUubfM1aSS1 answered 12:10Z (next 15:10Z): near-miss = s124 rate predictor vs nearby failure =
+s128 selector; structural difference = measured margin vs declared procedure identity. Decision: map/record
+primary; predictor leg in the next one-in-three slot (fit 120 cards, 40 held out, kill rate MAE > .15 or
+rank < .8); magnitude stays measured per shape; the magnitude gap needs the arithmetic-tree idea (depth x
+effective mantissa), not more geometry.
+Next: (1) LEAD bounded predictor leg (one-in-three slot, CPU from s129 cards); (2) add s132 to the package
+build list + CPU gate at the next repack, ordered before s52/s64 (declared); (3) cost column extension to the
+remaining 23 gemm rows (optional); (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48;
+(7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows;
+(12) 24h-E1/CTA-edge/bt parked.

@@ -65,6 +65,24 @@ def green_flag(d, key="all_pass"):
     return d.get(key) is True, d.get("n_pass"), d.get("n_checks")
 
 
+if "--selftest" in sys.argv:
+    # Negative control (declared post-hoc instrument addition, no effect on any emitted number): the gates
+    # must reject a red input, so that a green table cannot be produced from a red audit.
+    cases = [
+        ("s50 red", green_s50({"summary": {"n_checks": 19, "n_failed": 1}, "unsupported": []})[0], False),
+        ("s50 unsupported", green_s50({"summary": {"n_checks": 19, "n_failed": 0},
+                                       "unsupported": ["x"]})[0], False),
+        ("s51 61/62", green_pass_total({"n_pass": 61, "n_checks": 62})[0], False),
+        ("s51 62/62", green_pass_total({"n_pass": 62, "n_checks": 62})[0], True),
+        ("s52 all_pass false", green_flag({"all_pass": False, "n_pass": 16, "n_checks": 16})[0], False),
+        ("s54 5/6", green_pass_total({"pass": 5, "total": 6}, "pass", "total")[0], False),
+    ]
+    bad = [(n, got, want) for n, got, want in cases if got is not want]
+    for n, got, want in cases:
+        print(f"{'ok ' if got is want else 'FAIL'} {n}: got={got} want={want}")
+    sys.exit(1 if bad else 0)
+
+
 s50 = load("s50_prose_audit.json")
 s51 = load("s51_prose_audit.json")
 s52 = load("s52_prose_audit.json")
