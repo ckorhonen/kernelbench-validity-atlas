@@ -211,6 +211,18 @@ All reference statistics in this section are reported under a named criterion an
 These criteria were conflated in an earlier draft ("unconditional", "not a speedup"), and the section below is the scope-wide correction of that defect. A row may be judged under criterion (i) while its reference statistics are read under (ii) or (iii); the paper's conclusions name the criterion they use.
 
 
+**The procedure itself is undeclared, and that is the atlas's sharpest scope statement.** The harness at rev
+423217d contains zero occurrences of `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py`
+file, so the reference's arithmetic is whatever the calling process set. The measured defaults in the pinned
+environment (cudnn tf32 on, matmul tf32 off, precision highest) are *not* the procedure that produced the shipped
+83/191 count, which was run with matmul tf32 on by producer choice (§4.5k). On the 85 rows measured under both
+procedures the strict-gate exceedance count moves 27 -> 54, every net addition gemm, with conv and convT bit-inert
+at 8/8 and 31/31; so 27 of the 83 failing tasks fail only because of a flag the benchmark never declares. A count is
+therefore a property of a process state, and the atlas reports which procedure each number belongs to instead of a
+bare number. The cost of the accurate procedure is measured on four of those rows: 1.95x-5.12x where arithmetic
+intensity is 2048-4096 flop/byte, nothing where it is 32 and the row runs at 88% of the measured write ceiling, and
+zero at the benchmark's own 1e-2.
+
 ## 2.5 The tuple surface: class is a deterministic partition of the declared tuple, and the simple (s,d) rule is scoped
 
 An earlier tuple test varied stride, pad, dilation, layout and batch at one fixed shape and reported six class changes over a manually ordered list. Two objections to that test are correct: such an ordering cannot by itself rule out a simple threshold, and the NHWC row never ran channels-last convolution — its branch permuted the tensor back to contiguous NCHW before `F.conv2d`, so the recorded strides described an intermediate tensor rather than the convolution input. Both objections are answered by measurement. A pre-registered 17-cell surface (`kernels/tuple_surface.py`, frozen before the run; record `results/tuple_surface.json`) sweeps each coordinate independently at the base shape (C256, k3, H=W=7, batch 2, seed 4321), includes the two cells the earlier review found outside the published ranges, runs the declared layout for real (channels_last input handed directly to `F.conv2d`, with the strides of the tensors actually passed recorded for both flag settings), repeats every cell twice, and records the fp64 anchor's class per cell.

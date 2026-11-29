@@ -1,6 +1,6 @@
 # 4 — Limitations, and what a reader should not infer
 
-Six limitations, each with the inference it blocks.
+Seven limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
 (clock lock denied by permission). The engine map is a statement about one vendor library's dispatch table
@@ -13,6 +13,14 @@ declared tuple, and the dispatch decision is not fully predictable from that tup
 a 0.5625 majority, §3.5). So every admission statement in this paper is relative to a reference realization
 that was declared and recorded, not to "the reference" in the abstract. A reader should not infer that the
 benchmark's verdict is reproducible across runs unless the reference configuration is pinned too.
+
+**The procedure is undeclared.** The harness at the measured revision contains no tf32 declaration at all (zero
+hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's
+arithmetic is whatever the calling process set. The shipped count was produced under a flag the benchmark does not
+name, and on the 85 rows measured under both procedures the strict-gate count moves 27 -> 54, with all 27 additions
+gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
+property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
+gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
 
 **No variance decomposition.** Two axes are measured separately — reference realization (21/56 delivered-arm
 changes at fixed inputs) and input draw (26/228 label flips at a fixed reference) — but their variances are
@@ -35,7 +43,8 @@ shape per flag set, so it establishes which engine ran, not that the same engine
 number that depends on it (§3.5's resolution ladder exists because of it). Clocks are unlocked, so absolute
 times drift; ratios within a run do not. Regret figures are execution regret under one policy with the
 accounting stated (§3.7), not total cost of ownership, and not a claim about a dispatcher a reader might
-build differently.
+build differently. The cost-of-accuracy column (§4.5k) is a ratio measured inside the same interleaved design, so it
+survives unlocked clocks even though the absolute times do not.
 
 One further caveat belongs here rather than in a footnote: the auditors that certify the numbers in this
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are

@@ -588,6 +588,78 @@ results/s126_summary.json, results/s127_summary.json, variance: one draw per row
 stratified probe, not a rate; timing medians single-run under 96% external GPU utilisation, n_reps: 1 draw per row,
 date: 2026-11-19}`
 
+## 4.5k The declaration gap: the reference's arithmetic is a process state the benchmark does not specify, and closing it costs 1.95x-5.12x (s129/s130, 2026-11-29)
+
+§4.5j priced the tolerance axis and left a prior question open: is the arithmetic procedure that produced these
+numbers declared anywhere in the benchmark? s129 answers it from the harness source and from committed rows, and s130
+prices the alternative. Preregs `lab/s129_prereg.md` (frozen at `b6973e4`, addendum 1 at `0a145a4` before the v1 run)
+and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs; artifacts are
+`results/s129_reference_cards.jsonl` (191 cards), `s129_summary.json`, `s129_harness_flag_scan.json`,
+`results/s130_m3_timing.jsonl`, `s130_analysis.json`, `s130_cost_column.json` and `s130b_bandwidth.json`.
+
+- **The harness declares nothing about tf32.** `grep -rn -E 'allow_tf32|set_float32_matmul_precision|matmul_precision'
+  --include=*.py` over rev 423217d returns **0 hits**, so a reported count is a property of a process state the
+  benchmark does not specify. Measured defaults in the pinned environment are cudnn tf32 **True**, matmul tf32
+  **False**, float32_matmul_precision **highest**; the shipped 83/191 count was produced with matmul tf32 **ON**
+  (`s107_rekey_map.py:145`, `s110_band.py:160`), which is a producer choice. The card status for that procedure is
+  `producer_chosen_not_declared`, and every card carries the declaration block plus its provenance.
+- **The gap is class-selective, and it is where a quarter of the count comes from.** On the 85 rows measured under
+  both procedures, strict-gate exceedances move **27 -> 54**; all 27 net additions are gemm (1 -> 28), while conv
+  2 -> 2 and convT 24 -> 24 are unchanged and bit-identical (8/8 and 31/31). Gemm bit-identity is 2/46 with rho
+  ratios 7.17x to 413.8x. Of the 83 failing tasks at 1e-4 (28 convT, 28 gemm, 25 conv, 2 elementwise), **27 fail only
+  because matmul tf32 was on and all 27 are gemm**; the other 56 fail under either procedure. The familiar 55/200 ->
+  83/191 line conflates population with procedure, since the two figures come from different row sets; the
+  same-population statement is 27 -> 54.
+- **The draw axis does not replace the flag axis.** Of 25 banded rows, 12 are draw-dominated in magnitude (0.48
+  against the frozen 0.50 bar, so the branch is FLAG_DOMINATED and the "rates only" reconsider-if does not fire), but
+  **5 of the 25 change their gate verdict across draws** (2/48 rate 0.6875, 2/77 0.9375, 2/100 0.1875, 2/98 0.0625,
+  2/93) — 1 conv, 3 convT, 1 gemm. A card for a banded row therefore ships a rate; a card without a band ships a
+  magnitude. The composition is what carries information: conv/convT 10/12 draw-dominated, gemm 2/13.
+- **Closing the gap costs 1.95x-5.12x where the row is compute-bound.** s130 measured four gemm rows drawn from the
+  27, with nine interleaved blocks per arm, L2 flushed (128 MB against a 25.2 MB L2), arms permuted per block:
+  ref_A/ref_B median wall-time ratios **1.952** (L1/14, AI 2048), **5.118** (L2/39, AI 2048), **3.771** (L2/62,
+  AI 4096), and **0.965** on L1/7 (AI 32), which writes 4.30 GB at 173.5 GB/s — 88% of this tick's measured 197.7
+  GB/s write ceiling — against a ~157 flop/byte ridge, so the tensor-core rate tf32 buys has nothing to show up in.
+  Branch ACCURACY_COSTS_3_OF_4: the prereg's 1.15-3.0 band was exceeded on L2/39, its all-four prediction was
+  falsified on L1/7, and the declared falsifier (ratio < 1.0 on >= 2 rows) did not fire.
+- **The accurate arm is admissible and the shipped one is not, exactly as §4.5j predicts.** ref_A is admissible at
+  1e-4 on 4/4 (rho 0.0071, 0.0393, 0.0560, 0.2584); ref_B is inadmissible on 4/4 (rho 2.56, 2.97, 11.32, 37.15 with
+  failing fractions 0.0145, 0.00144, 0.109, 0.322). Tie-out to the s129 cards is exact on 4/4 rows and both gates.
+  K0: the cudnn flag is bit-inert on all four (maxabs 0.0), confirming that the declaration gap is matmul-only;
+  K1: ref_B repeats are bit-identical 4/4.
+- **The compiler does not fix the reference, but its accurate arm is cheaper than eager's.** compile_B reproduces
+  ref_B's anchor deviation exactly on 4/4 — `torch.compile` inherits the TF32 numerics rather than escaping them.
+  compile_off is admissible 4/4 and slower than compile_B on 3/4 (1.97x, 2.42x, 4.51x; indistinguishable on L1/7);
+  on L2/39 the compiled accurate arm runs 13.73 TFLOP/s against eager's 5.65, so the 5.12x eager penalty becomes
+  2.42x compiled. The compile penalty is not uniform, and on L2/62 it buys almost nothing (6.16 vs 5.79 TFLOP/s).
+- **At the benchmark's own gate the cost is zero.** At 1e-2 every arm is admissible on all four rows (ref_B rho
+  0.026-0.371, ref_A 7e-5-0.0026), so the cost column exists only for the strict-gate claim. That is the same
+  tolerance dependence §4.5j measured on 71,106,047 and 15,539,411 failing elements, now with a price attached: the
+  correction is affordable, and it is only needed where a reader is reading at 1e-4.
+- **Scope of the column, stated on the cards.** Four of 191 cards gain `cost_of_accuracy` and `compile_cost`; the
+  other 187 keep the declared no-column status. The reference engine instance is measured on 13/191 cards (s114
+  covers 13 rows, s112 3), which is the honest limit of that column. Declared instrument defect:
+  `kb_draw._slice_rows` cannot distinguish a square 2-D operand whose dim0 equals the batch, so L1/14's streamed
+  anchor fell back to the whole-model path — correct and tie-out exact, but memory-heavy; the same defect class as
+  s127, now surfacing through the fallback rather than the abort. Clock locking was refused (`nvidia-smi -lgc`, rc=4,
+  permission denied) and drift control substitutes: max CV 0.0767, max drift 0.0445, observed 2398-2405 MHz.
+
+Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
+no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
+with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
+intensity is 2048-4096 flop/byte and nothing where it is 32, and at 1e-2 the cost vanishes. Scoped to gemm for the
+flag axis, to four rows for the cost column, to one draw per row for the deviation, with unlocked clocks. The
+declaration finding is a statement about this harness revision, not about KernelBench as a project.
+
+**P2 row.** `{op_class: gemm (flag axis), rule: at the shipped 1e-4 gate 27 of the 83 failing tasks fail only under
+an undeclared matmul-tf32 setting; closing the declaration costs 1.95x-5.12x on compute-bound gemm rows and 0.97x on
+the memory-bound row, and 0 at 1e-2, domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows
+timed with 9 interleaved blocks per arm, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte, achieved
+write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte], boundary_ref: results/s129_harness_flag_scan.json,
+results/s129_summary.json, results/s129_reference_cards.jsonl, results/s130_m3_timing.jsonl,
+results/s130_cost_column.json, results/s130b_bandwidth.json, variance: max CV 0.0767, max drift 0.0445, unlocked
+clocks; 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows, date: 2026-11-29}`
+
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
 The result here is narrower than a predictive certificate and is stated that way. Admission is the

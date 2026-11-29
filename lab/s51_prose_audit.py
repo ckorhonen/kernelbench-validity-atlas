@@ -69,6 +69,19 @@ Checks (fixed list, no post-hoc additions):
  C56 s127 procedure: refA frac 0.0 both rows, matmul-TF32 share >= .997 both, rho(refA vs refB) 3.1440/2.5562,
      recorded coded verdict GEMM_PROCEDURE_ABSENT with ratio 1.00039/1.00029 (the declared slip)
  C57 §4.5j present in s4_certificates.md, and §2.3 of the split body cites the s126/s127 artifacts
+ C58 s129 declaration: harness scan hits 0 / declares false; process defaults cudnn T, matmul F, highest;
+     shipped procedure cudnn T + matmul T, status producer_chosen_not_declared; 191 cards
+ C59 s129 flag axis recomputed from the cards: 85 dual-procedure rows, frac>0 at 1e-4 goes 27 (A) -> 54 (B),
+     every net addition gemm; conv 2->2 / convT 24->24 bit-identical 8/8 and 31/31; gemm bit-identity 2/46,
+     rho ratios 7.166-413.78
+ C60 s129 count provenance: 83 failing tasks at B with class counts convT 28 / gemm 28 / conv 25 / elementwise 2;
+     27 of them are clean under A (the undeclared flag is the only cause) and 29 have no A measurement;
+     Q4_count strict 83 / bench 2
+ C61 s130 cost: ratios 0.9648/1.9517/5.1179/3.7711, n>1.15 = 3, branch ACCURACY_COSTS_3_OF_4, falsifier not
+     fired; ref_A admissible 4/4 and ref_B inadmissible 4/4 at 1e-4, tie-out 4/4; all 16 arm-cells admissible at
+     1e-2; Q4 max CV 0.0767 / drift 0.0445 inside bands
+ C62 §4.5k present in s4_certificates.md, the declaration paragraph present in §2.4 of s2_reference_axis.md and
+     in the split body's limitations, and the s129/s130 artifact names cited there
 """
 import gzip, json, os, re, sys
 
@@ -615,6 +628,93 @@ ck("C57", "## 4.5j" in s4t and "results/s126_consequence.jsonl" in s4t and "resu
    and "results/s126_consequence.jsonl" in p3t and "results/s127_consequence_gemm.jsonl" in p3t,
    {"s4j": "## 4.5j" in s4t, "p2": "results/s127_consequence_gemm.jsonl" in p2t,
     "p3": "results/s126_consequence.jsonl" in p3t})
+
+# ---- C58-C62 (s129/s130, 2026-11-29): §4.5k declaration gap + cost of accuracy ----
+def _jsonl(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            op = gzip.open if cand.endswith(".gz") else open
+            with op(cand, "rt") as f:
+                return [json.loads(l) for l in f if l.strip()]
+    raise FileNotFoundError(path)
+
+s129 = load("s129_summary.json") or {}
+scan129 = load("s129_harness_flag_scan.json") or {}
+decl = s129.get("declaration", {})
+pd = decl.get("process_defaults", {})
+sp = decl.get("shipped_procedure", {})
+ck("C58", scan129.get("hits") == 0 and decl.get("harness_declares_tf32") is False
+   and pd.get("cudnn_tf32") is True and pd.get("matmul_tf32") is False
+   and pd.get("f32_matmul_precision") == "highest"
+   and sp.get("cudnn_tf32") is True and sp.get("matmul_tf32") is True
+   and sp.get("status") == "producer_chosen_not_declared" and s129.get("n_cards") == 191,
+   {"hits": scan129.get("hits"), "defaults": [pd.get("cudnn_tf32"), pd.get("matmul_tf32"), pd.get("f32_matmul_precision")],
+    "shipped": [sp.get("cudnn_tf32"), sp.get("matmul_tf32"), sp.get("status")], "cards": s129.get("n_cards")})
+
+cards = _jsonl(os.path.join(RES, "s129_reference_cards.jsonl"))
+def _dev(c, gate, proc):
+    d = c.get("deviation", {}).get(gate, {}).get(proc) or {}
+    return d.get("frac"), d.get("rho_ew")
+dual = [c for c in cards if _dev(c, "gate_1e-4", "A")[1] is not None]
+ex_a = sum(1 for c in dual if (_dev(c, "gate_1e-4", "A")[0] or 0) > 0)
+ex_b = sum(1 for c in dual if (_dev(c, "gate_1e-4", "B")[0] or 0) > 0)
+add = {}
+for c in dual:
+    fa = _dev(c, "gate_1e-4", "A")[0] or 0
+    fb = _dev(c, "gate_1e-4", "B")[0] or 0
+    if fa == 0 and fb > 0:
+        add[c.get("op_class")] = add.get(c.get("op_class"), 0) + 1
+fs = s129.get("flag_sensitivity", {})
+bc = fs.get("by_class", {})
+ck("C59", len(dual) == 85 and ex_a == 27 and ex_b == 54 and add == {"gemm": 27}
+   and bc.get("conv", {}).get("bit_identical") == 8 and bc.get("conv", {}).get("n") == 8
+   and bc.get("conv_transpose", {}).get("bit_identical") == 31 and bc.get("conv_transpose", {}).get("n") == 31
+   and bc.get("gemm", {}).get("n") == 46 and bc.get("gemm", {}).get("bit_identical") == 2
+   and abs(bc.get("gemm", {}).get("ratio_min", 0) - 7.166487733352001) < 1e-9
+   and abs(bc.get("gemm", {}).get("ratio_max", 0) - 413.7825048936908) < 1e-9,
+   {"dual": len(dual), "ex_A": ex_a, "ex_B": ex_b, "additions": add, "by_class": bc})
+
+fails = [c for c in cards if (_dev(c, "gate_1e-4", "B")[0] or 0) > 0]
+cls = {}
+for c in fails:
+    cls[c.get("op_class")] = cls.get(c.get("op_class"), 0) + 1
+a_clean = sum(1 for c in fails if (_dev(c, "gate_1e-4", "A")[0] == 0.0))
+a_null = sum(1 for c in fails if _dev(c, "gate_1e-4", "A")[1] is None)
+q4c = s129.get("Q4_count", {})
+ck("C60", len(fails) == 83 and cls == {"conv_transpose": 28, "gemm": 28, "conv": 25, "elementwise": 2}
+   and a_clean == 27 and a_null == 29
+   and q4c.get("strict_1e-4") == 83 and q4c.get("bench_1e-2") == 2,
+   {"fails": len(fails), "by_class": cls, "a_clean": a_clean, "a_null": a_null, "Q4": q4c})
+
+s130 = load("s130_analysis.json") or {}
+q1 = s130.get("Q1", {})
+rt = q1.get("ratios", {})
+q2 = s130.get("Q2", {})
+adm = q2.get("admissible", {})
+all_1e2 = all(v.get("0.01") is True for row in adm.values() for v in row.values()) and len(adm) == 4
+q4a = s130.get("Q4", {})
+ck("C61", abs(rt.get("L1/7", {}).get("med_ratio", 0) - 0.9648484848484847) < 1e-9
+   and abs(rt.get("L1/14", {}).get("med_ratio", 0) - 1.951653944020356) < 1e-9
+   and abs(rt.get("L2/39", {}).get("med_ratio", 0) - 5.117894736842105) < 1e-9
+   and abs(rt.get("L2/62", {}).get("med_ratio", 0) - 3.771065182829889) < 1e-9
+   and q1.get("n_cost_gt_1_15") == 3 and q1.get("branch") == "ACCURACY_COSTS_3_OF_4"
+   and q1.get("falsifier_fired") is False
+   and q2.get("ref_A_admissible_1e4") == 4 and q2.get("ref_B_inadmissible_1e4") == 4
+   and q2.get("tieout_pass") == 4 and all_1e2
+   and abs(q4a.get("max_cv", 0) - 0.07672495618166802) < 1e-9
+   and abs(q4a.get("max_drift", 0) - 0.044525510753820385) < 1e-9,
+   {"ratios": {k: v.get("med_ratio") for k, v in rt.items()}, "branch": q1.get("branch"),
+    "adm_1e2_all": all_1e2, "q4": q4a})
+
+s2t = _read(os.path.join(PAPER, "sections", "s2_reference_axis.md"))
+p4t = _read(os.path.join(PAPER, "split", "p4_limits.md"))
+ck("C62", "## 4.5k" in s4t and "results/s129_harness_flag_scan.json" in s4t
+   and "results/s130_m3_timing.jsonl" in s4t and "results/s130_cost_column.json" in s4t
+   and "The procedure itself is undeclared" in s2t and "27 -> 54" in s2t
+   and "**The procedure is undeclared.**" in p4t and "Seven limitations" in p4t
+   and "§4.5k" in p4t,
+   {"s4k": "## 4.5k" in s4t, "s2": "The procedure itself is undeclared" in s2t,
+    "p4": "**The procedure is undeclared.**" in p4t})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
