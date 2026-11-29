@@ -1445,3 +1445,23 @@ build list + CPU gate at the next repack, ordered before s52/s64 (declared); (3)
 remaining 23 gemm rows (optional); (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48;
 (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows;
 (12) 24h-E1/CTA-edge/bt parked.
+
+## ACTIVE LANE: MOONSHOT — portable numerical-realization certificate — opened 2026-11-29 15:22Z (strategic 6ndvT-3bI61J20eA)
+Plan lab/understand_2026-11-29/plan_2026-11-29.md (stages 0-3 alongside). Target: per task and DECLARED PROCEDURE,
+the reference's 1e-4 budget share as a rate with a calibrated interval, plus a per-task share column. Key cannot be
+a kernel instance (tf32-off changes mantissa and dispatch together; profiler names are dominance observations on
+33/191 rows) — it is a declared procedure block (flag set, draw protocol, anchor method).
+
+s133 DONE (prereg + amendment 1 pre-v1; v0 kept): L1/14, 8 s110 draws x 3 declared realizations, whole-model fp64
+anchor per draw. P_B tf32 rho 3.163 med (1.21x over draws), frac 1.437e-3 at 1e-4, exceeds 8/8; P_A fp32 0.0410
+(1.16x), frac 0.0, 0/8; 1e-2 both admissible. eta^2_procedure 0.9993 CI [0.9989,0.9999] => PROCEDURE_IS_A_COORDINATE,
+kill not fired. Between-procedure 77x vs 1.21x draw spread => (task, procedure) cache is the right design for this
+family. Declared: one tuple; draw term small here not everywhere; bf16 arm reproduced tf32 to 4 decimals (mantissa
+not separated). Defects: precision 'highest' disables matmul tf32 regardless of the flag (v0 arms identical, ninth
+declaration slip); anchor fell back to whole-model path (s130 square-operand debt). Prose ATLAS_A23.md; comment
+dx65iyuyeKIULi1h on post 11 (1,183 chars, verified newest).
+Next: (1) LEAD M2 — L2/39 + L2/62 tuples, then a procedure-keyed column for the 27 gemm strict-gate rows => cards
+v2 with a declared-procedure block; (2) M3 (one-in-three slot) declared-tree CPU rounding model scored on frac,
+mantissa derived; (3) fold declaration standard into §4.5k/§5 + one-pass regen; (4) pipeline column; (5) A5 flip
+n>=5; (6) ncu L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) package
+repack when a submission reopens; (12) kb_draw._slice_rows square-operand ambiguity; (13) 24h-E1/CTA-edge/bt parked.
