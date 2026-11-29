@@ -615,6 +615,16 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   **5 of the 25 change their gate verdict across draws** (2/48 rate 0.6875, 2/77 0.9375, 2/100 0.1875, 2/98 0.0625,
   2/93) — 1 conv, 3 convT, 1 gemm. A card for a banded row therefore ships a rate; a card without a band ships a
   magnitude. The composition is what carries information: conv/convT 10/12 draw-dominated, gemm 2/13.
+- **A procedure block is a declaration with three parts, and the ninth slip in that class was mine.** A card that
+  claims a reference realization must carry a flag set (`cudnn.allow_tf32`, `torch.backends.cuda.matmul.allow_tf32`,
+  `float32_matmul_precision`), a draw protocol (the seed or draw that produced the reference), and an anchor method
+  (fp64 path, chunking, operand slicing). s133's v0 run shows why all three are needed:
+  `set_float32_matmul_precision("highest")` disables matmul tf32 regardless of the flag, so two arms declared as
+  differing in the flag were bit-identical, and the arm definition had to be rewritten by precision setting under an
+  amendment committed before v1 (v0 kept). s135 v2 attaches the block to all 191 cards without touching s129
+  content; the shipped procedure's status remains `producer_chosen_not_declared`, and the square-operand slicing
+  ambiguity in `kb_draw._slice_rows` (s130 debt) is recorded on the card as the reason L1/14's anchor took the
+  whole-model path.
 - **Closing the gap costs 1.95x-5.12x where the row is compute-bound.** s130 measured four gemm rows drawn from the
   27, with nine interleaved blocks per arm, L2 flushed (128 MB against a 25.2 MB L2), arms permuted per block:
   ref_A/ref_B median wall-time ratios **1.952** (L1/14, AI 2048), **5.118** (L2/39, AI 2048), **3.771** (L2/62,
@@ -636,6 +646,24 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   0.026-0.371, ref_A 7e-5-0.0026), so the cost column exists only for the strict-gate claim. That is the same
   tolerance dependence §4.5j measured on 71,106,047 and 15,539,411 failing elements, now with a price attached: the
   correction is affordable, and it is only needed where a reader is reading at 1e-4.
+- **The procedure coordinate replicates, so the cache key is (task, declared procedure).** s133/s134 measured eight
+  input draws × three declared procedures on three gemm tasks with one fp64 anchor per draw: eta²_procedure on log
+  rho at 1e-4 is **0.9993** [0.9989, 0.9999] on L1/14, **0.99852** [0.99806, 0.99947] on L2/39 and **0.99752**
+  [0.99623, 0.99933] on L2/62; the between-procedure ratio is 77x / 205x / 166x against within-procedure draw
+  spreads of 1.16x / 1.29x / 1.49x. P_B (the shipped tf32 procedure) exceeds 8/8 draws at 1e-4 (rho med
+  3.163 / 11.32 / 41.27, frac 1.4e-3 / 0.112 / 0.322), P_A exceeds 0/8 (0.041 / 0.055 / 0.248, frac 0), and at the
+  benchmark's own 1e-2 every arm is 0/8. Combined eta²_task 0.0703 against eta²_procedure-within-task 0.9279, and
+  the kill (eta² < 0.10) did not fire. Per-candidate anchoring is therefore unnecessary on these tuples and a
+  reference cache keyed by (task, declared procedure) is the right design. Declared: three tuples, gemm only, one
+  arch; the draw term is small here and not everywhere (s122's 846x conv swing); P_M ('medium', bf16) reproduced
+  P_B to four decimals 8/8, so the mantissa was not separated by that setting.
+- **The column ships procedure-keyed, and its share stays a band.** s135's 27-row gemm column carries P_B and P_A
+  rho and frac at both gates, the B/A ratio, the measured share band **0.25-0.75** (s95 SHARE_UNSTABLE; s94 point
+  0.5675) and the s130 cost where measured (4 rows); the rate is measured on 4 of the 27 (the rows that sit in the
+  s110/s124 draw band) and `unmeasured_rate` on the other 23, where the column carries the procedure effect and
+  declares the rate as a gap rather than a zero. On the 85 dual rows the procedure-effect classes are 41 inert, 28 flag-keyed verdict, 16
+  flag-keyed below gate and 106 unmeasured_A, and the s131 accounting reproduces exactly (54 strict-gate
+  exceedances, 27 net additions, all gemm).
 - **Scope of the column, stated on the cards.** Four of 191 cards gain `cost_of_accuracy` and `compile_cost`; the
   other 187 keep the declared no-column status. The reference engine instance is measured on 13/191 cards (s114
   covers 13 rows, s112 3), which is the honest limit of that column. Declared instrument defect:
@@ -647,18 +675,25 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
 with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
-intensity is 2048-4096 flop/byte and nothing where it is 32, and at 1e-2 the cost vanishes. Scoped to gemm for the
-flag axis, to four rows for the cost column, to one draw per row for the deviation, with unlocked clocks. The
-declaration finding is a statement about this harness revision, not about KernelBench as a project.
+intensity is 2048-4096 flop/byte and nothing where it is 32, and at 1e-2 the cost vanishes. On three gemm tuples the
+declared procedure accounts for eta² 0.9975-0.9993 of the reference deviation against a 1.16-1.49x within-procedure
+draw spread, so the budget share is keyed on the declared procedure rather than on the draw. Scoped to gemm for the
+flag axis, to three tuples for the procedure decomposition, to four rows for the cost column, to one draw per row for
+the deviation, with unlocked clocks. The declaration finding is a statement about this harness revision, not about
+KernelBench as a project.
 
 **P2 row.** `{op_class: gemm (flag axis), rule: at the shipped 1e-4 gate 27 of the 83 failing tasks fail only under
 an undeclared matmul-tf32 setting; closing the declaration costs 1.95x-5.12x on compute-bound gemm rows and 0.97x on
-the memory-bound row, and 0 at 1e-2, domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows
-timed with 9 interleaved blocks per arm, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte, achieved
-write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte], boundary_ref: results/s129_harness_flag_scan.json,
-results/s129_summary.json, results/s129_reference_cards.jsonl, results/s130_m3_timing.jsonl,
-results/s130_cost_column.json, results/s130b_bandwidth.json, variance: max CV 0.0767, max drift 0.0445, unlocked
-clocks; 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows, date: 2026-11-29}`
+the memory-bound row, and 0 at 1e-2; on three gemm tuples the declared procedure explains eta² 0.9975-0.9993 of the
+deviation against a 1.16-1.49x draw spread, so the reference cache key is (task, declared procedure),
+domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows timed with 9 interleaved blocks per arm +
+3 gemm tuples x 8 draws x 3 declared procedures, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
+achieved write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte, eta²_procedure, within-procedure draw spread],
+boundary_ref: results/s129_harness_flag_scan.json, results/s129_summary.json, results/s129_reference_cards.jsonl,
+results/s130_m3_timing.jsonl, results/s130_cost_column.json, results/s130b_bandwidth.json,
+results/s133_summary.json, results/s134_summary.json, results/s135_summary.json,
+results/s135_procedure_column.json, variance: max CV 0.0767, max drift 0.0445, unlocked clocks; 4 of 191 cards carry
+the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple, date: 2026-11-29}`
 
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 

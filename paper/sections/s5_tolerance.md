@@ -199,3 +199,43 @@ rather than re-measured. The instrument is worth one line because it failed firs
 from recorded maxima agreed on 587/672 (87.35% against a 95% bar) and over-admitted on 21 shapes, since a
 max-based threshold is too generous at atol-dominated elements; that leg was discarded and the per-element
 recorder replaced it.
+
+## 5.5 The reference's budget share belongs to a declared procedure, not to the input draw
+
+Every statement above is about the candidate side of the budget. The reference side has coordinates of its own,
+and they are not the draw. A reference's budget share — the $\\rho$ and frac_over a certificate would quote — is a
+property of a **declared procedure**: the flag set (`cudnn.allow_tf32`, `torch.backends.cuda.matmul.allow_tf32`,
+`float32_matmul_precision`), the draw protocol that produced the reference, and the anchor method used to score it.
+That is not a bookkeeping preference. s133's first run measured two arms declared as differing only in the matmul
+flag and found them bit-identical, because `set_float32_matmul_precision("highest")` disables matmul tf32 regardless
+of the flag; the arm definition had to be rewritten by precision setting under an amendment committed before v1, and
+the v0 run was kept. A tolerance claim whose procedure is not stated is therefore under-specified in a way the
+benchmark itself does not flag, since the harness at rev 423217d contains no tf32 declaration at all (§4.5k).
+
+s133 and s134 then separated the procedure axis from the draw axis on three gemm tuples (L1/14, L2/39, L2/62), eight
+draws per tuple with one fp64 anchor per draw. On log $\\rho$ at $10^{-4}$ the procedure explains
+$\\eta^2 = 0.9993$ [0.9989, 0.9999], $0.99852$ [0.99806, 0.99947] and $0.99752$ [0.99623, 0.99933] of the deviation;
+the between-procedure ratio is 77x / 205x / 166x against within-procedure draw spreads of 1.16x / 1.29x / 1.49x,
+and the shipped tf32 procedure exceeds the gate on 8/8 draws while the fp32 arm does so on 0/8
+(`results/s133_summary.json`, `results/s134_summary.json`). Combined $\\eta^2_{\\text{task}} = 0.0703$ against
+$\\eta^2_{\\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
+(task, declared procedure), and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
+all 191 cards and ships the 27-row procedure-keyed gemm column, with the share left as the measured band 0.25-0.75
+rather than a per-row point, because s95 found the share unstable across draws.
+
+Two limits stay attached. The decomposition is three tuples, gemm only, one architecture, so it does not license a
+population statement; and the draw axis is not thereby eliminated — 5 of 25 banded rows still change their gate
+verdict across draws (§4.5k), and s122's conv swing reaches 846x, so the small draw term measured here is a fact
+about these tuples rather than about references in general. What the decomposition does establish is the ordering:
+where a procedure is declared, the draw is a perturbation on the procedure, not a co-equal axis.
+
+**P2 row.**
+`{op_class: gemm (procedure axis), rule: the reference's budget share is a property of the declared procedure
+(flag set, draw protocol, anchor method), not of the input draw; eta²_procedure 0.9975-0.9993 against a 1.16-1.49x
+draw spread on three tuples, so the reference cache key is (task, declared procedure),
+domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures, one fp64 anchor per
+draw, fp32, GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-
+procedure ratio, log rho at 1e-4], boundary_ref: results/s133_summary.json, results/s134_summary.json,
+results/s135_summary.json, results/s135_procedure_column.json,
+variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, anchors self-checked <=2e-16 where chunked,
+n_reps: 8 draws per tuple, date: 2026-11-29}`

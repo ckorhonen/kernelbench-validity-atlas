@@ -22,10 +22,12 @@ gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as 
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
 
-**No variance decomposition.** Two axes are measured separately — reference realization (21/56 delivered-arm
-changes at fixed inputs) and input draw (26/228 label flips at a fixed reference) — but their variances are
-not decomposed. A nested design (input draws × reference realizations) would be required, and it has not been
-run. A reader should not add the two rates, and should not treat either as "the" noise level of the gate.
+**Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
+delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
+on three gemm tuples only: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a
+1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
+on it. On the conv population no nested design (input draws × reference realizations) has been run, so there a
+reader should not add the two rates or treat either as "the" noise level of the gate.
 
 **Population scope.** The engine map and the admission model are 56 convolution shapes from the benchmark's
 contract set; the input-draw rate is 24 reduction shapes; the held-out contract table is 34 shapes. These are

@@ -120,8 +120,9 @@ measured and the fourth measured, and the *prediction* of the engine from the tu
 
 ## 2.6 The input-draw axis, kept separate
 
-The reference is one source of verdict movement; the input draw is another. They are different axes and this
-paper does not decompose their variances — that is the honest gap named in §4.
+The reference is one source of verdict movement; the input draw is another. They are different axes, and the
+paper decomposes them only where it has measured a nested design: on three gemm tuples (below), not on the conv
+population, where the honest gap named in §4 stands.
 
 The measured input-draw effect (`results/s59_f1_input_draw.json`): re-running the selector with fresh
 per-shape seeds, holding the reference fixed, changes 26/228 per-arm pass labels (16 fail→pass, 10
@@ -134,6 +135,16 @@ the population, not of a specific seed choice.
 What this means for §2.3: the reference-swap numbers are computed at fixed inputs, so they isolate the
 reference axis; the input-draw numbers are computed at a fixed reference, so they isolate the other axis.
 Neither number may be quoted as "the" variance.
+
+On gemm the two axes have now been separated. s133/s134 ran eight input draws × three declared procedures on three
+gemm tuples (L1/14, L2/39, L2/62) with one fp64 anchor per draw: the declared procedure accounts for
+$\\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\\rho$ at $10^{-4}$, against a 1.16-1.49x
+within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`results/s133_summary.json`,
+`results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis, and the reference
+cache key is (task, declared procedure); the declaration block that key requires is a flag set, a draw protocol and
+an anchor method (§4.5k, §5.5). The scope is declared: three tuples, gemm only, one architecture, so s122's 846x conv
+draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A procedure-keyed cache does not
+make a verdict draw-free.
 
 ## 2.7 Instrument, harness, and calibration
 

@@ -716,6 +716,71 @@ ck("C62", "## 4.5k" in s4t and "results/s129_harness_flag_scan.json" in s4t
    {"s4k": "## 4.5k" in s4t, "s2": "The procedure itself is undeclared" in s2t,
     "p4": "**The procedure is undeclared.**" in p4t})
 
+
+# ---- C63-C65 (s133/s134/s135, 2026-11-29): declaration standard, procedure coordinate, procedure-keyed column ----
+s5t = _read(os.path.join(PAPER, "sections", "s5_tolerance.md"))
+s133 = load("s133_summary.json") or {}
+s134 = load("s134_summary.json") or {}
+s135 = load("s135_summary.json") or {}
+col135 = load("s135_procedure_column.json") or {}
+
+
+def _bovera(row):
+    pa = row.get("per_arm", {}).get("P_A", {}).get("rho_med")
+    pb = row.get("per_arm", {}).get("P_B", {}).get("rho_med")
+    return pb / pa if pa and pb else None
+
+
+t134 = s134.get("tasks", {})
+ratios = [_bovera(s133), _bovera(t134.get("L2/39", {})), _bovera(t134.get("L2/62", {}))]
+comb = s134.get("combined", {})
+ck("C63", abs(s133.get("eta2_procedure", 0) - 0.9993319908003263) < 1e-12
+   and abs(t134.get("L2/39", {}).get("eta2_procedure", 0) - 0.9985150684013261) < 1e-12
+   and abs(t134.get("L2/62", {}).get("eta2_procedure", 0) - 0.9975249481816417) < 1e-12
+   and [round(r) for r in ratios] == [77, 205, 166]
+   and abs(comb.get("eta2_task", 0) - 0.0703213876998808) < 1e-12
+   and abs(comb.get("eta2_procedure_within_task", 0) - 0.9278520919980423) < 1e-12
+   and s133.get("branch") == "PROCEDURE_IS_A_COORDINATE" and s134.get("branch") == "PROCEDURE_IS_A_COORDINATE"
+   and s133.get("kill_fired") is False and s134.get("kill_fired") is False
+   and s134.get("prediction_eta2_ge_0.90") is True
+   and "0.9993" in s4t and "0.99852" in s4t and "0.99752" in s4t
+   and "0.9993" in s5t and "0.99852" in s5t and "0.99752" in s5t
+   and "77x / 205x / 166x" in s4t and "77x / 205x / 166x" in s5t,
+   {"eta2": [s133.get("eta2_procedure"), t134.get("L2/39", {}).get("eta2_procedure"),
+             t134.get("L2/62", {}).get("eta2_procedure")], "ratios": ratios,
+    "branch": [s133.get("branch"), s134.get("branch")], "s4": "77x / 205x / 166x" in s4t})
+
+rows135 = col135.get("rows", [])
+sb = col135.get("share_block", {})
+pe = s135.get("procedure_effect_counts", {})
+ck("C64", col135.get("n_rows") == 27 and len(rows135) == 27
+   and sum(1 for r in rows135 if r.get("rate") == "measured_rate") == 4
+   and sum(1 for r in rows135 if r.get("rate") == "unmeasured_rate") == 23
+   and sb.get("s95_band") == [0.25, 0.75] and sb.get("s95_branch") == "SHARE_UNSTABLE"
+   and abs(sb.get("s94_point", 0) - 0.5675186814721699) < 1e-12
+   and pe.get("inert") == 41 and pe.get("flag_keyed_verdict") == 28
+   and pe.get("flag_keyed_below_gate") == 16 and pe.get("unmeasured_A") == 106
+   and s135.get("n_dual_measured") == 85 and s135.get("n_B_strict_exceedances") == 54
+   and s135.get("n_net_additions") == 27
+   and "0.25-0.75" in s4t and "41 inert" in s4t and "measured on 4 of the 27" in s4t
+   and "0.25-0.75" in s5t,
+   {"n_rows": col135.get("n_rows"), "rates": {r.get("rate") for r in rows135},
+    "band": sb.get("s95_band"), "classes": pe})
+
+cards135 = _jsonl(os.path.join(RES, "s135_reference_cards_v2.jsonl"))
+n_decl = sum(1 for c in cards135 if c.get("declared_procedure_block"))
+n_status = sum(1 for c in cards135
+               if (c.get("declared_procedure_block") or {}).get("declared", {}).get("status")
+               == "producer_chosen_not_declared")
+ck("C65", len(cards135) == 191 and n_decl == 191 and n_status == 191
+   and 'set_float32_matmul_precision("highest")' in s4t
+   and "producer_chosen_not_declared" in s4t
+   and "## 5.5" in s5t and "(task, declared procedure)" in s5t
+   and "(task, declared procedure)" in p2t
+   and "partial variance decomposition" in p4t and "eta\u00b2_procedure" in p4t,
+   {"cards": len(cards135), "decl_blocks": n_decl, "status": n_status,
+    "s55": "## 5.5" in s5t, "p2_key": "(task, declared procedure)" in p2t})
+
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
        "date": "2026-11-19", "n_checks": len(checks), "n_pass": n_pass,
