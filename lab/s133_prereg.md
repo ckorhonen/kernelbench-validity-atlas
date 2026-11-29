@@ -34,3 +34,12 @@ a continuum; the mantissa and the dispatch co-vary across arms by construction (
 
 **Written before the run.** No threshold may be moved after seeing the numbers; if a defect is found the fix is
 declared in an amendment and the v0 artifact kept.
+
+## AMENDMENT 1 (declared 2026-11-29T15:44Z, before v1; v0 artifact kept as *_v0)
+v0 measured P_B == P_A bit-identically on 8/8 draws. Cause: `set_float32_matmul_precision("highest")` sets the
+matmul-tf32 gate OFF regardless of `torch.backends.cuda.matmul.allow_tf32`, so both arms realized the fp32 path and
+P_B was NOT the benchmark's shipped procedure. Amendment: arms are defined by the precision setting only —
+P_B = `set_float32_matmul_precision("high")` (tf32 matmul, the shipped procedure), P_A = "highest" (fp32),
+P_M = "medium" (bf16). cudnn tf32 stays True for all arms (inert for this matmul-only task; K0 confirmed inert).
+Also declared: the anchor took the whole-model fp64 path (`whole_probe_failed`, square-operand slicing ambiguity,
+the s130 debt) so no self-check row exists; the whole-model fp64 anchor is exact by construction.

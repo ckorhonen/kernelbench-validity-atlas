@@ -21,22 +21,17 @@ ARMS = ("P_B", "P_A", "P_M")
 
 
 def set_proc(arm):
+    # AMENDMENT 1: arms are the precision setting itself (highest disables matmul tf32 regardless of the flag).
+    torch.backends.cudnn.allow_tf32 = True
     if arm == "P_B":
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.set_float32_matmul_precision("highest")
+        torch.set_float32_matmul_precision("high")
     elif arm == "P_A":
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = False
         torch.set_float32_matmul_precision("highest")
     elif arm == "P_M":
-        torch.backends.cudnn.allow_tf32 = True
-        torch.backends.cuda.matmul.allow_tf32 = True
         torch.set_float32_matmul_precision("medium")
     elif arm == "P_OFF":
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
         torch.set_float32_matmul_precision("highest")
+        torch.backends.cudnn.allow_tf32 = False
     else:
         raise ValueError(arm)
 
@@ -79,7 +74,7 @@ def main():
         del m, ins, anchor
         torch.cuda.empty_cache()
         print(f"seed {seed} done", flush=True)
-    with open(os.path.join(OUT_DIR, "s133_procedure_decomp.jsonl"), "w") as f:
+    with open(os.path.join(OUT_DIR, "s133_procedure_decomp_v1.jsonl"), "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     print("wrote", len(rows), "draws")
