@@ -5,7 +5,9 @@ Prereg = this docstring, frozen before any run (CPU, committed artifacts only).
 Definitional gates (checked, not fitted):
   G1 the 27-row procedure-effect set = op_class gemm rows where the shipped procedure B exceeds at
      1e-4 (rho_ew >= 1 or frac > 0) and the default procedure A is clean (rho_ew < 1, frac == 0).
-     Expect exactly 27 rows and 54 B-exceedances among the dual-procedure rows (s131).
+     Expect exactly 27 NET ADDITION rows and 54 total B-exceedances among the 85 dual-procedure
+     rows (s131). NOTE (declared, pre-run): the first draft of this docstring conflated "net
+     additions" with "B-exceedances"; the script therefore prints both counts separately.
   G2 every card keeps its s129 content unchanged; v2 only ADDS blocks.
   G3 a share block is emitted only where a share was measured on a population, and it is labelled
      population-level (s94 point, s95 band) - never per-row.
@@ -36,19 +38,22 @@ s134 = json.load(open(os.path.join(RES, "s134_summary.json")))
 
 # population share for the gemm carrier rule: s94 per-tuple shares where nfail>0
 s94_shares = [r["share_ref_induced"] for r in s94 if r.get("share_ref_induced") is not None]
-s95_band = [min(v["min"] for v in s95.values()), max(v["max"] for v in s95.values())]
+s95_share = json.load(open(os.path.join(RES, "s95_analysis.json")))["share"]
+s95_band = [s95_share["min"], s95_share["max"]]
 SHARE_BLOCK = {
     "statistic": "reference-induced share of failing elements at 1e-4",
     "population": "matmul/gemm, s94 tuples (M=1024, K=1024..8192) and s95 8-draw repeat",
     "s94_point": (sum(s94_shares) / len(s94_shares)) if s94_shares else None,
     "s94_per_tuple": s94_shares,
     "s95_band": s95_band,
+    "s95_mean": s95_share["mean"], "s95_sd": s95_share["sd"], "s95_branch": "SHARE_UNSTABLE",
     "status": "measured_population_band_not_per_row",
     "provenance": ["results/s94_analysis.json", "results/s95_analysis.json"],
     "non_claim": "share varies with draw (s95 SHARE_UNSTABLE); a card carries the band, not a point",
 }
 
 strict_b = 0
+strict_net = 0
 dual = 0
 gemm_strict = []
 out = []
@@ -78,8 +83,10 @@ for c in cards:
             proc["procedure_effect"] = "flag_keyed_verdict"
         else:
             proc["procedure_effect"] = "flag_keyed_below_gate"
-        if b4["rho_ew"] >= 1 and not (a4["rho_ew"] >= 1 or a4["frac"] > 0):
+        if b4["rho_ew"] >= 1:
             strict_b += 1
+        if b4["rho_ew"] >= 1 and not (a4["rho_ew"] >= 1 or a4["frac"] > 0):
+            strict_net += 1
             if c["op_class"] == "gemm":
                 gemm_strict.append(key)
     else:
@@ -118,7 +125,7 @@ for key in sorted(gemm_strict):
         "rho_A_1e-4": p["A"]["rho_1e-4"], "frac_A_1e-4": p["A"]["frac_1e-4"],
         "ratio_B_over_A": p["rho_ratio_B_over_A"],
         "rho_B_1e-2": p["B"]["rho_1e-2"], "rho_A_1e-2": p["A"]["rho_1e-2"],
-        "share_band": SHARE_BLOCK["s95_band"],
+        "share_band": SHARE_BLOCK["s95_band"], "share_mean": SHARE_BLOCK["s95_mean"],
         "rate": c["rate_block"]["status"],
         "cost": c["cost_block"]["status"],
     })
@@ -128,8 +135,10 @@ json.dump({"source": "results/s135_reference_cards_v2.jsonl", "n_rows": len(colu
 
 summary = {
     "n_cards": len(out), "n_dual_measured": dual, "n_B_strict_exceedances": strict_b,
+    "n_net_additions": strict_net,
     "n_gemm_procedure_set": len(gemm_strict),
-    "G1_expectation_27_and_54": {"rows_27": len(gemm_strict) == 27, "strict_54": strict_b == 54},
+    "G1_expectation_27_and_54": {"net_27": len(gemm_strict) == 27 and strict_net == 27,
+                                 "total_54": strict_b == 54},
     "procedure_effect_counts": {},
     "m1_evidence": {"s133_L1/14_eta2": s133["eta2_procedure"],
                     "s134": {t: {"eta2": v["eta2_procedure"], "ci": v["eta2_ci95"]}
