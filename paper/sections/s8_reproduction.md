@@ -46,6 +46,7 @@ Recomputing auditors (these regenerate numbers from row-level records rather tha
 Consistency auditors (these check that a number in the manuscript matches a stored field, and are exactly
 the class that let a unit error through — see the note above):
 
+<!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
 | `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, every cited artifact found, none missing |
@@ -55,6 +56,7 @@ the class that let a unit error through — see the note above):
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |
 | `s52_manuscript.py` | assembles the manuscript, hard-failing on a section citing an absent artifact | exit 0, 90,896 bytes |
+<!-- END GENERATED:audit-counts -->
 
 The GPU harnesses are shipped too, with their pre-registrations in their docstrings: `a6_refdistance.py`,
 `a6b_ksweep.py`, `a6c_conv_tf32pair.py`, `a6d_crossing.py`, `a6e_geometry_algo.py`,

@@ -45,9 +45,12 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 
 ## A.3 Audit and provenance counts
 
+<!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 - `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 62/62, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
-  `s54` 6/6 — these are consistency checks that recompute cited values from committed artifacts, not independent
-  regenerations. They catch transcription and drift; they cannot validate a measurement.
+  `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
+  artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
+  measurement.
+<!-- END GENERATED:audit-counts -->
 - `paper/PROVENANCE.md` maps every cited number to its artifact and field (cited/found/missing counted at build
   time; the build hard-fails on a missing citation). The manuscript's own header reads these counts from the
   artifacts instead of stating them by hand, so the three numbers cannot drift apart again.
