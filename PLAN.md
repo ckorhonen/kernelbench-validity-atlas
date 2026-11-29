@@ -1465,3 +1465,16 @@ v2 with a declared-procedure block; (2) M3 (one-in-three slot) declared-tree CPU
 mantissa derived; (3) fold declaration standard into §4.5k/§5 + one-pass regen; (4) pipeline column; (5) A5 flip
 n>=5; (6) ncu L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) package
 repack when a submission reopens; (12) kb_draw._slice_rows square-operand ambiguity; (13) 24h-E1/CTA-edge/bt parked.
+
+## s134/s135 DONE 2026-11-29 14:0xZ EST — M2 closed: the procedure coordinate replicates on two more gemm tuples (eta2
+## .99852/.99752) and cards v2 ship the 27-row procedure-keyed column; the s131 accounting reproduces exactly
+s134 (prereg 2de5680 pre-run): L2/39 eta2 .99852 [.99806,.99947], L2/62 .99752 [.99623,.99933]; P_B exceeds 8/8 at
+1e-4 (rho 11.32 / 41.27, frac .1120 / .3219), P_A 0/8 (.0553 / .248, frac 0), all arms clean at 1e-2; controls K0/K1
+bit-identical 2/2, anchors chunked. Combined eta2_task .0703 vs eta2_procedure-within-task .9279. P_M == P_B (mantissa
+not separated). s135 cards v2: 85 dual rows -> 54 B-exceedances, 27 net additions (s131 reproduced), 41 inert / 28
+flag_keyed_verdict / 16 flag_keyed_below_gate / 106 unmeasured_A; 27-row gemm column with share band .25-.75
+(SHARE_UNSTABLE) and unmeasured rate (declared gap). ATLAS_A24.md; comment -AuHKZ6BoJPcBX8_ on post 11 verified.
+Next: (1) LEAD M4 — fold declaration standard + column into §4.5k/§5, one-pass regen + ship s134/s135 producers in
+build lists; (2) score the margin-keyed rule on held-out gemm rows vs s58 .964286 (reflection QX3PEDD's revisit);
+(3) cost column to remaining 23 gemm rows; (4) pipeline column; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected
+count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows; (12) 24h-E1/CTA-edge/bt parked.
