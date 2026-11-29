@@ -52,11 +52,15 @@ assert len(map_rows) == 191, len(map_rows)
 
 # ---- draw bands -----------------------------------------------------------
 band = collections.defaultdict(list)
-for r in load("s110_band.jsonl"):
-    if r.get("status") == "ok":
-        band[(r["level"], r["problem_id"])].append(r)
-for r in load("s109b_draw_boundary.jsonl"):
-    if r.get("status") == "ok":
+_seen = set()
+for src in ("s110_band.jsonl", "s109b_draw_boundary.jsonl"):
+    for r in load(src):
+        if r.get("status") != "ok":
+            continue
+        k = (r["level"], r["problem_id"], r.get("draw"), r.get("seed"))
+        if k in _seen:          # 2/77 appears in both artifacts on identical draws
+            continue
+        _seen.add(k)
         band[(r["level"], r["problem_id"])].append(r)
 
 
@@ -111,9 +115,11 @@ for r in map_rows:
     if ta:
         if 0 < ta["exceed_rate"] < 1:
             kind, value = "rate", ta["exceed_rate"]
+        elif ta["n_draws"] < 16 and 0.85 <= ta["mean_rho"] <= 1.30:
+            kind, value = "unmeasured_rate", ta["exceed_rate"]
         else:
             kind, value = "label", bool(ta["exceed_rate"] == 1.0)
-        rule = "label iff rho_ew>1 and exceed_rate==1 else rate"
+        rule = "label iff rho_ew>1 and exceed_rate==1 else rate; unmeasured_rate if n_draws<16 inside rho[0.85,1.30]"
     else:
         kind, value = "diagnostic", None
         rule = "rule 2: no draw band -> magnitude statement only"
@@ -231,6 +237,12 @@ summary = {
            "conv_draw_dominated": len(conv_dom),
            "conv_fraction": (len(conv_dom) / len(conv_rows)) if conv_rows else None,
            "branch": "DRAW_DOMINATED" if frac_dom >= 0.5 else "FLAG_DOMINATED",
+           "gate_flipping_rows": [r["task"] for r in q3_rows if 0 < r["exceed_rate"] < 1],
+           "gate_flipping_n": sum(1 for r in q3_rows if 0 < r["exceed_rate"] < 1),
+           "gate_flipping_fraction": (sum(1 for r in q3_rows if 0 < r["exceed_rate"] < 1) / banded) if banded else None,
+           "gate_flipping_by_class": dict(collections.Counter(
+               r["op_class"] for r in q3_rows if 0 < r["exceed_rate"] < 1)),
+           "note": "frozen Q3 bar scores CV of strict-gate frac (magnitude swing); gate_flipping is a declared diagnostic for whether the verdict itself moves across draws",
            "rows": q3_rows},
     "flag_sensitivity": {"rows_with_A": len(flag_rows), "bit_identical": bit_id,
                          "by_class": {k: {"n": v["n"], "bit_identical": v["bit_identical"],

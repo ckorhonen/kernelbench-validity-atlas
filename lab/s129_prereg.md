@@ -69,3 +69,14 @@ P3 conv-majority draw-dominated. P4 exact 83/2. P5 diagnostics = 191 - (rows wit
 
 Every card carries artifact paths for each number. The generator is deterministic and re-runnable from the
 committed tree; sha256 of the card file and summary recorded and read back.
+
+## Addendum 1 (committed before v1 run, after v0) — declared instrument defect and schema rule 1
+
+v0 joined the draw band by task key only, so 2/77 (present in both s110_band and s109b on the same
+seeds 0-15 with identical fracs) entered twice and read n_draws=32. Duplicating a dataset exactly leaves
+mean and stdev unchanged, so no CV moved; the defect is the draw count and the double-counted row.
+v1 dedupes on (level, problem_id, draw, seed) with s110 priority. Also applied: MAP_ROW_SCHEMA rule 1 —
+the two s109b rows with 8 draws (1/72, 1/77) are `unmeasured_rate` when inside rho [0.85,1.30], not `label`.
+v0 artifacts kept as results/s129_reference_cards_v0.jsonl and s129_summary_v0.json.
+Declared diagnostic added, no clause changed: gate_flipping_n counts banded rows with 0<exceed_rate<1,
+i.e. rows where the draw axis moves the gate verdict itself rather than only the magnitude.
