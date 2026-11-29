@@ -607,3 +607,22 @@ averaged (frac CV up to 1.04; L2/98 3.87). L2/95 is the one row whose magnitude 
 exceedance call stays right: a stable row-level scale term (frac CV 0.065, the tightest in the set), not a draw artifact.
 => COLUMN_BAND_VALIDATED; the row schema now carries a rate, measured + computed cross-check, for the 19 in-domain
 boundary rows. The count interval is untouched (82.3125, [79.339, 84.584], DE 0.496). GB10/sm_120, torch 2.14.1+cu130.
+
+
+## s129 — reference cards: the declaration is absent in the harness and the flag axis is class-selective
+
+Prereg frozen pre-run (b6973e4), addendum 1 (0a145a4) before v1. `lab/s129_reference_cards.py` emits 191
+cards from committed rows only: `results/s129_reference_cards.jsonl` (sha256 bfe4417a…), `s129_summary.json`,
+`s129_harness_flag_scan.json`. Coverage 191/191 with no missing keys and no unlabeled nulls; kinds 20 label /
+5 rate / 166 diagnostic. The harness at rev 423217d contains **zero** tf32 declarations (grep hits 0), so a
+count is a property of a process state the benchmark does not specify: measured defaults are cudnn tf32 True,
+matmul tf32 False, precision highest, while the shipped count was produced under matmul tf32 **ON**
+(`producer_chosen_not_declared`). On the 85 rows measured under both procedures the strict-gate exceedance
+count moves 27 -> 54; all 27 additions are gemm (1 -> 28), with conv 8/8 and convT 31/31 bit-identical and
+gemm rho ratios 7.17x-413.8x. Of the shipped 83 failing tasks, 27 fail only because that flag was on, all
+gemm. Draw axis: 12/25 banded rows are draw-dominated in magnitude (0.48, under the frozen 0.50 bar =>
+FLAG_DOMINATED, reconsider-if does not fire), concentrated in conv/convT (10/12); the declared gate-flip
+diagnostic finds 5/25 rows whose verdict itself moves across draws (2/48, 2/77, 2/100, 2/98, 2/93). Counts
+reproduce s111 (83 at 1e-4, 2 at 1e-2). Declared: v0 double-joined 2/77 (dedupe in v1, no CV moved); two
+8-draw rows are `unmeasured_rate` under schema rule 1; the schema status line was corrected 11/180 -> 25/166.
+GB10/sm_120, torch 2.14.1+cu130, CPU-only.

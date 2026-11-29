@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29T02:39:23Z",
+ "date": "2026-11-29T02:41:03Z",
  "prereg": "lab/s129_prereg.md",
  "n_cards": 191,
  "coverage": {
@@ -65,6 +65,21 @@
   "conv_draw_dominated": 10,
   "conv_fraction": 0.8333333333333334,
   "branch": "FLAG_DOMINATED",
+  "gate_flipping_rows": [
+   "2/48",
+   "2/98",
+   "2/77",
+   "2/100",
+   "2/93"
+  ],
+  "gate_flipping_n": 5,
+  "gate_flipping_fraction": 0.2,
+  "gate_flipping_by_class": {
+   "conv": 1,
+   "gemm": 1,
+   "conv_transpose": 3
+  },
+  "note": "frozen Q3 bar scores CV of strict-gate frac (magnitude swing); gate_flipping is a declared diagnostic for whether the verdict itself moves across draws",
   "rows": [
    {
     "task": "1/81",
@@ -189,10 +204,10 @@
    {
     "task": "2/77",
     "op_class": "conv_transpose",
-    "n_draws": 32,
+    "n_draws": 16,
     "mean_frac": 0.01922607421875,
     "cv_frac": 0.7360083143899232,
-    "cv_rho": 0.14420594035888146,
+    "cv_rho": 0.14420594035887824,
     "exceed_rate": 0.9375,
     "draw_dominated": true,
     "stable_zero": false,
@@ -392,5 +407,5 @@
    }
   }
  },
- "cards_sha256": "0d9c7e88df8200504a8748869f726979e4b856cd48d15c267e262141bf4fef2a"
+ "cards_sha256": "bfe4417a9d5132daa8b1ff481559168f0e2e133d2e0db19b521f69aea688cc2d"
 }

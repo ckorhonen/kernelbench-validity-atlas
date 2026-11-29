@@ -41,7 +41,10 @@ into the schema). A row that cannot fill these fields is not a map row; it is a 
 
 ## Status
 
-s109/s109b rows satisfy this schema (11 rows: 8 away-from-boundary labels, 1 boundary rate, 2 dgrad
-magnitude rows). The remaining 180 rows of the 191-task map do NOT yet carry `type_a` and are therefore
-*diagnostics* under rule 2 — declared, not hidden. Extending the draw band to the 23 rows in [0.5, 2] is
-the next schema-closing measurement.
+Corrected 2026-11-28 (s129): the band now covers 25 rows — the 23 rows in [0.5, 2] (s110, 16 draws each) and
+the two s109b rows at 8 draws, the latter carrying `unmeasured_rate` under rule 1. Verdict kinds across the
+191-task map are 20 `label`, 5 `rate`, 166 `diagnostic`; the remaining 166 rows carry a magnitude statement
+only and are *diagnostics* under rule 2 — declared, not hidden. The s129 reference cards
+(`results/s129_reference_cards.jsonl`) emit this schema per task, including the declaration block
+(harness scan, process defaults, shipped procedure) and the draw protocol. The earlier typed line
+(11 rows / 180 diagnostics) had drifted and is superseded.
