@@ -1365,3 +1365,26 @@ submission reopens; (11) 24h-E1/CTA-edge/bt parked. Reflection next 12:53Z.
 ## rows) so cards gain a cost column; (2) fold the declaration gap into §4.5k + one-pass regen (s50-s54, provenance);
 ## (3) pipeline column b1 reduction/matmul; (4) A5 flip n>=5; (5) ncu L2/48; (6) dgrad affected count; (7) L1/95 dtype;
 ## (8) membership stride; (9) split-K; (10) package repack when a submission reopens; (11) 24h-E1/CTA-edge/bt parked.
+
+## DONE 01:0xZ EST 11-29: s130 — M3 ships a measured cost column; the accurate arm costs 1.95x-5.12x on compute-bound
+## gemm rows and nothing on the one memory-bound row (AI 32 vs measured 197.7 GB/s write ceiling, 88% achieved); at the
+## benchmark's own 1e-2 gate every arm is admissible, so the cost exists only for the strict-gate claim
+Prereg a196242 frozen pre-run; runner lab/s130_m3_timing.py; analysis lab/s130_analysis.py; artifacts
+results/s130_m3_timing.jsonl (sha 441f5e72…), s130_analysis.json, s130_cost_column.json, s130b_bandwidth.json; prose
+ATLAS_A22.md. Q1 ref_A/ref_B 1.952 (L1/14) / 5.118 (L2/39) / 3.771 (L2/62), 0.965 indistinguishable (L1/7, IQR
+straddles 1.0) => ACCURACY_COSTS_3_OF_4; prereg band 1.15-3.0 exceeded on L2/39, all-four prediction falsified on
+L1/7, declared falsifier did not fire. Q2 ref_A admissible 4/4, ref_B inadmissible 4/4, tie-out exact 4/4 both gates;
+K0 cudnn bit-inert 4/4, K1 bit-identical 4/4. Q3 compile_B inherits ref_B's deviation exactly 4/4; compile_off
+admissible 4/4, 1.97/2.42/4.51x slower, but 13.73 vs 5.65 TFLOP/s on L2/39 => compiled accurate arm halves that
+penalty. Q4 max CV .0767 / drift .0445; clocks unlocked (permission denied) but stable 2398-2405 MHz. Q5 at 1e-2 all
+arms admissible on all rows (ref_B rho .026-.371, ref_A 7e-5-.0026) => cost column is strict-gate-only; 4 cards gain
+cost_of_accuracy/compile_cost, 187 keep no-column status. Declared: _slice_rows square-operand ambiguity (L1/14
+whole-model fallback, correct); no clock lock without root. Comment bPdT32ij-hwrBIoW newest on post 11 (29 comments).
+MANUSCRIPT untouched (declared). Reflection 2gWmwcXf85i6iIRC answered 05:46Z (615 w, next 08:46Z); decision recorded:
+one-in-three ticks get a bounded predictor leg (fit 120 rows, 40 held out, kill at rate MAE > .15 or rank < .8), else
+ship as descriptive calibration; cross-arch waits for a submission under review.
+Next: (1) LEAD §4.5k fold (declaration gap + cost column) with one-pass regen of manuscript/provenance/audits
+s50-s54; (2) first predictor leg in the next one-in-three slot; (3) cost column extension to the remaining 23 gemm
+rows (optional); (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected count;
+(8) L1/95 dtype; (9) membership stride; (10) split-K; (11) package repack when a submission reopens; (12) 24h-E1/
+CTA-edge/bt parked.

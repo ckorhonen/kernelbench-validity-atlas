@@ -1,0 +1,258 @@
+{
+ "date": "2026-11-29T05:55:15Z",
+ "source": "results/s130_m3_timing.jsonl",
+ "cards": [
+  {
+   "task": "L1/7",
+   "task_file": "7_Matmul_with_small_K_dimension_.py",
+   "cost_of_accuracy": {
+    "med_ratio": 0.9648484848484847,
+    "lo": 0.9339999999999999,
+    "hi": 1.0004140786749482
+   },
+   "compile_cost": {
+    "med_ratio": 0.9718711781492051,
+    "lo": 0.9413890004014451,
+    "hi": 0.9823914823914824
+   },
+   "median_s": {
+    "ref_B": 0.024749248504638673,
+    "ref_A": 0.023881471633911133,
+    "compile_B": 0.024534847259521483,
+    "compile_off": 0.023837120056152343
+   },
+   "admissible_1e4": {
+    "ref_B": false,
+    "ref_A": true,
+    "compile_B": false,
+    "compile_off": true
+   },
+   "admissible_1e2": {
+    "ref_B": true,
+    "ref_A": true,
+    "compile_B": true,
+    "compile_off": true
+   },
+   "arithmetic_intensity_flop_per_byte": 32.0,
+   "achieved_tflops": {
+    "ref_B": 5.553257645226692,
+    "ref_A": 5.755045400001225,
+    "compile_B": 5.601785575358032,
+    "compile_off": 5.765753293528725
+   },
+   "out_write_gbs": {
+    "ref_B": 173.53930141333413,
+    "ref_A": 179.84516875003828,
+    "compile_B": 175.05579922993851,
+    "compile_off": 180.17979042277264
+   },
+   "tieout": {
+    "0.0001": {
+     "rho_got": 2.555501213817389,
+     "rho_card": 2.555501213817389,
+     "rel_rho": 0.0,
+     "frac_got": 0.014472204260528088,
+     "frac_card": 0.014472204260528088,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.02555501213817389,
+     "rho_card": 0.02555501213817389,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   }
+  },
+  {
+   "task": "L1/14",
+   "task_file": "14_Matmul_for_upper_triangular_matrices.py",
+   "cost_of_accuracy": {
+    "med_ratio": 1.951653944020356,
+    "lo": 1.7609195402298852,
+    "hi": 2.1588541666666665
+   },
+   "compile_cost": {
+    "med_ratio": 1.9748743718592967,
+    "lo": 1.95,
+    "hi": 2.0603015075376887
+   },
+   "median_s": {
+    "ref_B": 0.003928960084915161,
+    "ref_A": 0.007666399955749512,
+    "compile_B": 0.003982239961624145,
+    "compile_off": 0.007860127925872804
+   },
+   "admissible_1e4": {
+    "ref_B": false,
+    "ref_A": true,
+    "compile_B": false,
+    "compile_off": true
+   },
+   "admissible_1e2": {
+    "ref_B": true,
+    "ref_A": true,
+    "compile_B": true,
+    "compile_off": true
+   },
+   "arithmetic_intensity_flop_per_byte": 2048.0,
+   "achieved_tflops": {
+    "ref_B": 34.98100018874784,
+    "ref_A": 17.92744368481923,
+    "compile_B": 34.512976313950176,
+    "compile_off": 17.485587355340467
+   },
+   "out_write_gbs": {
+    "ref_B": 17.080566498412033,
+    "ref_A": 8.75363461172814,
+    "compile_B": 16.852039215795987,
+    "compile_off": 8.537884450849837
+   },
+   "tieout": {
+    "0.0001": {
+     "rho_got": 2.973695227912556,
+     "rho_card": 2.973695227912556,
+     "rel_rho": 0.0,
+     "frac_got": 0.001437842845916748,
+     "frac_card": 0.001437842845916748,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.029736952279125563,
+     "rho_card": 0.029736952279125563,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   }
+  },
+  {
+   "task": "L2/39",
+   "task_file": "39_Gemm_Scale_BatchNorm.py",
+   "cost_of_accuracy": {
+    "med_ratio": 5.117894736842105,
+    "lo": 5.07318348144276,
+    "hi": 5.337164750957854
+   },
+   "compile_cost": {
+    "med_ratio": 2.4184782608695654,
+    "lo": 2.3675059952038366,
+    "hi": 2.516531503431067
+   },
+   "median_s": {
+    "ref_B": 0.01899894332885742,
+    "ref_A": 0.09724118041992187,
+    "compile_B": 0.016555007934570314,
+    "compile_off": 0.040049312591552734
+   },
+   "admissible_1e4": {
+    "ref_B": false,
+    "ref_A": true,
+    "compile_B": false,
+    "compile_off": true
+   },
+   "admissible_1e2": {
+    "ref_B": true,
+    "ref_A": true,
+    "compile_B": true,
+    "compile_off": true
+   },
+   "arithmetic_intensity_flop_per_byte": 2048.0,
+   "achieved_tflops": {
+    "ref_B": 28.9361257819522,
+    "ref_A": 5.653528798333788,
+    "compile_B": 33.20782545443515,
+    "compile_off": 13.726972532456285
+   },
+   "out_write_gbs": {
+    "ref_B": 14.128967666968848,
+    "ref_A": 2.76051210856142,
+    "compile_B": 16.214758522673414,
+    "compile_off": 6.702623306863421
+   },
+   "tieout": {
+    "0.0001": {
+     "rho_got": 11.32179884783622,
+     "rho_card": 11.32179884783622,
+     "rel_rho": 0.0,
+     "frac_got": 0.10879296064376831,
+     "frac_card": 0.10879296064376831,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.1132179884783622,
+     "rho_card": 0.1132179884783622,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   }
+  },
+  {
+   "task": "L2/62",
+   "task_file": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+   "cost_of_accuracy": {
+    "med_ratio": 3.771065182829889,
+    "lo": 3.757142857142857,
+    "hi": 3.78343949044586
+   },
+   "compile_cost": {
+    "med_ratio": 4.507070707070707,
+    "lo": 4.493951612903226,
+    "hi": 4.522267206477733
+   },
+   "median_s": {
+    "ref_B": 0.006287903785705567,
+    "ref_A": 0.023721567153930666,
+    "compile_B": 0.004948256015777588,
+    "compile_off": 0.022314336776733397
+   },
+   "admissible_1e4": {
+    "ref_B": false,
+    "ref_A": true,
+    "compile_B": false,
+    "compile_off": true
+   },
+   "admissible_1e2": {
+    "ref_B": true,
+    "ref_A": true,
+    "compile_B": true,
+    "compile_off": true
+   },
+   "arithmetic_intensity_flop_per_byte": 4096.0,
+   "achieved_tflops": {
+    "ref_B": 21.857674378612963,
+    "ref_A": 5.793839529241488,
+    "compile_B": 27.775230916463062,
+    "compile_off": 6.159221976756404
+   },
+   "out_write_gbs": {
+    "ref_B": 5.336346283841055,
+    "ref_A": 1.4145116038187227,
+    "compile_B": 6.781062235464615,
+    "compile_off": 1.5037163029190441
+   },
+   "tieout": {
+    "0.0001": {
+     "rho_got": 37.147201676863226,
+     "rho_card": 37.147201676902505,
+     "rel_rho": 1.0573825391870964e-12,
+     "frac_got": 0.3221461772918701,
+     "frac_card": 0.3221461772918701,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.37147201676863223,
+     "rho_card": 0.371472016769025,
+     "rel_rho": 1.0574064488863364e-12,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   }
+  }
+ ]
+}

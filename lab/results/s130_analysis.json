@@ -1,0 +1,1033 @@
+{
+ "date": "2026-11-29T05:55:15Z",
+ "prereg": "lab/s130_prereg.md",
+ "rows": [
+  {
+   "task": "L1/7",
+   "task_file": "7_Matmul_with_small_K_dimension_.py",
+   "ok": true,
+   "timing_med_s": {
+    "ref_B": 0.024749248504638673,
+    "ref_A": 0.023881471633911133,
+    "compile_B": 0.024534847259521483,
+    "compile_off": 0.023837120056152343
+   },
+   "timing_cv": {
+    "ref_B": 0.02257406477929282,
+    "ref_A": 0.023911181888010002,
+    "compile_B": 0.017481050940153942,
+    "compile_off": 0.018127901672979497
+   },
+   "drift_first4_last5": {
+    "ref_B": 0.9921141647940687,
+    "ref_A": 1.0104029973298616,
+    "compile_B": 1.0123820941684598,
+    "compile_off": 1.0235206833451669
+   },
+   "iqr_s": {
+    "ref_B": 0.0008414077758789051,
+    "ref_A": 0.0008133754730224631,
+    "compile_B": 0.00048787117004394503,
+    "compile_off": 0.0005440635681152363
+   },
+   "K0_cudnn_inert": {
+    "bit_identical": true,
+    "maxabs": 0.0
+   },
+   "K1_refB_bit_identical": true,
+   "clock_before": "208 MHz, 3003 MHz, 6.05 W, 39, 6 %",
+   "clock_after": "2398 MHz, 3003 MHz, 46.99 W, 48, 96 %",
+   "geometry": {
+    "M": 32768,
+    "N": 32768,
+    "K": 64,
+    "flops": 137438953472,
+    "out_bytes": 4294967296,
+    "provenance": "level1/7_Matmul_with_small_K_dimension_.py M=16384*2 N=16384*2 K=32*2"
+   },
+   "achieved_tflops": {
+    "ref_B": 5.553257645226692,
+    "ref_A": 5.755045400001225,
+    "compile_B": 5.601785575358032,
+    "compile_off": 5.765753293528725
+   },
+   "out_write_gbs": {
+    "ref_B": 173.53930141333413,
+    "ref_A": 179.84516875003828,
+    "compile_B": 175.05579922993851,
+    "compile_off": 180.17979042277264
+   },
+   "arithmetic_intensity_flop_per_byte": 32.0,
+   "cost_refA_over_refB": {
+    "med_ratio": 0.9648484848484847,
+    "lo": 0.9339999999999999,
+    "hi": 1.0004140786749482
+   },
+   "cost_compileoff_over_compileB": {
+    "med_ratio": 0.9718711781492051,
+    "lo": 0.9413890004014451,
+    "hi": 0.9823914823914824
+   },
+   "admissible": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "rho_anchor": {
+    "ref_B": {
+     "0.0001": 2.555501213817389,
+     "0.01": 0.02555501213817389
+    },
+    "ref_A": {
+     "0.0001": 0.007131940509287631,
+     "0.01": 7.131940509287632e-05
+    },
+    "compile_B": {
+     "0.0001": 2.555501213817389,
+     "0.01": 0.02555501213817389
+    },
+    "compile_off": {
+     "0.0001": 0.007131940509287631,
+     "0.01": 7.131940509287632e-05
+    }
+   },
+   "frac_anchor": {
+    "ref_B": {
+     "0.0001": 0.014472204260528088,
+     "0.01": 0.0
+    },
+    "ref_A": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    },
+    "compile_B": {
+     "0.0001": 0.014472204260528088,
+     "0.01": 0.0
+    },
+    "compile_off": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    }
+   },
+   "anchor_path": {
+    "ref_B": "streamed",
+    "ref_A": "streamed",
+    "compile_B": "streamed",
+    "compile_off": "streamed"
+   },
+   "K3_tieout": {
+    "0.0001": {
+     "rho_got": 2.555501213817389,
+     "rho_card": 2.555501213817389,
+     "rel_rho": 0.0,
+     "frac_got": 0.014472204260528088,
+     "frac_card": 0.014472204260528088,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.02555501213817389,
+     "rho_card": 0.02555501213817389,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   },
+   "K3_pass": true
+  },
+  {
+   "task": "L1/14",
+   "task_file": "14_Matmul_for_upper_triangular_matrices.py",
+   "ok": true,
+   "timing_med_s": {
+    "ref_B": 0.003928960084915161,
+    "ref_A": 0.007666399955749512,
+    "compile_B": 0.003982239961624145,
+    "compile_off": 0.007860127925872804
+   },
+   "timing_cv": {
+    "ref_B": 0.07672495618166802,
+    "ref_A": 0.04703513176432829,
+    "compile_B": 0.005113391037001635,
+    "compile_off": 0.04216537747695894
+   },
+   "drift_first4_last5": {
+    "ref_B": 1.042584434609381,
+    "ref_A": 1.0405447179138487,
+    "compile_B": 1.0020933111213888,
+    "compile_off": 0.9554744892461796
+   },
+   "iqr_s": {
+    "ref_B": 0.0005075519084930423,
+    "ref_A": 0.0006344318389892578,
+    "compile_B": 2.3231983184815105e-05,
+    "compile_off": 0.00039404821395873976
+   },
+   "K0_cudnn_inert": {
+    "bit_identical": true,
+    "maxabs": 0.0
+   },
+   "K1_refB_bit_identical": true,
+   "clock_before": "2405 MHz, 3003 MHz, 23.34 W, 44, 88 %",
+   "clock_after": "2398 MHz, 3003 MHz, 33.65 W, 51, 0 %",
+   "geometry": {
+    "N": 4096,
+    "flops": 137438953472,
+    "out_bytes": 67108864,
+    "provenance": "level1/14_Matmul_for_upper_triangular_matrices.py N=4096"
+   },
+   "achieved_tflops": {
+    "ref_B": 34.98100018874784,
+    "ref_A": 17.92744368481923,
+    "compile_B": 34.512976313950176,
+    "compile_off": 17.485587355340467
+   },
+   "out_write_gbs": {
+    "ref_B": 17.080566498412033,
+    "ref_A": 8.75363461172814,
+    "compile_B": 16.852039215795987,
+    "compile_off": 8.537884450849837
+   },
+   "arithmetic_intensity_flop_per_byte": 2048.0,
+   "cost_refA_over_refB": {
+    "med_ratio": 1.951653944020356,
+    "lo": 1.7609195402298852,
+    "hi": 2.1588541666666665
+   },
+   "cost_compileoff_over_compileB": {
+    "med_ratio": 1.9748743718592967,
+    "lo": 1.95,
+    "hi": 2.0603015075376887
+   },
+   "admissible": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "rho_anchor": {
+    "ref_B": {
+     "0.0001": 2.973695227912556,
+     "0.01": 0.029736952279125563
+    },
+    "ref_A": {
+     "0.0001": 0.039346413928893424,
+     "0.01": 0.0003934641392889343
+    },
+    "compile_B": {
+     "0.0001": 2.973695227912556,
+     "0.01": 0.029736952279125563
+    },
+    "compile_off": {
+     "0.0001": 0.039346413928893424,
+     "0.01": 0.0003934641392889343
+    }
+   },
+   "frac_anchor": {
+    "ref_B": {
+     "0.0001": 0.001437842845916748,
+     "0.01": 0.0
+    },
+    "ref_A": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    },
+    "compile_B": {
+     "0.0001": 0.001437842845916748,
+     "0.01": 0.0
+    },
+    "compile_off": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    }
+   },
+   "anchor_path": {
+    "ref_B": "whole_fallback",
+    "ref_A": "whole_fallback",
+    "compile_B": "whole_fallback",
+    "compile_off": "whole_fallback"
+   },
+   "K3_tieout": {
+    "0.0001": {
+     "rho_got": 2.973695227912556,
+     "rho_card": 2.973695227912556,
+     "rel_rho": 0.0,
+     "frac_got": 0.001437842845916748,
+     "frac_card": 0.001437842845916748,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.029736952279125563,
+     "rho_card": 0.029736952279125563,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   },
+   "K3_pass": true
+  },
+  {
+   "task": "L2/39",
+   "task_file": "39_Gemm_Scale_BatchNorm.py",
+   "ok": true,
+   "timing_med_s": {
+    "ref_B": 0.01899894332885742,
+    "ref_A": 0.09724118041992187,
+    "compile_B": 0.016555007934570314,
+    "compile_off": 0.040049312591552734
+   },
+   "timing_cv": {
+    "ref_B": 0.024299432321838503,
+    "ref_A": 0.006482005935721844,
+    "compile_B": 0.02589627155050952,
+    "compile_off": 0.01369673405733742
+   },
+   "drift_first4_last5": {
+    "ref_B": 0.9860809515749451,
+    "ref_A": 0.9967594772253403,
+    "compile_B": 0.9905108649338611,
+    "compile_off": 0.9929310683124901
+   },
+   "iqr_s": {
+    "ref_B": 0.0008635520935058594,
+    "ref_A": 0.000457885742187511,
+    "compile_B": 0.0006507530212402322,
+    "compile_off": 0.0008508796691894527
+   },
+   "K0_cudnn_inert": {
+    "bit_identical": true,
+    "maxabs": 0.0
+   },
+   "K1_refB_bit_identical": true,
+   "clock_before": "2405 MHz, 3003 MHz, 19.69 W, 43, 0 %",
+   "clock_after": "2398 MHz, 3003 MHz, 74.70 W, 54, 96 %",
+   "geometry": {
+    "batch": 16384,
+    "fin": 4096,
+    "fout": 4096,
+    "flops": 549755813888,
+    "out_bytes": 268435456,
+    "provenance": "level2/39_Gemm_Scale_BatchNorm.py batch_size=16384 in=4096 out=4096"
+   },
+   "achieved_tflops": {
+    "ref_B": 28.9361257819522,
+    "ref_A": 5.653528798333788,
+    "compile_B": 33.20782545443515,
+    "compile_off": 13.726972532456285
+   },
+   "out_write_gbs": {
+    "ref_B": 14.128967666968848,
+    "ref_A": 2.76051210856142,
+    "compile_B": 16.214758522673414,
+    "compile_off": 6.702623306863421
+   },
+   "arithmetic_intensity_flop_per_byte": 2048.0,
+   "cost_refA_over_refB": {
+    "med_ratio": 5.117894736842105,
+    "lo": 5.07318348144276,
+    "hi": 5.337164750957854
+   },
+   "cost_compileoff_over_compileB": {
+    "med_ratio": 2.4184782608695654,
+    "lo": 2.3675059952038366,
+    "hi": 2.516531503431067
+   },
+   "admissible": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "rho_anchor": {
+    "ref_B": {
+     "0.0001": 11.32179884783622,
+     "0.01": 0.1132179884783622
+    },
+    "ref_A": {
+     "0.0001": 0.05595757174555871,
+     "0.01": 0.0005595757174555871
+    },
+    "compile_B": {
+     "0.0001": 11.32179884783622,
+     "0.01": 0.1132179884783622
+    },
+    "compile_off": {
+     "0.0001": 0.05595757174555871,
+     "0.01": 0.0005595757174555871
+    }
+   },
+   "frac_anchor": {
+    "ref_B": {
+     "0.0001": 0.10879296064376831,
+     "0.01": 0.0
+    },
+    "ref_A": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    },
+    "compile_B": {
+     "0.0001": 0.10879296064376831,
+     "0.01": 0.0
+    },
+    "compile_off": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    }
+   },
+   "anchor_path": {
+    "ref_B": "streamed",
+    "ref_A": "streamed",
+    "compile_B": "streamed",
+    "compile_off": "streamed"
+   },
+   "K3_tieout": {
+    "0.0001": {
+     "rho_got": 11.32179884783622,
+     "rho_card": 11.32179884783622,
+     "rel_rho": 0.0,
+     "frac_got": 0.10879296064376831,
+     "frac_card": 0.10879296064376831,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.1132179884783622,
+     "rho_card": 0.1132179884783622,
+     "rel_rho": 0.0,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   },
+   "K3_pass": true
+  },
+  {
+   "task": "L2/62",
+   "task_file": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+   "ok": true,
+   "timing_med_s": {
+    "ref_B": 0.006287903785705567,
+    "ref_A": 0.023721567153930666,
+    "compile_B": 0.004948256015777588,
+    "compile_off": 0.022314336776733397
+   },
+   "timing_cv": {
+    "ref_B": 0.031489291993924855,
+    "ref_A": 0.011120398677477895,
+    "compile_B": 0.04887756485715785,
+    "compile_off": 0.01268930351733692
+   },
+   "drift_first4_last5": {
+    "ref_B": 1.0017132689424824,
+    "ref_A": 1.0006792269444564,
+    "compile_B": 1.0037181296286153,
+    "compile_off": 1.0010836283032163
+   },
+   "iqr_s": {
+    "ref_B": 2.3456096649169395e-05,
+    "ref_A": 9.094238281250056e-05,
+    "compile_B": 1.289606094360355e-05,
+    "compile_off": 4.8831939697263627e-05
+   },
+   "K0_cudnn_inert": {
+    "bit_identical": true,
+    "maxabs": 0.0
+   },
+   "K1_refB_bit_identical": true,
+   "clock_before": "2405 MHz, 3003 MHz, 20.57 W, 47, 94 %",
+   "clock_after": "2405 MHz, 3003 MHz, 54.65 W, 55, 72 %",
+   "geometry": {
+    "batch": 1024,
+    "fin": 8192,
+    "fout": 8192,
+    "flops": 137438953472,
+    "out_bytes": 33554432,
+    "provenance": "level2/62_Matmul_GroupNorm_LeakyReLU_Sum.py batch_size=1024 in=8192 hidden=8192"
+   },
+   "achieved_tflops": {
+    "ref_B": 21.857674378612963,
+    "ref_A": 5.793839529241488,
+    "compile_B": 27.775230916463062,
+    "compile_off": 6.159221976756404
+   },
+   "out_write_gbs": {
+    "ref_B": 5.336346283841055,
+    "ref_A": 1.4145116038187227,
+    "compile_B": 6.781062235464615,
+    "compile_off": 1.5037163029190441
+   },
+   "arithmetic_intensity_flop_per_byte": 4096.0,
+   "cost_refA_over_refB": {
+    "med_ratio": 3.771065182829889,
+    "lo": 3.757142857142857,
+    "hi": 3.78343949044586
+   },
+   "cost_compileoff_over_compileB": {
+    "med_ratio": 4.507070707070707,
+    "lo": 4.493951612903226,
+    "hi": 4.522267206477733
+   },
+   "admissible": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "rho_anchor": {
+    "ref_B": {
+     "0.0001": 37.147201676863226,
+     "0.01": 0.37147201676863223
+    },
+    "ref_A": {
+     "0.0001": 0.25837301200179114,
+     "0.01": 0.002583730120017911
+    },
+    "compile_B": {
+     "0.0001": 37.147201676863226,
+     "0.01": 0.37147201676863223
+    },
+    "compile_off": {
+     "0.0001": 0.2587963593598231,
+     "0.01": 0.002587963593598231
+    }
+   },
+   "frac_anchor": {
+    "ref_B": {
+     "0.0001": 0.3221461772918701,
+     "0.01": 0.0
+    },
+    "ref_A": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    },
+    "compile_B": {
+     "0.0001": 0.32214784622192383,
+     "0.01": 0.0
+    },
+    "compile_off": {
+     "0.0001": 0.0,
+     "0.01": 0.0
+    }
+   },
+   "anchor_path": {
+    "ref_B": "streamed",
+    "ref_A": "streamed",
+    "compile_B": "streamed",
+    "compile_off": "streamed"
+   },
+   "K3_tieout": {
+    "0.0001": {
+     "rho_got": 37.147201676863226,
+     "rho_card": 37.147201676902505,
+     "rel_rho": 1.0573825391870964e-12,
+     "frac_got": 0.3221461772918701,
+     "frac_card": 0.3221461772918701,
+     "rel_frac": 0.0
+    },
+    "0.01": {
+     "rho_got": 0.37147201676863223,
+     "rho_card": 0.371472016769025,
+     "rel_rho": 1.0574064488863364e-12,
+     "frac_got": 0.0,
+     "frac_card": 0.0,
+     "rel_frac": 0.0
+    }
+   },
+   "K3_pass": true
+  }
+ ],
+ "Q1": {
+  "n": 4,
+  "ratios": {
+   "L1/7": {
+    "med_ratio": 0.9648484848484847,
+    "lo": 0.9339999999999999,
+    "hi": 1.0004140786749482
+   },
+   "L1/14": {
+    "med_ratio": 1.951653944020356,
+    "lo": 1.7609195402298852,
+    "hi": 2.1588541666666665
+   },
+   "L2/39": {
+    "med_ratio": 5.117894736842105,
+    "lo": 5.07318348144276,
+    "hi": 5.337164750957854
+   },
+   "L2/62": {
+    "med_ratio": 3.771065182829889,
+    "lo": 3.757142857142857,
+    "hi": 3.78343949044586
+   }
+  },
+  "n_cost_gt_1_15": 3,
+  "cost_rows": [
+   "L1/14",
+   "L2/39",
+   "L2/62"
+  ],
+  "n_indistinguishable": 1,
+  "indistinguishable": [
+   "L1/7"
+  ],
+  "n_below_one": 1,
+  "predicted": "ref_A/ref_B > 1.0 on all four, band 1.15-3.0",
+  "falsifier": "ratio < 1.0 on >= 2 rows => ACCURACY_FREE",
+  "falsifier_fired": false,
+  "branch": "ACCURACY_COSTS_3_OF_4"
+ },
+ "Q2": {
+  "ref_A_admissible_1e4": 4,
+  "ref_B_inadmissible_1e4": 4,
+  "n": 4,
+  "tieout_pass": 4,
+  "admissible": {
+   "L1/7": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "L1/14": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "L2/39": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   },
+   "L2/62": {
+    "ref_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "ref_A": {
+     "0.0001": true,
+     "0.01": true
+    },
+    "compile_B": {
+     "0.0001": false,
+     "0.01": true
+    },
+    "compile_off": {
+     "0.0001": true,
+     "0.01": true
+    }
+   }
+  },
+  "predicted": "ref_A admissible 4/4, ref_B inadmissible 4/4, tie-out rel <= 1e-6"
+ },
+ "Q3": {
+  "ratios": {
+   "L1/7": {
+    "med_ratio": 0.9718711781492051,
+    "lo": 0.9413890004014451,
+    "hi": 0.9823914823914824
+   },
+   "L1/14": {
+    "med_ratio": 1.9748743718592967,
+    "lo": 1.95,
+    "hi": 2.0603015075376887
+   },
+   "L2/39": {
+    "med_ratio": 2.4184782608695654,
+    "lo": 2.3675059952038366,
+    "hi": 2.516531503431067
+   },
+   "L2/62": {
+    "med_ratio": 4.507070707070707,
+    "lo": 4.493951612903226,
+    "hi": 4.522267206477733
+   }
+  },
+  "n_compile_off_slower": 3,
+  "rows": [
+   "L1/14",
+   "L2/39",
+   "L2/62"
+  ],
+  "compile_off_admissible_1e4": 4,
+  "compile_B_admissible_1e4": 0,
+  "compile_B_matches_refB_rho": {
+   "L1/7": true,
+   "L1/14": true,
+   "L2/39": true,
+   "L2/62": true
+  },
+  "compile_off_matches_refA_rho": {
+   "L1/7": true,
+   "L1/14": true,
+   "L2/39": true,
+   "L2/62": false
+  },
+  "predicted": "compile_off slower on >=3/4; compile_B inadmissible, compile_off admissible"
+ },
+ "Q4": {
+  "max_cv": 0.07672495618166802,
+  "max_drift": 0.044525510753820385,
+  "cv_pass": true,
+  "drift_pass": true,
+  "clocks": "unlocked (nvidia-smi -lgc rc=4, permission denied); idle->active clock swing recorded per row"
+ },
+ "Q5": {
+  "n_cards": 4,
+  "cards": [
+   {
+    "task": "L1/7",
+    "task_file": "7_Matmul_with_small_K_dimension_.py",
+    "cost_of_accuracy": {
+     "med_ratio": 0.9648484848484847,
+     "lo": 0.9339999999999999,
+     "hi": 1.0004140786749482
+    },
+    "compile_cost": {
+     "med_ratio": 0.9718711781492051,
+     "lo": 0.9413890004014451,
+     "hi": 0.9823914823914824
+    },
+    "median_s": {
+     "ref_B": 0.024749248504638673,
+     "ref_A": 0.023881471633911133,
+     "compile_B": 0.024534847259521483,
+     "compile_off": 0.023837120056152343
+    },
+    "admissible_1e4": {
+     "ref_B": false,
+     "ref_A": true,
+     "compile_B": false,
+     "compile_off": true
+    },
+    "admissible_1e2": {
+     "ref_B": true,
+     "ref_A": true,
+     "compile_B": true,
+     "compile_off": true
+    },
+    "arithmetic_intensity_flop_per_byte": 32.0,
+    "achieved_tflops": {
+     "ref_B": 5.553257645226692,
+     "ref_A": 5.755045400001225,
+     "compile_B": 5.601785575358032,
+     "compile_off": 5.765753293528725
+    },
+    "out_write_gbs": {
+     "ref_B": 173.53930141333413,
+     "ref_A": 179.84516875003828,
+     "compile_B": 175.05579922993851,
+     "compile_off": 180.17979042277264
+    },
+    "tieout": {
+     "0.0001": {
+      "rho_got": 2.555501213817389,
+      "rho_card": 2.555501213817389,
+      "rel_rho": 0.0,
+      "frac_got": 0.014472204260528088,
+      "frac_card": 0.014472204260528088,
+      "rel_frac": 0.0
+     },
+     "0.01": {
+      "rho_got": 0.02555501213817389,
+      "rho_card": 0.02555501213817389,
+      "rel_rho": 0.0,
+      "frac_got": 0.0,
+      "frac_card": 0.0,
+      "rel_frac": 0.0
+     }
+    }
+   },
+   {
+    "task": "L1/14",
+    "task_file": "14_Matmul_for_upper_triangular_matrices.py",
+    "cost_of_accuracy": {
+     "med_ratio": 1.951653944020356,
+     "lo": 1.7609195402298852,
+     "hi": 2.1588541666666665
+    },
+    "compile_cost": {
+     "med_ratio": 1.9748743718592967,
+     "lo": 1.95,
+     "hi": 2.0603015075376887
+    },
+    "median_s": {
+     "ref_B": 0.003928960084915161,
+     "ref_A": 0.007666399955749512,
+     "compile_B": 0.003982239961624145,
+     "compile_off": 0.007860127925872804
+    },
+    "admissible_1e4": {
+     "ref_B": false,
+     "ref_A": true,
+     "compile_B": false,
+     "compile_off": true
+    },
+    "admissible_1e2": {
+     "ref_B": true,
+     "ref_A": true,
+     "compile_B": true,
+     "compile_off": true
+    },
+    "arithmetic_intensity_flop_per_byte": 2048.0,
+    "achieved_tflops": {
+     "ref_B": 34.98100018874784,
+     "ref_A": 17.92744368481923,
+     "compile_B": 34.512976313950176,
+     "compile_off": 17.485587355340467
+    },
+    "out_write_gbs": {
+     "ref_B": 17.080566498412033,
+     "ref_A": 8.75363461172814,
+     "compile_B": 16.852039215795987,
+     "compile_off": 8.537884450849837
+    },
+    "tieout": {
+     "0.0001": {
+      "rho_got": 2.973695227912556,
+      "rho_card": 2.973695227912556,
+      "rel_rho": 0.0,
+      "frac_got": 0.001437842845916748,
+      "frac_card": 0.001437842845916748,
+      "rel_frac": 0.0
+     },
+     "0.01": {
+      "rho_got": 0.029736952279125563,
+      "rho_card": 0.029736952279125563,
+      "rel_rho": 0.0,
+      "frac_got": 0.0,
+      "frac_card": 0.0,
+      "rel_frac": 0.0
+     }
+    }
+   },
+   {
+    "task": "L2/39",
+    "task_file": "39_Gemm_Scale_BatchNorm.py",
+    "cost_of_accuracy": {
+     "med_ratio": 5.117894736842105,
+     "lo": 5.07318348144276,
+     "hi": 5.337164750957854
+    },
+    "compile_cost": {
+     "med_ratio": 2.4184782608695654,
+     "lo": 2.3675059952038366,
+     "hi": 2.516531503431067
+    },
+    "median_s": {
+     "ref_B": 0.01899894332885742,
+     "ref_A": 0.09724118041992187,
+     "compile_B": 0.016555007934570314,
+     "compile_off": 0.040049312591552734
+    },
+    "admissible_1e4": {
+     "ref_B": false,
+     "ref_A": true,
+     "compile_B": false,
+     "compile_off": true
+    },
+    "admissible_1e2": {
+     "ref_B": true,
+     "ref_A": true,
+     "compile_B": true,
+     "compile_off": true
+    },
+    "arithmetic_intensity_flop_per_byte": 2048.0,
+    "achieved_tflops": {
+     "ref_B": 28.9361257819522,
+     "ref_A": 5.653528798333788,
+     "compile_B": 33.20782545443515,
+     "compile_off": 13.726972532456285
+    },
+    "out_write_gbs": {
+     "ref_B": 14.128967666968848,
+     "ref_A": 2.76051210856142,
+     "compile_B": 16.214758522673414,
+     "compile_off": 6.702623306863421
+    },
+    "tieout": {
+     "0.0001": {
+      "rho_got": 11.32179884783622,
+      "rho_card": 11.32179884783622,
+      "rel_rho": 0.0,
+      "frac_got": 0.10879296064376831,
+      "frac_card": 0.10879296064376831,
+      "rel_frac": 0.0
+     },
+     "0.01": {
+      "rho_got": 0.1132179884783622,
+      "rho_card": 0.1132179884783622,
+      "rel_rho": 0.0,
+      "frac_got": 0.0,
+      "frac_card": 0.0,
+      "rel_frac": 0.0
+     }
+    }
+   },
+   {
+    "task": "L2/62",
+    "task_file": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+    "cost_of_accuracy": {
+     "med_ratio": 3.771065182829889,
+     "lo": 3.757142857142857,
+     "hi": 3.78343949044586
+    },
+    "compile_cost": {
+     "med_ratio": 4.507070707070707,
+     "lo": 4.493951612903226,
+     "hi": 4.522267206477733
+    },
+    "median_s": {
+     "ref_B": 0.006287903785705567,
+     "ref_A": 0.023721567153930666,
+     "compile_B": 0.004948256015777588,
+     "compile_off": 0.022314336776733397
+    },
+    "admissible_1e4": {
+     "ref_B": false,
+     "ref_A": true,
+     "compile_B": false,
+     "compile_off": true
+    },
+    "admissible_1e2": {
+     "ref_B": true,
+     "ref_A": true,
+     "compile_B": true,
+     "compile_off": true
+    },
+    "arithmetic_intensity_flop_per_byte": 4096.0,
+    "achieved_tflops": {
+     "ref_B": 21.857674378612963,
+     "ref_A": 5.793839529241488,
+     "compile_B": 27.775230916463062,
+     "compile_off": 6.159221976756404
+    },
+    "out_write_gbs": {
+     "ref_B": 5.336346283841055,
+     "ref_A": 1.4145116038187227,
+     "compile_B": 6.781062235464615,
+     "compile_off": 1.5037163029190441
+    },
+    "tieout": {
+     "0.0001": {
+      "rho_got": 37.147201676863226,
+      "rho_card": 37.147201676902505,
+      "rel_rho": 1.0573825391870964e-12,
+      "frac_got": 0.3221461772918701,
+      "frac_card": 0.3221461772918701,
+      "rel_frac": 0.0
+     },
+     "0.01": {
+      "rho_got": 0.37147201676863223,
+      "rho_card": 0.371472016769025,
+      "rel_rho": 1.0574064488863364e-12,
+      "frac_got": 0.0,
+      "frac_card": 0.0,
+      "rel_frac": 0.0
+     }
+    }
+   }
+  ],
+  "note": "four cards of the 27-row gemm stratum gain a cost column; the other 187 cards keep the declared no-cost-column status"
+ },
+ "bandwidth_probe": {
+  "date": "2026-11-29T05:55:02Z",
+  "bytes_per_tensor": 536870912,
+  "copy_med_s": 0.004895455837249756,
+  "copy_cv": 0.01732218563456735,
+  "copy_gbs": 219.33439085076563,
+  "zero_med_s": 0.0027157440185546877,
+  "zero_cv": 0.0016856295408085881,
+  "write_gbs": 197.68833451604962,
+  "smi": "208 MHz, 7.33 W, 39",
+  "provenance": "measured on spark GB10 this tick; used as the ceiling for the L1/7 write-bandwidth reading"
+ },
+ "measured_rows": 4,
+ "declared_missing": []
+}
