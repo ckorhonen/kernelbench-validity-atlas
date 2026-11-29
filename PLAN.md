@@ -1352,3 +1352,16 @@ submission reopens; (11) 24h-E1/CTA-edge/bt parked. Reflection next 12:53Z.
 ## reflection named; (2) tolerance-aware admissibility on 3-4 gemm rows with interleaved timing (M3); (3) pipeline
 ## column for b1 reduction/matmul; (4) A5 flip at n>=5; (5) package repack when a submission reopens;
 ## (6) 24h-E1/CTA-edge/bt parked.
+
+
+## DONE ~21:5xZ EST 11-28: s129 — M2 reference cards ship (191/191); the harness declares NO tf32 flags, and 27 of the 83
+## failing tasks fail only because one undeclared flag (matmul tf32 ON) was on — all 27 gemm; conv/convT are bit-inert.
+## Draw axis: 12/25 banded rows draw-dominated in magnitude (0.48 vs the frozen 0.50 bar => FLAG_DOMINATED), but 5/25
+## change their gate verdict across draws. Counts reproduce s111 (83/2). Cards carry declaration block, draw protocol,
+## both-gate deviation under both procedures, engine instance (measured on 13/191), verdict kind.
+## Defects declared: v0 double-joined 2/77 (dedupe in v1, no CV moved); 8-draw rows unmeasured_rate; schema status drift
+## 11/180 -> 25/166 corrected. Commits b6973e4 / 0a145a4 / 33a953c. MANUSCRIPT untouched (declared). Comment
+## d2NC3zoa84bBlfNR newest on post 11. Next: (1) LEAD M3 tolerance-aware admissibility (interleaved timing, 3-4 gemm
+## rows) so cards gain a cost column; (2) fold the declaration gap into §4.5k + one-pass regen (s50-s54, provenance);
+## (3) pipeline column b1 reduction/matmul; (4) A5 flip n>=5; (5) ncu L2/48; (6) dgrad affected count; (7) L1/95 dtype;
+## (8) membership stride; (9) split-K; (10) package repack when a submission reopens; (11) 24h-E1/CTA-edge/bt parked.

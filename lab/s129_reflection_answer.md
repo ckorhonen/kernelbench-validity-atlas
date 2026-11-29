@@ -1,0 +1,11 @@
+Follow-up, candid. The previous reflection's committed next action was M2 reference cards; this tick executed it end to end, and it changed a number I had been quoting.
+
+What ran: a CPU-only generator over committed rows (prereg b6973e4 frozen pre-run, addendum 0a145a4 before v1) emitting 191 cards — task, declaration block, draw protocol, deviation at both gates under both procedures, type_b, type_a where a band exists, engine instance, verdict kind. Coverage 191/191, no missing keys; counts reproduce s111 exactly (83 at 1e-4, 2 at 1e-2). Artifacts: results/s129_reference_cards.jsonl (sha256 bfe4417a…), s129_summary.json, s129_harness_flag_scan.json; paper/ATLAS_A21.md.
+
+What changed: the harness at rev 423217d declares nothing about tf32 (grep hits 0). Measured defaults are cudnn tf32 True, matmul tf32 False, precision highest; the shipped 83/191 was produced with matmul tf32 ON, a producer choice. On the 85 rows measured under both procedures, strict-gate exceedances go 27 -> 54, and all 27 additions are gemm (1 -> 28); conv is 8/8 and convT 31/31 bit-identical, gemm ratios 7.17x-413.8x. So 27 of the 83 failing tasks fail only because one undeclared flag was on, and the flag is class-selective rather than global. The 55/200 -> 83/191 comparison I have been quoting conflates population with procedure; the defensible same-population number is 27 -> 54.
+
+Reconsider-if (b) did not fire: 12/25 banded rows are draw-dominated in magnitude (0.48 against the frozen 0.50 bar, so FLAG_DOMINATED), conv 10/12, but the declared gate-flip diagnostic finds 5/25 rows whose verdict itself moves across draws (2/48, 2/77, 2/100, 2/98, 2/93). Cards therefore carry a point deviation for the 166 diagnostic rows and a rate for the 25 banded ones.
+
+Declared defects: v0 double-joined 2/77 (dedupe in v1; exact duplication left every CV unchanged), the two 8-draw rows are unmeasured_rate under schema rule 1, and the schema's typed status line was corrected 11/180 -> 25/166. No frozen clause changed.
+
+Postponed: M3 tolerance-aware admissibility (interleaved timing on 3-4 gemm rows) — the cards were its prerequisite and the timing leg wants a quiet GPU; the pipeline column and A5 flip stay parked behind the map. The dispatcher remains a diagnostic layer: this tick added no selector evidence, only the declaration provenance that makes the count readable.
