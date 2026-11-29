@@ -7,9 +7,9 @@ experiments, the retraction ledger and the repair history now ship as Appendix A
 than as body prose.
 
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 62/62, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (90 cited / 90 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (97 cited / 97 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
@@ -429,7 +429,7 @@ calibration table for magnitude plus a measured per-shape cost for admission, no
 
 # 4 — Limitations, and what a reader should not infer
 
-Six limitations, each with the inference it blocks.
+Seven limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
 (clock lock denied by permission). The engine map is a statement about one vendor library's dispatch table
@@ -442,6 +442,14 @@ declared tuple, and the dispatch decision is not fully predictable from that tup
 a 0.5625 majority, §3.5). So every admission statement in this paper is relative to a reference realization
 that was declared and recorded, not to "the reference" in the abstract. A reader should not infer that the
 benchmark's verdict is reproducible across runs unless the reference configuration is pinned too.
+
+**The procedure is undeclared.** The harness at the measured revision contains no tf32 declaration at all (zero
+hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's
+arithmetic is whatever the calling process set. The shipped count was produced under a flag the benchmark does not
+name, and on the 85 rows measured under both procedures the strict-gate count moves 27 -> 54, with all 27 additions
+gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
+property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
+gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
 
 **No variance decomposition.** Two axes are measured separately — reference realization (21/56 delivered-arm
 changes at fixed inputs) and input draw (26/228 label flips at a fixed reference) — but their variances are
@@ -464,7 +472,8 @@ shape per flag set, so it establishes which engine ran, not that the same engine
 number that depends on it (§3.5's resolution ladder exists because of it). Clocks are unlocked, so absolute
 times drift; ratios within a run do not. Regret figures are execution regret under one policy with the
 accounting stated (§3.7), not total cost of ownership, and not a claim about a dispatcher a reader might
-build differently.
+build differently. The cost-of-accuracy column (§4.5k) is a ratio measured inside the same interleaved design, so it
+survives unlocked clocks even though the absolute times do not.
 
 One further caveat belongs here rather than in a footnote: the auditors that certify the numbers in this
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are
@@ -618,7 +627,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 
 ## A.3 Audit and provenance counts
 
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 57/57, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 62/62, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54` 6/6 — these are consistency checks that recompute cited values from committed artifacts, not independent
   regenerations. They catch transcription and drift; they cannot validate a measurement.
 - `paper/PROVENANCE.md` maps every cited number to its artifact and field (cited/found/missing counted at build

@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
- "n_checks": 57,
- "n_pass": 57,
+ "n_checks": 62,
+ "n_pass": 62,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 90,
-    "found": 90,
+    "cited": 97,
+    "found": 97,
     "missing": []
    }
   },
@@ -772,6 +772,110 @@
     "s4j": true,
     "p2": true,
     "p3": true
+   }
+  },
+  {
+   "id": "C58",
+   "ok": true,
+   "detail": {
+    "hits": 0,
+    "defaults": [
+     true,
+     false,
+     "highest"
+    ],
+    "shipped": [
+     true,
+     true,
+     "producer_chosen_not_declared"
+    ],
+    "cards": 191
+   }
+  },
+  {
+   "id": "C59",
+   "ok": true,
+   "detail": {
+    "dual": 85,
+    "ex_A": 27,
+    "ex_B": 54,
+    "additions": {
+     "gemm": 27
+    },
+    "by_class": {
+     "conv_transpose": {
+      "n": 31,
+      "bit_identical": 31,
+      "ratio_min": 1.0,
+      "ratio_max": 1.0
+     },
+     "gemm": {
+      "n": 46,
+      "bit_identical": 2,
+      "ratio_min": 7.166487733352001,
+      "ratio_max": 413.7825048936908
+     },
+     "conv": {
+      "n": 8,
+      "bit_identical": 8,
+      "ratio_min": 1.0,
+      "ratio_max": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "C60",
+   "ok": true,
+   "detail": {
+    "fails": 83,
+    "by_class": {
+     "conv_transpose": 28,
+     "gemm": 28,
+     "conv": 25,
+     "elementwise": 2
+    },
+    "a_clean": 27,
+    "a_null": 29,
+    "Q4": {
+     "strict_1e-4": 83,
+     "bench_1e-2": 2,
+     "s111_expected": {
+      "strict": 83,
+      "bench": 2
+     },
+     "reproduced": true
+    }
+   }
+  },
+  {
+   "id": "C61",
+   "ok": true,
+   "detail": {
+    "ratios": {
+     "L1/7": 0.9648484848484847,
+     "L1/14": 1.951653944020356,
+     "L2/39": 5.117894736842105,
+     "L2/62": 3.771065182829889
+    },
+    "branch": "ACCURACY_COSTS_3_OF_4",
+    "adm_1e2_all": true,
+    "q4": {
+     "max_cv": 0.07672495618166802,
+     "max_drift": 0.044525510753820385,
+     "cv_pass": true,
+     "drift_pass": true,
+     "clocks": "unlocked (nvidia-smi -lgc rc=4, permission denied); idle->active clock swing recorded per row"
+    }
+   }
+  },
+  {
+   "id": "C62",
+   "ok": true,
+   "detail": {
+    "s4k": true,
+    "s2": true,
+    "p4": true
    }
   }
  ]

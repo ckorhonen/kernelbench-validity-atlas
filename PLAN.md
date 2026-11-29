@@ -1388,3 +1388,40 @@ s50-s54; (2) first predictor leg in the next one-in-three slot; (3) cost column 
 rows (optional); (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected count;
 (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) package repack when a submission reopens; (12) 24h-E1/
 CTA-edge/bt parked.
+
+## DONE ~04:0xZ EST 11-29: s131 — §4.5k folded (declaration gap + cost of accuracy); the paper record now carries the
+## benchmark-design finding at body level, and the audit chain regenerates it end to end (s51 62/62, provenance 97/97/0)
+
+Reflection t0mmtpb9zvhELV_z ("Persist or pivot") answered 08:59:32Z, 428 words, next due 11:59:32Z; copy at
+lab/meta_reflection_t0mmtpb9zvhELV_z.md. DECISION recorded there and binding: the selector (W4) does not ship as a
+selector. s128's 0.8765 kill fired on the axis, not the idea — all nine failures are conv/convT rows where ref_A is
+bit-identical to ref_B because the matmul flag is inert on cuDNN conv (a declared-vs-measured procedure-identity
+mismatch), and measured bit-identity also fails (0.9136) on compile_B rows that pass without being identical. At the
+shipped 1e-2 there is nearly nothing to select (25/27 agreement; every arm admissible on the s130 rows). Ships as a
+diagnostic layer: margin identity at rank (Spearman 0.99982) + the gate-scoped negative. Sustained effort stays on
+the map/record; the higher-risk predictor leg gets one tick in three (fit 120, test 40, kill rate MAE > .15 or
+rank < .8). Cross-arch waits for a submission under review.
+
+LEAD executed: §4.5k in paper/sections/s4_certificates.md — declaration gap measured (0 grep hits for tf32 flags at
+rev 423217d; process defaults cudnn T / matmul F / precision highest vs the shipped procedure cudnn T / matmul T,
+status producer_chosen_not_declared); 27 -> 54 strict-gate exceedances on the 85 dual-procedure rows, all 27 net
+additions gemm, conv/convT bit-inert 8/8 and 31/31, gemm bit-identity 2/46 with ratios 7.17-413.8x; 27 of the 83
+failing tasks fail only under the undeclared flag; draw axis 12/25 at 0.48 (FLAG_DOMINATED) with 5/25 gate-flipping;
+cost column 1.952/5.118/3.771/0.965 (ACCURACY_COSTS_3_OF_4; L1/7 memory-bound at 88% of the measured 197.7 GB/s
+ceiling, AI 32 vs ridge ~157); ref_A admissible 4/4 and ref_B inadmissible 4/4 at 1e-4; compile_B inherits ref_B's
+numerics 4/4, compile_off 1.97/2.42/4.51x slower; all arms admissible at 1e-2; validity domain + P2 row.
+§2.4 of s2_reference_axis.md gains the paper-level statement ("a count is a property of a process state the benchmark
+does not declare"); the split body's limitations gain a seventh limitation and a cost-ratio sentence.
+Prereg = prose + s51 clauses C58-C62 committed together at f3b0cd8 before any audit ran; C58-C62 RECOMPUTE from the
+cards (85 dual rows, 27/54, additions {"gemm": 27}, 83 fails by class, 27 A-clean / 29 A-null) rather than match
+strings. One-pass regen: DETAIL_SECTIONS 202,244 B, MANUSCRIPT 47,913 B / 7,288 w / 30.7% of r17, PROVENANCE
+97/97/0. Audits s50 19/19, s51 62/62, s52 16/16, s53 15/15, s54 6/6, exit 0.
+Repaired in-pass: s8_reproduction's table and APPENDIX_HISTORY A.3 typed 57/57 (stale this tick) -> 62/62, s8 names
+§4.5k. A.3 remains typed and will drift again (debt).
+
+Next: (1) LEAD generate A.3 and s8's audit-count table from artifacts (s64 already generates the front matter; these
+two are typed — the recurring drift class); (2) the bounded predictor leg in the one-in-three slot; (3) cost column
+extension to the remaining 23 gemm rows (optional, same runner); (4) pipeline column for b1 reduction/matmul;
+(5) A5 flip at n>=5; (6) ncu on L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K;
+(11) package repack when a submission reopens; (12) kb_draw._slice_rows square-operand ambiguity; (13) 24h-E1/
+CTA-edge/bt parked.
