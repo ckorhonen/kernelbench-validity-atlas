@@ -764,7 +764,7 @@ ck("C64", col135.get("n_rows") == 27 and len(rows135) == 27
    and s135.get("n_net_additions") == 27
    and "0.25-0.75" in s4t and "41 inert" in s4t and "measured on 4 of the 27" in s4t
    and "0.25-0.75" in s5t,
-   {"n_rows": col135.get("n_rows"), "rates": {r.get("rate") for r in rows135},
+   {"n_rows": col135.get("n_rows"), "rates": sorted({r.get("rate") for r in rows135}),
     "band": sb.get("s95_band"), "classes": pe})
 
 cards135 = _jsonl(os.path.join(RES, "s135_reference_cards_v2.jsonl"))

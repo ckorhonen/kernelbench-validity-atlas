@@ -1478,3 +1478,24 @@ Next: (1) LEAD M4 — fold declaration standard + column into §4.5k/§5, one-pa
 build lists; (2) score the margin-keyed rule on held-out gemm rows vs s58 .964286 (reflection QX3PEDD's revisit);
 (3) cost column to remaining 23 gemm rows; (4) pipeline column; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected
 count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows; (12) 24h-E1/CTA-edge/bt parked.
+
+## s136-adjacent DONE 2026-11-29 17:59-19:0x EST — M4 fold: declaration standard + procedure-keyed column in §4.5k/§5.5; s51 C63-C65; chain green (s51 65/65, provenance 101/101/0)
+
+§4.5k now carries the declaration standard (flag set + draw protocol + anchor method; s133 v0 as the ninth slip),
+the three-tuple procedure coordinate (eta² .9993/.99852/.99752; 77x/205x/166x between procedures vs 1.16-1.49x
+draw spread; P_B 8/8 vs P_A 0/8 at 1e-4, 0/8 both at 1e-2) and the procedure-keyed column (27 gemm rows, share band
+.25-.75, 4 measured_rate / 23 unmeasured_rate — the diary's "all unmeasured" was drift, corrected and now recomputed
+by C64). New §5.5 in s5_tolerance.md states the same from the tolerance side. p2 §2.6 and p4's variance limitation
+updated to "partial" rather than claiming the conv nested design exists. s133-s135 producers, preregs and artifacts
+are in the supplement build lists (cards v2 gzipped).
+Chain: s50 19/19, s51 65/65, s52 16/16, s53 15/15, s54 6/6, s132 --check drift none, DETAIL_SECTIONS 209,970 B,
+MANUSCRIPT 49,439 B / 7,515 w / 0.317, provenance 101/101/0. Comment S1nicKIoFV5LStTh on post 11 verified newest.
+Reflection gqqJt answered 23:51:55Z (411 words, next 02:51Z): the certificate's missing connection is a
+per-(task, procedure) share measurement on benchmark tasks, not a transplanted synthetic-tuple band.
+
+Next: (1) LEAD s136 — per-(task, procedure) share on 6-8 of the 27 gemm rows, prereg with the frozen falsifier
+(per-task share outside [0.25,0.75] on >half kills the band transfer), fp64 anchor per draw, 8 draws x 3 arms;
+(2) score the margin-keyed rule on held-out gemm rows from cards v2 vs s58 .964286 (one-in-three slot); (3) cost
+column to the remaining 23 gemm rows; (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48;
+(7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows
+square-operand ambiguity; (12) package repack when a submission reopens; (13) 24h-E1/CTA-edge/bt parked.

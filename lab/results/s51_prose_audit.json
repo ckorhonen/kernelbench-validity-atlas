@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 97,
-    "found": 97,
+    "cited": 101,
+    "found": 101,
     "missing": []
    }
   },
@@ -904,4 +904,32 @@
    "ok": true,
    "detail": {
     "n_rows": 27,
-    "rates": 
+    "rates": [
+     "measured_rate",
+     "unmeasured_rate"
+    ],
+    "band": [
+     0.25,
+     0.75
+    ],
+    "classes": {
+     "inert": 41,
+     "flag_keyed_verdict": 28,
+     "flag_keyed_below_gate": 16,
+     "unmeasured_A": 106
+    }
+   }
+  },
+  {
+   "id": "C65",
+   "ok": true,
+   "detail": {
+    "cards": 191,
+    "decl_blocks": 191,
+    "status": 191,
+    "s55": true,
+    "p2_key": true
+   }
+  }
+ ]
+}
