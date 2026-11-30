@@ -24,9 +24,10 @@ gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
 delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
-on three gemm tuples only: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a
+on three gemm tuples: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a
 1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
-on it. On the conv population no nested design (input draws × reference realizations) has been run, so there a
+on it. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
+per-task conv share has been measured, so there a
 reader should not add the two rates or treat either as "the" noise level of the gate.
 
 **Population scope.** The engine map and the admission model are 56 convolution shapes from the benchmark's

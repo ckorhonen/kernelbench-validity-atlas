@@ -230,9 +230,15 @@ to **2** bit-identical clusters with identical membership on all six task-draws,
 precision, and `high` bit-identical to `medium`
 (`results/s137_summary.json`, `results/s137_analysis.json`). The two realizations are an FP32_SIMT kernel (rho
 0.0393-0.0560) and a TF32 tensorop kernel (rho 2.97-41.55), 75.6x-206x apart, with the repeat control bit-identical
-6/6 (`results/s137b_repeat.jsonl`). So a declared procedure determines which realization a reader gets, but many
-declarations land on the same one — the cache key that survives is (task, measured realization), with the
-declaration block carried as provenance rather than as the key.
+6/6 (`results/s137b_repeat.jsonl`). s139 repeated that grid on three conv tuples (L1/66 3D asymmetric, L1/62 2D
+square-input asymmetric kernel, L1/67 1D) and got the same count — 2 bit-identical clusters on 6/6 task-draws,
+sizes 6/6, 224x-747x apart, FP32_SIMT 0.0065-0.021 with frac_over exactly 0 against TF32 4.609-5.506 with frac
+.152-.206, both admissible at 1e-2 (`results/s139_summary.json`, `results/s139_analysis.json`) — but the partition
+there is reproduced by `cudnn.allow_tf32` (6/6) and not by the precision setting (0/6), the inverse of the gemm
+result. So a declared procedure determines which realization a reader gets, but many declarations land on the same
+one — the cache key that survives is (task, measured realization), with the declaration block carried as provenance
+rather than as the key, and the declaration→realization map is family-specific, so a flag block cannot be carried
+from gemm to conv and still predict the realization.
 
 s136 then priced what that realization costs on the benchmark's own rows: on 8 of the 27 gemm rows the reference's
 budget share under the shipped procedure is 0.9888-1.0000 with the mirror share 0.0, frac_over spans 1.19e-4 to 1.0
@@ -241,24 +247,31 @@ synthetic 0.25-0.75 band does not transfer, and the reason is structural — the
 near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
 (1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
 
-Two limits stay attached. The decomposition is three tuples, gemm only, one architecture, so it does not license a
-population statement; and the draw axis is not thereby eliminated — 5 of 25 banded rows still change their gate
+Two limits stay attached. The decomposition is three tuples per family (gemm for the procedure/draw split, gemm and
+conv for the realization count), one architecture, so it does not license a population statement; and the draw axis
+is not thereby eliminated — 5 of 25 banded rows still change their gate
 verdict across draws (§4.5k), and s122's conv swing reaches 846x, so the small draw term measured here is a fact
 about these tuples rather than about references in general. What the decomposition does establish is the ordering:
 where a procedure is declared, the draw is a perturbation on the procedure, not a co-equal axis.
 
 **P2 row.**
-`{op_class: gemm (procedure axis), rule: the reference's budget share is a property of the declared procedure
+`{op_class: gemm and conv (procedure axis), rule: the reference's budget share is a property of the declared procedure
 (flag set, draw protocol, anchor method), not of the input draw; eta²_procedure 0.9975-0.9993 against a 1.16-1.49x
-draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations (both
-booleans inert, membership stable across draws and tasks) the reference cache key is (task, measured realization)
-with the declaration block as provenance; the per-task share is one-sided (0.9888-1.0000 vs 0.0) and spans four
+draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations in both
+families (gemm: FP32_SIMT 0.0393-0.0560 vs TF32 tensorop 2.97-41.55, 75.6x-206x, booleans inert; conv:
+0.0065-0.021 vs 4.609-5.506, 224x-747x, cudnn.allow_tf32 keyed and precision inert; membership stable across draws
+and tasks, kills unfired) the reference cache key is (task, measured realization)
+with the declaration block as provenance and a family-specific declaration→realization map; the per-task share is
+one-sided (0.9888-1.0000 vs 0.0) and spans four
 decades in frac, so it ships per task,
 domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures + 3 gemm tasks x 2
-draws x 12 nominal settings (72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
+draws x 12 nominal settings (72 cells) + 3 conv tuples (L1/66, L1/62, L1/67) x 2 draws x 12 nominal settings
+(72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
 GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-procedure ratio,
-log rho at 1e-4, realization count under the declared setting grid], boundary_ref: results/s133_summary.json,
+log rho at 1e-4, realization count under the declared setting grid, family-specific declaration→realization map],
+boundary_ref: results/s133_summary.json,
 results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
 results/s136_analysis.json, results/s137_summary.json, results/s137_analysis.json,
+results/s139_conv_grid.jsonl, results/s139_summary.json, results/s139_analysis.json,
 variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, repeat control 6/6, anchors self-checked
 <=2e-16 where chunked, n_reps: 8 draws per tuple + 2 draws x 12 settings per task, date: 2026-11-30}`

@@ -82,6 +82,12 @@ Checks (fixed list, no post-hoc additions):
      1e-2; Q4 max CV 0.0767 / drift 0.0445 inside bands
  C62 §4.5k present in s4_certificates.md, the declaration paragraph present in §2.4 of s2_reference_axis.md and
      in the split body's limitations, and the s129/s130 artifact names cited there
+ C68 s139 conv grid: 72 cells / 6 task-draws, 2 clusters of 6/6 on every task-draw, partition reproduced by
+     cudnn_tf32 6/6 and not by matmul_tf32 or precision (0/6 each), TF32 rho 4.609-5.506 frac .152-.206 vs
+     FP32_SIMT .0065-.021 frac 0, separation 224x-747x, both clean at 1e-2, kill not fired
+ C69 cross-family map: gemm keyed by precision (s137) and conv by cudnn_tf32 (s139) => declaration->realization
+     map is family-specific; prose in §4.5k/§5.5/p2 carries the family-scoped statement and p4 no longer says
+     "no nested design" for conv
 """
 import gzip, json, os, re, sys
 
@@ -822,6 +828,52 @@ ck("C67", s137.get("branch") == "BRANCH_FLAG_SPACE_COLLAPSED" and s137.get("max_
    {"branch": s137.get("branch"), "max_clusters": s137.get("max_clusters"),
     "cells": s137.get("n_cells"), "repeat": sum(1 for r in rep137 if r.get("bit_identical")),
     "ratio_min": min(s["ratio"] for s in sep137) if sep137 else None})
+
+# ---- C68-C69 (s139, 2026-11-30): conv-family collapse and the family-specific declaration->realization map ----
+s139 = load("s139_summary.json") or {}
+s139a = load("s139_analysis.json") or {}
+cf = s139a.get("cross_family") or {}
+pdraw = s139.get("per_task_draw") or []
+tf32 = s139a.get("tf32_realization") or {}
+fp32 = s139a.get("fp32_simt_realization") or {}
+ck("C68", s139.get("branch") == "BRANCH_CONV_SPACE_COLLAPSED" and s139.get("max_clusters") == 2
+   and s139.get("n_cells") == 72 and s139.get("n_task_draws") == 6 and s139.get("n_task_draws_ge6") == 0
+   and len(pdraw) == 6
+   and all(r.get("n_clusters") == 2 and r.get("cluster_sizes") == [6, 6] for r in pdraw)
+   and s139.get("label_predicts_partition_task_draws")
+       == {"cudnn_tf32": 6, "matmul_tf32": 0, "precision": 0}
+   and s139.get("engine_class_separates_task_draws") == 6
+   and abs(min(s139a.get("ratio_range") or [0]) - 223.8209993738432) < 1e-6
+   and abs(max(s139a.get("ratio_range") or [0]) - 747.3948421066939) < 1e-6
+   and abs(min(tf32.get("rho_1e4") or [0]) - 4.609278430633949) < 1e-12
+   and abs(max(tf32.get("rho_1e4") or [0]) - 5.50591301414538) < 1e-12
+   and abs(min(tf32.get("frac_1e4") or [0]) - 0.15209832779691598) < 1e-12
+   and abs(max(tf32.get("frac_1e4") or [0]) - 0.2058230794393792) < 1e-12
+   and abs(min(fp32.get("rho_1e4") or [0]) - 0.006537298470224683) < 1e-12
+   and abs(max(fp32.get("rho_1e4") or [0]) - 0.02059359239539081) < 1e-12
+   and all(f == 0.0 for f in (fp32.get("frac_1e4") or [1]))
+   and max(tf32.get("rho_1e2") or [1]) < 0.06 and all(f == 0.0 for f in (tf32.get("frac_1e2") or [1]))
+   and "2 clusters on 6/6" in s4t and "224x-747x" in s4t and "224x-747x" in s5t
+   and "cudnn.allow_tf32" in s4t,
+   {"branch": s139.get("branch"), "clusters": s139.get("max_clusters"), "cells": s139.get("n_cells"),
+    "labels": s139.get("label_predicts_partition_task_draws"), "ratio_range": s139a.get("ratio_range"),
+    "tf32_rho": [min(tf32.get("rho_1e4") or [0]), max(tf32.get("rho_1e4") or [0])]})
+
+ck("C69", (cf.get("gemm_s137") or {}).get("key_label") == "precision"
+   and set((cf.get("gemm_s137") or {}).get("inert_labels") or []) == {"cudnn_tf32", "matmul_tf32"}
+   and (cf.get("conv_s139") or {}).get("key_label") == "cudnn_tf32"
+   and set((cf.get("conv_s139") or {}).get("inert_labels") or []) == {"matmul_tf32", "precision"}
+   and "family-independent" in (cf.get("conclusion") or "")
+   and "family-specific" in (cf.get("conclusion") or "")
+   and "family-specific" in s4t and "family-specific" in s5t and "family-specific" in p2t
+   and "224x-747x" in p2t
+   and "2 clusters on 6/6 task-draws" in p4t
+   and "no nested design" not in p4t
+   and "three tuples per family" in p2t and "three tuples per family" in s5t,
+   {"gemm_key": (cf.get("gemm_s137") or {}).get("key_label"),
+    "conv_key": (cf.get("conv_s139") or {}).get("key_label"),
+    "s4": "family-specific" in s4t, "p2": "family-specific" in p2t,
+    "p4_nested": "no nested design" not in p4t})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
