@@ -1,0 +1,6673 @@
+{
+ "prereg": "docstring of lab/s140_guard_band.py, frozen before computation",
+ "date": "2026-11-30",
+ "source": "results/s135_reference_cards_v2.jsonl",
+ "branch": "GUARD_BAND_NONTRIVIAL",
+ "kill": {
+  "rule": "movement_fraction at 1e-4 < 0.05 => DECORATIVE",
+  "measured_movement_fraction": 0.9528795811518325,
+  "fired": false
+ },
+ "summary": {
+  "gate_1e-4": {
+   "n_tasks": 191,
+   "undecidable": 83,
+   "borderline": 5,
+   "realization_split": 27,
+   "decided": 9,
+   "null_cells": 166,
+   "decision_power": 0.04712041884816754,
+   "movement_fraction": 0.9528795811518325,
+   "by_op_class": {
+    "conv_transpose": {
+     "n": 47,
+     "undecidable": 28,
+     "borderline": 3,
+     "split": 0,
+     "decided": 2
+    },
+    "gemm": {
+     "n": 47,
+     "undecidable": 28,
+     "borderline": 1,
+     "split": 27,
+     "decided": 4
+    },
+    "conv": {
+     "n": 50,
+     "undecidable": 25,
+     "borderline": 1,
+     "split": 0,
+     "decided": 0
+    },
+    "elementwise": {
+     "n": 16,
+     "undecidable": 2,
+     "borderline": 0,
+     "split": 0,
+     "decided": 3
+    },
+    "reduction": {
+     "n": 12,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "norm": {
+     "n": 2,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "pool": {
+     "n": 5,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "other": {
+     "n": 9,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "softmax": {
+     "n": 2,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "attention": {
+     "n": 1,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    }
+   }
+  },
+  "gate_1e-2": {
+   "n_tasks": 191,
+   "undecidable": 2,
+   "borderline": 5,
+   "realization_split": 2,
+   "decided": 20,
+   "null_cells": 166,
+   "decision_power": 0.10471204188481675,
+   "movement_fraction": 0.8952879581151832,
+   "by_op_class": {
+    "conv_transpose": {
+     "n": 47,
+     "undecidable": 0,
+     "borderline": 3,
+     "split": 0,
+     "decided": 6
+    },
+    "gemm": {
+     "n": 47,
+     "undecidable": 2,
+     "borderline": 1,
+     "split": 2,
+     "decided": 8
+    },
+    "conv": {
+     "n": 50,
+     "undecidable": 0,
+     "borderline": 1,
+     "split": 0,
+     "decided": 2
+    },
+    "elementwise": {
+     "n": 16,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 4
+    },
+    "reduction": {
+     "n": 12,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "norm": {
+     "n": 2,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "pool": {
+     "n": 5,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "other": {
+     "n": 9,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "softmax": {
+     "n": 2,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    },
+    "attention": {
+     "n": 1,
+     "undecidable": 0,
+     "borderline": 0,
+     "split": 0,
+     "decided": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "L1/81",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.300849452697532,
+     "rho_B": 1.300849452697532,
+     "frac_A": 3.3501286449399656e-06,
+     "frac_B": 3.3501286449399656e-06,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.013008494526975322,
+     "rho_B": 0.013008494526975322,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/15",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.6732870363824872,
+     "rho_B": 1.6732870363824872,
+     "frac_A": 0.00018423401319906697,
+     "frac_B": 0.00018423401319906697,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.016732870363824873,
+     "rho_B": 0.016732870363824873,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/49",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.006402876973225939,
+     "rho_B": 0.006402876973225939,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 6.402876973225938e-05,
+     "rho_B": 6.402876973225938e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/7",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.007131940509287631,
+     "rho_B": 2.555501213817389,
+     "frac_A": 0.0,
+     "frac_B": 0.014472204260528088,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 7.131940509287632e-05,
+     "rho_B": 0.02555501213817389,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/48",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.1002360489260508,
+     "rho_B": 1.1002360489260508,
+     "frac_A": 1.8146322654972497e-08,
+     "frac_B": 1.8146322654972497e-08,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": 0.6875,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.011002360489260508,
+     "rho_B": 0.011002360489260508,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.6875,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/15",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.042487409491845055,
+     "rho_B": 3.211138306544073,
+     "frac_A": 0.0,
+     "frac_B": 0.0014691352844238281,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00042487409491845065,
+     "rho_B": 0.03211138306544073,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/13",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.048820840296245865,
+     "rho_B": 0.5418797615122362,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0004882084029624587,
+     "rho_B": 0.005418797615122362,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/14",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.039346413928893424,
+     "rho_B": 2.973695227912556,
+     "frac_A": 0.0,
+     "frac_B": 0.001437842845916748,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0003934641392889343,
+     "rho_B": 0.029736952279125563,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/73",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 2.432533470922077,
+     "rho_B": 2.432533470922077,
+     "frac_A": 0.004370551260749269,
+     "frac_B": 0.004370551260749269,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.024325334709220773,
+     "rho_B": 0.024325334709220773,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/8",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0464827845664818,
+     "rho_B": 0.5843693654314694,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.000464827845664818,
+     "rho_B": 0.005843693654314695,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/37",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.020505485567846038,
+     "rho_B": 3.3967781772294408,
+     "frac_A": 0.0,
+     "frac_B": 0.007298082113265991,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00020505485567846036,
+     "rho_B": 0.033967781772294404,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/61",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 29.835843383465136,
+     "rho_B": 29.835843383465136,
+     "frac_A": 0.35571108926174816,
+     "frac_B": 0.35571108926174816,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.2983584338346514,
+     "rho_B": 0.2983584338346514,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/58",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 5.4250056435481016,
+     "rho_B": 5.4250056435481016,
+     "frac_A": 0.20626128127755733,
+     "frac_B": 0.20626128127755733,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.05425005643548101,
+     "rho_B": 0.05425005643548101,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/79",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.6639056785461377,
+     "rho_B": 3.6639056785461377,
+     "frac_A": 0.05165433923138912,
+     "frac_B": 0.05165433923138912,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.03663905678546138,
+     "rho_B": 0.03663905678546138,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/39",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.05595757174555871,
+     "rho_B": 11.32179884783622,
+     "frac_A": 0.0,
+     "frac_B": 0.10879296064376831,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0005595757174555871,
+     "rho_B": 0.1132179884783622,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/79",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 20.65338083795524,
+     "rho_B": 20.65338083795524,
+     "frac_A": 0.23527901785714286,
+     "frac_B": 0.23527901785714286,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.2065338083795524,
+     "rho_B": 0.2065338083795524,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/41",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.030368460003572878,
+     "rho_B": 2.8577759271266165,
+     "frac_A": 0.0,
+     "frac_B": 0.02598056197166443,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00030368460003572876,
+     "rho_B": 0.028577759271266167,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/40",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.03780763351191288,
+     "rho_B": 6.836051477329685,
+     "frac_A": 0.0,
+     "frac_B": 0.2934147119522095,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0003780763351191289,
+     "rho_B": 0.06836051477329685,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/18",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.007717524876778923,
+     "rho_B": 0.41281943782070907,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 7.717524876778922e-05,
+     "rho_B": 0.00412819437820709,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/16",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.025120687261375396,
+     "rho_B": 0.4288419299435856,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00025120687261375395,
+     "rho_B": 0.004288419299435855,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/17",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.05968697763599242,
+     "rho_B": 0.7597366712670152,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0005968697763599241,
+     "rho_B": 0.0075973667126701516,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/14",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 6.03059581062949,
+     "rho_B": 1647.7939423259418,
+     "frac_A": 0.0048828125,
+     "frac_B": 0.8662109375,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.06030595810629491,
+     "rho_B": 16.477939423259418,
+     "frac_A": 0.0,
+     "frac_B": 0.01953125,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/22",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0038717586738854877,
+     "rho_B": 0.18391751998469255,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 3.871758673885487e-05,
+     "rho_B": 0.0018391751998469257,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/30",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.09998224318215872,
+     "rho_B": 13.237398931252956,
+     "frac_A": 0.0,
+     "frac_B": 0.5258811712265015,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0009998224318215872,
+     "rho_B": 0.13237398931252958,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/33",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.054812033552992134,
+     "rho_B": 12.896344195803682,
+     "frac_A": 0.0,
+     "frac_B": 0.1316664218902588,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0005481203355299214,
+     "rho_B": 0.12896344195803683,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/62",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.2583730118346151,
+     "rho_B": 37.147201676902505,
+     "frac_A": 0.0,
+     "frac_B": 0.3221461772918701,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.002583730118346151,
+     "rho_B": 0.371472016769025,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/63",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.02323178850745052,
+     "rho_B": 2.288380117431224,
+     "frac_A": 0.0,
+     "frac_B": 0.009436964988708496,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00023231788507450517,
+     "rho_B": 0.02288380117431224,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/75",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.06621813355125199,
+     "rho_B": 7.7864570575719645,
+     "frac_A": 0.0,
+     "frac_B": 0.04716193675994873,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0006621813355125199,
+     "rho_B": 0.07786457057571965,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/80",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/84",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.0512865658913657e-05,
+     "rho_B": 0.0015770978704362322,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 3.051286565891366e-07,
+     "rho_B": 1.577097870436232e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/88",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.11556001016436057,
+     "rho_B": 16.318644507739332,
+     "frac_A": 0.0,
+     "frac_B": 0.09192228317260742,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0011556001016436058,
+     "rho_B": 0.16318644507739333,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/12",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.06567945688597629,
+     "rho_B": 9.061400893315385,
+     "frac_A": 0.0,
+     "frac_B": 0.21659433841705322,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0006567945688597628,
+     "rho_B": 0.09061400893315386,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/97",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0355177548035009,
+     "rho_B": 2.6927102748710623,
+     "frac_A": 0.0,
+     "frac_B": 0.03774154186248779,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.000355177548035009,
+     "rho_B": 0.026927102748710626,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/99",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.009332698246375e-05,
+     "rho_B": 0.0016125753662569497,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 3.0093326982463754e-07,
+     "rho_B": 1.61257536625695e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/61",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 4.424531498618509,
+     "rho_B": 4.424531498618509,
+     "frac_A": 0.12468115498418529,
+     "frac_B": 0.12468115498418529,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.04424531498618509,
+     "rho_B": 0.04424531498618509,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/51",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.00033905936811647974,
+     "rho_B": 0.01631060214700083,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 3.390593681164798e-06,
+     "rho_B": 0.00016310602147000827,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/53",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.022411180027341188,
+     "rho_B": 1.377986088113659,
+     "frac_A": 0.0,
+     "frac_B": 0.00010204315185546875,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0002241118002734119,
+     "rho_B": 0.013779860881136587,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/28",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.11869643769168918,
+     "rho_B": 11.13301034431776,
+     "frac_A": 0.0,
+     "frac_B": 0.26650309562683105,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.001186964376916892,
+     "rho_B": 0.11133010344317762,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/81",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.020676801082528073,
+     "rho_B": 1.4735331203961504,
+     "frac_A": 0.0,
+     "frac_B": 0.00016009807586669922,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00020676801082528077,
+     "rho_B": 0.014735331203961505,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/86",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0038149848406879142,
+     "rho_B": 0.2494464583464003,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 3.8149848406879144e-05,
+     "rho_B": 0.0024944645834640033,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/29",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.04194612581208717,
+     "rho_B": 2.6510316471773,
+     "frac_A": 0.0,
+     "frac_B": 0.016640543937683105,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00041946125812087167,
+     "rho_B": 0.026510316471773005,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/70",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.07996600716277617,
+     "rho_B": 5.788412604033955,
+     "frac_A": 0.0,
+     "frac_B": 0.17615699768066406,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0007996600716277618,
+     "rho_B": 0.05788412604033956,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/76",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.021644789353845367,
+     "rho_B": 4.275507563806659,
+     "frac_A": 0.0,
+     "frac_B": 0.04764580726623535,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.00021644789353845366,
+     "rho_B": 0.04275507563806659,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/64",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0007810251401218103,
+     "rho_B": 0.005597207086122481,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 7.810251401218104e-06,
+     "rho_B": 5.597207086122481e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/98",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.006063200604424786,
+     "rho_B": 0.8138242266857457,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0625,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 6.0632006044247864e-05,
+     "rho_B": 0.008138242266857457,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0625,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/18",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.5162829629684408,
+     "rho_B": 122.31567471646204,
+     "frac_A": 0.0,
+     "frac_B": 0.8388671875,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.005162829629684409,
+     "rho_B": 1.2231567471646203,
+     "frac_A": 0.0,
+     "frac_B": 0.0009765625,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/94",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.11731582526477566,
+     "rho_B": 7.486477770826957,
+     "frac_A": 0.0,
+     "frac_B": 0.146384596824646,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0011731582526477565,
+     "rho_B": 0.07486477770826958,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/95",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.02705287839572341,
+     "rho_B": 1.9859459325148932,
+     "frac_A": 0.0,
+     "frac_B": 0.0023113489151000977,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0002705287839572341,
+     "rho_B": 0.019859459325148935,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/9",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/69",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.828121115727915,
+     "rho_B": 3.828121115727915,
+     "frac_A": 0.0855542497804179,
+     "frac_B": 0.0855542497804179,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.03828121115727916,
+     "rho_B": 0.03828121115727916,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/68",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.3162703535371136,
+     "rho_B": 3.3162703535371136,
+     "frac_A": 0.059786745071211136,
+     "frac_B": 0.059786745071211136,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.03316270353537114,
+     "rho_B": 0.03316270353537114,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/71",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 4.603328128469756,
+     "rho_B": 4.603328128469756,
+     "frac_A": 0.16368871435336882,
+     "frac_B": 0.16368871435336882,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.046033281284697566,
+     "rho_B": 0.046033281284697566,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/74",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 3.2963422756795917,
+     "rho_B": 3.2963422756795917,
+     "frac_A": 0.06294469561860143,
+     "frac_B": 0.06294469561860143,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.03296342275679592,
+     "rho_B": 0.03296342275679592,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/16",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 2.3220369902926685,
+     "rho_B": 2.3220369902926685,
+     "frac_A": 0.002873701974749565,
+     "frac_B": 0.002873701974749565,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.023220369902926682,
+     "rho_B": 0.023220369902926682,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/23",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.00026715724710059836,
+     "rho_B": 0.00026715724710059836,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 2.671572471005984e-06,
+     "rho_B": 2.671572471005984e-06,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/2",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 2.7895667976088157,
+     "rho_B": 2.7895667976088157,
+     "frac_A": 0.0014601703733205795,
+     "frac_B": 0.0014601703733205795,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.027895667976088157,
+     "rho_B": 0.027895667976088157,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/5",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 2.2272599940645845,
+     "rho_B": 2.2272599940645845,
+     "frac_A": 0.0014135663240636245,
+     "frac_B": 0.0014135663240636245,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.022272599940645843,
+     "rho_B": 0.022272599940645843,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/36",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/77",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.1470089282607188,
+     "rho_B": 1.1470089282607188,
+     "frac_A": 0.03125,
+     "frac_B": 0.03125,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": 0.9375,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.011470089282607187,
+     "rho_B": 0.011470089282607187,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.9375,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/45",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0007786317289164696,
+     "rho_B": 0.011641886976341418,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 7.786317289164697e-06,
+     "rho_B": 0.00011641886976341419,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/65",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 5.194893786502106,
+     "rho_B": 5.194893786502106,
+     "frac_A": 0.1899542289236325,
+     "frac_B": 0.1899542289236325,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.051948937865021055,
+     "rho_B": 0.051948937865021055,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/11",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 21.71993966616336,
+     "rho_B": 21.71993966616336,
+     "frac_A": 0.576252234435824,
+     "frac_B": 0.576252234435824,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.2171993966616336,
+     "rho_B": 0.2171993966616336,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/100",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.9444898440971159,
+     "rho_B": 0.9444898440971159,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.1875,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.009444898440971159,
+     "rho_B": 0.009444898440971159,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.1875,
+     "borderline": true,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/74",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 2.6510021631953062,
+     "rho_B": 2.6510021631953062,
+     "frac_A": 0.0029343366622924805,
+     "frac_B": 0.0029343366622924805,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.02651002163195306,
+     "rho_B": 0.02651002163195306,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/85",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0022274614100964343,
+     "rho_B": 0.0022274614100964343,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 2.227461410096435e-05,
+     "rho_B": 2.227461410096435e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/42",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.01277997926195479,
+     "rho_B": 0.01277997926195479,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0001277997926195479,
+     "rho_B": 0.0001277997926195479,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/83",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0004910792210091336,
+     "rho_B": 0.0004910792210091336,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 4.910792210091335e-06,
+     "rho_B": 4.910792210091335e-06,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/44",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.12236227876502194,
+     "rho_B": 0.12236227876502194,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0012236227876502193,
+     "rho_B": 0.0012236227876502193,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/78",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.4833776270519234,
+     "rho_B": 0.4833776270519234,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.004833776270519234,
+     "rho_B": 0.004833776270519234,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/66",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.67741068597467e-05,
+     "rho_B": 0.0006622578004541338,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 1.67741068597467e-07,
+     "rho_B": 6.622578004541339e-06,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/68",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0483580289751262,
+     "rho_B": 1.862667844621947,
+     "frac_A": 0.0,
+     "frac_B": 0.0013518333435058594,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.000483580289751262,
+     "rho_B": 0.01862667844621947,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L1/82",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.001206776581158042,
+     "rho_B": 0.001206776581158042,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 1.206776581158042e-05,
+     "rho_B": 1.206776581158042e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/64",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 4.9679227891886315,
+     "rho_B": 4.9679227891886315,
+     "frac_A": 0.17576511439749173,
+     "frac_B": 0.17576511439749173,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.049679227891886314,
+     "rho_B": 0.049679227891886314,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/10",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 1.322703152852366,
+     "rho_B": 1.322703152852366,
+     "frac_A": 0.03125,
+     "frac_B": 0.03125,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.01322703152852366,
+     "rho_B": 0.01322703152852366,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/13",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.07578419812058364,
+     "rho_B": 0.07578419812058364,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0007578419812058365,
+     "rho_B": 0.0007578419812058365,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/57",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 5.0292404410259115,
+     "rho_B": 5.0292404410259115,
+     "frac_A": 0.19684501169519397,
+     "frac_B": 0.19684501169519397,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.05029240441025911,
+     "rho_B": 0.05029240441025911,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/70",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 7.975669033053892,
+     "rho_B": 7.975669033053892,
+     "frac_A": 0.29515911294755304,
+     "frac_B": 0.29515911294755304,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.07975669033053892,
+     "rho_B": 0.07975669033053892,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/6",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.024948318746741385,
+     "rho_B": 3.3701846600700316,
+     "frac_A": 0.0,
+     "frac_B": 1.0,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0002494831874674139,
+     "rho_B": 0.03370184660070031,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/3",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 5.624093020548974,
+     "rho_B": 5.624093020548974,
+     "frac_A": 0.08319905400276184,
+     "frac_B": 0.08319905400276184,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.05624093020548974,
+     "rho_B": 0.05624093020548974,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/19",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 18.630938634850786,
+     "rho_B": 18.630938634850786,
+     "frac_A": 0.5169414462725722,
+     "frac_B": 0.5169414462725722,
+     "over_A": true,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.18630938634850785,
+     "rho_B": 0.18630938634850785,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L2/55",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0017554045641187687,
+     "rho_B": 0.7263556976428817,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 1.7554045641187686e-05,
+     "rho_B": 0.007263556976428817,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/59",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.11543471523275195,
+     "rho_B": 4.825290405562088,
+     "frac_A": 0.0,
+     "frac_B": 0.2053234577178955,
+     "over_A": false,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": true,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0011543471523275198,
+     "rho_B": 0.048252904055620875,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/56",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0006535270114046305,
+     "rho_B": 0.008293536821563266,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    },
+    "gate_1e-2": {
+     "rho_A": 6.5352701140463045e-06,
+     "rho_B": 8.293536821563267e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": false
+    }
+   }
+  },
+  {
+   "task": "L2/83",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 0.0,
+     "rho_B": 0.0,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/84",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": 0.0015110882027337565,
+     "rho_B": 0.0015110882027337565,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    },
+    "gate_1e-2": {
+     "rho_A": 1.5110882027337565e-05,
+     "rho_B": 1.5110882027337565e-05,
+     "frac_A": 0.0,
+     "frac_B": 0.0,
+     "over_A": false,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": false,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": true
+    }
+   }
+  },
+  {
+   "task": "L1/9",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.1427935007252423,
+     "frac_A": null,
+     "frac_B": 0.06622266676276922,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.031427935007252425,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/72",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0010984935882874616,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.0984935882874616e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/77",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0018800001086133843,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.8800001086133844e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/66",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.839172166866513,
+     "frac_A": null,
+     "frac_B": 0.1563413982675219,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.04839172166866513,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/12",
+   "op_class": "gemm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0001986381098518047,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.986381098518047e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/60",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.566568268705461,
+     "frac_A": null,
+     "frac_B": 0.1507528483978147,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.04566568268705461,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/75",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0007359432113223175,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 7.3594321132231755e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/57",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.003523859858585986,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 3.523859858585986e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/69",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0037904705362284048,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 3.790470536228405e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/73",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.007145070905512385,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 7.145070905512385e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/34",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 18.33358600804077,
+     "frac_A": null,
+     "frac_B": 0.32449403032660484,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.18333586008040767,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/71",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0022600853254938977,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.260085325493898e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/59",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00226111103363857,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.2611110336385703e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/1",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.5633361309601264,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.005633361309601265,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/91",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.005497603647278848,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 5.497603647278848e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/6",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.361247698911574,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0036124769891157397,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/56",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.844513907612702,
+     "frac_A": null,
+     "frac_B": 0.19620481668307085,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.04844513907612703,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/80",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.651351648600673,
+     "frac_A": null,
+     "frac_B": 0.15146460810499746,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.046513516486006726,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/21",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.030574027539924272,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.00030574027539924273,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/52",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.205476160766507,
+     "frac_A": null,
+     "frac_B": 0.06704672700243292,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.03205476160766508,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/90",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00900872676950182,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 9.008726769501819e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/62",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.67737844462221,
+     "frac_A": null,
+     "frac_B": 0.152098327796916,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0467737844462221,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/7",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.002362579432545585,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.362579432545585e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/87",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0052014869443277115,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 5.2014869443277106e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/24",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.2975186460644341,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0029751864606443416,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/88",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0006344840685347361,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.3448406853473605e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/40",
+   "op_class": "norm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.01243906899209288,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0001243906899209288,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/54",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.853874603118525,
+     "frac_A": null,
+     "frac_B": 0.16929848501198977,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.048538746031185256,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/2",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.39312198224606254,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.003931219822460625,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/78",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.012667166976118685,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.00012667166976118685,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/50",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.010092797685237315,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.00010092797685237317,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/47",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.384487368797624,
+     "frac_A": null,
+     "frac_B": 0.045790636245881026,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.03384487368797624,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/43",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.08893259274501689,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0008893259274501689,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/55",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 5.208630974001384,
+     "frac_A": null,
+     "frac_B": 0.20850539996606518,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.05208630974001384,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/89",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0012732161945945692,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.273216194594569e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/67",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.782185690464808,
+     "frac_A": null,
+     "frac_B": 0.1916375586667668,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.04782185690464808,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/63",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 5.346083684828771,
+     "frac_A": null,
+     "frac_B": 0.1946069683653304,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.05346083684828771,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/85",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.009597622830083514,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 9.597622830083515e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/60",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.006467720830972964,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.467720830972963e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/20",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.87929368751712,
+     "frac_A": null,
+     "frac_B": 0.01925697922706604,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.04879293687517121,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/8",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0015450846801811143,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.5450846801811143e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/31",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 8.968115068005364,
+     "frac_A": null,
+     "frac_B": 0.23134613229333978,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.08968115068005365,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/17",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 12.887756774457761,
+     "frac_A": null,
+     "frac_B": 0.5184067206888543,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.12887756774457762,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/1",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 4.489338235634384,
+     "frac_A": null,
+     "frac_B": 0.046883008077001055,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.044893382356343846,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/35",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.9283809228440052,
+     "frac_A": null,
+     "frac_B": 0.0003921689480190224,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.01928380922844005,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/46",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 2.948019009942748,
+     "frac_A": null,
+     "frac_B": 0.016473756205317776,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.02948019009942748,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/27",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 2.808629129320277,
+     "frac_A": null,
+     "frac_B": 0.4375,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.028086291293202767,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/38",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.4000641316445705e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.4000641316445704e-07,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/54",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 5.958886247042943,
+     "frac_A": null,
+     "frac_B": 0.05571092965916401,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.05958886247042943,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/58",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0010559350098529308,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.055935009852931e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/44",
+   "op_class": "pool",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0009208721285250179,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 9.20872128525018e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/72",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00014516684668573643,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.4516684668573644e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/50",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0003947927218309729,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 3.947927218309729e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/96",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 6.535966591459425e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.535966591459425e-07,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/10",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.5115328749604259,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.00511532874960426,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/25",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.7572122943236397,
+     "frac_A": null,
+     "frac_B": 0.00045240715481430964,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.017572122943236398,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/3",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.6871297279797429,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.006871297279797429,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/4",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.512955920548453,
+     "frac_A": null,
+     "frac_B": 0.021670748114445446,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.03512955920548453,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/32",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.5171483211945875,
+     "frac_A": null,
+     "frac_B": 0.13871849618699236,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.03517148321194588,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/86",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 3.106326738175045,
+     "frac_A": null,
+     "frac_B": 0.033398089930415154,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.03106326738175045,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/41",
+   "op_class": "pool",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/92",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.000981776926304716,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 9.817769263047162e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/42",
+   "op_class": "pool",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/67",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0005279131990740308,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 5.279131990740308e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/82",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00824709271316866,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 8.24709271316866e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/90",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00043533295304628883,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 4.353329530462889e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/91",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.05231326533570925,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0005231326533570924,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/5",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0006198818407376079,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.198818407376079e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/89",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.04548751201248784,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0004548751201248783,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/92",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.04548751201248784,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0004548751201248783,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/33",
+   "op_class": "norm",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00048063330897069804,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 4.80633308970698e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/87",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 5.31543746653886,
+     "frac_A": null,
+     "frac_B": 0.1670007100328803,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.053154374665388596,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/93",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.040001679730711226,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.00040001679730711226,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/65",
+   "op_class": "conv",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0010457269550096914,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.0457269550096912e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/93",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.541681398755662,
+     "frac_A": null,
+     "frac_B": 2.3113905325443787e-07,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": 0.4375,
+     "borderline": true,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.015416813987556618,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 0.4375,
+     "borderline": true,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": false,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/26",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0004829058889954231,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 4.829058889954231e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/27",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.000463553327348843,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 4.63553327348843e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/28",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0002980231972316015,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.980231972316015e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/29",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.000789160520577981,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 7.89160520577981e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/32",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L2/26",
+   "op_class": "conv_transpose",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.6617822488260856,
+     "frac_A": null,
+     "frac_B": 5.6546181440353394e-05,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.01661782248826086,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/22",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0006956194283982778,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.9561942839827786e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/23",
+   "op_class": "softmax",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 9.051712722487994e-09,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 9.051712722487995e-11,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/31",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/24",
+   "op_class": "softmax",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0007844641624334287,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 7.844641624334287e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/21",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0005124251161926887,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 5.124251161926887e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/43",
+   "op_class": "pool",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/20",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/99",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0002832015348228711,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.8320153482287115e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/98",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.5613889032250915e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.5613889032250916e-07,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/30",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0002111466253799761,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.111466253799761e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/25",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0006332681939011673,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 6.332681939011673e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/11",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.3652466808625843,
+     "frac_A": null,
+     "frac_B": 4.130105177561442e-06,
+     "over_A": null,
+     "over_B": true,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": true,
+     "decided": false,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.013652466808625842,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": 1.0,
+     "borderline": false,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": true,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/51",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/46",
+   "op_class": "pool",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0015671787154427506,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.5671787154427505e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/47",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0021065054237084492,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.106505423708449e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/49",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/52",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/48",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0007062881366449726,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 7.062881366449727e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/53",
+   "op_class": "reduction",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/4",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0017139930260727458,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.7139930260727458e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/100",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.00026668200953824944,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 2.6668200953824944e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/96",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 8.877013363334187e-06,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 8.877013363334187e-08,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/94",
+   "op_class": "other",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 1.648172960495533e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 1.6481729604955328e-07,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/97",
+   "op_class": "attention",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.003217541665943516,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 3.217541665943516e-05,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  },
+  {
+   "task": "L1/19",
+   "op_class": "elementwise",
+   "gates": {
+    "gate_1e-4": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    },
+    "gate_1e-2": {
+     "rho_A": null,
+     "rho_B": 0.0,
+     "frac_A": null,
+     "frac_B": 0.0,
+     "over_A": null,
+     "over_B": false,
+     "exceed_rate_draws": null,
+     "borderline": null,
+     "realization_split": null,
+     "undecidable": false,
+     "decided": null,
+     "a_b_bit_identical": null
+    }
+   }
+  }
+ ]
+}

@@ -715,6 +715,22 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   square-operand defect; the conv grid probed each task at its own shape, so the extent-keyed dispatch of s117b
   is untested by it.
 
+- **The guard band is large at the strict gate and nearly absent at the shipped one.** s140 recomputed the
+  reference's own deviation on all 191 cards at both gates from committed records (no GPU leg; prereg frozen
+  before computation, amendment 1 declared after v1 exposed that the Type A draw block exists on only 25 of the
+  cards): at 1e-4 the reference exceeds the gate itself (`rho_ew` > 1) on **83 of 191** tasks (43.5%), 27 of them
+  realization-split — over tolerance on the fp32 realization and within it on the shipped tf32 realization — and
+  the draw block straddles the gate on 5 of the 25 banded tasks, leaving **108/191** (56.5%) decided. At the
+  shipped 1e-2 gate: 2 undecidable, 2 realization-split, **189/191** (99.0%) decided and 25/25 on the banded
+  subset. The frozen kill (movement <5% => decorative) did not fire. Read plainly: at 1e-4 a verdict on 83 tasks
+  is a statement about agreement with a standard that is itself out of tolerance, which is why the 83 strict-gate
+  exceedances and the 27 flag-keyed additions are the same population seen from the reference side; at 1e-2 the
+  gate is nearly everywhere decidable, so the tolerance axis is a property of the gate chosen rather than of the
+  kernel.
+  Declared limits: the column is a recomputation of cards whose A/B deviation is one draw per realization; the
+  Type A block covers 25 tasks, so the borderline rate is measured on 25 and unmeasured on 166; no per-task
+  candidate-arm verdict enters this column (that is §4.6's population).
+
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
 with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
@@ -742,19 +758,23 @@ tensorop 2.97-41.55, 75.6x-206x apart, both booleans inert; conv: 0.0065-0.021 v
 cudnn.allow_tf32 keyed, matmul and precision inert; membership stable across 2 draws and 3 tasks/tuples per family,
 kills unfired), so the declaration block is provenance and the label selecting the realization differs by family;
 the per-task share on 8 gemm
-rows is one-sided (0.9888-1.0000 vs 0.0) and spans four decades in frac, so it ships per task,
+rows is one-sided (0.9888-1.0000 vs 0.0) and spans four decades in frac, so it ships per task; the reference's own
+deviation exceeds the 1e-4 gate on 83 of 191 tasks (43.5%, 27 realization-split, 5 draw-borderline) against 2 of 191
+at 1e-2, so decision power is 108/191 at the strict gate and 189/191 at the shipped one,
 domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows timed with 9 interleaved blocks per arm +
 3 gemm tuples x 8 draws x 3 declared procedures + 3 gemm tasks x 2 draws x 12 nominal settings (72 cells) +
 3 conv tuples x 2 draws x 12 nominal settings (72 cells) + 8 gemm
-rows x 8 draws x 3 procedures, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
+rows x 8 draws x 3 procedures + 191 reference cards recomputed at both gates, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
 achieved write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte, eta²_procedure, within-procedure draw spread,
-realization count under the declared setting grid, family-specific declaration→realization map], boundary_ref: results/s129_harness_flag_scan.json,
+realization count under the declared setting grid, family-specific declaration→realization map, per-task decision
+power at each gate], boundary_ref: results/s129_harness_flag_scan.json,
 results/s129_summary.json, results/s129_reference_cards.jsonl, results/s130_m3_timing.jsonl,
 results/s130_cost_column.json, results/s130b_bandwidth.json, results/s133_summary.json,
 results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
 results/s136_analysis.json, results/s136b_column_merge.json, results/s137_summary.json,
 results/s137_analysis.json, results/s137b_repeat.jsonl, results/s139_conv_grid.jsonl,
-results/s139_summary.json, results/s139_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked clocks;
+results/s139_summary.json, results/s139_analysis.json, results/s140_guard_band.json,
+results/s140_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked clocks;
 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
 per task (gemm and conv) + repeat control 6/6 bit-identical, date: 2026-11-30}`
 

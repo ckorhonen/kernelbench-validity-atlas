@@ -24,6 +24,17 @@ guard-band section ships as a scoping note rather than as a contribution. Otherw
 
 Outputs: results/s140_guard_band.json (column + summary + branch), results/s140_analysis.json (recomputation
 of every quoted count from the same rows, plus per-op-class breakdown).
+
+AMENDMENT 1 (committed BEFORE the corrected run; v1 artifact kept as s140_guard_band_v1.json):
+The v1 run found that the Type A draw block exists on only 25 of the 191 cards, so BORDERLINE is unmeasured on
+166 and the v1 DECIDED definition (which required a measured exceed_rate) collapsed to 9 tasks — a coverage
+artifact, not a measurement. Amended definitions, fixed here before recomputation:
+- DECIDED(gate) = not UNDECIDABLE and not REALIZATION-SPLIT. BORDERLINE is carried as a separate measured
+  column on the 25 banded tasks and is NOT required for DECIDED; the unmeasured rate is reported.
+- DECISION POWER(gate) = DECIDED / n_tasks, reported for the full population and, separately, for the
+  25-task banded subset where all four flags are measured.
+- The frozen kill is unchanged (movement at 1e-4 <5% => decorative) and is evaluated on the amended
+  movement fraction.
 """
 import json
 import os
@@ -62,8 +73,8 @@ for line in open(CARDS):
         split = None if (over_a is None or over_b is None) else (over_a != over_b)
         undec = None if (over_a is None and over_b is None) else bool(over_a or over_b)
         decided = None
-        if undec is not None and border is not None:
-            decided = (not undec) and (not border) and (not split)
+        if undec is not None:
+            decided = (not undec) and (not split)
         row["gates"][gate] = {
             "rho_A": rho_a, "rho_B": rho_b, "frac_A": frac_a, "frac_B": frac_b,
             "over_A": over_a, "over_B": over_b,
@@ -82,17 +93,23 @@ def summarize(gate):
     split = sum(1 for x in g if x["realization_split"])
     decided = sum(1 for x in g if x["decided"])
     nulls = sum(1 for x in g if x["decided"] is None)
+    banded = [x for x in g if x["borderline"] is not None]
+    decided_banded = sum(1 for x in banded if x["decided"])
     by_class = {}
     for r in rows:
         x = r["gates"][gate]
         c = by_class.setdefault(r["op_class"], {"n": 0, "undecidable": 0, "borderline": 0,
                                                 "split": 0, "decided": 0})
         c["n"] += 1
-        for k in ("undecidable", "borderline", "realization_split", "decided"):
+        for k, outk in (("undecidable", "undecidable"), ("borderline", "borderline"),
+                        ("realization_split", "split"), ("decided", "decided")):
             if x[k]:
-                c["decided" if k == "decided" else k] += 1
+                c[outk] += 1
     return {"n_tasks": n, "undecidable": undec, "borderline": border,
             "realization_split": split, "decided": decided, "null_cells": nulls,
+            "borderline_unmeasured": n - len(banded), "banded_n": len(banded),
+            "banded_decided": decided_banded,
+            "banded_decision_power": (decided_banded / len(banded)) if banded else None,
             "decision_power": (decided / n) if n else None,
             "movement_fraction": ((n - decided) / n) if n else None,
             "by_op_class": by_class}

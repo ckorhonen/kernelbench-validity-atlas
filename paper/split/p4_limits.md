@@ -12,7 +12,10 @@ paper makes no cross-architecture numeric claim. H100 folklore is re-derived her
 declared tuple, and the dispatch decision is not fully predictable from that tuple (0.6042 accuracy against
 a 0.5625 majority, §3.5). So every admission statement in this paper is relative to a reference realization
 that was declared and recorded, not to "the reference" in the abstract. A reader should not infer that the
-benchmark's verdict is reproducible across runs unless the reference configuration is pinned too.
+benchmark's verdict is reproducible across runs unless the reference configuration is pinned too. On 83 of the 191
+mapped tasks the reference's own deviation exceeds the 1e-4 gate (27 of them realization-split, 5 draw-borderline),
+against 2 of 191 at the shipped 1e-2 gate, so at the strict gate a verdict is a statement about agreement rather
+than accuracy (§4.5k).
 
 **The procedure is undeclared.** The harness at the measured revision contains no tf32 declaration at all (zero
 hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's

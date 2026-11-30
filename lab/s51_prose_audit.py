@@ -88,6 +88,9 @@ Checks (fixed list, no post-hoc additions):
  C69 cross-family map: gemm keyed by precision (s137) and conv by cudnn_tf32 (s139) => declaration->realization
      map is family-specific; prose in §4.5k/§5.5/p2 carries the family-scoped statement and p4 no longer says
      "no nested design" for conv
+ C70 s140 guard band: 191 cards recomputed at both gates, 83 undecidable / 27 realization-split / 5
+     draw-borderline / 108 decided at 1e-4 (decision power .5654, banded 11/25) against 2 undecidable and
+     189 decided at 1e-2 (banded 25/25); kill not fired; §4.5k and p4 carry the numbers
 """
 import gzip, json, os, re, sys
 
@@ -859,8 +862,7 @@ ck("C68", s139.get("branch") == "BRANCH_CONV_SPACE_COLLAPSED" and s139.get("max_
     "labels": s139.get("label_predicts_partition_task_draws"), "ratio_range": s139a.get("ratio_range"),
     "tf32_rho": [min(tf32.get("rho_1e4") or [0]), max(tf32.get("rho_1e4") or [0])]})
 
-ck("C69", (cf.get("gemm_s137") or {}).get("key_label") == "precision"
-   and set((cf.get("gemm_s137") or {}).get("inert_labels") or []) == {"cudnn_tf32", "matmul_tf32"}
+ck("C69", (cf.get("gemm_s137") or {}).get("key_label") == "precision"   and set((cf.get("gemm_s137") or {}).get("inert_labels") or []) == {"cudnn_tf32", "matmul_tf32"}
    and (cf.get("conv_s139") or {}).get("key_label") == "cudnn_tf32"
    and set((cf.get("conv_s139") or {}).get("inert_labels") or []) == {"matmul_tf32", "precision"}
    and "family-independent" in (cf.get("conclusion") or "")
@@ -874,6 +876,31 @@ ck("C69", (cf.get("gemm_s137") or {}).get("key_label") == "precision"
     "conv_key": (cf.get("conv_s139") or {}).get("key_label"),
     "s4": "family-specific" in s4t, "p2": "family-specific" in p2t,
     "p4_nested": "no nested design" not in p4t})
+
+# ---- C70 (s140, 2026-11-30): guard-band column — per-task decision power at both gates ----
+s140 = load("s140_guard_band.json") or {}
+s140a = load("s140_analysis.json") or {}
+g14 = (s140.get("summary") or {}).get("gate_1e-4") or {}
+g12 = (s140.get("summary") or {}).get("gate_1e-2") or {}
+a14 = s140a.get("g14") or {}
+a12 = s140a.get("g12") or {}
+ck("C70", s140.get("branch") == "GUARD_BAND_NONTRIVIAL"
+   and (s140.get("kill") or {}).get("fired") is False
+   and g14.get("n_tasks") == 191 and g14.get("undecidable") == 83
+   and g14.get("realization_split") == 27 and g14.get("borderline") == 5
+   and g14.get("decided") == 108
+   and abs(g14.get("decision_power", 0) - 0.5654450261780105) < 1e-12
+   and g14.get("banded_n") == 25 and g14.get("banded_decided") == 11
+   and g12.get("undecidable") == 2 and g12.get("decided") == 189
+   and g12.get("banded_decided") == 25
+   and a14.get("rho_over_any") == 83 and a14.get("rho_A_over") == 27 and a14.get("rho_B_over") == 83
+   and a14.get("decided") == 108 and a12.get("rho_over_any") == 2 and a12.get("decided") == 189
+   and "83 of 191" in s4t and "108/191" in s4t and "189/191" in s4t
+   and "83 of the 191" in p4t
+   and "results/s140_guard_band.json" in s4t,
+   {"branch": s140.get("branch"), "kill": (s140.get("kill") or {}).get("fired"),
+    "g14": [g14.get("undecidable"), g14.get("realization_split"), g14.get("decided")],
+    "g12": [g12.get("undecidable"), g12.get("decided")], "p4": "83 of the 191" in p4t})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
