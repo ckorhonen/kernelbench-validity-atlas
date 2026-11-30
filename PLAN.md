@@ -1499,3 +1499,16 @@ Next: (1) LEAD s136 — per-(task, procedure) share on 6-8 of the 27 gemm rows, 
 column to the remaining 23 gemm rows; (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48;
 (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows
 square-operand ambiguity; (12) package repack when a submission reopens; (13) 24h-E1/CTA-edge/bt parked.
+
+## s136 DONE 2026-11-30 03:4xZ EST — per-(task, procedure) share measured on 8 benchmark gemm rows: ONE_SIDED_ATTRIBUTION 8/8 (share_B .989-1.0, mirror 0.0), P_B exceeds 8/8 draws (rho 1.54-15.06), P_A 0/8; synthetic band does not transfer (structural: near-exact candidate stand-in); 8 of 27 rows now measured_rate; frac spans 1.2e-4-1.0
+
+Prereg 766e3c8 pre-run; artifacts results/s136_benchmark_share.jsonl (sha 9e76e23b…), s136_analysis.json,
+s136_column_patch.json; prose ATLAS_A25.md; comment ZF2gUqP1rvhKd0GY on post 11. kb_draw anchor fallback for
+reduction-style outputs declared (L2/75), fires only where old code raised. Reflection LQ_81VerZKtorN9C answered
+03:35Z (next 06:35Z): subject = s133's declaration slip; decision = s137 flag-probe matrix (realization is a dispatch
+property, not a flag property) if 12 nominal settings collapse.
+Next: (1) LEAD fold s136 into §4.5k/§5.5 + column, one-pass regen; (2) s137 flag-probe matrix (3 gemm tasks x
+12 settings x 2 draws, bit-identity clusters); (3) margin-keyed rule score vs s58 .964286 (one-in-three slot);
+(4) cost column to remaining 23 gemm rows; (5) pipeline column; (6) A5 flip n>=5; (7) ncu L2/48; (8) dgrad affected
+count; (9) L1/95 dtype; (10) membership stride; (11) split-K; (12) anchor_rho_stream fallback; (13) package repack
+when a submission reopens; (14) 24h-E1/CTA-edge/bt parked.
