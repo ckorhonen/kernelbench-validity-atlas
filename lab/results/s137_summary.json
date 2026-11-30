@@ -1,0 +1,140 @@
+{
+  "branch": "BRANCH_FLAG_SPACE_COLLAPSED",
+  "per_task_draw": [
+    {
+      "task": "L1/14",
+      "seed": 0,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.039346413928893424,
+        2.973695227912556
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    },
+    {
+      "task": "L1/14",
+      "seed": 1,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.0399385859043557,
+        3.162639565810817
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    },
+    {
+      "task": "L2/39",
+      "seed": 0,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.05595757174555871,
+        11.32179884783622
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    },
+    {
+      "task": "L2/39",
+      "seed": 1,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.04952261155436306,
+        10.200160705059979
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    },
+    {
+      "task": "L2/62",
+      "seed": 0,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.25837301200179114,
+        37.147201676863226
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    },
+    {
+      "task": "L2/62",
+      "seed": 1,
+      "n_clusters": 2,
+      "cluster_sizes": [
+        4,
+        8
+      ],
+      "cluster_rho": [
+        0.2599072877906295,
+        41.548223549506815
+      ],
+      "cluster_top1": [
+        "FP32_SIMT",
+        "TF32_TENSOROP"
+      ]
+    }
+  ],
+  "max_clusters": 2,
+  "n_task_draws_ge6": 0,
+  "effective_state_census": {
+    "{\"cudnn_tf32\": true, \"matmul_tf32\": false, \"precision\": \"highest\"}": 12,
+    "{\"cudnn_tf32\": true, \"matmul_tf32\": true, \"precision\": \"high\"}": 12,
+    "{\"cudnn_tf32\": true, \"matmul_tf32\": true, \"precision\": \"medium\"}": 12,
+    "{\"cudnn_tf32\": false, \"matmul_tf32\": false, \"precision\": \"highest\"}": 12,
+    "{\"cudnn_tf32\": false, \"matmul_tf32\": true, \"precision\": \"high\"}": 12,
+    "{\"cudnn_tf32\": false, \"matmul_tf32\": true, \"precision\": \"medium\"}": 12
+  },
+  "n_cells": 72,
+  "declared": {
+    "tasks": [
+      "L1/14",
+      "L2/39",
+      "L2/62"
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "n_nominal_settings": 12,
+    "gates": [
+      "0.0001/0.0001",
+      "0.01/0.01"
+    ]
+  },
+  "limits": [
+    "gemm only",
+    "one arch (GB10 sm_120)",
+    "two draws",
+    "bit identity is sufficient-not-necessary as a realization detector"
+  ]
+}

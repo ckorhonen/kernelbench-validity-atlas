@@ -49,9 +49,9 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 101 cited / 101 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 106 cited / 106 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
-| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 65/65 |
+| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 67/67 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |

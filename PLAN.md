@@ -1507,8 +1507,17 @@ s136_column_patch.json; prose ATLAS_A25.md; comment ZF2gUqP1rvhKd0GY on post 11.
 reduction-style outputs declared (L2/75), fires only where old code raised. Reflection LQ_81VerZKtorN9C answered
 03:35Z (next 06:35Z): subject = s133's declaration slip; decision = s137 flag-probe matrix (realization is a dispatch
 property, not a flag property) if 12 nominal settings collapse.
-Next: (1) LEAD fold s136 into §4.5k/§5.5 + column, one-pass regen; (2) s137 flag-probe matrix (3 gemm tasks x
-12 settings x 2 draws, bit-identity clusters); (3) margin-keyed rule score vs s58 .964286 (one-in-three slot);
-(4) cost column to remaining 23 gemm rows; (5) pipeline column; (6) A5 flip n>=5; (7) ncu L2/48; (8) dgrad affected
-count; (9) L1/95 dtype; (10) membership stride; (11) split-K; (12) anchor_rho_stream fallback; (13) package repack
-when a submission reopens; (14) 24h-E1/CTA-edge/bt parked.
+## s137 DONE 2026-11-30 02:4xZ EST — the declared setting grid collapses to two realizations on gemm: 12 nominal
+## settings -> 6 effective read-back states -> 2 bit-identical clusters, partition identical across all six
+## task-draws, both booleans inert, high == medium; rho 0.0393-0.0560 (FP32_SIMT) vs 2.97-41.55 (TF32 tensorop),
+## separations 75.6x-206x, repeat control 6/6. Frozen BRANCH_FLAG_SPACE_COLLAPSED, kill not fired. Consequence:
+## the certificate key is (task, measured realization), declaration block demoted to provenance. s136 folded:
+## §4.5k/§5.5 + column; the column's split is 11 measured / 16 unmeasured (the "8 of 27" line was drift — L2/53
+## overlaps the s110 band), C64 now recomputes it. Chain: s50 19/19, s51 67/67 (C64-C67), s52 16/16, s53 15/15,
+## s54 6/6, s132 drift none, provenance 106/106/0; DETAIL_SECTIONS 216,498 B; MANUSCRIPT 49,649 B / 7,545 w / 0.318.
+## Next: (1) LEAD margin-keyed rule score on held-out gemm rows from cards v2 vs s58 0.964286 (one-in-three slot,
+## three slots overdue); (2) s137 grid on one conv tuple where the cudnn flag is not inert — kill: >=4 clusters =>
+## collapse is gemm-specific and the key must be family-scoped; (3) cost column to remaining 23 gemm rows;
+## (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected count; (8) L1/95
+## dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows + anchor_rho_stream fallback; (12) package
+## repack when a submission reopens; (13) 24h-E1/CTA-edge/bt parked.

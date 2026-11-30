@@ -140,10 +140,12 @@ On gemm the two axes have now been separated. s133/s134 ran eight input draws ×
 gemm tuples (L1/14, L2/39, L2/62) with one fp64 anchor per draw: the declared procedure accounts for
 $\\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\\rho$ at $10^{-4}$, against a 1.16-1.49x
 within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`results/s133_summary.json`,
-`results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis, and the reference
-cache key is (task, declared procedure); the declaration block that key requires is a flag set, a draw protocol and
-an anchor method (§4.5k, §5.5). The scope is declared: three tuples, gemm only, one architecture, so s122's 846x conv
-draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A procedure-keyed cache does not
+`results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis; s137 then measured
+the mapping from declarations to realizations and found it many-to-one — 12 nominal settings collapse to 2
+bit-identical realizations on all six task-draws, with both booleans inert — so the reference cache key is
+(task, measured realization), and the flag set, draw protocol and anchor method travel as the provenance that
+produces it (§4.5k, §5.5). The scope is declared: three tuples, gemm only, one architecture, so s122's 846x conv
+draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A realization-keyed cache does not
 make a verdict draw-free.
 
 ## 2.7 Instrument, harness, and calibration

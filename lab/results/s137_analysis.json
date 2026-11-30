@@ -1,0 +1,435 @@
+{
+  "n_rows": 6,
+  "n_cells": 72,
+  "tasks": [
+    {
+      "task": "L1/14",
+      "seed": 0,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.039346413928893424,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 2.973695227912556,
+          "frac_1e4": 0.001437842845916748,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    },
+    {
+      "task": "L1/14",
+      "seed": 1,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.0399385859043557,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 3.162639565810817,
+          "frac_1e4": 0.001476287841796875,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    },
+    {
+      "task": "L2/39",
+      "seed": 0,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.05595757174555871,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 11.32179884783622,
+          "frac_1e4": 0.10879296064376831,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    },
+    {
+      "task": "L2/39",
+      "seed": 1,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.04952261155436306,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 10.200160705059979,
+          "frac_1e4": 0.11105743050575256,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    },
+    {
+      "task": "L2/62",
+      "seed": 0,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.25837301200179114,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 37.147201676863226,
+          "frac_1e4": 0.3221461772918701,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    },
+    {
+      "task": "L2/62",
+      "seed": 1,
+      "n_clusters_digest": 2,
+      "sizes": [
+        4,
+        8
+      ],
+      "clusters": [
+        {
+          "settings": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "rho_1e4": 0.2599072877906295,
+          "frac_1e4": 0.0,
+          "top1": "FP32_SIMT",
+          "top1_name": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+        },
+        {
+          "settings": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "rho_1e4": 41.548223549506815,
+          "frac_1e4": 0.32119500637054443,
+          "top1": "TF32_TENSOROP",
+          "top1_name": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)"
+        }
+      ],
+      "boolean_inertness": {
+        "highest": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "high": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        },
+        "medium": {
+          "n_distinct_digests": 1,
+          "n_boolean_combos": 4,
+          "booleans_inert": true
+        }
+      }
+    }
+  ],
+  "checks": {
+    "partition_stable_across_draws": true,
+    "partition_stable_across_tasks": true,
+    "booleans_inert_everywhere": true,
+    "max_clusters": 2,
+    "min_clusters": 2
+  },
+  "separation": [
+    {
+      "task": "L1/14",
+      "seed": 0,
+      "rho_lo": 0.039346413928893424,
+      "rho_hi": 2.973695227912556,
+      "ratio": 75.5772872538422,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)"
+    },
+    {
+      "task": "L1/14",
+      "seed": 1,
+      "rho_lo": 0.0399385859043557,
+      "rho_hi": 3.162639565810817,
+      "ratio": 79.18756997017012,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)"
+    },
+    {
+      "task": "L2/39",
+      "seed": 0,
+      "rho_lo": 0.05595757174555871,
+      "rho_hi": 11.32179884783622,
+      "ratio": 202.32827291571706,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)"
+    },
+    {
+      "task": "L2/39",
+      "seed": 1,
+      "rho_lo": 0.04952261155436306,
+      "rho_hi": 10.200160705059979,
+      "ratio": 205.9697658283395,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)"
+    },
+    {
+      "task": "L2/62",
+      "seed": 0,
+      "rho_lo": 0.25837301200179114,
+      "rho_hi": 37.147201676863226,
+      "ratio": 143.7735365201599,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)"
+    },
+    {
+      "task": "L2/62",
+      "seed": 1,
+      "rho_lo": 0.2599072877906295,
+      "rho_hi": 41.548223549506815,
+      "ratio": 159.85786278904322,
+      "top1_lo": "FP32_SIMT",
+      "top1_hi": "TF32_TENSOROP",
+      "top1_name_lo": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+      "top1_name_hi": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)"
+    }
+  ],
+  "census": {
+    "n_nominal_settings": 12,
+    "n_effective_readback_states": 6,
+    "n_realizations_per_task_draw": 2,
+    "n_distinct_outputs": 12,
+    "states": {
+      "{\"cudnn_tf32\": true, \"matmul_tf32\": false, \"precision\": \"highest\"}": 6,
+      "{\"cudnn_tf32\": true, \"matmul_tf32\": true, \"precision\": \"high\"}": 6,
+      "{\"cudnn_tf32\": true, \"matmul_tf32\": true, \"precision\": \"medium\"}": 6,
+      "{\"cudnn_tf32\": false, \"matmul_tf32\": false, \"precision\": \"highest\"}": 6,
+      "{\"cudnn_tf32\": false, \"matmul_tf32\": true, \"precision\": \"high\"}": 6,
+      "{\"cudnn_tf32\": false, \"matmul_tf32\": true, \"precision\": \"medium\"}": 6
+    }
+  },
+  "branch_recomputed": "BRANCH_FLAG_SPACE_COLLAPSED",
+  "branch_matches_summary": true,
+  "summary_n_cells": 72,
+  "summary_max_clusters": 2
+}

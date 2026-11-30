@@ -1,515 +1,661 @@
 {
- "source": "results/s135_reference_cards_v2.jsonl",
- "n_rows": 27,
- "share_block": {
-  "statistic": "reference-induced share of failing elements at 1e-4",
-  "population": "matmul/gemm, s94 tuples (M=1024, K=1024..8192) and s95 8-draw repeat",
-  "s94_point": 0.5675186814721699,
-  "s94_per_tuple": [
-   0.6,
-   0.562015503875969,
-   0.5405405405405406
+  "source": "results/s135_procedure_column.json + results/s136_column_patch.json (s136b merge)",
+  "n_rows": 27,
+  "share_block": {
+    "statistic": "reference-induced share of failing elements at 1e-4",
+    "population": "matmul/gemm, s94 tuples (M=1024, K=1024..8192) and s95 8-draw repeat",
+    "s94_point": 0.5675186814721699,
+    "s94_per_tuple": [
+      0.6,
+      0.562015503875969,
+      0.5405405405405406
+    ],
+    "s95_band": [
+      0.25,
+      0.75
+    ],
+    "s95_mean": 0.5024039188035422,
+    "s95_sd": 0.13447622897245026,
+    "s95_branch": "SHARE_UNSTABLE",
+    "status": "measured_population_band_not_per_row",
+    "provenance": [
+      "results/s94_analysis.json",
+      "results/s95_analysis.json"
+    ],
+    "non_claim": "share varies with draw (s95 SHARE_UNSTABLE); a card carries the band, not a point"
+  },
+  "rows": [
+    {
+      "task": "L1-14",
+      "task_file": "14_Matmul_for_upper_triangular_matrices.py",
+      "rho_B_1e-4": 2.973695227912556,
+      "frac_B_1e-4": 0.001437842845916748,
+      "rho_A_1e-4": 0.039346413928893424,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 75.5772872538422,
+      "rho_B_1e-2": 0.029736952279125563,
+      "rho_A_1e-2": 0.0003934641392889343,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "measured"
+    },
+    {
+      "task": "L1-15",
+      "task_file": "15_Matmul_for_lower_triangular_matrices.py",
+      "rho_B_1e-4": 3.211138306544073,
+      "frac_B_1e-4": 0.0014691352844238281,
+      "rho_A_1e-4": 0.042487409491845055,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 75.5785853962316,
+      "rho_B_1e-2": 0.03211138306544073,
+      "rho_A_1e-2": 0.00042487409491845065,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 3.172670155026935,
+      "rho_B_1e-4_range": [
+        2.9212976639077923,
+        3.3454013327780805
+      ],
+      "frac_B_1e-4_med": 0.0014444291591644287,
+      "frac_B_1e-4_max": 0.0014691352844238281,
+      "rho_A_1e-4_med": 0.04140390208778489,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9991513125256302,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "whole_probe_failed"
+      ]
+    },
+    {
+      "task": "L1-6",
+      "task_file": "6_Matmul_with_large_K_dimension_.py",
+      "rho_B_1e-4": 3.3701846600700316,
+      "frac_B_1e-4": 1.0,
+      "rho_A_1e-4": 0.024948318746741385,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 135.08664428580892,
+      "rho_B_1e-2": 0.03370184660070031,
+      "rho_A_1e-2": 0.0002494831874674139,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 3.3725924491743737,
+      "rho_B_1e-4_range": [
+        3.3696229968635527,
+        3.3738082050592135
+      ],
+      "frac_B_1e-4_med": 1.0,
+      "frac_B_1e-4_max": 1.0,
+      "rho_A_1e-4_med": 0.025800267092793306,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 1.0,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L1-7",
+      "task_file": "7_Matmul_with_small_K_dimension_.py",
+      "rho_B_1e-4": 2.555501213817389,
+      "frac_B_1e-4": 0.014472204260528088,
+      "rho_A_1e-4": 0.007131940509287631,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 358.31779730768443,
+      "rho_B_1e-2": 0.02555501213817389,
+      "rho_A_1e-2": 7.131940509287632e-05,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "measured"
+    },
+    {
+      "task": "L2-12",
+      "task_file": "12_Gemm_Multiply_LeakyReLU.py",
+      "rho_B_1e-4": 9.061400893315385,
+      "frac_B_1e-4": 0.21659433841705322,
+      "rho_A_1e-4": 0.06567945688597629,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 137.96400462090534,
+      "rho_B_1e-2": 0.09061400893315386,
+      "rho_A_1e-2": 0.0006567945688597628,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-18",
+      "task_file": "18_Matmul_Sum_Max_AvgPool_LogSumExp_LogSumExp.py",
+      "rho_B_1e-4": 122.31567471646204,
+      "frac_B_1e-4": 0.8388671875,
+      "rho_A_1e-4": 0.5162829629684408,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 236.91596176869956,
+      "rho_B_1e-2": 1.2231567471646203,
+      "rho_A_1e-2": 0.005162829629684409,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-28",
+      "task_file": "28_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
+      "rho_B_1e-4": 11.13301034431776,
+      "frac_B_1e-4": 0.26650309562683105,
+      "rho_A_1e-4": 0.11869643769168918,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 93.79397192387069,
+      "rho_B_1e-2": 0.11133010344317762,
+      "rho_A_1e-2": 0.001186964376916892,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 11.420828157492483,
+      "rho_B_1e-4_range": [
+        10.644940954728504,
+        14.433620113943734
+      ],
+      "frac_B_1e-4_med": 0.2663584351539612,
+      "frac_B_1e-4_max": 0.27115535736083984,
+      "rho_A_1e-4_med": 0.10697796146074443,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9973208796260032,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L2-29",
+      "task_file": "29_Matmul_Mish_Mish.py",
+      "rho_B_1e-4": 2.6510316471773,
+      "frac_B_1e-4": 0.016640543937683105,
+      "rho_A_1e-4": 0.04194612581208717,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 63.200870064938876,
+      "rho_B_1e-2": 0.026510316471773005,
+      "rho_A_1e-2": 0.00041946125812087167,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-30",
+      "task_file": "30_Gemm_GroupNorm_Hardtanh.py",
+      "rho_B_1e-4": 13.237398931252956,
+      "frac_B_1e-4": 0.5258811712265015,
+      "rho_A_1e-4": 0.09998224318215872,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 132.3974988952348,
+      "rho_B_1e-2": 0.13237398931252958,
+      "rho_A_1e-2": 0.0009998224318215872,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-33",
+      "task_file": "33_Gemm_Scale_BatchNorm.py",
+      "rho_B_1e-4": 12.896344195803682,
+      "frac_B_1e-4": 0.1316664218902588,
+      "rho_A_1e-4": 0.054812033552992134,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 235.28308219645837,
+      "rho_B_1e-2": 0.12896344195803683,
+      "rho_A_1e-2": 0.0005481203355299214,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 11.20462546949151,
+      "rho_B_1e-4_range": [
+        9.394273461278587,
+        13.255297214327497
+      ],
+      "frac_B_1e-4_med": 0.13338583707809448,
+      "frac_B_1e-4_max": 0.13518595695495605,
+      "rho_A_1e-4_med": 0.06568004091549783,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9971251849787826,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L2-37",
+      "task_file": "37_Matmul_Swish_Sum_GroupNorm.py",
+      "rho_B_1e-4": 3.3967781772294408,
+      "frac_B_1e-4": 0.007298082113265991,
+      "rho_A_1e-4": 0.020505485567846038,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 165.6521698055185,
+      "rho_B_1e-2": 0.033967781772294404,
+      "rho_A_1e-2": 0.00020505485567846036,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-39",
+      "task_file": "39_Gemm_Scale_BatchNorm.py",
+      "rho_B_1e-4": 11.32179884783622,
+      "frac_B_1e-4": 0.10879296064376831,
+      "rho_A_1e-4": 0.05595757174555871,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 202.32827291571706,
+      "rho_B_1e-2": 0.1132179884783622,
+      "rho_A_1e-2": 0.0005595757174555871,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "measured"
+    },
+    {
+      "task": "L2-40",
+      "task_file": "40_Matmul_Scaling_ResidualAdd.py",
+      "rho_B_1e-4": 6.836051477329685,
+      "frac_B_1e-4": 0.2934147119522095,
+      "rho_A_1e-4": 0.03780763351191288,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 180.8114087642037,
+      "rho_B_1e-2": 0.06836051477329685,
+      "rho_A_1e-2": 0.0003780763351191289,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-41",
+      "task_file": "41_Gemm_BatchNorm_GELU_ReLU.py",
+      "rho_B_1e-4": 2.8577759271266165,
+      "frac_B_1e-4": 0.02598056197166443,
+      "rho_A_1e-4": 0.030368460003572878,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 94.10341936306274,
+      "rho_B_1e-2": 0.028577759271266167,
+      "rho_A_1e-2": 0.00030368460003572876,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-53",
+      "task_file": "53_Gemm_Scaling_Hardtanh_GELU.py",
+      "rho_B_1e-4": 1.377986088113659,
+      "frac_B_1e-4": 0.00010204315185546875,
+      "rho_A_1e-4": 0.022411180027341188,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 61.48654762634291,
+      "rho_B_1e-2": 0.013779860881136587,
+      "rho_A_1e-2": 0.0002241118002734119,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 1.541040273448019,
+      "rho_B_1e-4_range": [
+        1.3779860881094093,
+        1.695767274393362
+      ],
+      "frac_B_1e-4_med": 0.00011917948722839355,
+      "frac_B_1e-4_max": 0.00015676021575927734,
+      "rho_A_1e-4_med": 0.024402078805338446,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9888340528571469,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L2-59",
+      "task_file": "59_Matmul_Swish_Scaling.py",
+      "rho_B_1e-4": 4.825290405562088,
+      "frac_B_1e-4": 0.2053234577178955,
+      "rho_A_1e-4": 0.11543471523275195,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 41.80103356111561,
+      "rho_B_1e-2": 0.048252904055620875,
+      "rho_A_1e-2": 0.0011543471523275198,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-62",
+      "task_file": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+      "rho_B_1e-4": 37.147201676902505,
+      "frac_B_1e-4": 0.3221461772918701,
+      "rho_A_1e-4": 0.2583730118346151,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 143.77353661333822,
+      "rho_B_1e-2": 0.371472016769025,
+      "rho_A_1e-2": 0.002583730118346151,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "measured"
+    },
+    {
+      "task": "L2-63",
+      "task_file": "63_Gemm_ReLU_Divide.py",
+      "rho_B_1e-4": 2.288380117431224,
+      "frac_B_1e-4": 0.009436964988708496,
+      "rho_A_1e-4": 0.02323178850745052,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 98.50210700296846,
+      "rho_B_1e-2": 0.02288380117431224,
+      "rho_A_1e-2": 0.00023231788507450517,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 2.2961227791547265,
+      "rho_B_1e-4_range": [
+        2.2412102866845016,
+        2.517150259007283
+      ],
+      "frac_B_1e-4_med": 0.009429991245269775,
+      "frac_B_1e-4_max": 0.010290026664733887,
+      "rho_A_1e-4_med": 0.022903382676477242,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9955615567208623,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L2-68",
+      "task_file": "68_Matmul_Min_Subtract.py",
+      "rho_B_1e-4": 1.862667844621947,
+      "frac_B_1e-4": 0.0013518333435058594,
+      "rho_A_1e-4": 0.0483580289751262,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 38.51827471256206,
+      "rho_B_1e-2": 0.01862667844621947,
+      "rho_A_1e-2": 0.000483580289751262,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-70",
+      "task_file": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py",
+      "rho_B_1e-4": 5.788412604033955,
+      "frac_B_1e-4": 0.17615699768066406,
+      "rho_A_1e-4": 0.07996600716277617,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 72.38591508328349,
+      "rho_B_1e-2": 0.05788412604033956,
+      "rho_A_1e-2": 0.0007996600716277618,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-75",
+      "task_file": "75_Gemm_GroupNorm_Min_BiasAdd.py",
+      "rho_B_1e-4": 7.7864570575719645,
+      "frac_B_1e-4": 0.04716193675994873,
+      "rho_A_1e-4": 0.06621813355125199,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 117.58798745883325,
+      "rho_B_1e-2": 0.07786457057571965,
+      "rho_A_1e-2": 0.0006621813355125199,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 7.557317391313206,
+      "rho_B_1e-4_range": [
+        6.763005017496329,
+        8.3130845505436
+      ],
+      "frac_B_1e-4_med": 0.05237835645675659,
+      "frac_B_1e-4_max": 0.05860722064971924,
+      "rho_A_1e-4_med": 0.06242643834672122,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9929609282786653,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "whole_chunk_mismatch"
+      ]
+    },
+    {
+      "task": "L2-76",
+      "task_file": "76_Gemm_Add_ReLU.py",
+      "rho_B_1e-4": 4.275507563806659,
+      "frac_B_1e-4": 0.04764580726623535,
+      "rho_A_1e-4": 0.021644789353845367,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 197.530569316771,
+      "rho_B_1e-2": 0.04275507563806659,
+      "rho_A_1e-2": 0.00021644789353845366,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-81",
+      "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+      "rho_B_1e-4": 1.4735331203961504,
+      "frac_B_1e-4": 0.00016009807586669922,
+      "rho_A_1e-4": 0.020676801082528073,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 71.26504310385266,
+      "rho_B_1e-2": 0.014735331203961505,
+      "rho_A_1e-2": 0.00020676801082528077,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-88",
+      "task_file": "88_Gemm_GroupNorm_Swish_Multiply_Swish.py",
+      "rho_B_1e-4": 16.318644507739332,
+      "frac_B_1e-4": 0.09192228317260742,
+      "rho_A_1e-4": 0.11556001016436057,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 141.21359529589333,
+      "rho_B_1e-2": 0.16318644507739333,
+      "rho_A_1e-2": 0.0011556001016436058,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column",
+      "rate_value_B": 1.0,
+      "rate_value_A": 0.0,
+      "n_draws": 8,
+      "rho_B_1e-4_med": 15.058377410772705,
+      "rho_B_1e-4_range": [
+        12.623563232236142,
+        21.095857753860585
+      ],
+      "frac_B_1e-4_med": 0.09223276376724243,
+      "frac_B_1e-4_max": 0.09604322910308838,
+      "rho_A_1e-4_med": 0.11407992402228097,
+      "frac_A_1e-4_max": 0.0,
+      "share_B_1e-4_mean": 0.9972835446045679,
+      "share_A_1e-4_mean": 0.0,
+      "share_scope": "measured_per_task",
+      "anchor_path": [
+        "chunked"
+      ]
+    },
+    {
+      "task": "L2-94",
+      "task_file": "94_Gemm_BiasAdd_Hardtanh_Mish_GroupNorm.py",
+      "rho_B_1e-4": 7.486477770826957,
+      "frac_B_1e-4": 0.146384596824646,
+      "rho_A_1e-4": 0.11731582526477566,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 63.814730484402844,
+      "rho_B_1e-2": 0.07486477770826958,
+      "rho_A_1e-2": 0.0011731582526477565,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-95",
+      "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+      "rho_B_1e-4": 1.9859459325148932,
+      "frac_B_1e-4": 0.0023113489151000977,
+      "rho_A_1e-4": 0.02705287839572341,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 73.40978299850106,
+      "rho_B_1e-2": 0.019859459325148935,
+      "rho_A_1e-2": 0.0002705287839572341,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "measured_rate",
+      "cost": "no_column"
+    },
+    {
+      "task": "L2-97",
+      "task_file": "97_Matmul_BatchNorm_BiasAdd_Divide_Swish.py",
+      "rho_B_1e-4": 2.6927102748710623,
+      "frac_B_1e-4": 0.03774154186248779,
+      "rho_A_1e-4": 0.0355177548035009,
+      "frac_A_1e-4": 0.0,
+      "ratio_B_over_A": 75.81307686165027,
+      "rho_B_1e-2": 0.026927102748710626,
+      "rho_A_1e-2": 0.000355177548035009,
+      "share_band": [
+        0.25,
+        0.75
+      ],
+      "share_mean": 0.5024039188035422,
+      "rate": "unmeasured_rate",
+      "cost": "no_column"
+    }
   ],
-  "s95_band": [
-   0.25,
-   0.75
-  ],
-  "s95_mean": 0.5024039188035422,
-  "s95_sd": 0.13447622897245026,
-  "s95_branch": "SHARE_UNSTABLE",
-  "status": "measured_population_band_not_per_row",
-  "provenance": [
-   "results/s94_analysis.json",
-   "results/s95_analysis.json"
-  ],
-  "non_claim": "share varies with draw (s95 SHARE_UNSTABLE); a card carries the band, not a point"
- },
- "rows": [
-  {
-   "task": "L1-14",
-   "task_file": "14_Matmul_for_upper_triangular_matrices.py",
-   "rho_B_1e-4": 2.973695227912556,
-   "frac_B_1e-4": 0.001437842845916748,
-   "rho_A_1e-4": 0.039346413928893424,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 75.5772872538422,
-   "rho_B_1e-2": 0.029736952279125563,
-   "rho_A_1e-2": 0.0003934641392889343,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "measured"
-  },
-  {
-   "task": "L1-15",
-   "task_file": "15_Matmul_for_lower_triangular_matrices.py",
-   "rho_B_1e-4": 3.211138306544073,
-   "frac_B_1e-4": 0.0014691352844238281,
-   "rho_A_1e-4": 0.042487409491845055,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 75.5785853962316,
-   "rho_B_1e-2": 0.03211138306544073,
-   "rho_A_1e-2": 0.00042487409491845065,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L1-6",
-   "task_file": "6_Matmul_with_large_K_dimension_.py",
-   "rho_B_1e-4": 3.3701846600700316,
-   "frac_B_1e-4": 1.0,
-   "rho_A_1e-4": 0.024948318746741385,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 135.08664428580892,
-   "rho_B_1e-2": 0.03370184660070031,
-   "rho_A_1e-2": 0.0002494831874674139,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L1-7",
-   "task_file": "7_Matmul_with_small_K_dimension_.py",
-   "rho_B_1e-4": 2.555501213817389,
-   "frac_B_1e-4": 0.014472204260528088,
-   "rho_A_1e-4": 0.007131940509287631,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 358.31779730768443,
-   "rho_B_1e-2": 0.02555501213817389,
-   "rho_A_1e-2": 7.131940509287632e-05,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "measured"
-  },
-  {
-   "task": "L2-12",
-   "task_file": "12_Gemm_Multiply_LeakyReLU.py",
-   "rho_B_1e-4": 9.061400893315385,
-   "frac_B_1e-4": 0.21659433841705322,
-   "rho_A_1e-4": 0.06567945688597629,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 137.96400462090534,
-   "rho_B_1e-2": 0.09061400893315386,
-   "rho_A_1e-2": 0.0006567945688597628,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-18",
-   "task_file": "18_Matmul_Sum_Max_AvgPool_LogSumExp_LogSumExp.py",
-   "rho_B_1e-4": 122.31567471646204,
-   "frac_B_1e-4": 0.8388671875,
-   "rho_A_1e-4": 0.5162829629684408,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 236.91596176869956,
-   "rho_B_1e-2": 1.2231567471646203,
-   "rho_A_1e-2": 0.005162829629684409,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-28",
-   "task_file": "28_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
-   "rho_B_1e-4": 11.13301034431776,
-   "frac_B_1e-4": 0.26650309562683105,
-   "rho_A_1e-4": 0.11869643769168918,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 93.79397192387069,
-   "rho_B_1e-2": 0.11133010344317762,
-   "rho_A_1e-2": 0.001186964376916892,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-29",
-   "task_file": "29_Matmul_Mish_Mish.py",
-   "rho_B_1e-4": 2.6510316471773,
-   "frac_B_1e-4": 0.016640543937683105,
-   "rho_A_1e-4": 0.04194612581208717,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 63.200870064938876,
-   "rho_B_1e-2": 0.026510316471773005,
-   "rho_A_1e-2": 0.00041946125812087167,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-30",
-   "task_file": "30_Gemm_GroupNorm_Hardtanh.py",
-   "rho_B_1e-4": 13.237398931252956,
-   "frac_B_1e-4": 0.5258811712265015,
-   "rho_A_1e-4": 0.09998224318215872,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 132.3974988952348,
-   "rho_B_1e-2": 0.13237398931252958,
-   "rho_A_1e-2": 0.0009998224318215872,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-33",
-   "task_file": "33_Gemm_Scale_BatchNorm.py",
-   "rho_B_1e-4": 12.896344195803682,
-   "frac_B_1e-4": 0.1316664218902588,
-   "rho_A_1e-4": 0.054812033552992134,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 235.28308219645837,
-   "rho_B_1e-2": 0.12896344195803683,
-   "rho_A_1e-2": 0.0005481203355299214,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-37",
-   "task_file": "37_Matmul_Swish_Sum_GroupNorm.py",
-   "rho_B_1e-4": 3.3967781772294408,
-   "frac_B_1e-4": 0.007298082113265991,
-   "rho_A_1e-4": 0.020505485567846038,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 165.6521698055185,
-   "rho_B_1e-2": 0.033967781772294404,
-   "rho_A_1e-2": 0.00020505485567846036,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-39",
-   "task_file": "39_Gemm_Scale_BatchNorm.py",
-   "rho_B_1e-4": 11.32179884783622,
-   "frac_B_1e-4": 0.10879296064376831,
-   "rho_A_1e-4": 0.05595757174555871,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 202.32827291571706,
-   "rho_B_1e-2": 0.1132179884783622,
-   "rho_A_1e-2": 0.0005595757174555871,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "measured"
-  },
-  {
-   "task": "L2-40",
-   "task_file": "40_Matmul_Scaling_ResidualAdd.py",
-   "rho_B_1e-4": 6.836051477329685,
-   "frac_B_1e-4": 0.2934147119522095,
-   "rho_A_1e-4": 0.03780763351191288,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 180.8114087642037,
-   "rho_B_1e-2": 0.06836051477329685,
-   "rho_A_1e-2": 0.0003780763351191289,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-41",
-   "task_file": "41_Gemm_BatchNorm_GELU_ReLU.py",
-   "rho_B_1e-4": 2.8577759271266165,
-   "frac_B_1e-4": 0.02598056197166443,
-   "rho_A_1e-4": 0.030368460003572878,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 94.10341936306274,
-   "rho_B_1e-2": 0.028577759271266167,
-   "rho_A_1e-2": 0.00030368460003572876,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-53",
-   "task_file": "53_Gemm_Scaling_Hardtanh_GELU.py",
-   "rho_B_1e-4": 1.377986088113659,
-   "frac_B_1e-4": 0.00010204315185546875,
-   "rho_A_1e-4": 0.022411180027341188,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 61.48654762634291,
-   "rho_B_1e-2": 0.013779860881136587,
-   "rho_A_1e-2": 0.0002241118002734119,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "measured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-59",
-   "task_file": "59_Matmul_Swish_Scaling.py",
-   "rho_B_1e-4": 4.825290405562088,
-   "frac_B_1e-4": 0.2053234577178955,
-   "rho_A_1e-4": 0.11543471523275195,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 41.80103356111561,
-   "rho_B_1e-2": 0.048252904055620875,
-   "rho_A_1e-2": 0.0011543471523275198,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-62",
-   "task_file": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
-   "rho_B_1e-4": 37.147201676902505,
-   "frac_B_1e-4": 0.3221461772918701,
-   "rho_A_1e-4": 0.2583730118346151,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 143.77353661333822,
-   "rho_B_1e-2": 0.371472016769025,
-   "rho_A_1e-2": 0.002583730118346151,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "measured"
-  },
-  {
-   "task": "L2-63",
-   "task_file": "63_Gemm_ReLU_Divide.py",
-   "rho_B_1e-4": 2.288380117431224,
-   "frac_B_1e-4": 0.009436964988708496,
-   "rho_A_1e-4": 0.02323178850745052,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 98.50210700296846,
-   "rho_B_1e-2": 0.02288380117431224,
-   "rho_A_1e-2": 0.00023231788507450517,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-68",
-   "task_file": "68_Matmul_Min_Subtract.py",
-   "rho_B_1e-4": 1.862667844621947,
-   "frac_B_1e-4": 0.0013518333435058594,
-   "rho_A_1e-4": 0.0483580289751262,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 38.51827471256206,
-   "rho_B_1e-2": 0.01862667844621947,
-   "rho_A_1e-2": 0.000483580289751262,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "measured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-70",
-   "task_file": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py",
-   "rho_B_1e-4": 5.788412604033955,
-   "frac_B_1e-4": 0.17615699768066406,
-   "rho_A_1e-4": 0.07996600716277617,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 72.38591508328349,
-   "rho_B_1e-2": 0.05788412604033956,
-   "rho_A_1e-2": 0.0007996600716277618,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-75",
-   "task_file": "75_Gemm_GroupNorm_Min_BiasAdd.py",
-   "rho_B_1e-4": 7.7864570575719645,
-   "frac_B_1e-4": 0.04716193675994873,
-   "rho_A_1e-4": 0.06621813355125199,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 117.58798745883325,
-   "rho_B_1e-2": 0.07786457057571965,
-   "rho_A_1e-2": 0.0006621813355125199,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-76",
-   "task_file": "76_Gemm_Add_ReLU.py",
-   "rho_B_1e-4": 4.275507563806659,
-   "frac_B_1e-4": 0.04764580726623535,
-   "rho_A_1e-4": 0.021644789353845367,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 197.530569316771,
-   "rho_B_1e-2": 0.04275507563806659,
-   "rho_A_1e-2": 0.00021644789353845366,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-81",
-   "task_file": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
-   "rho_B_1e-4": 1.4735331203961504,
-   "frac_B_1e-4": 0.00016009807586669922,
-   "rho_A_1e-4": 0.020676801082528073,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 71.26504310385266,
-   "rho_B_1e-2": 0.014735331203961505,
-   "rho_A_1e-2": 0.00020676801082528077,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "measured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-88",
-   "task_file": "88_Gemm_GroupNorm_Swish_Multiply_Swish.py",
-   "rho_B_1e-4": 16.318644507739332,
-   "frac_B_1e-4": 0.09192228317260742,
-   "rho_A_1e-4": 0.11556001016436057,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 141.21359529589333,
-   "rho_B_1e-2": 0.16318644507739333,
-   "rho_A_1e-2": 0.0011556001016436058,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-94",
-   "task_file": "94_Gemm_BiasAdd_Hardtanh_Mish_GroupNorm.py",
-   "rho_B_1e-4": 7.486477770826957,
-   "frac_B_1e-4": 0.146384596824646,
-   "rho_A_1e-4": 0.11731582526477566,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 63.814730484402844,
-   "rho_B_1e-2": 0.07486477770826958,
-   "rho_A_1e-2": 0.0011731582526477565,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-95",
-   "task_file": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
-   "rho_B_1e-4": 1.9859459325148932,
-   "frac_B_1e-4": 0.0023113489151000977,
-   "rho_A_1e-4": 0.02705287839572341,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 73.40978299850106,
-   "rho_B_1e-2": 0.019859459325148935,
-   "rho_A_1e-2": 0.0002705287839572341,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "measured_rate",
-   "cost": "no_column"
-  },
-  {
-   "task": "L2-97",
-   "task_file": "97_Matmul_BatchNorm_BiasAdd_Divide_Swish.py",
-   "rho_B_1e-4": 2.6927102748710623,
-   "frac_B_1e-4": 0.03774154186248779,
-   "rho_A_1e-4": 0.0355177548035009,
-   "frac_A_1e-4": 0.0,
-   "ratio_B_over_A": 75.81307686165027,
-   "rho_B_1e-2": 0.026927102748710626,
-   "rho_A_1e-2": 0.000355177548035009,
-   "share_band": [
-    0.25,
-    0.75
-   ],
-   "share_mean": 0.5024039188035422,
-   "rate": "unmeasured_rate",
-   "cost": "no_column"
-  }
- ]
+  "n_measured_rate": 11,
+  "n_unmeasured_rate": 16
 }

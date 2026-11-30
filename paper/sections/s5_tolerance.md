@@ -219,9 +219,27 @@ the between-procedure ratio is 77x / 205x / 166x against within-procedure draw s
 and the shipped tf32 procedure exceeds the gate on 8/8 draws while the fp32 arm does so on 0/8
 (`results/s133_summary.json`, `results/s134_summary.json`). Combined $\\eta^2_{\\text{task}} = 0.0703$ against
 $\\eta^2_{\\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
-(task, declared procedure), and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
-all 191 cards and ships the 27-row procedure-keyed gemm column, with the share left as the measured band 0.25-0.75
-rather than a per-row point, because s95 found the share unstable across draws.
+(task, declared procedure), refined below to (task, measured realization) once the declared block is shown to map
+many-to-one onto realizations, and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
+all 191 cards and ships the 27-row procedure-keyed gemm column; the share starts as the s95 band 0.25-0.75 rather
+than a per-row point, and s136 (below) replaces it with a measured per-task share on the 8 rows it ran.
+
+**The declared block is a recipe, not a key.** s137 tested the mapping the declaration standard implies on the same
+three gemm tasks: 12 nominal settings per task-draw (`cudnn.allow_tf32` × `matmul.allow_tf32` × precision) collapse
+to **2** bit-identical clusters with identical membership on all six task-draws, both booleans inert at every
+precision, and `high` bit-identical to `medium`
+(`results/s137_summary.json`, `results/s137_analysis.json`). The two realizations are an FP32_SIMT kernel (rho
+0.0393-0.0560) and a TF32 tensorop kernel (rho 2.97-41.55), 75.6x-206x apart, with the repeat control bit-identical
+6/6 (`results/s137b_repeat.jsonl`). So a declared procedure determines which realization a reader gets, but many
+declarations land on the same one — the cache key that survives is (task, measured realization), with the
+declaration block carried as provenance rather than as the key.
+
+s136 then priced what that realization costs on the benchmark's own rows: on 8 of the 27 gemm rows the reference's
+budget share under the shipped procedure is 0.9888-1.0000 with the mirror share 0.0, frac_over spans 1.19e-4 to 1.0
+(four decades), and the shipped procedure exceeds 1e-4 on 8/8 draws while the accurate one is admissible 8/8. The
+synthetic 0.25-0.75 band does not transfer, and the reason is structural — the benchmark's candidate stand-in is a
+near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
+(1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
 
 Two limits stay attached. The decomposition is three tuples, gemm only, one architecture, so it does not license a
 population statement; and the draw axis is not thereby eliminated — 5 of 25 banded rows still change their gate
@@ -232,10 +250,15 @@ where a procedure is declared, the draw is a perturbation on the procedure, not 
 **P2 row.**
 `{op_class: gemm (procedure axis), rule: the reference's budget share is a property of the declared procedure
 (flag set, draw protocol, anchor method), not of the input draw; eta²_procedure 0.9975-0.9993 against a 1.16-1.49x
-draw spread on three tuples, so the reference cache key is (task, declared procedure),
-domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures, one fp64 anchor per
-draw, fp32, GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-
-procedure ratio, log rho at 1e-4], boundary_ref: results/s133_summary.json, results/s134_summary.json,
-results/s135_summary.json, results/s135_procedure_column.json,
-variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, anchors self-checked <=2e-16 where chunked,
-n_reps: 8 draws per tuple, date: 2026-11-29}`
+draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations (both
+booleans inert, membership stable across draws and tasks) the reference cache key is (task, measured realization)
+with the declaration block as provenance; the per-task share is one-sided (0.9888-1.0000 vs 0.0) and spans four
+decades in frac, so it ships per task,
+domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures + 3 gemm tasks x 2
+draws x 12 nominal settings (72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
+GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-procedure ratio,
+log rho at 1e-4, realization count under the declared setting grid], boundary_ref: results/s133_summary.json,
+results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
+results/s136_analysis.json, results/s137_summary.json, results/s137_analysis.json,
+variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, repeat control 6/6, anchors self-checked
+<=2e-16 where chunked, n_reps: 8 draws per tuple + 2 draws x 12 settings per task, date: 2026-11-30}`

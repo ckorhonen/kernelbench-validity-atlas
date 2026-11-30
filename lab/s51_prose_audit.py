@@ -753,18 +753,25 @@ ck("C63", abs(s133.get("eta2_procedure", 0) - 0.9993319908003263) < 1e-12
 rows135 = col135.get("rows", [])
 sb = col135.get("share_block", {})
 pe = s135.get("procedure_effect_counts", {})
+n_meas = sum(1 for r in rows135 if r.get("rate") == "measured_rate")
+n_unmeas = sum(1 for r in rows135 if r.get("rate") == "unmeasured_rate")
+meas_rows = [r for r in rows135 if r.get("share_scope") == "measured_per_task"]
+meas_shares = [r.get("share_B_1e-4_mean") for r in meas_rows]
 ck("C64", col135.get("n_rows") == 27 and len(rows135) == 27
-   and sum(1 for r in rows135 if r.get("rate") == "measured_rate") == 4
-   and sum(1 for r in rows135 if r.get("rate") == "unmeasured_rate") == 23
+   and n_meas == 11 and n_unmeas == 16 and n_meas + n_unmeas == 27
+   and col135.get("n_measured_rate") == n_meas and col135.get("n_unmeasured_rate") == n_unmeas
    and sb.get("s95_band") == [0.25, 0.75] and sb.get("s95_branch") == "SHARE_UNSTABLE"
    and abs(sb.get("s94_point", 0) - 0.5675186814721699) < 1e-12
    and pe.get("inert") == 41 and pe.get("flag_keyed_verdict") == 28
    and pe.get("flag_keyed_below_gate") == 16 and pe.get("unmeasured_A") == 106
    and s135.get("n_dual_measured") == 85 and s135.get("n_B_strict_exceedances") == 54
    and s135.get("n_net_additions") == 27
-   and "0.25-0.75" in s4t and "41 inert" in s4t and "measured on 4 of the 27" in s4t
-   and "0.25-0.75" in s5t,
-   {"n_rows": col135.get("n_rows"), "rates": sorted({r.get("rate") for r in rows135}),
+   and len(meas_rows) == 8 and len(meas_shares) == 8
+   and all(s is not None and 0.98 <= s <= 1.0 for s in meas_shares)
+   and all(r.get("rate_value_A") == 0.0 for r in meas_rows)
+   and "11 of the 27" in s4t and "16 as" in s4t and "0.25-0.75" in s4t and "0.25-0.75" in s5t,
+   {"n_rows": col135.get("n_rows"), "rates": [n_meas, n_unmeas],
+    "measured_rows": len(meas_rows), "share_minmax": [min(meas_shares or [0]), max(meas_shares or [0])],
     "band": sb.get("s95_band"), "classes": pe})
 
 cards135 = _jsonl(os.path.join(RES, "s135_reference_cards_v2.jsonl"))
@@ -776,10 +783,45 @@ ck("C65", len(cards135) == 191 and n_decl == 191 and n_status == 191
    and 'set_float32_matmul_precision("highest")' in s4t
    and "producer_chosen_not_declared" in s4t
    and "## 5.5" in s5t and "(task, declared procedure)" in s5t
-   and "(task, declared procedure)" in p2t
+   and "(task, measured realization)" in p2t
    and "partial variance decomposition" in p4t and "eta\u00b2_procedure" in p4t,
    {"cards": len(cards135), "decl_blocks": n_decl, "status": n_status,
-    "s55": "## 5.5" in s5t, "p2_key": "(task, declared procedure)" in p2t})
+    "s55": "## 5.5" in s5t, "p2_key": "(task, measured realization)" in p2t})
+
+# ---- C66-C67 (s136/s137, 2026-11-30): per-task share and the declared-space collapse ----
+s136 = load("s136_analysis.json") or {}
+s137 = load("s137_summary.json") or {}
+s137a = load("s137_analysis.json") or {}
+rep137 = _jsonl(os.path.join(RES, "s137b_repeat.jsonl"))
+share_b = s136.get("share_B_rows") or []
+mrr = s136.get("measured_rate_rows") or {}
+ck("C66", s136.get("branch") == "ONE_SIDED_ATTRIBUTION" and len(share_b) == 8
+   and all(v >= 0.98 for _, v in share_b) and s136.get("share_A_mirror_rows_over_0.25") == 0
+   and (s136.get("instrument") or {}).get("K1_bit_identical_all") is True
+   and len(mrr) == 8
+   and all(m.get("P_A") == 0.0 and m.get("P_B") == 1.0 and m.get("P_M") == 1.0 for m in mrr.values())
+   and "0.9888-1.0000" in s4t and "1.19e-4 to 1.0" in s4t and "0.9888-1.0000" in s5t,
+   {"branch": s136.get("branch"), "share_min": min(v for _, v in share_b) if share_b else None,
+    "share_max": max(v for _, v in share_b) if share_b else None, "rows": len(share_b)})
+
+sep137 = s137a.get("separation") or []
+ck("C67", s137.get("branch") == "BRANCH_FLAG_SPACE_COLLAPSED" and s137.get("max_clusters") == 2
+   and s137.get("n_cells") == 72
+   and (s137a.get("checks") or {}).get("booleans_inert_everywhere") is True
+   and (s137a.get("checks") or {}).get("partition_stable_across_draws") is True
+   and (s137a.get("checks") or {}).get("partition_stable_across_tasks") is True
+   and s137a.get("branch_matches_summary") is True
+   and (s137a.get("census") or {}).get("n_nominal_settings") == 12
+   and (s137a.get("census") or {}).get("n_effective_readback_states") == 6
+   and len(rep137) == 6 and all(r.get("bit_identical") for r in rep137)
+   and len(sep137) == 6
+   and abs(min(s["ratio"] for s in sep137) - 75.5772872538422) < 1e-9
+   and "12 nominal settings collapse to two realizations" in s4t
+   and "75.6x-206x" in s4t and "75.6x-206x" in s5t
+   and "(task, measured realization)" in s5t,
+   {"branch": s137.get("branch"), "max_clusters": s137.get("max_clusters"),
+    "cells": s137.get("n_cells"), "repeat": sum(1 for r in rep137 if r.get("bit_identical")),
+    "ratio_min": min(s["ratio"] for s in sep137) if sep137 else None})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",

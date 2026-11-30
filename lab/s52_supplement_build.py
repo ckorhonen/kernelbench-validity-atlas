@@ -37,7 +37,7 @@ s54_metadata_audit.py s52_manuscript.py f24_verify.py r45_rider_adm.py r42_analy
 e59c_epsilon_analysis.py
 s58_review_verify.py r57_candidate_admission.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
-s133_analysis.py s134_analysis.py s135_cards_v2.py
+s133_analysis.py s134_analysis.py s135_cards_v2.py s136_analysis.py s136b_column_merge.py s137_analysis.py
 """.split()
 
 # GPU producers: shipped so the measurement is inspectable, not re-derivable on a CPU-only reader.
@@ -46,12 +46,13 @@ a6_refdistance.py a6b_ksweep.py a6c_conv_tf32pair.py a6d_crossing.py a6e_geometr
 a6f_geom_repl_convmech.py a7_kernelclass.py a7b_precision_policy.py a8_compress.py a9_compose.py
 s56_heldout_contract.py s52_supplement_build.py e2_splitk_v3.py w3_conv_gemm.py m3_autotune_curve.py
 e59_epsilon_sweep.py e59b_ratio_record.py s133_procedure_decomp.py s134_procedure_decomp.py
+s136_benchmark_share.py s137_flag_probe.py s137b_repeat.py
 """.split()
 
 PREREGS = """
 a6_refdistance_prereg.md a7_kernelclass_prereg.md a7b_precision_prereg.md a8_compress_prereg.md
 a9_compose_prereg.md r57_candidate_admission_prereg.md s58_review_verify_prereg.md
-e59_epsilon_sweep_prereg.md s133_prereg.md s134_prereg.md
+e59_epsilon_sweep_prereg.md s133_prereg.md s134_prereg.md s136_prereg.md
 """.split()
 
 # artifacts the shipped auditors load by name plus every round-4/5 evidence leg. Heavy row-streams are
@@ -62,7 +63,8 @@ GZIP = {"e59b_budget_ratios.jsonl", "e59c_epsilon_sweep.json", "e59_epsilon_swee
         "b2_direction_audit.json", "e1_triad_day2.json", "e1_triad.json", "m3_r42.jsonl",
         "w4_heldout.json.jsonl", "a8_compress.json", "r42_gridfix.jsonl", "m3_r42.json",
         "pop_confirm.json", "a8_compress_v2.json", "s56_heldout_contract.json", "s135_reference_cards_v2.jsonl",
-        "s56_heldout_contract_recorded.json", "tuple_surface.json", "w4_heldout.json"}
+        "s56_heldout_contract_recorded.json", "tuple_surface.json", "w4_heldout.json",
+        "s136_benchmark_share.jsonl", "s137_flag_probe.jsonl"}
 
 RESULTS = """
 calibration.json e1_triad.json e1_triad_day2.json e2_v3_err.json e2b_floor.json a6d_crossing.json
@@ -78,7 +80,9 @@ e59c_epsilon_sweep.json e59b_budget_ratios.jsonl e59_epsilon_sweep.json
 s56_heldout_contract_recorded.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json
 s133_procedure_decomp_v0.jsonl s133_procedure_decomp_v1.jsonl s133_summary.json
 s134_procedure_decomp.jsonl s134_summary.json
-s135_summary.json s135_procedure_column.json s135_reference_cards_v2.jsonl
+s135_summary.json s135_procedure_column.json s135_procedure_column_v1.json s135_reference_cards_v2.jsonl
+s136_summary.json s136_analysis.json s136_column_patch.json s136b_column_merge.json
+s137_summary.json s137_analysis.json s137b_repeat.jsonl
 a2_loo.json tuple_surface.json w4_heldout.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
 a6f_geom_repl_convmech.json e1_analysis_v3.json e3_gridgeom.json m3_curve.json r42_gridfix.jsonl
 s46_e2_recount.json w4_v1.json s48_prose_audit.json b1_gatezero_v2.json

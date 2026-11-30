@@ -1,0 +1,6 @@
+{"task": "L1/14", "setting": 0, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "highest"}, "bit_identical": true, "maxabs": 0.0}
+{"task": "L1/14", "setting": 1, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "high"}, "bit_identical": true, "maxabs": 0.0}
+{"task": "L2/39", "setting": 0, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "highest"}, "bit_identical": true, "maxabs": 0.0}
+{"task": "L2/39", "setting": 1, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "high"}, "bit_identical": true, "maxabs": 0.0}
+{"task": "L2/62", "setting": 0, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "highest"}, "bit_identical": true, "maxabs": 0.0}
+{"task": "L2/62", "setting": 1, "nominal": {"cudnn_tf32": true, "matmul_tf32": true, "precision": "high"}, "bit_identical": true, "maxabs": 0.0}

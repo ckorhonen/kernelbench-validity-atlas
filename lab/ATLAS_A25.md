@@ -55,3 +55,39 @@ behaviour — debt.
 One arch; gemm only; composite level-2 tasks mix the matmul flag effect with elementwise arithmetic; the
 candidate stand-in is a procedure arm, not a submitted kernel; 8 draws resolve a rate, not a tail; the
 share statistic is degenerate under a clean candidate, so it is reported as a direction, not a magnitude.
+
+# s137 — the declared setting grid collapses to two realizations (2026-11-30)
+
+Prereg = docstring of `lab/s137_flag_probe.py`, committed before the run; `lab/s137b_repeat.py` is the repeat
+control, also frozen pre-run; `lab/s137_analysis.py` recomputes the partition from the stored digests rather than
+reading s137's own clustering.
+
+Design: 3 gemm tasks (L1/14, L2/39, L2/62) x 2 draws under the s110 protocol x 12 nominal settings
+(`cudnn.allow_tf32` x `cuda.matmul.allow_tf32` x `float32_matmul_precision` in {highest, high, medium}) = 72 cells,
+each with a read-back effective state, an output digest, rho/frac against a chunked fp64 anchor at both gates, and a
+one-iteration profiler capture (top-3 kernels by self time).
+
+Frozen branch: BRANCH_FLAG_SPACE_COLLAPSED (2 clusters on all six task-draws; kill would have been >=6 on >=2 tasks).
+
+Measured:
+- Every task-draw has exactly 2 bit-identity clusters, and the partition is identical across all six task-draws:
+  the four `highest` settings form one cluster (regardless of either boolean) and the eight high/medium settings
+  form the other (regardless of either boolean). Both declared booleans are inert at every precision here; the
+  cudnn flag does nothing on gemm and the matmul boolean is masked by the precision setting. `high` and `medium`
+  are bit-identical.
+- 12 nominal settings -> 6 distinct effective read-back states -> 2 realizations. The collapse is therefore in the
+  arithmetic, not only in the labels.
+- The two realizations are FP32_SIMT (`cutlass_80_simt_sgemm_128x128_8x4_nn_align1` on L1/14,
+  `magma_sgemmEx` on L2/39) with rho 0.0393-0.0560, and TF32 tensorop
+  (`cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4`) with rho 2.97-41.55; separations
+  75.6x / 79.2x / 202.3x / 206.0x / 143.8x / 159.9x.
+- Controls: repeat bit-identical 6/6; anchors chunked with self-check 0.0-2e-16 on L2/39 and L2/62; L1/14's anchor
+  took the declared whole-model path through the known `kb_draw._slice_rows` square-operand defect.
+
+Consequence for the certificate: a declared flag block is a recipe that maps many-to-one onto realizations, so the
+key cannot be the declared block. The key is (task, measured realization id), with the declaration carried as
+provenance. This sharpens the declaration-gap finding at paper level: the harness declares nothing, and even a
+declaration that named all three settings would not identify the arithmetic it produced.
+
+Limits: gemm only, one arch (GB10 sm_120), two draws; bit identity is sufficient-not-necessary as a realization
+detector (s77), and the detector is blind to non-deterministic kernels (s109b's dgrad rows), which are absent here.

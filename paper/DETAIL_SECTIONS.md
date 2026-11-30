@@ -1,9 +1,9 @@
 # A validity-domain atlas for GPU kernels: conditional certificates, not band-global rules
 
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 65/65, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 67/67, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (101 cited / 101 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (106 cited / 106 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -1378,11 +1378,13 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   reference cache keyed by (task, declared procedure) is the right design. Declared: three tuples, gemm only, one
   arch; the draw term is small here and not everywhere (s122's 846x conv swing); P_M ('medium', bf16) reproduced
   P_B to four decimals 8/8, so the mantissa was not separated by that setting.
-- **The column ships procedure-keyed, and its share stays a band.** s135's 27-row gemm column carries P_B and P_A
-  rho and frac at both gates, the B/A ratio, the measured share band **0.25-0.75** (s95 SHARE_UNSTABLE; s94 point
-  0.5675) and the s130 cost where measured (4 rows); the rate is measured on 4 of the 27 (the rows that sit in the
-  s110/s124 draw band) and `unmeasured_rate` on the other 23, where the column carries the procedure effect and
-  declares the rate as a gap rather than a zero. On the 85 dual rows the procedure-effect classes are 41 inert, 28 flag-keyed verdict, 16
+- **The column ships procedure-keyed, and its share is measured per task where it was run.** s135's 27-row gemm
+  column carries P_B and P_A rho and frac at both gates, the B/A ratio, the s95 share band **0.25-0.75** (SHARE_UNSTABLE;
+  s94 point 0.5675) and the s130 cost where measured (4 rows); s136b merges the s136 measurement so **11 of the 27**
+  rows are `measured_rate` (the 4 s110-band rows plus 7 new; L2/53 sits in both sets) and 16 are `unmeasured_rate`,
+  where the column carries the procedure effect and declares the rate as a gap rather than a zero. On the measured
+  rows the share is a per-task quantity (0.9888-1.0000 under P_B, 0.0 under P_A) rather than the synthetic band. On
+  the 85 dual rows the procedure-effect classes are 41 inert, 28 flag-keyed verdict, 16
   flag-keyed below gate and 106 unmeasured_A, and the s131 accounting reproduces exactly (54 strict-gate
   exceedances, 27 net additions, all gemm).
 - **Scope of the column, stated on the cards.** Four of 191 cards gain `cost_of_accuracy` and `compile_cost`; the
@@ -1393,12 +1395,45 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   s127, now surfacing through the fallback rather than the abort. Clock locking was refused (`nvidia-smi -lgc`, rc=4,
   permission denied) and drift control substitutes: max CV 0.0767, max drift 0.0445, observed 2398-2405 MHz.
 
+- **The share is a per-task quantity and the synthetic band does not transfer.** s136 measured the reference
+  budget share on 8 of the 27 gemm rows (every third row under a rule frozen before the run), 8 draws × 3 declared
+  procedures with one fp64 anchor per draw: share_B is **0.9888-1.0000** and the mirror share_A is **0.0** on all
+  eight, so attribution is one-sided; P_B exceeds 1e-4 on 8/8 draws (rho med 1.54-15.06) while P_A is admissible
+  8/8 (max 0.148); P_M is bit-identical to P_B on 8/8, so the nominal three-procedure design is two effective
+  procedures on this population. frac_over under P_B spans 1.19e-4 to 1.0 — four decades — so no population band
+  survives on that statistic either. The prereg's declared risk is the explanation: the benchmark candidate
+  stand-in is a near-exact arm, so the split is near-tautological; what transfers is per-task budget consumption
+  (a rate of 1.0 under P_B and 0.0 under P_A on every measured row), not a share constant. The column now carries
+  **11 of 27** rows as `measured_rate` (4 from the s110 band, 7 new; L2/53 sits in both sets) and 16 as
+  `unmeasured_rate`.
+- **The declared flag block is not a coordinate: 12 nominal settings collapse to two realizations.** s137 ran the
+  matrix the declaration standard implies — 3 gemm tasks (L1/14, L2/39, L2/62) × 2 draws × 12 nominal settings
+  (`cudnn.allow_tf32` × `torch.backends.cuda.matmul.allow_tf32` × `float32_matmul_precision` in
+  {highest, high, medium}), 72 cells, with bit-identity clustering on full outputs, a chunked fp64 anchor and a
+  profiler capture per cell. Every task-draw yields exactly **2** clusters with **identical membership across all
+  six task-draws**: the four `highest` settings form one cluster regardless of either boolean, and the eight
+  high/medium settings form the other regardless of either boolean. Both declared booleans are therefore inert at
+  every precision on these tasks — the cudnn flag has no effect on gemm, and the matmul boolean is masked by the
+  precision setting — and `high` and `medium` are bit-identical. The clusters are the FP32_SIMT cutlass/magma
+  kernel (rho 0.0393-0.0560) and the TF32 tensorop s1688 kernel (rho 2.97-41.55), separated by 75.6x-206x, and the
+  repeat control is bit-identical 6/6. Branch FLAG_SPACE_COLLAPSED; the kill (≥6 clusters on ≥2 tasks) did not
+  fire. The consequence is that a declared flag block is a recipe mapping many-to-one onto realizations, so the
+  certificate key must be a **measured realization id**; the flag set stays as provenance, not as the key.
+  Declared limits: gemm only, one architecture, two draws; bit identity is sufficient-not-necessary as a
+  realization detector (s77); L1/14's anchor took the whole-model path through the known `_slice_rows`
+  square-operand defect.
+
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
 with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
 intensity is 2048-4096 flop/byte and nothing where it is 32, and at 1e-2 the cost vanishes. On three gemm tuples the
 declared procedure accounts for eta² 0.9975-0.9993 of the reference deviation against a 1.16-1.49x within-procedure
-draw spread, so the budget share is keyed on the declared procedure rather than on the draw. Scoped to gemm for the
+draw spread, so the budget share is keyed on the declared procedure rather than on the draw. On three gemm tasks the
+12-setting declared space collapses to two realizations (FP32_SIMT rho 0.0393-0.0560 against TF32 tensorop
+2.97-41.55, separation 75.6x-206x) with both booleans inert and membership stable across draws, so the certificate
+key is a measured realization rather than a declared flag block; on 8 of the 27 gemm rows the per-task share is
+one-sided (0.9888-1.0000 against 0.0) and its magnitude spans four decades, so the share ships per task and the
+synthetic band is retired as a transfer assumption. Scoped to gemm for the
 flag axis, to three tuples for the procedure decomposition, to four rows for the cost column, to one draw per row for
 the deviation, with unlocked clocks. The declaration finding is a statement about this harness revision, not about
 KernelBench as a project.
@@ -1406,15 +1441,22 @@ KernelBench as a project.
 **P2 row.** `{op_class: gemm (flag axis), rule: at the shipped 1e-4 gate 27 of the 83 failing tasks fail only under
 an undeclared matmul-tf32 setting; closing the declaration costs 1.95x-5.12x on compute-bound gemm rows and 0.97x on
 the memory-bound row, and 0 at 1e-2; on three gemm tuples the declared procedure explains eta² 0.9975-0.9993 of the
-deviation against a 1.16-1.49x draw spread, so the reference cache key is (task, declared procedure),
+deviation against a 1.16-1.49x draw spread, so the reference cache key is (task, measured realization) because 12
+declared settings collapse to 2 bit-identical clusters (FP32_SIMT rho 0.0393-0.0560 vs TF32 tensorop 2.97-41.55,
+75.6x-206x apart, both booleans inert, membership stable across 2 draws and 3 tasks); the per-task share on 8 gemm
+rows is one-sided (0.9888-1.0000 vs 0.0) and spans four decades in frac, so it ships per task,
 domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows timed with 9 interleaved blocks per arm +
-3 gemm tuples x 8 draws x 3 declared procedures, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
-achieved write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte, eta²_procedure, within-procedure draw spread],
-boundary_ref: results/s129_harness_flag_scan.json, results/s129_summary.json, results/s129_reference_cards.jsonl,
-results/s130_m3_timing.jsonl, results/s130_cost_column.json, results/s130b_bandwidth.json,
-results/s133_summary.json, results/s134_summary.json, results/s135_summary.json,
-results/s135_procedure_column.json, variance: max CV 0.0767, max drift 0.0445, unlocked clocks; 4 of 191 cards carry
-the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple, date: 2026-11-29}`
+3 gemm tuples x 8 draws x 3 declared procedures + 3 gemm tasks x 2 draws x 12 nominal settings (72 cells) + 8 gemm
+rows x 8 draws x 3 procedures, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
+achieved write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte, eta²_procedure, within-procedure draw spread,
+realization count under the declared setting grid], boundary_ref: results/s129_harness_flag_scan.json,
+results/s129_summary.json, results/s129_reference_cards.jsonl, results/s130_m3_timing.jsonl,
+results/s130_cost_column.json, results/s130b_bandwidth.json, results/s133_summary.json,
+results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
+results/s136_analysis.json, results/s136b_column_merge.json, results/s137_summary.json,
+results/s137_analysis.json, results/s137b_repeat.jsonl, variance: max CV 0.0767, max drift 0.0445, unlocked clocks;
+4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
+per task + repeat control 6/6 bit-identical, date: 2026-11-30}`
 
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
@@ -1694,9 +1736,27 @@ the between-procedure ratio is 77x / 205x / 166x against within-procedure draw s
 and the shipped tf32 procedure exceeds the gate on 8/8 draws while the fp32 arm does so on 0/8
 (`results/s133_summary.json`, `results/s134_summary.json`). Combined $\\eta^2_{\\text{task}} = 0.0703$ against
 $\\eta^2_{\\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
-(task, declared procedure), and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
-all 191 cards and ships the 27-row procedure-keyed gemm column, with the share left as the measured band 0.25-0.75
-rather than a per-row point, because s95 found the share unstable across draws.
+(task, declared procedure), refined below to (task, measured realization) once the declared block is shown to map
+many-to-one onto realizations, and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
+all 191 cards and ships the 27-row procedure-keyed gemm column; the share starts as the s95 band 0.25-0.75 rather
+than a per-row point, and s136 (below) replaces it with a measured per-task share on the 8 rows it ran.
+
+**The declared block is a recipe, not a key.** s137 tested the mapping the declaration standard implies on the same
+three gemm tasks: 12 nominal settings per task-draw (`cudnn.allow_tf32` × `matmul.allow_tf32` × precision) collapse
+to **2** bit-identical clusters with identical membership on all six task-draws, both booleans inert at every
+precision, and `high` bit-identical to `medium`
+(`results/s137_summary.json`, `results/s137_analysis.json`). The two realizations are an FP32_SIMT kernel (rho
+0.0393-0.0560) and a TF32 tensorop kernel (rho 2.97-41.55), 75.6x-206x apart, with the repeat control bit-identical
+6/6 (`results/s137b_repeat.jsonl`). So a declared procedure determines which realization a reader gets, but many
+declarations land on the same one — the cache key that survives is (task, measured realization), with the
+declaration block carried as provenance rather than as the key.
+
+s136 then priced what that realization costs on the benchmark's own rows: on 8 of the 27 gemm rows the reference's
+budget share under the shipped procedure is 0.9888-1.0000 with the mirror share 0.0, frac_over spans 1.19e-4 to 1.0
+(four decades), and the shipped procedure exceeds 1e-4 on 8/8 draws while the accurate one is admissible 8/8. The
+synthetic 0.25-0.75 band does not transfer, and the reason is structural — the benchmark's candidate stand-in is a
+near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
+(1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
 
 Two limits stay attached. The decomposition is three tuples, gemm only, one architecture, so it does not license a
 population statement; and the draw axis is not thereby eliminated — 5 of 25 banded rows still change their gate
@@ -1707,13 +1767,18 @@ where a procedure is declared, the draw is a perturbation on the procedure, not 
 **P2 row.**
 `{op_class: gemm (procedure axis), rule: the reference's budget share is a property of the declared procedure
 (flag set, draw protocol, anchor method), not of the input draw; eta²_procedure 0.9975-0.9993 against a 1.16-1.49x
-draw spread on three tuples, so the reference cache key is (task, declared procedure),
-domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures, one fp64 anchor per
-draw, fp32, GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-
-procedure ratio, log rho at 1e-4], boundary_ref: results/s133_summary.json, results/s134_summary.json,
-results/s135_summary.json, results/s135_procedure_column.json,
-variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, anchors self-checked <=2e-16 where chunked,
-n_reps: 8 draws per tuple, date: 2026-11-29}`
+draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations (both
+booleans inert, membership stable across draws and tasks) the reference cache key is (task, measured realization)
+with the declaration block as provenance; the per-task share is one-sided (0.9888-1.0000 vs 0.0) and spans four
+decades in frac, so it ships per task,
+domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures + 3 gemm tasks x 2
+draws x 12 nominal settings (72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
+GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-procedure ratio,
+log rho at 1e-4, realization count under the declared setting grid], boundary_ref: results/s133_summary.json,
+results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
+results/s136_analysis.json, results/s137_summary.json, results/s137_analysis.json,
+variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, repeat control 6/6, anchors self-checked
+<=2e-16 where chunked, n_reps: 8 draws per tuple + 2 draws x 12 settings per task, date: 2026-11-30}`
 
 ---
 
@@ -2106,9 +2171,9 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 101 cited / 101 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 106 cited / 106 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
-| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 65/65 |
+| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 67/67 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |
@@ -2421,7 +2486,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 65/65, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 67/67, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit
