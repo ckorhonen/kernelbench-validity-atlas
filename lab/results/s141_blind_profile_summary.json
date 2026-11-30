@@ -1,0 +1,483 @@
+{
+ "date": "2026-11-30T21:30:02Z",
+ "wall_s": 200.7,
+ "n_cells": 46,
+ "n_ok": 46,
+ "k1": [],
+ "k2_anchor_rel": 0.0,
+ "instrument_ok": false,
+ "branch": "INSTRUMENT_FAILED",
+ "n_hidden_engine": 0,
+ "hidden_rate": 0.0,
+ "classes": {
+  "TF32_TENSOROP": 0,
+  "FP32_SIMT": 0,
+  "WINOGRAD": 0,
+  "FP64": 0,
+  "CUTLASS": 0,
+  "OTHER": 31,
+  "NO_COMPUTE": 15
+ },
+ "relabel": [
+  {
+   "task": "L2/49",
+   "name": "49_ConvTranspose3d_Softmax_Sigmoid.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::cunn_SpatialSoftMaxForward<float, float, float, int, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 0.27328,
+   "rho_ew": 0.006402876973225939,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/85",
+   "name": "85_conv_depthwise_2D_asymmetric_input_asymmetric_kernel.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0022274614100964343,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/83",
+   "name": "83_conv_depthwise_2D_square_input_asymmetric_kernel.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0004910792210091336,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/82",
+   "name": "82_conv_depthwise_2D_square_input_square_kernel.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel<3, float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.001206776581158042,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/84",
+   "name": "84_conv_depthwise_2D_asymmetric_input_square_kernel.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel<3, float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0015110882027337565,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/12",
+   "name": "12_Matmul_with_diagonal_matrices_.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0001986381098518047,
+   "frac": 0.0
+  },
+  {
+   "task": "L2/34",
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+   "compute_class": "OTHER",
+   "compute_share": 0.27662,
+   "rho_ew": 18.33358600804077,
+   "frac": 0.32449403032660484
+  },
+  {
+   "task": "L2/91",
+   "name": "91_ConvTranspose2d_Softmax_BiasAdd_Scaling_Sigmoid.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::cunn_SpatialSoftMaxForward<float, float, float, int, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 0.33658,
+   "rho_ew": 0.005497603647278848,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/88",
+   "name": "88_MinGPTNewGelu.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0006344840685347361,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/40",
+   "name": "40_LayerNorm.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.01243906899209288,
+   "frac": 0.0
+  },
+  {
+   "task": "L2/38",
+   "name": "38_ConvTranspose3d_AvgPool_Clamp_Softmax_Multiply.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+   "compute_class": "OTHER",
+   "compute_share": 0.2741,
+   "rho_ew": 1.4000641316445705e-05,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/44",
+   "name": "44_Average_Pooling_1D.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::avg_pool2d_out_cuda_frame<float, float>(int, float const*, long, long, long, long, int, int, int, int, int, int, int, float*, int, bool, bool)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0009208721285250179,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/41",
+   "name": "41_Max_Pooling_1D.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float, int>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/42",
+   "name": "42_Max_Pooling_2D.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float, int>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/90",
+   "name": "90_cumprod.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::tensor_kernel_scan_innermost_dim<float, std::multiplies<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::multiplies<float>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.00043533295304628883,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/5",
+   "name": "5_Matrix_scalar_multiplication.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0006198818407376079,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/89",
+   "name": "89_cumsum.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::plus<float>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.04548751201248784,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/92",
+   "name": "92_cumsum_exclusive.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::plus<float>)",
+   "compute_class": "OTHER",
+   "compute_share": 0.37422,
+   "rho_ew": 0.04548751201248784,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/33",
+   "name": "33_BatchNorm.py",
+   "label_before": "OTHER",
+   "compute_name": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, cudnnTensorStruct, float*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.00048063330897069804,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/26",
+   "name": "26_GELU_.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0004829058889954231,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/27",
+   "name": "27_SELU_.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.000463553327348843,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/28",
+   "name": "28_HardSigmoid.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0002980231972316015,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/29",
+   "name": "29_Softplus.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.000789160520577981,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/32",
+   "name": "32_HardTanh.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/22",
+   "name": "22_Tanh.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0006956194283982778,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/23",
+   "name": "23_Softmax.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 9.051712722487994e-09,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/31",
+   "name": "31_ELU.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/24",
+   "name": "24_LogSoftmax.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0007844641624334287,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/21",
+   "name": "21_Sigmoid.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0005124251161926887,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/43",
+   "name": "43_Max_Pooling_3D.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::max_pool3d_with_indices_single_out_frame<float>(float const*, float*, long*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, bool)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/20",
+   "name": "20_LeakyReLU.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/99",
+   "name": "99_TripletMarginLoss.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::NormTwoOps<float, float, float, true>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::NormTwoOps<float, float, float, true>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 0.1545,
+   "rho_ew": 0.0002832015348228711,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/98",
+   "name": "98_KLDivLoss.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 0.08259,
+   "rho_ew": 1.5613889032250915e-05,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/30",
+   "name": "30_Softsign.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0002111466253799761,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/25",
+   "name": "25_Swish.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0006332681939011673,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/51",
+   "name": "51_Argmax_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/46",
+   "name": "46_Average_Pooling_3D.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::(anonymous namespace)::avg_pool3d_cuda_update_output<3, float, float>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float const, 4ul, torch::headeronly::DefaultPtrTraits, long>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float, 4ul, torch::headeronly::DefaultPtrTraits, long>, int, int, int, int, int, int, int, int, bool, int, int)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0015671787154427506,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/47",
+   "name": "47_Sum_reduction_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0021065054237084492,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/49",
+   "name": "49_Max_reduction_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MaxOps<float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MaxOps<float>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/52",
+   "name": "52_Argmin_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/48",
+   "name": "48_Mean_reduction_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0007062881366449726,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/53",
+   "name": "53_Min_reduction_over_a_dimension.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 1.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/4",
+   "name": "4_Matrix_vector_multiplication_.py",
+   "label_before": "OTHER",
+   "compute_name": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "compute_class": "OTHER",
+   "compute_share": 0.9998,
+   "rho_ew": 0.0017139930260727458,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/100",
+   "name": "100_HingeLoss.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 0.13211,
+   "rho_ew": 0.00026668200953824944,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/94",
+   "name": "94_MSELoss.py",
+   "label_before": "OTHER",
+   "compute_name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "compute_class": "OTHER",
+   "compute_share": 0.15419,
+   "rho_ew": 1.648172960495533e-05,
+   "frac": 0.0
+  },
+  {
+   "task": "L1/19",
+   "name": "19_ReLU.py",
+   "label_before": "OTHER",
+   "compute_name": null,
+   "compute_class": "NO_COMPUTE",
+   "compute_share": 0.0,
+   "rho_ew": 0.0,
+   "frac": 0.0
+  }
+ ]
+}
