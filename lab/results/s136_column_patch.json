@@ -1,0 +1,207 @@
+{
+ "source": "results/s136_analysis.json",
+ "n_rows": 8,
+ "branch": "ONE_SIDED_ATTRIBUTION",
+ "rows": [
+  {
+   "task": "L1/6",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 3.3725924491743737,
+   "rho_B_1e-4_range": [
+    3.3696229968635527,
+    3.3738082050592135
+   ],
+   "frac_B_1e-4_med": 1.0,
+   "frac_B_1e-4_max": 1.0,
+   "rho_A_1e-4_med": 0.025800267092793306,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 1.0,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L1/15",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 3.172670155026935,
+   "rho_B_1e-4_range": [
+    2.9212976639077923,
+    3.3454013327780805
+   ],
+   "frac_B_1e-4_med": 0.0014444291591644287,
+   "frac_B_1e-4_max": 0.0014691352844238281,
+   "rho_A_1e-4_med": 0.04140390208778489,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9991513125256302,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "whole_probe_failed"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/28",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 11.420828157492483,
+   "rho_B_1e-4_range": [
+    10.644940954728504,
+    14.433620113943734
+   ],
+   "frac_B_1e-4_med": 0.2663584351539612,
+   "frac_B_1e-4_max": 0.27115535736083984,
+   "rho_A_1e-4_med": 0.10697796146074443,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9973208796260032,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/33",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 11.20462546949151,
+   "rho_B_1e-4_range": [
+    9.394273461278587,
+    13.255297214327497
+   ],
+   "frac_B_1e-4_med": 0.13338583707809448,
+   "frac_B_1e-4_max": 0.13518595695495605,
+   "rho_A_1e-4_med": 0.06568004091549783,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9971251849787826,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/53",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 1.541040273448019,
+   "rho_B_1e-4_range": [
+    1.3779860881094093,
+    1.695767274393362
+   ],
+   "frac_B_1e-4_med": 0.00011917948722839355,
+   "frac_B_1e-4_max": 0.00015676021575927734,
+   "rho_A_1e-4_med": 0.024402078805338446,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9888340528571469,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/63",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 2.2961227791547265,
+   "rho_B_1e-4_range": [
+    2.2412102866845016,
+    2.517150259007283
+   ],
+   "frac_B_1e-4_med": 0.009429991245269775,
+   "frac_B_1e-4_max": 0.010290026664733887,
+   "rho_A_1e-4_med": 0.022903382676477242,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9955615567208623,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/75",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 7.557317391313206,
+   "rho_B_1e-4_range": [
+    6.763005017496329,
+    8.3130845505436
+   ],
+   "frac_B_1e-4_med": 0.05237835645675659,
+   "frac_B_1e-4_max": 0.05860722064971924,
+   "rho_A_1e-4_med": 0.06242643834672122,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9929609282786653,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "whole_chunk_mismatch"
+   ],
+   "status": "measured_rate"
+  },
+  {
+   "task": "L2/88",
+   "procedure": "P_B (shipped: cudnn tf32 on, matmul precision high)",
+   "rate": "measured_rate",
+   "rate_value": 1.0,
+   "n_draws": 8,
+   "rho_B_1e-4_med": 15.058377410772705,
+   "rho_B_1e-4_range": [
+    12.623563232236142,
+    21.095857753860585
+   ],
+   "frac_B_1e-4_med": 0.09223276376724243,
+   "frac_B_1e-4_max": 0.09604322910308838,
+   "rho_A_1e-4_med": 0.11407992402228097,
+   "frac_A_1e-4_max": 0.0,
+   "rate_A": 0.0,
+   "rate_M": 1.0,
+   "share_B_1e-4_mean": 0.9972835446045679,
+   "share_A_1e-4_mean": 0.0,
+   "share_band": "measured_per_task (synthetic [0.25,0.75] band NOT transferred)",
+   "anchor_path": [
+    "chunked"
+   ],
+   "status": "measured_rate"
+  }
+ ]
+}

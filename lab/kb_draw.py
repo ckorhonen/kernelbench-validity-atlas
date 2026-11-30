@@ -120,25 +120,33 @@ def _anchor_impl(m, ins, chunk=16, check_rows=2):
             out = torch.as_tensor(m64(*in64)).double()
             info.update(path="whole_probe_failed", shape=list(out.shape), self_check=f"{type(e).__name__}: {e}")
             return out, info
-        outs = []
-        for i in range(0, n, chunk):
-            j = min(i + chunk, n)
-            blk = torch.as_tensor(m64(*_slice_rows(in64, i, j, n)))
-            if blk.shape[0] != j - i:
-                raise RuntimeError(f"anchor block {i}:{j} has dim0 {blk.shape[0]} != {j - i}")
-            outs.append(blk)
-        out = torch.cat(outs, 0).double()
-        if list(out.shape[1:]) != list(probe[1:]):
-            raise RuntimeError(f"anchor tail {list(out.shape[1:])} != fp32 probe {list(probe[1:])}")
-        # self-check: a direct fp64 call on one interior slice must reproduce those rows
-        i0 = max(0, min(n - check_rows, (n // 2) // chunk * chunk))
-        direct = torch.as_tensor(m64(*_slice_rows(in64, i0, i0 + check_rows, n))).double()
-        num = (out[i0:i0 + check_rows] - direct).abs().max()
-        den = direct.abs().max().clamp_min(1e-30)
-        info["self_check"] = dict(row=i0, rel=float(num / den))
-        info["n"] = int(n)
-        info["shape"] = list(out.shape)
-        return out, info
+        try:
+            outs = []
+            for i in range(0, n, chunk):
+                j = min(i + chunk, n)
+                blk = torch.as_tensor(m64(*_slice_rows(in64, i, j, n)))
+                if blk.shape[0] != j - i:
+                    raise RuntimeError(f"anchor block {i}:{j} has dim0 {blk.shape[0]} != {j - i}")
+                outs.append(blk)
+            out = torch.cat(outs, 0).double()
+            if list(out.shape[1:]) != list(probe[1:]):
+                raise RuntimeError(f"anchor tail {list(out.shape[1:])} != fp32 probe {list(probe[1:])}")
+            # self-check: a direct fp64 call on one interior slice must reproduce those rows
+            i0 = max(0, min(n - check_rows, (n // 2) // chunk * chunk))
+            direct = torch.as_tensor(m64(*_slice_rows(in64, i0, i0 + check_rows, n))).double()
+            num = (out[i0:i0 + check_rows] - direct).abs().max()
+            den = direct.abs().max().clamp_min(1e-30)
+            info["self_check"] = dict(row=i0, rel=float(num / den))
+            info["n"] = int(n)
+            info["shape"] = list(out.shape)
+            return out, info
+        except RuntimeError as e:
+            # output does not map row-wise onto dim0 of the first input (reduction-style models such
+            # as L2/75 collapse the batch dim): fall back to a whole-model fp64 call, declared.
+            out = torch.as_tensor(m64(*in64)).double()
+            info.update(path="whole_chunk_mismatch", shape=list(out.shape),
+                        self_check=f"{type(e).__name__}: {e}")
+            return out, info
 
 
 def anchor_rho_stream(m, ins, ref, atol=1e-4, rtol=1e-4, chunk=8, check_rows=2):
