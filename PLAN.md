@@ -1521,3 +1521,17 @@ property, not a flag property) if 12 nominal settings collapse.
 ## (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected count; (8) L1/95
 ## dtype; (9) membership stride; (10) split-K; (11) kb_draw._slice_rows + anchor_rho_stream fallback; (12) package
 ## repack when a submission reopens; (13) 24h-E1/CTA-edge/bt parked.
+
+## s138 DONE 2026-11-30 05:5xZ EST — margin-keyed selector scored and formally killed: M 23/24 = 0.9583 on gemm
+## cells vs B0 0.625 and the 0.964286 bar (by one cell); the margin quantity transfers (ORACLE 24/24) and the
+## residual is compilation divergence inside a shared declared realization (4 false rejects from a card identity
+## proxy, 6 false accepts from compiled-arm divergence). Route C confirmed per the s131 decision: no selector claim.
+
+Prereg e5b9c96 frozen pre-run; runner lab/s138_margin_rule.py; artifacts results/s138_margin_rule.json
+(sha 066721ca…); prose ATLAS_A26.md. Card rho_B tie-out 69/72 within 1e-3 (L1/72 6.2% gap, declared).
+Reflection _8498XcPyTL85tLI answered 10:22Z (376 w, next 13:22Z); comment on post 11. MANUSCRIPT untouched.
+Next: (1) LEAD s139 — s137 grid on one conv tuple where the cudnn flag is not inert; kill >=4 clusters =>
+collapse is gemm-specific and the certificate key must be family-scoped; (2) register s138 in the build lists at
+repack; (3) cost column to the remaining 23 gemm rows; (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5;
+(6) ncu L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11)
+kb_draw._slice_rows + anchor_rho_stream fallback; (12) 24h-E1/CTA-edge/bt parked.
