@@ -1,9 +1,9 @@
 # A validity-domain atlas for GPU kernels: conditional certificates, not band-global rules
 
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 67/67, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 69/69, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (106 cited / 106 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (109 cited / 109 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -1406,8 +1406,9 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   (a rate of 1.0 under P_B and 0.0 under P_A on every measured row), not a share constant. The column now carries
   **11 of 27** rows as `measured_rate` (4 from the s110 band, 7 new; L2/53 sits in both sets) and 16 as
   `unmeasured_rate`.
-- **The declared flag block is not a coordinate: 12 nominal settings collapse to two realizations.** s137 ran the
-  matrix the declaration standard implies — 3 gemm tasks (L1/14, L2/39, L2/62) × 2 draws × 12 nominal settings
+- **The declared flag block is a recipe, not a key: 12 nominal settings collapse to two realizations in both
+  families, and the declaration that selects the realization differs by family.** s137 ran the matrix the
+  declaration standard implies on three gemm tasks (L1/14, L2/39, L2/62) — 2 draws × 12 nominal settings
   (`cudnn.allow_tf32` × `torch.backends.cuda.matmul.allow_tf32` × `float32_matmul_precision` in
   {highest, high, medium}), 72 cells, with bit-identity clustering on full outputs, a chunked fp64 anchor and a
   profiler capture per cell. Every task-draw yields exactly **2** clusters with **identical membership across all
@@ -1416,22 +1417,37 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   every precision on these tasks — the cudnn flag has no effect on gemm, and the matmul boolean is masked by the
   precision setting — and `high` and `medium` are bit-identical. The clusters are the FP32_SIMT cutlass/magma
   kernel (rho 0.0393-0.0560) and the TF32 tensorop s1688 kernel (rho 2.97-41.55), separated by 75.6x-206x, and the
-  repeat control is bit-identical 6/6. Branch FLAG_SPACE_COLLAPSED; the kill (≥6 clusters on ≥2 tasks) did not
-  fire. The consequence is that a declared flag block is a recipe mapping many-to-one onto realizations, so the
-  certificate key must be a **measured realization id**; the flag set stays as provenance, not as the key.
-  Declared limits: gemm only, one architecture, two draws; bit identity is sufficient-not-necessary as a
-  realization detector (s77); L1/14's anchor took the whole-model path through the known `_slice_rows`
-  square-operand defect.
+  repeat control is bit-identical 6/6. s139 then ran the same 12-setting grid on three conv tuples (L1/66 3D
+  asymmetric, L1/62 2D square-input asymmetric kernel, L1/67 1D), 2 draws each, 72 cells: **2 clusters on 6/6
+  task-draws** with sizes 6/6 and identical membership, but the partition is reproduced by `cudnn.allow_tf32` on
+  6/6 while `matmul.allow_tf32` reproduces it 0/6 and the precision setting 0/6 — the inverse of the gemm result.
+  The TF32 realization there is rho 4.609-5.506 at 1e-4 with frac_over .152-.206, the FP32_SIMT realization
+  0.0065-0.021 with frac_over exactly 0, separated by 224x-747x; both are admissible at the shipped 1e-2 gate
+  (rho .046-.055, frac 0), and the engine class separates the clusters on 6/6 (on L1/66 the TF32-side top-1
+  profiler label is an elementwise kernel, declared as a dominance observation). Neither frozen kill fired
+  (≥6 clusters on ≥2 tasks for s137, ≥4 clusters on ≥2 tasks for s139), so the collapse is a property of the
+  declared space in both families. What is family-specific is the **declaration→realization map**: precision keys
+  the split on gemm, `cudnn.allow_tf32` keys it on conv, and a declaration block carried from one family to the
+  other predicts nothing. The consequence is that a declared flag block is a recipe mapping many-to-one onto
+  realizations, so the certificate key must be a **measured realization id**; the flag set stays as provenance,
+  not as the key.
+  Declared limits: three tuples per family, one architecture, two draws; bit identity is sufficient-not-necessary
+  as a realization detector (s77); L1/14's anchor took the whole-model path through the known `_slice_rows`
+  square-operand defect; the conv grid probed each task at its own shape, so the extent-keyed dispatch of s117b
+  is untested by it.
 
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
 with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
 intensity is 2048-4096 flop/byte and nothing where it is 32, and at 1e-2 the cost vanishes. On three gemm tuples the
 declared procedure accounts for eta² 0.9975-0.9993 of the reference deviation against a 1.16-1.49x within-procedure
-draw spread, so the budget share is keyed on the declared procedure rather than on the draw. On three gemm tasks the
-12-setting declared space collapses to two realizations (FP32_SIMT rho 0.0393-0.0560 against TF32 tensorop
-2.97-41.55, separation 75.6x-206x) with both booleans inert and membership stable across draws, so the certificate
-key is a measured realization rather than a declared flag block; on 8 of the 27 gemm rows the per-task share is
+draw spread, so the budget share is keyed on the declared procedure rather than on the draw. On three gemm tasks and
+three conv tuples the 12-setting declared space collapses to two realizations in both families — on gemm
+(FP32_SIMT rho 0.0393-0.0560 against TF32 tensorop 2.97-41.55, separation 75.6x-206x) and on conv (0.0065-0.021
+against 4.609-5.506, separation 224x-747x) — with membership stable across draws and the kills unfired, so the
+certificate key is a measured realization rather than a declared flag block; but the label that selects the
+realization differs by family (precision on gemm, `cudnn.allow_tf32` on conv), so a declaration block is provenance
+that does not transfer across families. On 8 of the 27 gemm rows the per-task share is
 one-sided (0.9888-1.0000 against 0.0) and its magnitude spans four decades, so the share ships per task and the
 synthetic band is retired as a transfer assumption. Scoped to gemm for the
 flag axis, to three tuples for the procedure decomposition, to four rows for the cost column, to one draw per row for
@@ -1442,21 +1458,26 @@ KernelBench as a project.
 an undeclared matmul-tf32 setting; closing the declaration costs 1.95x-5.12x on compute-bound gemm rows and 0.97x on
 the memory-bound row, and 0 at 1e-2; on three gemm tuples the declared procedure explains eta² 0.9975-0.9993 of the
 deviation against a 1.16-1.49x draw spread, so the reference cache key is (task, measured realization) because 12
-declared settings collapse to 2 bit-identical clusters (FP32_SIMT rho 0.0393-0.0560 vs TF32 tensorop 2.97-41.55,
-75.6x-206x apart, both booleans inert, membership stable across 2 draws and 3 tasks); the per-task share on 8 gemm
+declared settings collapse to 2 bit-identical clusters in both families (gemm: FP32_SIMT rho 0.0393-0.0560 vs TF32
+tensorop 2.97-41.55, 75.6x-206x apart, both booleans inert; conv: 0.0065-0.021 vs 4.609-5.506, 224x-747x apart,
+cudnn.allow_tf32 keyed, matmul and precision inert; membership stable across 2 draws and 3 tasks/tuples per family,
+kills unfired), so the declaration block is provenance and the label selecting the realization differs by family;
+the per-task share on 8 gemm
 rows is one-sided (0.9888-1.0000 vs 0.0) and spans four decades in frac, so it ships per task,
 domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows timed with 9 interleaved blocks per arm +
-3 gemm tuples x 8 draws x 3 declared procedures + 3 gemm tasks x 2 draws x 12 nominal settings (72 cells) + 8 gemm
+3 gemm tuples x 8 draws x 3 declared procedures + 3 gemm tasks x 2 draws x 12 nominal settings (72 cells) +
+3 conv tuples x 2 draws x 12 nominal settings (72 cells) + 8 gemm
 rows x 8 draws x 3 procedures, fp32, GB10 sm_120, rev 423217d, derived_coords: [AI flop/byte,
 achieved write GB/s vs 197.7 measured ceiling, ridge ~157 flop/byte, eta²_procedure, within-procedure draw spread,
-realization count under the declared setting grid], boundary_ref: results/s129_harness_flag_scan.json,
+realization count under the declared setting grid, family-specific declaration→realization map], boundary_ref: results/s129_harness_flag_scan.json,
 results/s129_summary.json, results/s129_reference_cards.jsonl, results/s130_m3_timing.jsonl,
 results/s130_cost_column.json, results/s130b_bandwidth.json, results/s133_summary.json,
 results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
 results/s136_analysis.json, results/s136b_column_merge.json, results/s137_summary.json,
-results/s137_analysis.json, results/s137b_repeat.jsonl, variance: max CV 0.0767, max drift 0.0445, unlocked clocks;
+results/s137_analysis.json, results/s137b_repeat.jsonl, results/s139_conv_grid.jsonl,
+results/s139_summary.json, results/s139_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked clocks;
 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
-per task + repeat control 6/6 bit-identical, date: 2026-11-30}`
+per task (gemm and conv) + repeat control 6/6 bit-identical, date: 2026-11-30}`
 
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
@@ -1747,9 +1768,15 @@ to **2** bit-identical clusters with identical membership on all six task-draws,
 precision, and `high` bit-identical to `medium`
 (`results/s137_summary.json`, `results/s137_analysis.json`). The two realizations are an FP32_SIMT kernel (rho
 0.0393-0.0560) and a TF32 tensorop kernel (rho 2.97-41.55), 75.6x-206x apart, with the repeat control bit-identical
-6/6 (`results/s137b_repeat.jsonl`). So a declared procedure determines which realization a reader gets, but many
-declarations land on the same one — the cache key that survives is (task, measured realization), with the
-declaration block carried as provenance rather than as the key.
+6/6 (`results/s137b_repeat.jsonl`). s139 repeated that grid on three conv tuples (L1/66 3D asymmetric, L1/62 2D
+square-input asymmetric kernel, L1/67 1D) and got the same count — 2 bit-identical clusters on 6/6 task-draws,
+sizes 6/6, 224x-747x apart, FP32_SIMT 0.0065-0.021 with frac_over exactly 0 against TF32 4.609-5.506 with frac
+.152-.206, both admissible at 1e-2 (`results/s139_summary.json`, `results/s139_analysis.json`) — but the partition
+there is reproduced by `cudnn.allow_tf32` (6/6) and not by the precision setting (0/6), the inverse of the gemm
+result. So a declared procedure determines which realization a reader gets, but many declarations land on the same
+one — the cache key that survives is (task, measured realization), with the declaration block carried as provenance
+rather than as the key, and the declaration→realization map is family-specific, so a flag block cannot be carried
+from gemm to conv and still predict the realization.
 
 s136 then priced what that realization costs on the benchmark's own rows: on 8 of the 27 gemm rows the reference's
 budget share under the shipped procedure is 0.9888-1.0000 with the mirror share 0.0, frac_over spans 1.19e-4 to 1.0
@@ -1758,25 +1785,32 @@ synthetic 0.25-0.75 band does not transfer, and the reason is structural — the
 near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
 (1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
 
-Two limits stay attached. The decomposition is three tuples, gemm only, one architecture, so it does not license a
-population statement; and the draw axis is not thereby eliminated — 5 of 25 banded rows still change their gate
+Two limits stay attached. The decomposition is three tuples per family (gemm for the procedure/draw split, gemm and
+conv for the realization count), one architecture, so it does not license a population statement; and the draw axis
+is not thereby eliminated — 5 of 25 banded rows still change their gate
 verdict across draws (§4.5k), and s122's conv swing reaches 846x, so the small draw term measured here is a fact
 about these tuples rather than about references in general. What the decomposition does establish is the ordering:
 where a procedure is declared, the draw is a perturbation on the procedure, not a co-equal axis.
 
 **P2 row.**
-`{op_class: gemm (procedure axis), rule: the reference's budget share is a property of the declared procedure
+`{op_class: gemm and conv (procedure axis), rule: the reference's budget share is a property of the declared procedure
 (flag set, draw protocol, anchor method), not of the input draw; eta²_procedure 0.9975-0.9993 against a 1.16-1.49x
-draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations (both
-booleans inert, membership stable across draws and tasks) the reference cache key is (task, measured realization)
-with the declaration block as provenance; the per-task share is one-sided (0.9888-1.0000 vs 0.0) and spans four
+draw spread on three tuples, and because 12 declared settings collapse to 2 bit-identical realizations in both
+families (gemm: FP32_SIMT 0.0393-0.0560 vs TF32 tensorop 2.97-41.55, 75.6x-206x, booleans inert; conv:
+0.0065-0.021 vs 4.609-5.506, 224x-747x, cudnn.allow_tf32 keyed and precision inert; membership stable across draws
+and tasks, kills unfired) the reference cache key is (task, measured realization)
+with the declaration block as provenance and a family-specific declaration→realization map; the per-task share is
+one-sided (0.9888-1.0000 vs 0.0) and spans four
 decades in frac, so it ships per task,
 domain_predicate: 3 gemm tuples (L1/14, L2/39, L2/62) x 8 input draws x 3 declared procedures + 3 gemm tasks x 2
-draws x 12 nominal settings (72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
+draws x 12 nominal settings (72 cells) + 3 conv tuples (L1/66, L1/62, L1/67) x 2 draws x 12 nominal settings
+(72 cells) + 8 gemm rows x 8 draws x 3 procedures, one fp64 anchor per draw, fp32,
 GB10 sm_120, rev 423217d, derived_coords: [eta²_procedure, within-procedure draw spread, between-procedure ratio,
-log rho at 1e-4, realization count under the declared setting grid], boundary_ref: results/s133_summary.json,
+log rho at 1e-4, realization count under the declared setting grid, family-specific declaration→realization map],
+boundary_ref: results/s133_summary.json,
 results/s134_summary.json, results/s135_summary.json, results/s135_procedure_column.json,
 results/s136_analysis.json, results/s137_summary.json, results/s137_analysis.json,
+results/s139_conv_grid.jsonl, results/s139_summary.json, results/s139_analysis.json,
 variance: eta² CI by 2000 draw resamples, controls K0/K1 bit-identical, repeat control 6/6, anchors self-checked
 <=2e-16 where chunked, n_reps: 8 draws per tuple + 2 draws x 12 settings per task, date: 2026-11-30}`
 
@@ -2171,9 +2205,9 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 106 cited / 106 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 109 cited / 109 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
-| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 67/67 |
+| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 69/69 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |
@@ -2486,7 +2520,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 67/67, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 69/69, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit

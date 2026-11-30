@@ -145,8 +145,8 @@ the mapping from declarations to realizations and found it many-to-one — 12 no
 bit-identical realizations on all six task-draws, with both booleans inert — so the reference cache key is
 (task, measured realization), and the flag set, draw protocol and anchor method travel as the provenance that
 produces it (§4.5k, §5.5). s139 repeated that grid on three conv tuples and found the same count — 2 bit-identical
-clusters on 6/6 task-draws, 224x-747x apart — so the realization key holds in both families, but the label that
-selects the realization differs by family (precision on gemm, `cudnn.allow_tf32` on conv), which makes the
+clusters on 6/6 task-draws, 224x-747x apart — so the realization key holds in both families, but the
+declaration→realization map is family-specific (precision on gemm, `cudnn.allow_tf32` on conv), which makes the
 declaration block provenance rather than a portable key. The scope is declared: three tuples per family, one
 architecture, two draws, so s122's 846x conv
 draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A realization-keyed cache does not
