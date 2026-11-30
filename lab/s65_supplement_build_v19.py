@@ -68,7 +68,7 @@ a6_refdistance.py a6b_ksweep.py a6c_conv_tf32pair.py a6d_crossing.py a6e_geometr
 a6f_geom_repl_convmech.py a7_kernelclass.py a7b_precision_policy.py a8_compress.py a9_compose.py
 a10_crossing_neighborhood.py a11_layernorm_reference_dist.py s56_heldout_contract.py e2_splitk_v3.py w3_conv_gemm.py m3_autotune_curve.py
 tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e59_epsilon_sweep.py
-r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py
+r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
 """.split()
 
 PREREGS = """
@@ -109,6 +109,7 @@ w4_heldout.json w4_heldout.json.jsonl tuple_test.json tuple_surface.json a8_comp
 e59_epsilon_sweep.json e59b_budget_ratios.jsonl e59c_epsilon_sweep.json s58_review_verify.json
 s56_heldout_contract_recorded.json s59_f1_input_draw.json s60_pool_diversity.json
 s61_round17_verify.json s62_resolution.json s63_engine_predicate.jsonl s63_engine_predicate_summary.json
+s141_class_key.json s141_analysis.json s141b_k1.json s141_blind_profile.jsonl s141_blind_profile_summary.json s141_blind_rows.json
 """.split()
 
 # r1_times.json lives at lab/ (not lab/results/) and r45_rider_adm.py requires it; the reviewer flagged
