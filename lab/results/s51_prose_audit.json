@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
- "n_checks": 69,
- "n_pass": 69,
+ "n_checks": 70,
+ "n_pass": 70,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 109,
-    "found": 109,
+    "cited": 111,
+    "found": 111,
     "missing": []
    }
   },
@@ -988,6 +988,24 @@
     "s4": true,
     "p2": true,
     "p4_nested": true
+   }
+  },
+  {
+   "id": "C70",
+   "ok": true,
+   "detail": {
+    "branch": "GUARD_BAND_NONTRIVIAL",
+    "kill": false,
+    "g14": [
+     83,
+     27,
+     108
+    ],
+    "g12": [
+     2,
+     189
+    ],
+    "p4": true
    }
   }
  ]

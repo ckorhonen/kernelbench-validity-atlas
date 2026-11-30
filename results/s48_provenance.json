@@ -1,7 +1,7 @@
 {
- "date": "2026-11-30T17:27:47Z",
- "n_cited": 109,
- "n_found": 109,
+ "date": "2026-11-30T17:43:30Z",
+ "n_cited": 111,
+ "n_found": 111,
  "missing": [],
  "entries": [
   {
@@ -2002,6 +2002,56 @@
    "compressed": false
   },
   {
+   "artifact": "results/s140_analysis.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "62d0db659556b0e29e4f771432f7d3411383f7dea1523f46d27d1e35e6b94624",
+   "bytes": 382,
+   "mtime_utc": "2026-11-30T17:40:44Z",
+   "producers": [
+    "lab/s140_guard_band.py",
+    "lab/s51_prose_audit.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "branch_matches_summary",
+     "g12",
+     "g14",
+     "n_rows"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s140_guard_band.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "55fb39a83ba1ae4b193eb3787cbb90580a1d2c41e6c26472420a9835323f376e",
+   "bytes": 149174,
+   "mtime_utc": "2026-11-30T17:40:44Z",
+   "producers": [
+    "lab/s140_guard_band.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "branch",
+     "date",
+     "kill",
+     "prereg",
+     "rows",
+     "source",
+     "summary"
+    ]
+   },
+   "compressed": false
+  },
+  {
    "artifact": "results/s46_e2_recount.json",
    "sha256_note": null,
    "cited_in": [
@@ -2090,7 +2140,7 @@
    ],
    "sha256": "9d1c86ae0a795cf17471c5f2005f974446e95acc773d8db55d0ee88345513212",
    "bytes": 7782,
-   "mtime_utc": "2026-11-30T17:25:42Z",
+   "mtime_utc": "2026-11-30T17:43:19Z",
    "producers": [
     "lab/s50_prose_audit.py"
    ],
@@ -2121,9 +2171,9 @@
     "paper/sections/s5_tolerance.md",
     "paper/sections/s8_reproduction.md"
    ],
-   "sha256": "dc3307bafcc207e8bbfca51fd1730693dc620f7ec47166a53cd45f6ec4541f20",
-   "bytes": 16647,
-   "mtime_utc": "2026-11-30T17:26:04Z",
+   "sha256": "07b8d6929cbf810cfa0d1b47f4f80da3af2044031205b4c5583e1ca603d1cdf8",
+   "bytes": 16864,
+   "mtime_utc": "2026-11-30T17:43:19Z",
    "producers": [
     "lab/s51_prose_audit.py"
    ],
@@ -2148,7 +2198,7 @@
    ],
    "sha256": "9fbcd0b3b68e5308b37c3844f1fa35dd6a046a13b9527bab7c82de86b2f02e6e",
    "bytes": 1764,
-   "mtime_utc": "2026-11-30T17:27:15Z",
+   "mtime_utc": "2026-11-30T17:27:47Z",
    "producers": [
     "lab/s53_intro_audit.py"
    ],
