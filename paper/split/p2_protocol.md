@@ -152,6 +152,12 @@ architecture, two draws, so s122's 846x conv
 draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A realization-keyed cache does not
 make a verdict draw-free.
 
+The realization key is not a verdict rule either. s141 completed the engine-class field on all 191 mapped tasks and
+then tested whether the class decides the gate: of the 105 cards carrying a TF32 engine, 76 exceed 1e-4 and 29 sit
+within budget with $\\text{frac\\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
+certificate — it says which arithmetic the reference installed, while the magnitude stays a per-task measurement
+(`results/s141_analysis.json`).
+
 ## 2.7 Instrument, harness, and calibration
 
 The instrument precedes the science, so the constants a reader needs in order to judge the numbers are

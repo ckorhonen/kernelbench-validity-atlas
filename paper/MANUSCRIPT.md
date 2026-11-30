@@ -7,9 +7,9 @@ experiments, the retraction ledger and the repair history now ship as Appendix A
 than as body prose.
 
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 70/70, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 72/72, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (111 cited / 111 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (115 cited / 115 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
@@ -268,6 +268,12 @@ architecture, two draws, so s122's 846x conv
 draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A realization-keyed cache does not
 make a verdict draw-free.
 
+The realization key is not a verdict rule either. s141 completed the engine-class field on all 191 mapped tasks and
+then tested whether the class decides the gate: of the 105 cards carrying a TF32 engine, 76 exceed 1e-4 and 29 sit
+within budget with $\\text{frac\\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
+certificate — it says which arithmetic the reference installed, while the magnitude stays a per-task measurement
+(`results/s141_analysis.json`).
+
 ## 2.7 Instrument, harness, and calibration
 
 The instrument precedes the science, so the constants a reader needs in order to judge the numbers are
@@ -391,6 +397,17 @@ recorded 12-repetition spread, 518/672 at a 5% decision resolution — so the po
 admission axis and non-degenerate on the speed axis. Any "distinct behaviour" count in this paper carries
 its resolution for that reason.
 
+The same asymmetry holds on the reference side, and it is why the class column is a prior rather than a verdict
+rule. The engine class field is now complete on all 191 mapped tasks — 112 TF32 tensor-op engines, 16 fp32-SIMT,
+36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after restricted-profiling the 46
+dominance-blind cards under the shipped default with a whole-model fp64 anchor (46/46 ok, repeat control
+bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine, only 76 exceed 1e-4 (72.4%)
+and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm, transposed-conv and elementwise
+shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
+usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
+knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the
+gate remains a per-task measurement (`results/s141_analysis.json`).
+
 ## 3.6 The tolerance frontier is descriptive
 
 Sweeping the gate over eps ∈ {1e-4, 1e-3, 1e-2, 1e-1} on the recorded budget ratios gives admissible arm
@@ -470,6 +487,11 @@ name, and on the 85 rows measured under both procedures the strict-gate count mo
 gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
+
+**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks, but
+76 of the 105 TF32-engine cards exceed 1e-4 while 29 sit within budget at $\text{frac\_over}$ 0.0 (§3.5), so a
+reader who knows only the engine class knows which arithmetic the reference installed and not what the gate will
+say; the magnitude stays a per-task measurement.
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
 delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
@@ -651,7 +673,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 70/70, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 72/72, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit

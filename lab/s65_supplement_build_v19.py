@@ -59,6 +59,7 @@ s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_i
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
+s141_class_key.py s141_analysis.py s141b_k1.py
 """.split()
 
 # GPU producers: shipped so the measurement is inspectable, not re-derivable on a CPU-only reader.

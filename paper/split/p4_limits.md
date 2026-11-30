@@ -25,6 +25,11 @@ gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as 
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
 
+**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks, but
+76 of the 105 TF32-engine cards exceed 1e-4 while 29 sit within budget at $\text{frac\_over}$ 0.0 (§3.5), so a
+reader who knows only the engine class knows which arithmetic the reference installed and not what the gate will
+say; the magnitude stays a per-task measurement.
+
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
 delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
 on three gemm tuples: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a

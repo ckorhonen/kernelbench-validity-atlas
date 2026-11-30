@@ -247,6 +247,17 @@ synthetic 0.25-0.75 band does not transfer, and the reason is structural — the
 near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
 (1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
 
+**The realization is a key, not a verdict.** s141 asked whether the engine class could stand in for the measured
+realization on the 191 cards without a per-draw hash, and whether the realization then decides the tolerance verdict.
+The class field was completed to all 191 rows by restricted-profiling the 46 dominance-blind cards under the shipped
+default with a whole-model fp64 anchor (46/46 ok; 112 TF32 tensorop engines, 16 FP32_SIMT, 36 other arithmetic, 15
+no-compute, 11 FP64-labelled by name pattern), but the verdict test failed the frozen bar: of the 105 TF32-engine
+cards, 76 exceed 1e-4 (72.4%) and 29 sit within budget with frac_over exactly 0.0 — small-K gemm, convT and
+elementwise shapes. A class-alone rule reaches 0.8115 against a base-rate rule's 0.5654, so the class is a usable
+prior and not a certificate. The consequence for this section is that the realization key fixes which arithmetic the
+reference installed, while the tolerance verdict still needs the per-task measured magnitude: a reader who knows the
+engine class knows what to expect, not what the gate will say.
+
 Two limits stay attached. The decomposition is three tuples per family (gemm for the procedure/draw split, gemm and
 conv for the realization count), one architecture, so it does not license a population statement; and the draw axis
 is not thereby eliminated — 5 of 25 banded rows still change their gate

@@ -91,6 +91,13 @@ Checks (fixed list, no post-hoc additions):
  C70 s140 guard band: 191 cards recomputed at both gates, 83 undecidable / 27 realization-split / 5
      draw-borderline / 108 decided at 1e-4 (decision power .5654, banded 11/25) against 2 undecidable and
      189 decided at 1e-2 (banded 25/25); kill not fired; §4.5k and p4 carry the numbers
+ C71 s141 class key audit: recomputed from s141_class_key.json + s141_blind_profile.jsonl + s141b_k1.json +
+     s135 cards — 105 TF32-labelled cards, 76 exceed at 1e-4 (0.7238 < 0.90 => REALIZATION_NOT_VERDICT), 29
+     within budget at frac 0.0 (18 gemm / 5 convT / 4 elementwise / 2 conv), class-alone 0.8115 vs base 0.5654;
+     leg B 46/46 ok, 0 hidden compute engines, K1 control OK via s141b, completed field 112 TF32 / 16 FP32_SIMT /
+     36 other / 15 no-compute / 11 FP64 / 1 CUTLASS, residual L2/34 rho 18.33
+ C72 §4.5k and §5.5 carry the class-key statement ("not a verdict key", 76 of the 105, 29 within budget,
+     112 TF32 engines) and cite results/s141_analysis.json; p2 carries the class-is-a-prior clause
 """
 import gzip, json, os, re, sys
 
@@ -901,6 +908,73 @@ ck("C70", s140.get("branch") == "GUARD_BAND_NONTRIVIAL"
    {"branch": s140.get("branch"), "kill": (s140.get("kill") or {}).get("fired"),
     "g14": [g14.get("undecidable"), g14.get("realization_split"), g14.get("decided")],
     "g12": [g12.get("undecidable"), g12.get("decided")], "p4": "83 of the 191" in p4t})
+
+# ---- C71-C72 (s141/s141b, 2026-11-30): engine class is a realization key, not a verdict key ----
+
+
+def _recompute_s141():
+    """Recompute every quoted s141 figure from the row artifacts, not from the analysis summary."""
+    import collections
+    cards = {}
+    for line in open(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
+        c = json.loads(line)
+        t = c.get("task") or {}
+        cards["L%d/%s" % (t.get("level"), t.get("problem_id"))] = c
+    labels = collections.Counter()
+    rho = {}
+    for tid, c in cards.items():
+        r = c.get("reference") or {}
+        labels[r.get("label_B") or "NULL"] += 1
+        g = (c.get("deviation") or {}).get("gate_1e-4") or {}
+        rho[tid] = (g.get("B") or {}).get("rho_ew")
+    tf32 = [t for t in rho if (cards[t].get("reference") or {}).get("label_B") == "TF32_TENSOROP" and rho[t] is not None]
+    over = [t for t in tf32 if rho[t] > 1.0]
+    within = collections.Counter(cards[t].get("op_class") for t in tf32 if not rho[t] > 1.0)
+    leg_b = [json.loads(l) for l in open(os.path.join(RES, "s141_blind_profile.jsonl"))]
+    ok = [r for r in leg_b if r.get("status") == "ok"]
+    hidden = [r for r in ok if r.get("compute_class") not in (None, "OTHER", "NO_COMPUTE")
+              and (r.get("compute_share") or 0) >= 0.01]
+    classes = collections.Counter()
+    for tid, c in cards.items():
+        lab = (c.get("reference") or {}).get("label_B")
+        if lab != "OTHER":
+            classes[lab] += 1
+            continue
+        m = (c.get("reference") or {}).get("measured_engine")
+        if m:
+            classes[m.get("class")] += 1
+            continue
+        rb = next((r for r in ok if r["task"] == tid), None)
+        classes[rb.get("compute_class") if rb else "UNMEASURED"] += 1
+    residual = [r["task"] for r in ok
+                if ((r.get("strict") or {}).get("rho_ew") or 0) > 1.0 and r.get("compute_class") != "TF32_TENSOROP"]
+    return dict(n_tf32=len(tf32), n_over=len(over), frac=len(over) / len(tf32), within=dict(within),
+                leg_b_ok=len(ok), leg_b_hidden=len(hidden), classes=dict(classes), residual=residual,
+                labels=dict(labels))
+
+
+r141 = _recompute_s141()
+ctrl141 = load("s141b_k1.json") or {}
+ck("C71", r141["n_tf32"] == 105 and r141["n_over"] == 76 and abs(r141["frac"] - 0.7238095238095238) < 1e-12
+   and r141["frac"] < 0.90
+   and r141["within"] == {"gemm": 18, "conv_transpose": 5, "elementwise": 4, "conv": 2}
+   and r141["leg_b_ok"] == 46 and r141["leg_b_hidden"] == 0
+   and ctrl141.get("branch") == "K1_CONTROL_OK" and ctrl141.get("k1_all_bit_identical") is True
+   and ctrl141.get("k2_anchor_rel") == 0.0
+   and r141["classes"].get("TF32_TENSOROP") == 112 and r141["classes"].get("FP32_SIMT") == 16
+   and r141["classes"].get("OTHER") == 36 and r141["classes"].get("NO_COMPUTE") == 15
+   and r141["classes"].get("FP64") == 11 and r141["classes"].get("CUTLASS") == 1
+   and sum(r141["classes"].values()) == 191
+   and r141["residual"] == ["L2/34"],
+   {"tf32": [r141["n_tf32"], r141["n_over"]], "within": r141["within"], "leg_b": r141["leg_b_ok"],
+    "hidden": r141["leg_b_hidden"], "ctrl": ctrl141.get("branch"), "residual": r141["residual"]})
+
+ck("C72", "not a verdict key" in s4t and ("not a verdict key" in s5t or "key, not a verdict" in s5t)
+   and "76" in s4t and "29" in s4t and "112 TF32" in s4t
+   and "112 TF32 tensorop engines" in s5t and "0.8115" in s5t
+   and "results/s141_analysis.json" in s4t
+   and "class is a prior" in p2t,
+   {"s4": "not a verdict key" in s4t, "s5": "not a verdict key" in s5t, "p2": "class is a prior" in p2t})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",

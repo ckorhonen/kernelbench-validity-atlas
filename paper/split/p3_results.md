@@ -98,6 +98,17 @@ recorded 12-repetition spread, 518/672 at a 5% decision resolution — so the po
 admission axis and non-degenerate on the speed axis. Any "distinct behaviour" count in this paper carries
 its resolution for that reason.
 
+The same asymmetry holds on the reference side, and it is why the class column is a prior rather than a verdict
+rule. The engine class field is now complete on all 191 mapped tasks — 112 TF32 tensor-op engines, 16 fp32-SIMT,
+36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after restricted-profiling the 46
+dominance-blind cards under the shipped default with a whole-model fp64 anchor (46/46 ok, repeat control
+bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine, only 76 exceed 1e-4 (72.4%)
+and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm, transposed-conv and elementwise
+shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
+usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
+knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the
+gate remains a per-task measurement (`results/s141_analysis.json`).
+
 ## 3.6 The tolerance frontier is descriptive
 
 Sweeping the gate over eps ∈ {1e-4, 1e-3, 1e-2, 1e-1} on the recorded budget ratios gives admissible arm

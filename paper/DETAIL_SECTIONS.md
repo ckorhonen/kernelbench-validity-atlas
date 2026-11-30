@@ -1,9 +1,9 @@
 # A validity-domain atlas for GPU kernels: conditional certificates, not band-global rules
 
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 70/70, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 72/72, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (111 cited / 111 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (115 cited / 115 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -1452,6 +1452,27 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   Type A block covers 25 tasks, so the borderline rate is measured on 25 and unmeasured on 166; no per-task
   candidate-arm verdict enters this column (that is §4.6's population).
 
+- **The engine class is a realization key, not a verdict key, and the class field is now complete on all 191
+  cards.** s141 audited the class column the certificate would need if it were to avoid a per-draw hash
+  (`results/s141_analysis.json`, `results/s141_class_key.json`, `results/s141_blind_profile.jsonl`,
+  `results/s141b_k1.json`). The 105
+  cards whose profiled top-1 is a TF32 tensorop engine exceed the strict gate on **76** (72.4%), so the frozen kill
+  (fraction < 0.90) fired: a TF32 realization is necessary but not sufficient for a strict-gate failure. The 29
+  counterexamples are within budget at 1e-4 with `frac_over` exactly 0.0 — 18 gemm (rho 0.0-0.81, small-K shapes),
+  5 convT (0.0-0.48), 4 elementwise (0.39-0.69), 2 conv (0.09-0.30) — which is the same magnitude-is-per-shape
+  statement §4.5j makes on the tolerance axis. A class-alone gate rule scores 0.8115 against a base-rate rule's
+  0.5654, so the class is a usable prior and not a certificate. The field itself was completed by restricted
+  profiling the 46 dominance-blind cards under the shipped default with a whole-model fp64 anchor (46/46 ok, K1
+  bit-identical 3/3 and anchor repeat rel 0.0 via s141b's amendment-1 control): **0** hidden compute engines there,
+  against 8/13 on the s114 rows that were selected because their top-1 was blind, so the dominance label's defect is
+  confined to rows where a layout or norm kernel dominates. Completed census: 112 TF32_TENSOROP, 16 FP32_SIMT, 11
+  FP64-labelled, 1 CUTLASS, 36 other arithmetic, 15 no-compute. One declared residual: L2/34 (convT) reads rho 18.33
+  at 1e-4 while the extract's compute candidate is a layer_norm kernel (share 0.277), so the class field is blind to
+  that row's tf32 realization.
+  Declared limits: the class is a top-1 dominance observation on 132 cards and a restricted-profile measurement on
+  59; the completion leg covers only the 46 OTHER rows without a prior restricted profile; the FP64 label is a name
+  pattern (`dgrad`/`dgemm`) and those 11 cards read rho 0.0-0.013, i.e. near-anchor in magnitude whatever the name.
+
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54
 with every net addition gemm; on four of those gemm rows the accurate procedure costs 1.95x-5.12x where arithmetic
@@ -1465,7 +1486,9 @@ certificate key is a measured realization rather than a declared flag block; but
 realization differs by family (precision on gemm, `cudnn.allow_tf32` on conv), so a declaration block is provenance
 that does not transfer across families. On 8 of the 27 gemm rows the per-task share is
 one-sided (0.9888-1.0000 against 0.0) and its magnitude spans four decades, so the share ships per task and the
-synthetic band is retired as a transfer assumption. Scoped to gemm for the
+synthetic band is retired as a transfer assumption. The engine class is a realization key, not a verdict key: the
+class field is complete on 191 cards (112 TF32 tensorop engines) but 76 of those 105 cards exceed 1e-4 while 29 sit
+within budget at frac_over 0.0, so magnitude stays measured per task. Scoped to gemm for the
 flag axis, to three tuples for the procedure decomposition, to four rows for the cost column, to one draw per row for
 the deviation, with unlocked clocks. The declaration finding is a statement about this harness revision, not about
 KernelBench as a project.
@@ -1481,7 +1504,10 @@ kills unfired), so the declaration block is provenance and the label selecting t
 the per-task share on 8 gemm
 rows is one-sided (0.9888-1.0000 vs 0.0) and spans four decades in frac, so it ships per task; the reference's own
 deviation exceeds the 1e-4 gate on 83 of 191 tasks (43.5%, 27 realization-split, 5 draw-borderline) against 2 of 191
-at 1e-2, so decision power is 108/191 at the strict gate and 189/191 at the shipped one,
+at 1e-2, so decision power is 108/191 at the strict gate and 189/191 at the shipped one; the engine class field is
+complete on all 191 cards (112 TF32_TENSOROP, 16 FP32_SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled,
+1 CUTLASS) but the class determines the realization, not the verdict: 76 of the 105 TF32-engine cards exceed 1e-4
+while 29 sit within budget at frac_over 0.0, so magnitude stays a per-task measurement and the class is a prior,
 domain_predicate: 85 dual-procedure rows of the 191-task map + 4 gemm rows timed with 9 interleaved blocks per arm +
 3 gemm tuples x 8 draws x 3 declared procedures + 3 gemm tasks x 2 draws x 12 nominal settings (72 cells) +
 3 conv tuples x 2 draws x 12 nominal settings (72 cells) + 8 gemm
@@ -1804,6 +1830,17 @@ budget share under the shipped procedure is 0.9888-1.0000 with the mirror share 
 synthetic 0.25-0.75 band does not transfer, and the reason is structural — the benchmark's candidate stand-in is a
 near-exact arm, so the split is one-sided by construction. The column therefore ships a per-task share and a rate
 (1.0 under the shipped procedure, 0.0 under the accurate one on every measured row), not a constant.
+
+**The realization is a key, not a verdict.** s141 asked whether the engine class could stand in for the measured
+realization on the 191 cards without a per-draw hash, and whether the realization then decides the tolerance verdict.
+The class field was completed to all 191 rows by restricted-profiling the 46 dominance-blind cards under the shipped
+default with a whole-model fp64 anchor (46/46 ok; 112 TF32 tensorop engines, 16 FP32_SIMT, 36 other arithmetic, 15
+no-compute, 11 FP64-labelled by name pattern), but the verdict test failed the frozen bar: of the 105 TF32-engine
+cards, 76 exceed 1e-4 (72.4%) and 29 sit within budget with frac_over exactly 0.0 — small-K gemm, convT and
+elementwise shapes. A class-alone rule reaches 0.8115 against a base-rate rule's 0.5654, so the class is a usable
+prior and not a certificate. The consequence for this section is that the realization key fixes which arithmetic the
+reference installed, while the tolerance verdict still needs the per-task measured magnitude: a reader who knows the
+engine class knows what to expect, not what the gate will say.
 
 Two limits stay attached. The decomposition is three tuples per family (gemm for the procedure/draw split, gemm and
 conv for the realization count), one architecture, so it does not license a population statement; and the draw axis
@@ -2225,9 +2262,9 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 111 cited / 111 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 115 cited / 115 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
-| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 70/70 |
+| `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 72/72 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
 | `s53_intro_audit.py` | §1 claims, field paths, and the four archived reviews | exit 0, 15/15 |
 | `s54_metadata_audit.py` | the metadata abstract against the audited manuscript | exit 0, 6/6 |
@@ -2540,7 +2577,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 70/70, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 72/72, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit
