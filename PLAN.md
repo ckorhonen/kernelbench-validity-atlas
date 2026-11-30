@@ -1535,3 +1535,25 @@ collapse is gemm-specific and the certificate key must be family-scoped; (2) reg
 repack; (3) cost column to the remaining 23 gemm rows; (4) pipeline column b1 reduction/matmul; (5) A5 flip n>=5;
 (6) ncu L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11)
 kb_draw._slice_rows + anchor_rho_stream fallback; (12) 24h-E1/CTA-edge/bt parked.
+
+
+## s139 DONE 2026-11-30 09:1xZ EST — conv-family grid: the collapse is NOT gemm-specific (2 clusters on 6/6 task-draws) and the declaration->realization map IS family-specific (conv: cudnn tf32; gemm: precision, s137)
+
+Prereg = docstring of lab/s139_conv_grid.py, committed at 8122b4f before the run; artifacts results/s139_conv_grid.jsonl
+(72 cells), s139_summary.json, s139_analysis.json (lab/s139_analysis.py recomputes every number); prose paper/ATLAS_A27.md.
+Three conv tuples (L1/66 3D asymmetric, L1/62 2D square-input asymmetric kernel, L1/67 1D), 2 s110 draws, the s137 12-setting
+grid. RESULT: 2 bit-identity clusters on 6/6 task-draws, sizes 6/6; the partition is reproduced exactly by cudnn.allow_tf32
+on 6/6 (matmul tf32 0/6, precision 0/6 — the inverse of s137); frozen kill (>=4 clusters on >=2 tasks) did NOT fire, so the
+certificate key "measured realization" holds in both families and the family-scoped key is NOT needed. TF32 realization rho
+1e-4 4.839/4.978 (L1/66), 4.677/4.609 (L1/62), 4.782/5.506 (L1/67), frac .152-.206; FP32_SIMT .0065-.021, frac exactly 0;
+separation 587/609/249/224/732/747x; engine class separates clusters 6/6 (L1/66 top-1 is an elementwise OTHER, declared);
+both realizations clean at 1e-2 (rho .046-.055, frac 0). Consequence: the shipped default sits in the TF32 cluster, 4.6-5.5x
+over the 1e-4 gate, selected by a flag the harness never declares (s129) — the guard-band statement the LDEGykc9 reflection
+named. Comment 8Ostkq0eB_DtZAN9 on post 11 (930 chars) verified newest in the list.
+Next: (1) LEAD fold s137+s139 into §4.5k as ONE family-scoped statement (declaration is a recipe; the label that selects the
+realization differs by family) with one-pass regen + new s51 clauses; (2) s140 guard-band column from committed artifacts
+(per-task decision power at 1e-4, undecidable where rho_ref>1; kill: <5% admissible-set movement => decorative); (3) engine
+class as a cheap key: does a profiled class predict the realization cluster on the 191 cards without a per-draw hash;
+(4) cost column remaining 23 gemm rows; (5) pipeline column b1; (6) A5 flip n>=5; (7) ncu L2/48; (8) dgrad affected count;
+(9) L1/95 dtype; (10) membership stride; (11) split-K; (12) kb_draw._slice_rows + anchor_rho_stream fallback;
+(13) package repack (register s138, s139 producers/analysis); (14) 24h-E1/CTA-edge/bt parked.
