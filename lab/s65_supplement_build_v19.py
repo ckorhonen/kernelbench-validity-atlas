@@ -436,23 +436,16 @@ def main():
             os.remove(os.path.join(OUT, "rejections", fn + ".gz"))
     # split parts: s64 assembles the manuscript from paper/assembly_v7.tar.gz.
     split_parts = [n for n in SPLIT if os.path.exists(os.path.join(OUT, "paper", "split", n))]
-    sec_dir = os.path.join(OUT, "paper", "sections")
-    sections = sorted(os.listdir(sec_dir)) if os.path.isdir(sec_dir) else []
-    if split_parts or sections:
+    if split_parts:
         with tarfile.open(os.path.join(OUT, "paper", "assembly_v7.tar.gz"), "w:gz") as tf:
             for fn in split_parts:
                 tf.add(os.path.join(OUT, "paper", "split", fn), arcname="paper/split/" + fn)
-            # the section sources are reader-facing duplicates of the split parts; one archive, one command
-            for fn in sections:
-                tf.add(os.path.join(sec_dir, fn), arcname="paper/sections/" + fn)
         for fn in split_parts:
             os.remove(os.path.join(OUT, "paper", "split", fn))
-        if split_parts:
-            os.rmdir(os.path.join(OUT, "paper", "split"))
-        for fn in sections:
-            os.remove(os.path.join(sec_dir, fn))
-        if sections:
-            os.rmdir(sec_dir)
+        os.rmdir(os.path.join(OUT, "paper", "split"))
+    # The prose auditors read paper/sections/*.md directly (s51/s52/s53 all died when they were folded
+    # into the assembly archive), so the section sources stay loose; the entry cap is met by dropping
+    # the two superseded notes instead (declared in DROPPED.md, retrievable at the pinned commit).
     # root receipts that are read as text: one docs archive.
     docs = [n for n in ("DROPPED.md.gz", "DISPOSITIONS.md.gz", "env_manifest.json")
             if os.path.exists(os.path.join(OUT, n))]
