@@ -1,0 +1,240 @@
+{
+ "artifact": "results/s127_consequence_gemm.jsonl",
+ "prereg": "lab/s127_prereg.md",
+ "clauses": {
+  "Q1": {
+   "verdict": "HIGH_CLOSURE",
+   "rows": [
+    {
+     "pid": 9,
+     "ok": true,
+     "path": "chunked",
+     "shape": [
+      32768,
+      32768
+     ],
+     "probe_shape": [
+      32768,
+      32768
+     ],
+     "self_check_rel": 0.0,
+     "shape_match": true
+    },
+    {
+     "pid": 7,
+     "ok": true,
+     "path": "chunked",
+     "shape": [
+      32768,
+      32768
+     ],
+     "probe_shape": [
+      32768,
+      32768
+     ],
+     "self_check_rel": 0.0,
+     "shape_match": true
+    }
+   ],
+   "high_rows_decidable": 4,
+   "high_rows_total": 4
+  },
+  "Q2": {
+   "verdict": "INSTRUMENT_TRUSTED",
+   "chunk_rows": [
+    {
+     "pid": 9,
+     "chunk_invariance_rel": 0.0
+    },
+    {
+     "pid": 7,
+     "chunk_invariance_rel": 0.0
+    }
+   ],
+   "tieout_rows": [
+    {
+     "pid": 66,
+     "rho_got": 4.839172166866513,
+     "rho_recorded": 4.839172166866513,
+     "rel_rho": 0.0,
+     "frac_got": 0.1563413982675219,
+     "frac_recorded": 0.1563413982675219,
+     "rel_frac": 0.0
+    },
+    {
+     "pid": 34,
+     "rho_got": 18.33358600804077,
+     "rho_recorded": 18.33358600804077,
+     "rel_rho": 0.0,
+     "frac_got": 0.32449403032660484,
+     "frac_recorded": 0.32449403032660484,
+     "rel_frac": 0.0
+    }
+   ]
+  },
+  "Q3": {
+   "verdict": "CONSEQUENCE_REPLICATES_GEMM",
+   "rows": [
+    {
+     "pid": 1,
+     "pid_num": 9,
+     "kind": "repair",
+     "g1e4": {
+      "compile_B": "false_accept",
+      "compile_off": "false_reject"
+     },
+     "g1e2": {
+      "compile_B": "pass_both",
+      "compile_off": "pass_both"
+     }
+    },
+    {
+     "pid": 1,
+     "pid_num": 7,
+     "kind": "repair",
+     "g1e4": {
+      "compile_B": "false_accept",
+      "compile_off": "false_reject"
+     },
+     "g1e2": {
+      "compile_B": "pass_both",
+      "compile_off": "pass_both"
+     }
+    },
+    {
+     "pid": 1,
+     "pid_num": 66,
+     "kind": "tieout",
+     "g1e4": {
+      "compile_B": "false_accept",
+      "compile_off": "false_reject"
+     },
+     "g1e2": {
+      "compile_B": "pass_both",
+      "compile_off": "pass_both"
+     }
+    },
+    {
+     "pid": 2,
+     "pid_num": 34,
+     "kind": "tieout",
+     "g1e4": {
+      "compile_B": "false_accept",
+      "compile_off": "false_reject"
+     },
+     "g1e2": {
+      "compile_B": "pass_both",
+      "compile_off": "pass_both"
+     }
+    }
+   ],
+   "inversion_rows_total": 4
+  },
+  "Q4": {
+   "verdict": "GEMM_PROCEDURE_ABSENT",
+   "prediction_10x_held": false,
+   "rows": [
+    {
+     "pid": 9,
+     "rho_refB": 3.1427935007252423,
+     "rho_refA_vs_refB": 3.144025615025686,
+     "ratio": 1.0003920443071297,
+     "refA_vs_anchor_rho": 0.004714403966348908,
+     "refA_frac": 0.0,
+     "refB_frac": 0.06622266676276922,
+     "tf32_matmul_share_of_ref_deviation": 0.9984999319983127
+    },
+    {
+     "pid": 7,
+     "rho_refB": 2.555501213817389,
+     "rho_refA_vs_refB": 2.5562386085102626,
+     "ratio": 1.0002885518851983,
+     "refA_vs_anchor_rho": 0.007131940509287631,
+     "refA_frac": 0.0,
+     "refB_frac": 0.014472204260528088,
+     "tf32_matmul_share_of_ref_deviation": 0.9972091813258683
+    }
+   ]
+  },
+  "Q5": {
+   "rows": [
+    {
+     "pid": 9,
+     "kind": "repair",
+     "ref": 0.05311322212219238,
+     "refA": 0.05390477180480957,
+     "compile_B": 0.053017616271972656,
+     "compile_off": 0.05340170860290527
+    },
+    {
+     "pid": 7,
+     "kind": "repair",
+     "ref": 0.05297565460205078,
+     "refA": 0.05430006980895996,
+     "compile_B": 0.053160905838012695,
+     "compile_off": 0.054131507873535156
+    },
+    {
+     "pid": 66,
+     "kind": "tieout",
+     "ref": 0.017327070236206055,
+     "refA": 0.017481327056884766,
+     "compile_B": 0.017642736434936523,
+     "compile_off": 0.0267026424407959
+    },
+    {
+     "pid": 34,
+     "kind": "tieout",
+     "ref": 0.14499592781066895,
+     "refA": 0.14504051208496094,
+     "compile_B": 0.0674433708190918,
+     "compile_off": 0.2627522945404053
+    }
+   ]
+  }
+ },
+ "shipped_gate": {
+  "9": {
+   "frac_1e2": 0.0,
+   "rho_1e2": 0.031427935007252425
+  },
+  "7": {
+   "frac_1e2": 0.0,
+   "rho_1e2": 0.02555501213817389
+  },
+  "66": {
+   "frac_1e2": 0.0,
+   "rho_1e2": 0.04839172166866513
+  },
+  "34": {
+   "frac_1e2": 0.0,
+   "rho_1e2": 0.18333586008040767
+  }
+ },
+ "largest_populations": [
+  {
+   "pid": 34,
+   "n_elems": 87105703,
+   "frac": 0.32449403032660484,
+   "rho": 18.33358600804077
+  },
+  {
+   "pid": 9,
+   "n_elems": 71106047,
+   "frac": 0.06622266676276922,
+   "rho": 3.1427935007252423
+  },
+  {
+   "pid": 66,
+   "n_elems": 16953271,
+   "frac": 0.1563413982675219,
+   "rho": 4.839172166866513
+  },
+  {
+   "pid": 7,
+   "n_elems": 15539411,
+   "frac": 0.014472204260528088,
+   "rho": 2.555501213817389
+  }
+ ]
+}

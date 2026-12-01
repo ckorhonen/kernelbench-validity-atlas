@@ -1,0 +1,583 @@
+{
+  "branch": "BRANCH_CONV_SPACE_COLLAPSED",
+  "max_clusters": 2,
+  "n_task_draws": 6,
+  "label_predicts_partition_task_draws": {
+    "cudnn_tf32": 6,
+    "matmul_tf32": 0,
+    "precision": 0
+  },
+  "engine_class_separates_task_draws": 6,
+  "ratio_range": [
+    223.8209993738432,
+    747.3948421066939
+  ],
+  "tf32_realization": {
+    "rho_1e4": [
+      4.839172166866513,
+      4.978112915407828,
+      4.67737844462221,
+      4.609278430633949,
+      4.782185690464808,
+      5.50591301414538
+    ],
+    "frac_1e4": [
+      0.1563413982675219,
+      0.2058230794393792,
+      0.15209832779691598,
+      0.1778773701260975,
+      0.1916375586667668,
+      0.17870195941338599
+    ],
+    "rho_1e2": [
+      0.04839172166866513,
+      0.04978112915407828,
+      0.0467737844462221,
+      0.04609278430633949,
+      0.04782185690464808,
+      0.05505913014145379
+    ],
+    "frac_1e2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "top1": [
+      "OTHER",
+      "TF32_TENSOROP"
+    ]
+  },
+  "fp32_simt_realization": {
+    "rho_1e4": [
+      0.008238876572554302,
+      0.008179172843719437,
+      0.018762268102425997,
+      0.02059359239539081,
+      0.006537298470224683,
+      0.007366806276888096
+    ],
+    "frac_1e4": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rho_1e2": [
+      8.238876572554303e-05,
+      8.179172843719437e-05,
+      0.00018762268102426,
+      0.00020593592395390815,
+      6.537298470224684e-05,
+      7.366806276888095e-05
+    ],
+    "frac_1e2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "top1": [
+      "FP32_SIMT"
+    ]
+  },
+  "table": [
+    {
+      "task": "L1/66",
+      "seed": 0,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 4.839172166866513,
+          "frac_1e4": 0.1563413982675219,
+          "rho_1e2": 0.04839172166866513,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "OTHER"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.008238876572554302,
+          "frac_1e4": 0.0,
+          "rho_1e2": 8.238876572554303e-05,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 587.3582550061461,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": null,
+      "anchor_path": "whole"
+    },
+    {
+      "task": "L1/66",
+      "seed": 1,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 4.978112915407828,
+          "frac_1e4": 0.2058230794393792,
+          "rho_1e2": 0.04978112915407828,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "OTHER"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.008179172843719437,
+          "frac_1e4": 0.0,
+          "rho_1e2": 8.179172843719437e-05,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 608.632805605812,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": null,
+      "anchor_path": "whole"
+    },
+    {
+      "task": "L1/62",
+      "seed": 0,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 4.67737844462221,
+          "frac_1e4": 0.15209832779691598,
+          "rho_1e2": 0.0467737844462221,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "TF32_TENSOROP"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.018762268102425997,
+          "frac_1e4": 0.0,
+          "rho_1e2": 0.00018762268102426,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 249.29706894111678,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": null,
+      "anchor_path": "whole"
+    },
+    {
+      "task": "L1/62",
+      "seed": 1,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 4.609278430633949,
+          "frac_1e4": 0.1778773701260975,
+          "rho_1e2": 0.04609278430633949,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "TF32_TENSOROP"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.02059359239539081,
+          "frac_1e4": 0.0,
+          "rho_1e2": 0.00020593592395390815,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 223.8209993738432,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": null,
+      "anchor_path": "whole"
+    },
+    {
+      "task": "L1/67",
+      "seed": 0,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 4.782185690464808,
+          "frac_1e4": 0.1916375586667668,
+          "rho_1e2": 0.04782185690464808,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "TF32_TENSOROP"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.006537298470224683,
+          "frac_1e4": 0.0,
+          "rho_1e2": 6.537298470224684e-05,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 731.5232297020159,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": 0.0,
+      "anchor_path": "chunked"
+    },
+    {
+      "task": "L1/67",
+      "seed": 1,
+      "n_clusters": 2,
+      "clusters": [
+        {
+          "n": 6,
+          "settings": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cudnn_tf32": [
+            true
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 5.50591301414538,
+          "frac_1e4": 0.17870195941338599,
+          "rho_1e2": 0.05505913014145379,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "TF32_TENSOROP"
+          ]
+        },
+        {
+          "n": 6,
+          "settings": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cudnn_tf32": [
+            false
+          ],
+          "matmul_tf32": [
+            false,
+            true
+          ],
+          "precision": [
+            "high",
+            "highest",
+            "medium"
+          ],
+          "rho_1e4": 0.007366806276888096,
+          "frac_1e4": 0.0,
+          "rho_1e2": 7.366806276888095e-05,
+          "frac_1e2": 0.0,
+          "top1_classes": [
+            "FP32_SIMT"
+          ]
+        }
+      ],
+      "ratio": 747.3948421066939,
+      "label_prediction": {
+        "cudnn_tf32": true,
+        "matmul_tf32": false,
+        "precision": false
+      },
+      "engine_class_separates": true,
+      "anchor_selfcheck_rel": 0.0,
+      "anchor_path": "chunked"
+    }
+  ],
+  "cross_family": {
+    "gemm_s137": {
+      "n_clusters": 2,
+      "key_label": "precision",
+      "inert_labels": [
+        "cudnn_tf32",
+        "matmul_tf32"
+      ],
+      "separation_range": [
+        75.6,
+        206.0
+      ]
+    },
+    "conv_s139": {
+      "n_clusters": 2,
+      "key_label": "cudnn_tf32",
+      "inert_labels": [
+        "matmul_tf32",
+        "precision"
+      ],
+      "separation_range": [
+        223.8209993738432,
+        747.3948421066939
+      ]
+    },
+    "conclusion": "collapse count is family-independent (2); the declaration->realization map is family-specific, so the certificate key must be a measured realization and the declaration block is provenance only."
+  },
+  "declared_limits": [
+    "three conv tuples",
+    "one arch (GB10 sm_120)",
+    "two draws",
+    "digest-based bit identity",
+    "top-1 profiler label is a dominance observation",
+    "L1/66 top-1 is an elementwise kernel (OTHER); cluster separation still held"
+  ]
+}

@@ -1,0 +1,411 @@
+{
+ "date": "2026-11-29T02:41:03Z",
+ "prereg": "lab/s129_prereg.md",
+ "n_cards": 191,
+ "coverage": {
+  "required_keys_missing": [],
+  "null_unlabeled": [],
+  "ok": true
+ },
+ "declaration": {
+  "harness_declares_tf32": false,
+  "hits": 0,
+  "process_defaults": {
+   "torch": "2.14.1+cu130",
+   "cudnn_tf32": true,
+   "matmul_tf32": false,
+   "f32_matmul_precision": "highest",
+   "measured_on": "spark ~/kernelbench/.venv/bin/python -c 'torch.backends...'",
+   "date": "2026-11-28T21:45:00Z"
+  },
+  "shipped_procedure": {
+   "cudnn_tf32": true,
+   "matmul_tf32": true,
+   "status": "producer_chosen_not_declared",
+   "provenance": [
+    "lab/s107_prereg.md (Procedure B)",
+    "lab/s107_rekey_map.py:145 run_ref(...,(True,True))",
+    "lab/s110_band.py:160 run_ref(...,(True,True))"
+   ],
+   "consequence": "the shipped 83/191 strict-gate count is measured under matmul tf32 ON, which is NOT this environment's default (matmul tf32 OFF, precision 'highest'). Under the default the earlier count was 55/200."
+  },
+  "branch": "DECLARATION_ABSENT"
+ },
+ "Q4_count": {
+  "strict_1e-4": 83,
+  "bench_1e-2": 2,
+  "s111_expected": {
+   "strict": 83,
+   "bench": 2
+  },
+  "reproduced": true
+ },
+ "Q5_kinds": {
+  "label": 20,
+  "diagnostic": 166,
+  "rate": 5
+ },
+ "class_counts": {
+  "conv_transpose": 47,
+  "gemm": 47,
+  "conv": 50,
+  "elementwise": 16,
+  "reduction": 12,
+  "norm": 2,
+  "pool": 5,
+  "other": 9,
+  "softmax": 2,
+  "attention": 1
+ },
+ "Q3": {
+  "banded_rows": 25,
+  "draw_dominated": 12,
+  "fraction": 0.48,
+  "conv_rows": 12,
+  "conv_draw_dominated": 10,
+  "conv_fraction": 0.8333333333333334,
+  "branch": "FLAG_DOMINATED",
+  "gate_flipping_rows": [
+   "2/48",
+   "2/98",
+   "2/77",
+   "2/100",
+   "2/93"
+  ],
+  "gate_flipping_n": 5,
+  "gate_flipping_fraction": 0.2,
+  "gate_flipping_by_class": {
+   "conv": 1,
+   "gemm": 1,
+   "conv_transpose": 3
+  },
+  "note": "frozen Q3 bar scores CV of strict-gate frac (magnitude swing); gate_flipping is a declared diagnostic for whether the verdict itself moves across draws",
+  "rows": [
+   {
+    "task": "1/81",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 3.5923029947223547e-06,
+    "cv_frac": 0.6427319553550498,
+    "cv_rho": 0.05125469202228849,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "2/15",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 0.00019753744398371656,
+    "cv_frac": 0.6065897494059106,
+    "cv_rho": 0.07449022363147424,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "2/48",
+    "op_class": "conv",
+    "n_draws": 16,
+    "mean_frac": 0.0005986420807342961,
+    "cv_frac": 3.512019241881373,
+    "cv_rho": 0.43882669917860373,
+    "exceed_rate": 0.6875,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "1/13",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.02166892920212639,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "1/8",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.024497354111596745,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "1/17",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.018316271463839382,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/53",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.00012181699275970459,
+    "cv_frac": 0.10011939117578003,
+    "cv_rho": 0.048883982747295406,
+    "exceed_rate": 1.0,
+    "draw_dominated": false,
+    "stable_zero": false,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/81",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.00017084181308746338,
+    "cv_frac": 0.13914896727843737,
+    "cv_rho": 0.04533957166472068,
+    "exceed_rate": 1.0,
+    "draw_dominated": false,
+    "stable_zero": false,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/98",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 6.103515625e-05,
+    "cv_frac": 3.872983346207417,
+    "cv_rho": 0.13576383253958416,
+    "exceed_rate": 0.0625,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/95",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0023064687848091125,
+    "cv_frac": 0.06498824568755449,
+    "cv_rho": 0.058796316129478166,
+    "exceed_rate": 1.0,
+    "draw_dominated": false,
+    "stable_zero": false,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/77",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 0.01922607421875,
+    "cv_frac": 0.7360083143899232,
+    "cv_rho": 0.14420594035887824,
+    "exceed_rate": 0.9375,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "2/100",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 5.755658042081688e-10,
+    "cv_frac": 2.549509756796392,
+    "cv_rho": 0.045870827594107155,
+    "exceed_rate": 0.1875,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "2/68",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0013162195682525635,
+    "cv_frac": 0.029076806712608587,
+    "cv_rho": 0.06451074178101722,
+    "exceed_rate": 1.0,
+    "draw_dominated": false,
+    "stable_zero": false,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "2/10",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 0.05035400390625,
+    "cv_frac": 0.5116386465887771,
+    "cv_rho": 0.1942525485478134,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": true
+   },
+   {
+    "task": "2/55",
+    "op_class": "gemm",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.0369410816708549,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": false
+   },
+   {
+    "task": "1/72",
+    "op_class": "conv_transpose",
+    "n_draws": 8,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.09738158070302909,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "1/77",
+    "op_class": "conv_transpose",
+    "n_draws": 8,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.09676512864132533,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "1/1",
+    "op_class": "elementwise",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.015198979021703205,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "2/35",
+    "op_class": "conv",
+    "n_draws": 16,
+    "mean_frac": 0.0006595639444833198,
+    "cv_frac": 1.0371317156438913,
+    "cv_rho": 0.09751326764128988,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "1/10",
+    "op_class": "elementwise",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.033800039517384126,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "2/25",
+    "op_class": "conv",
+    "n_draws": 16,
+    "mean_frac": 0.0005214912773575547,
+    "cv_frac": 1.039050270017765,
+    "cv_rho": 0.1547562097232021,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "1/3",
+    "op_class": "elementwise",
+    "n_draws": 16,
+    "mean_frac": 0.0,
+    "cv_frac": null,
+    "cv_rho": 0.03021815590031521,
+    "exceed_rate": 0.0,
+    "draw_dominated": false,
+    "stable_zero": true,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "2/93",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 2.234645143768491e-08,
+    "cv_frac": 2.4888487140926525,
+    "cv_rho": 0.24208865226282197,
+    "exceed_rate": 0.4375,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "2/26",
+    "op_class": "conv_transpose",
+    "n_draws": 16,
+    "mean_frac": 3.886362537741661e-05,
+    "cv_frac": 0.42278146711370024,
+    "cv_rho": 0.0609845588328185,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": null
+   },
+   {
+    "task": "1/11",
+    "op_class": "elementwise",
+    "n_draws": 16,
+    "mean_frac": 5.877421547969182e-06,
+    "cv_frac": 1.0061652308039117,
+    "cv_rho": 0.03547413691751865,
+    "exceed_rate": 1.0,
+    "draw_dominated": true,
+    "stable_zero": false,
+    "a_b_bit_identical": null
+   }
+  ]
+ },
+ "flag_sensitivity": {
+  "rows_with_A": 85,
+  "bit_identical": 41,
+  "by_class": {
+   "conv_transpose": {
+    "n": 31,
+    "bit_identical": 31,
+    "ratio_min": 1.0,
+    "ratio_max": 1.0
+   },
+   "gemm": {
+    "n": 46,
+    "bit_identical": 2,
+    "ratio_min": 7.166487733352001,
+    "ratio_max": 413.7825048936908
+   },
+   "conv": {
+    "n": 8,
+    "bit_identical": 8,
+    "ratio_min": 1.0,
+    "ratio_max": 1.0
+   }
+  }
+ },
+ "cards_sha256": "bfe4417a9d5132daa8b1ff481559168f0e2e133d2e0db19b521f69aea688cc2d"
+}

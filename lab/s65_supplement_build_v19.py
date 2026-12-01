@@ -366,7 +366,8 @@ def main():
 
     for rel in shipped:
         if not rel.endswith(".py") or rel in ("kernels/s57_supplement_build_v7.py",
-                                               "kernels/s57_supplement_build_v9.py"):
+                                               "kernels/s57_supplement_build_v9.py",
+                                               "kernels/s65_supplement_build_v19.py"):
             continue  # the builder's own assertion lines contain the literal paths it is checking for
         for line in open(os.path.join(OUT, rel)).read().splitlines():
             if "/Users/" in line or "/home/" in line:
