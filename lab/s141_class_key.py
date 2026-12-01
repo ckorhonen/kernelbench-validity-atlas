@@ -38,7 +38,15 @@ Outputs: results/s141_class_key.json (leg A), results/s141_blind_rows.json (leg-
 """
 import json
 import os
+import gzip
 import collections
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -49,7 +57,7 @@ CARDS = os.path.join(RES, "s135_reference_cards_v2.jsonl")
 GUARD = os.path.join(RES, "s140_guard_band.json")
 
 cards = []
-for line in open(CARDS):
+for line in _kb_open(CARDS):
     c = json.loads(line)
     r = c.get("reference") or {}
     g = (c.get("deviation") or {}).get("gate_1e-4") or {}
@@ -101,7 +109,7 @@ t3_rows = sorted((dict(task=c["task"], op=c["op_class"], rho=c["rho_b"], frac=c[
                   for c in tf32_within), key=lambda r: -(r["rho"] or 0))
 
 # T4 coverage + guard-band join
-guard = json.load(open(GUARD))
+guard = json.load(_kb_open(GUARD))
 gstat = collections.Counter()
 for r in guard["rows"]:
     g = r["gates"]["gate_1e-4"]

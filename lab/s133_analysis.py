@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 """s133 analysis — procedure-keyed variance decomposition (CPU, committed rows only)."""
+import gzip
 import json
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
 import math
 import os
 import random
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(BASE, "results", "s133_procedure_decomp_v1.jsonl")
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(_R):
+    _R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+SRC = os.path.join(_R, "s133_procedure_decomp_v1.jsonl")
 
 
 def eta2(cells, arms):
@@ -18,7 +30,7 @@ def eta2(cells, arms):
     return ss_bet / ss_tot if ss_tot > 0 else float("nan")
 
 
-rows = [json.loads(l) for l in open(SRC)]
+rows = [json.loads(l) for l in _kb_open(SRC)]
 SEEDS = [r["seed"] for r in rows]
 arms = sorted(rows[0]["arms"].keys())
 cells = {}
@@ -68,6 +80,6 @@ summary = {
         "one tuple = mechanism test, not a population statement; mantissa and dispatch co-vary across arms by construction",
     ],
 }
-out = os.path.join(BASE, "results", "s133_summary.json")
+out = os.path.join(_R, "s133_summary.json")
 json.dump(summary, open(out, "w"), indent=1)
 print(json.dumps(summary, indent=1))

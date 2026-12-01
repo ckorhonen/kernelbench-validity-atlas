@@ -98,6 +98,17 @@ recorded 12-repetition spread, 518/672 at a 5% decision resolution — so the po
 admission axis and non-degenerate on the speed axis. Any "distinct behaviour" count in this paper carries
 its resolution for that reason.
 
+The same asymmetry holds on the reference side, and it is why the class column is a prior rather than a verdict
+rule. The engine class field is now complete on all 191 mapped tasks — 112 TF32 tensor-op engines, 16 fp32-SIMT,
+36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after restricted-profiling the 46
+dominance-blind cards under the shipped default with a whole-model fp64 anchor (46/46 ok, repeat control
+bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine, only 76 exceed 1e-4 (72.4%)
+and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm, transposed-conv and elementwise
+shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
+usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
+knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the
+gate remains a per-task measurement (`results/s141_analysis.json`).
+
 ## 3.6 The tolerance frontier is descriptive
 
 Sweeping the gate over eps ∈ {1e-4, 1e-3, 1e-2, 1e-1} on the recorded budget ratios gives admissible arm
@@ -111,6 +122,13 @@ happens to coincide with a cheaper arm most of the time, not a demonstration tha
 kernels faster. The five IEEE arms share one candidate-scaled ratio per shape, so a shape-and-tolerance
 conditioned precision-class rule reproduces every hand admission at 1e-4; "no arm-class rule can produce
 that movement" is therefore too strong a claim and is withdrawn.
+
+The frontier's movement has a direction at the strict gate, which is why the consequence is reported rather
+than the curve alone. On the seven rows where both arms are decidable, the 1e-4 frontier admits the
+reference-matching arm and rejects the accurate one, and at 1e-2 it admits both except where the reference is
+itself outside it (`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`, §2.3). A tolerance
+sweep on its own shows the frontier moving; the paired arms show which side of it the more accurate arithmetic
+lands on.
 
 ## 3.7 Delivery under one stated policy
 
@@ -137,7 +155,7 @@ regret is bounded only once the reference configuration is fixed; under a differ
 can deliver a different arm without any change to the candidate pool.
 
 This is why the deliverable changed shape. The original spine hypothesis expected a *continuous* derived
-coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $ho_{\max}$
+coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary. It does not: $\rho_{\max}$
 compresses as a rank ordering and $	ext{frac\_over}$ does not compress at all without the engine class,
 while the class itself is categorical and only 0.6042-predictable from declared features. So the atlas is a
 calibration table for magnitude plus a measured per-shape cost for admission, not a band-global rule.

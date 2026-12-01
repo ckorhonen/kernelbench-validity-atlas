@@ -54,12 +54,16 @@ def cited_artifacts():
     secdir = os.path.join(PAPER, "sections")
     if os.path.isdir(secdir):
         for fn in sorted(os.listdir(secdir)):
-            if fn.endswith(".md"):
+            if fn.endswith(".md") or fn.endswith(".md.gz"):
                 targets.append(os.path.join(secdir, fn))
     cited = {}
     for p in targets:
-        with open(p, encoding="utf-8", errors="replace") as f:
-            text = f.read()
+        if p.endswith(".gz"):
+            with gzip.open(p, "rt", encoding="utf-8", errors="replace") as f:
+                text = f.read()
+        else:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                text = f.read()
         for m in ART_RE.finditer(text):
             name = m.group(1)
             cited.setdefault(name, set()).add(os.path.relpath(p, ROOT))

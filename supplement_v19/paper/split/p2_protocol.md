@@ -75,6 +75,17 @@ label on one arm — changes on 35/56 rows from an engine-class swap alone, and 
 is used. The earlier published figures of 48/56 and 15/56 were hand-only membership counts and are
 superseded by this table.
 
+**The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
+The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
+non-low tasks — five conv/convT compositions and two 32768x32768 matmuls — the arm whose arithmetic is closer
+to exact fp64 fails the check while the arm that shares the reference's TF32 path passes it
+(`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`; 7/7 rows, 0 counterexamples, one
+draw each, arms `compile_off` and `compile_B`). At 1e-2 both arms pass on those rows except the two COMP tasks
+(L2/14, L2/18), whose reference is itself outside the gate. The gemm rows make the scale measurable:
+71,106,047 and 15,539,411 failing elements at 1e-4, exactly zero at 1e-2. The cost side is an indication
+rather than a timing claim — the accurate arm is 1.5x on L1/66 and 3.9x on L2/34, and indistinguishable on
+pure matmul, measured while another tenant held the GPU at 96%.
+
 ## 2.4 What is certified rather than promised
 
 The evaluator-exact claim in §1.3 requires that the pass labels used here are the labels the evaluator would
@@ -109,8 +120,9 @@ measured and the fourth measured, and the *prediction* of the engine from the tu
 
 ## 2.6 The input-draw axis, kept separate
 
-The reference is one source of verdict movement; the input draw is another. They are different axes and this
-paper does not decompose their variances — that is the honest gap named in §4.
+The reference is one source of verdict movement; the input draw is another. They are different axes, and the
+paper decomposes them only where it has measured a nested design: on three gemm tuples (below), not on the conv
+population, where the honest gap named in §4 stands.
 
 The measured input-draw effect (`results/s59_f1_input_draw.json`): re-running the selector with fresh
 per-shape seeds, holding the reference fixed, changes 26/228 per-arm pass labels (16 fail→pass, 10
@@ -123,6 +135,28 @@ the population, not of a specific seed choice.
 What this means for §2.3: the reference-swap numbers are computed at fixed inputs, so they isolate the
 reference axis; the input-draw numbers are computed at a fixed reference, so they isolate the other axis.
 Neither number may be quoted as "the" variance.
+
+On gemm the two axes have now been separated. s133/s134 ran eight input draws × three declared procedures on three
+gemm tuples (L1/14, L2/39, L2/62) with one fp64 anchor per draw: the declared procedure accounts for
+$\\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\\rho$ at $10^{-4}$, against a 1.16-1.49x
+within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`results/s133_summary.json`,
+`results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis; s137 then measured
+the mapping from declarations to realizations and found it many-to-one — 12 nominal settings collapse to 2
+bit-identical realizations on all six task-draws, with both booleans inert — so the reference cache key is
+(task, measured realization), and the flag set, draw protocol and anchor method travel as the provenance that
+produces it (§4.5k, §5.5). s139 repeated that grid on three conv tuples and found the same count — 2 bit-identical
+clusters on 6/6 task-draws, 224x-747x apart — so the realization key holds in both families, but the
+declaration→realization map is family-specific (precision on gemm, `cudnn.allow_tf32` on conv), which makes the
+declaration block provenance rather than a portable key. The scope is declared: three tuples per family, one
+architecture, two draws, so s122's 846x conv
+draw swing stands and 5 of 25 banded rows still change gate verdicts across draws. A realization-keyed cache does not
+make a verdict draw-free.
+
+The realization key is not a verdict rule either. s141 completed the engine-class field on all 191 mapped tasks and
+then tested whether the class decides the gate: of the 105 cards carrying a TF32 engine, 76 exceed 1e-4 and 29 sit
+within budget with $\\text{frac\\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
+certificate — it says which arithmetic the reference installed, while the magnitude stays a per-task measurement
+(`results/s141_analysis.json`).
 
 ## 2.7 Instrument, harness, and calibration
 

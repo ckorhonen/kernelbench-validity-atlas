@@ -68,9 +68,13 @@ def ck(cid, ok, detail):
 
 def load(name):
     p = os.path.join(RES, name)
-    if not os.path.exists(p):
-        return None
-    return json.load(open(p))
+    for cand in (p, p + ".gz"):
+        if os.path.exists(cand):
+            if cand.endswith(".gz"):
+                import gzip as _gz0
+                return json.load(_gz0.open(cand, "rt"))
+            return json.load(open(cand))
+    return None
 
 
 comp = load("a9_compose.json")
@@ -132,7 +136,12 @@ ck("A09", max(deltas) <= 0.06 and max(bulk) <= 0.07,
 ck("A10", ana is not None and "R2" in ana["declared_limitation"] and "c6" in ana["declared_limitation"],
    ana["declared_limitation"][:90] if ana else None)
 
-s5 = open(os.path.join(PAPER, "sections", "s5_tolerance.md")).read()
+_s5 = os.path.join(PAPER, "sections", "s5_tolerance.md")
+if not os.path.exists(_s5) and os.path.exists(_s5 + ".gz"):
+    import gzip as _gz
+    s5 = _gz.open(_s5 + ".gz", "rt").read()
+else:
+    s5 = open(_s5).read()
 ck("A11", all(k in s5 for k in ("a9_compose.json", "a9_analysis.json", "ATLAS_A9.md", "53ca881")),
    {k: (k in s5) for k in ("a9_compose.json", "a9_analysis.json", "ATLAS_A9.md", "53ca881")})
 ck("A12", "factor of 2" in s5 and "2.34" in s5 and "1.07" in s5,
@@ -155,11 +164,22 @@ ck("A16", "c5" in s5 and "0.0689" in s5 and "0.6563" in s5 and "1.2939" in s5
    {"c5_rho_A": c5["rho_A"], "c5_rho_B": c5["rho_B_alone"], "c5_rho_end": c5["rho_end_meas"]})
 
 atlas = os.path.join(ATLAS_DIR, "ATLAS_A9.md")
-atlas_txt = open(atlas).read() if os.path.exists(atlas) else ""
+if os.path.exists(atlas):
+    atlas_txt = open(atlas).read()
+elif os.path.exists(atlas + ".gz"):
+    import gzip as _gz3
+    atlas_txt = _gz3.open(atlas + ".gz", "rt").read()
+else:
+    atlas_txt = ""
 ck("A13", "COMPOSITION_PREDICTIVE" in atlas_txt and "SCOPE_CUT" in atlas_txt
    and "2.34x" in atlas_txt, f"len={len(atlas_txt)}")
 
-skel = open(os.path.join(PAPER, "REFRAME_SKELETON.md")).read()
+_skel = os.path.join(PAPER, "REFRAME_SKELETON.md")
+if not os.path.exists(_skel) and os.path.exists(_skel + ".gz"):
+    import gzip as _gz2
+    skel = _gz2.open(_skel + ".gz", "rt").read()
+else:
+    skel = open(_skel).read()
 ck("A14", "A9" in skel and "53ca881" in skel and "super-additive" in skel, "skeleton repair present")
 
 npass = sum(1 for c in checks if c["ok"])

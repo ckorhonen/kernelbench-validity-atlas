@@ -36,6 +36,7 @@ artifact, not a measurement. Amended definitions, fixed here before recomputatio
 - The frozen kill is unchanged (movement at 1e-4 <5% => decorative) and is evaluated on the amended
   movement fraction.
 """
+import gzip
 import json
 import os
 import sys
@@ -49,6 +50,13 @@ if not os.path.isdir(RES):
 CARDS = os.path.join(RES, "s135_reference_cards_v2.jsonl")
 
 
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
 def _rho(card, gate, arm):
     d = (card.get("deviation") or {}).get(gate) or {}
     v = (d.get(arm) or {})
@@ -56,7 +64,7 @@ def _rho(card, gate, arm):
 
 
 rows = []
-for line in open(CARDS):
+for line in _kb_open(CARDS):
     c = json.loads(line)
     t = c.get("task") or {}
     tid = "L%d/%s" % (t.get("level"), t.get("problem_id"))

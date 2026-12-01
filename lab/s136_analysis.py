@@ -4,17 +4,29 @@ gemm rows. Conventions frozen in the prereg (lab/s136_prereg.md) before the run.
 
 Inputs: results/s136_benchmark_share.jsonl. Output: results/s136_analysis.json.
 """
+import gzip
 import json
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
 import os
 import statistics as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IN = os.path.join(HERE, "results", "s136_benchmark_share.jsonl")
-OUT = os.path.join(HERE, "results", "s136_analysis.json")
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(_R):
+    _R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+IN = os.path.join(_R, "s136_benchmark_share.jsonl")
+OUT = os.path.join(_R, "s136_analysis.json")
 ARMS = ("P_B", "P_A", "P_M")
 TASKS = ["L1/6", "L1/15", "L2/28", "L2/33", "L2/53", "L2/63", "L2/75", "L2/88"]
 
-rows = [json.loads(l) for l in open(IN)]
+rows = [json.loads(l) for l in _kb_open(IN)]
 ok = [r for r in rows if r.get("status") == "ok"]
 
 per_task = {}

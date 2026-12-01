@@ -9,10 +9,21 @@ partition is identical across draws and tasks, (c) whether each boolean is inert
 
 Emits results/s137_analysis.json.
 """
+import gzip
 import json
 import os
 
-OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(_R):
+    _R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+OUT_DIR = _R
 
 
 def load(name):
@@ -21,7 +32,7 @@ def load(name):
 
 
 def main():
-    rows = [json.loads(l) for l in open(os.path.join(OUT_DIR, "s137_flag_probe.jsonl"))]
+    rows = [json.loads(l) for l in _kb_open(os.path.join(OUT_DIR, "s137_flag_probe.jsonl"))]
     res = dict(n_rows=len(rows), n_cells=sum(r["n_nominal"] for r in rows), tasks=[], checks={})
     per_task = {}
     for r in rows:

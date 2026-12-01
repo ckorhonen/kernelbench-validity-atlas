@@ -17,8 +17,16 @@ Frozen recomputations:
   expected outcomes; the analysis fails loudly if the frozen branches disagree with the recomputation.
 """
 import collections
+import gzip
 import json
 import os
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -27,11 +35,11 @@ if not os.path.isdir(RES):
 
 leg_a = json.load(open(os.path.join(RES, "s141_class_key.json")))
 cards = {}
-for line in open(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
+for line in _kb_open(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
     c = json.loads(line)
     t = c.get("task") or {}
     cards["L%d/%s" % (t.get("level"), t.get("problem_id"))] = c
-leg_b = [json.loads(l) for l in open(os.path.join(RES, "s141_blind_profile.jsonl"))]
+leg_b = [json.loads(l) for l in _kb_open(os.path.join(RES, "s141_blind_profile.jsonl"))]
 ctrl = json.load(open(os.path.join(RES, "s141b_k1.json")))
 
 # recompute label census from cards

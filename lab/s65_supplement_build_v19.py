@@ -59,7 +59,8 @@ s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_i
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
-s141_class_key.py s141_analysis.py s141b_k1.py
+s141_class_key.py s141_analysis.py
+s133_analysis.py s134_analysis.py s136_analysis.py s137_analysis.py s139_analysis.py
 """.split()
 
 # GPU producers: shipped so the measurement is inspectable, not re-derivable on a CPU-only reader.
@@ -69,12 +70,14 @@ a6f_geom_repl_convmech.py a7_kernelclass.py a7b_precision_policy.py a8_compress.
 a10_crossing_neighborhood.py a11_layernorm_reference_dist.py s56_heldout_contract.py e2_splitk_v3.py w3_conv_gemm.py m3_autotune_curve.py
 tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e59_epsilon_sweep.py
 r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
+s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
+s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py
 """.split()
 
 PREREGS = """
 a6_refdistance_prereg.md a7_kernelclass_prereg.md a7b_precision_prereg.md a8_compress_prereg.md
 a9_compose_prereg.md r57_candidate_admission_prereg.md e59_epsilon_sweep_prereg.md s58_review_verify_prereg.md
-r41_gate_stability_prereg.md
+r41_gate_stability_prereg.md s133_prereg.md s134_prereg.md s136_prereg.md s138_margin_rule_prereg.md s58_review_verify_prereg.md
 """.split()
 
 # artifacts the shipped auditors load by name plus every round-4/5 evidence leg. Heavy row-streams are
@@ -88,7 +91,27 @@ GZIP = {"b2_failure_corpus.jsonl", "b4_guard_v1.jsonl", "r1_conv_gated.jsonl", "
         "tuple_surface.json", "s56_heldout_contract.json", "e59b_budget_ratios.jsonl",
         "s56_heldout_contract_recorded.json", "e59c_epsilon_sweep.json", "e59_epsilon_sweep.json",
         "w4_heldout.json", "a2_loo.json", "a11_layernorm_reference_dist.json", "s63_engine_predicate.jsonl",
-        "DETAIL_SECTIONS.md"}
+        "DETAIL_SECTIONS.md",
+        # round-20 (v7): the November measurement legs ship as row-streams; every reader of these files
+        # resolves the .gz form (s51 _jsonl, s141/s140/s138/s137/s139/s136/s133/s134 _kb_open).
+        "s135_reference_cards_v2.jsonl", "s141_blind_profile.jsonl", "s141_blind_profile_summary.json",
+        "s137_flag_probe.jsonl", "s139_conv_grid.jsonl", "s136_benchmark_share.jsonl",
+        "s133_procedure_decomp_v0.jsonl", "s133_procedure_decomp_v1.jsonl", "s134_procedure_decomp.jsonl",
+        "s135_procedure_column.json", "s135_procedure_column_v1.json", "s136_column_patch.json",
+        "s138_margin_rule.json", "s140_guard_band.json", "s140_guard_band_v1.json",
+        # archive reviews ship gzipped: they are cited and audited (s53 B13) but read as text, and the
+        # 2 MB expanded cap is the binding constraint on this package.
+        "rejection_review_2CmvAb.md", "rejection_review_6yPhozm.md", "rejection_review_O4hnCx.md",
+        "rejection_review_DE1paW.md", "rejection_review_gU24dOLN.md", "rejection_review_MhTLuz7Ciq7UPVmk.md",
+        "rejection_review_DbvG6Bpe.md", "rejection_review_YZfYBWJ.md", "rejection_review_f01MfL.md",
+        "rejection_triage_2CmvAb.md", "rejection_triage_DE1paW.md", "rejection_triage_DbvG6Bpe.md",
+        "triage_round18.md",
+        # cited November legs (s91-s99, s108, s126, s127, s129, s130): evidence, not run by the CPU gate
+        "s129_reference_cards.jsonl", "s108_gate_decomp.jsonl", "s126_consequence.jsonl", "s127_consequence_gemm.jsonl",
+        "s130_m3_timing.jsonl", "s91_scale_boundary.jsonl", "s91b_extension.jsonl", "s92_frac_boundary.jsonl",
+        "s93_plateau_domain.jsonl", "s93b_threshold_model.jsonl", "s94_nonconv_decomp.jsonl", "s95_draw_repeat.jsonl",
+        "s96_amplitude_mechanism.jsonl", "s96b_ratio_argmax.jsonl", "s99_conditioning.jsonl",
+        "s130_analysis.json", "s130_cost_column.json"}
 
 RESULTS = """
 calibration.json e1_triad.json e1_triad_day2.json e2_v3_err.json e2b_floor.json a6d_crossing.json
@@ -110,6 +133,22 @@ e59_epsilon_sweep.json e59b_budget_ratios.jsonl e59c_epsilon_sweep.json s58_revi
 s56_heldout_contract_recorded.json s59_f1_input_draw.json s60_pool_diversity.json
 s61_round17_verify.json s62_resolution.json s63_engine_predicate.jsonl s63_engine_predicate_summary.json
 s141_class_key.json s141_analysis.json s141b_k1.json s141_blind_profile.jsonl s141_blind_profile_summary.json s141_blind_rows.json
+s129_summary.json s124_ship_table.json
+s133_summary.json s133_procedure_decomp_v0.jsonl s133_procedure_decomp_v1.jsonl
+s134_summary.json s134_procedure_decomp.jsonl s135_summary.json s135_procedure_column.json
+s135_procedure_column_v1.json s135_reference_cards_v2.jsonl
+s136_summary.json s136_benchmark_share.jsonl s136_analysis.json s136_column_patch.json s136b_column_merge.json
+s137_summary.json s137_flag_probe.jsonl s137_analysis.json s137b_repeat.jsonl s138_margin_rule.json
+s139_summary.json s139_conv_grid.jsonl s139_analysis.json s140_analysis.json s140_guard_band.json s140_guard_band_v1.json
+s108_gate_decomp.jsonl s108_screen.json s108_summary.json s126_consequence.jsonl s126_summary.json
+s127_consequence_gemm.jsonl s127_summary.json s129_harness_flag_scan.json s129_reference_cards.jsonl
+s130_analysis.json s130_cost_column.json s130_m3_timing.jsonl s130b_bandwidth.json
+s91_analysis.json s91_scale_boundary.jsonl s91_scale_boundary_summary.json s91b_extension.jsonl s91c_t2_cross_summary.json
+s92_analysis.json s92_frac_boundary.jsonl s92_frac_boundary_summary.json s92b_mechanism.json
+s93_plateau_domain.jsonl s93_plateau_domain_summary.json s93b_threshold_model.jsonl s93b_threshold_model_summary.json
+s94_analysis.json s94_nonconv_decomp.jsonl s94_nonconv_decomp_summary.json s95_analysis.json s95_draw_repeat.jsonl
+s96_amplitude_mechanism.jsonl s96_analysis.json s96b_ratio_argmax.jsonl s96b_analysis.json s99_analysis.json s99_conditioning.jsonl
+s99_conditioning_summary.json s99_instrument.json
 """.split()
 
 # r1_times.json lives at lab/ (not lab/results/) and r45_rider_adm.py requires it; the reviewer flagged
@@ -117,11 +156,14 @@ s141_class_key.json s141_analysis.json s141b_k1.json s141_blind_profile.jsonl s1
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v15.json": "submission_metadata_v15.json",
+ROOT_FILES = {"submission_metadata_v16.json": "submission_metadata_v16.json",
+              "submission_metadata_v15.json": "submission_metadata_v15.json",
               "submission_metadata_v10.json": "submission_metadata_v10.json",
               "submission_metadata_v14.json": "submission_metadata_v14.json"}
 
-PAPER = ["REFRAME_SKELETON.md", "PROVENANCE.md", "MANUSCRIPT.md", "APPENDIX_HISTORY.md", "DETAIL_SECTIONS.md"]
+# v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
+# shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.
+PAPER = ["REFRAME_SKELETON.md", "PROVENANCE.md", "MANUSCRIPT.md", "APPENDIX_HISTORY.md"]
 SPLIT = ["p1_question.md", "p2_protocol.md", "p3_results.md", "p4_limits.md", "p5_related.md", "p6_reproduction.md"]
 # Four archived full-stage reviews and two triages: §1, §7 and §8 cite them as evidence and s53 audits
 # them, so they ship rather than being referenced from outside the package.
@@ -148,7 +190,11 @@ REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s6_dispatcher_audit.json", "results/a8_analysis.json",
                "results/a8b_analysis.json", "results/a9_analysis.json",
                "results/s59_f1_input_draw.json", "results/s60_pool_diversity.json",
-               "results/s61_round17_verify.json", "results/s62_resolution.json"}
+               "results/s61_round17_verify.json", "results/s62_resolution.json",
+               "results/s133_summary.json", "results/s134_summary.json", "results/s136_analysis.json",
+               "results/s137_analysis.json", "results/s139_analysis.json",
+               "results/s141_analysis.json", "results/s141_class_key.json", "results/s141_blind_rows.json",
+               "results/s141b_k1.json"}
 
 errors = []
 
@@ -340,6 +386,42 @@ def main():
     if pin and meta.get("repository_commit") != pin:
         errors.append("repository_commit in PACKAGE_MANIFEST.json does not match HEAD")
 
+    # CAP: compress large result artifacts that no packaged CPU script reads by name. Every packaged
+    # auditor resolves the .gz form of the files it does read (s51 _jsonl/load, s53 _read_text, s141/s140/s138
+    # _kb_open), and the gate above has already run on the raw files. Declared in README.md.
+    # Files a packaged script rewrites at build are left raw (their regenerated copy is the receipt);
+    # every other large result artifact is compressed and every reader resolves the .gz form.
+    saved = 0
+    for dirpath, _, files in os.walk(os.path.join(OUT, "results")):
+        for fn in sorted(files):
+            if not fn.endswith((".json", ".jsonl")) or fn.endswith(".gz"):
+                continue
+            p = os.path.join(dirpath, fn)
+            if os.path.getsize(p) < 3072:
+                continue
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    for dirpath, _, files in os.walk(OUT):
+        for fn in sorted(files):
+            if not fn.endswith(".md") or fn.endswith(".gz") or fn == "MANIFEST.sha256":
+                continue
+            if os.path.basename(dirpath) == "kernels":
+                continue
+            if fn in SPLIT or fn == "APPENDIX_HISTORY.md":
+                continue
+            p = os.path.join(dirpath, fn)
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    print(f"cap compression: saved {saved} bytes")
+
     manifest = []
     total = 0
     for dirpath, _, files in os.walk(OUT):
@@ -377,10 +459,17 @@ def main():
 
 def build_readme(pin):
     pin = pin or "UNPINNED"
-    return f"""# Supplement r19 -- the reference as an independent variable: runnable producers, artifacts, pinned source
+    return f"""# Supplement v7 (build r20) -- the reference as an independent variable: runnable producers, artifacts, pinned source
 
-Built 2026-10-31 (round-19 packaging repair). Supersedes supplement r18. The manuscript, the artifacts and
-every measurement are unchanged from r18; this round repairs one shipped script.
+Built 2026-11-30. Supersedes supplement r19. This is the first package that carries the November measurement
+legs: the procedure-keyed realization decomposition (s133-s137), the conv-family grid (s139), the guard-band
+column (s140), the class-key audit (s141) and the 191-card reference dataset (s135 cards v2), with their
+producers, preregs and artifacts registered in one pass. `paper/DETAIL_SECTIONS.md` is no longer shipped: it is
+regenerated in one command by `kernels/s52_manuscript.py` from the shipped `paper/sections/*.md`, because the
+2 MB expanded cap is the binding constraint. Large result artifacts that no packaged CPU script reads by name
+ship gzipped; every auditor resolves the `.gz` form of the files it does read.
+
+## What changed in v7, and why
 
 ## What changed in r19, and why (packaging only)
 
@@ -599,16 +688,23 @@ def build_meta(pin, base=None):
 
     def counts(name):
         p = os.path.join(base, "results", name)
-        d = json.load(open(p))
+        if os.path.exists(p):
+            d = json.load(open(p))
+        else:
+            d = json.load(gzip.open(p + ".gz", "rt"))
         if name == "s50_prose_audit.json":
             return "%d/%d" % (d["summary"]["n_checks"], d["summary"]["n_checks"] - d["summary"]["n_failed"])
         if name == "s54_metadata_audit.json":
             return "%d/%d" % (d["pass"], d["total"])
         return "%d/%d" % (d["n_checks"], d["n_pass"])
 
-    prov = json.load(open(os.path.join(base, "results", "s48_provenance.json")))
+    _pp = os.path.join(base, "results", "s48_provenance.json")
+    if os.path.exists(_pp):
+        prov = json.load(open(_pp))
+    else:
+        prov = json.load(gzip.open(_pp + ".gz", "rt"))
     return json.dumps({
-        "supplement": META_FILE.replace("submit_metadata_", "").replace(".json", ""),
+        "supplement": "v7",
         "built": __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d"),
         "repository": "https://github.com/ckorhonen/kernelbench-validity-atlas",
         "repository_commit": pin,

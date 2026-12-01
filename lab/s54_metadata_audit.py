@@ -35,10 +35,15 @@ def _kb_open(path):
         return _gz.open(path + ".gz", "rt")
     raise FileNotFoundError(path)
 ROOT = os.path.dirname(HERE)
-META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
+META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v16.json", "submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
                                               "submission_metadata_v6.json", "submission_metadata.json")
              if os.path.exists(os.path.join(ROOT, n))), os.path.join(ROOT, "submission_metadata_v5.json"))
 MS = os.path.join(ROOT, "paper", "MANUSCRIPT.md")
+if not os.path.exists(MS) and os.path.exists(MS + ".gz"):
+    import gzip as _gz
+    _MS_OPEN = lambda: _gz.open(MS + ".gz", "rt")
+else:
+    _MS_OPEN = lambda: open(MS)
 OUT = os.path.join(_kb_res_dir(HERE), "s54_metadata_audit.json")
 
 checks = []
@@ -49,7 +54,7 @@ def check(cid, name, ok, detail):
 
 
 d = json.load(open(META))
-body = open(MS).read()
+body = _MS_OPEN().read()
 
 # A1
 nums = sorted(set(re.findall(r"\d+(?:\.\d+)?", d["abstract"])))

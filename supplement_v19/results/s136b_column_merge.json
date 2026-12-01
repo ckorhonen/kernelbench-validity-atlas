@@ -1,0 +1,11 @@
+{
+  "n_rows": 27,
+  "n_measured_rate": 11,
+  "n_unmeasured_rate": 16,
+  "merged": 8,
+  "patch_rows": 8,
+  "measured_share_min": 0.9888340528571469,
+  "measured_share_max": 1.0,
+  "share_scope": "measured_per_task on the 8 s136 rows; s95 band 0.25-0.75 retained as the synthetic reference",
+  "v1_backup": "results/s135_procedure_column_v1.json"
+}

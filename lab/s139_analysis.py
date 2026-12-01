@@ -5,12 +5,24 @@ Emits results/s139_analysis.json: per task-draw cluster sizes, rho/frac at both 
 predicts the partition, engine-class separability, cross-realization ratios, and the cross-family
 comparison against s137 (gemm: precision-keyed, booleans inert, 2 clusters, 75.6-206x).
 """
+import gzip
 import json
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
-rows = [json.loads(l) for l in open(os.path.join(RES, "s139_conv_grid.jsonl"))]
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(_R):
+    _R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+RES = _R
+rows = [json.loads(l) for l in _kb_open(os.path.join(RES, "s139_conv_grid.jsonl"))]
 
 table = []
 for r in rows:

@@ -3,6 +3,7 @@
 Frozen prereg: lab/s138_margin_rule_prereg.md (committed before execution).
 CPU-only rescoring of committed artifacts: s128 cells + s135 cards v2. No GPU, no re-measurement.
 """
+import gzip
 import json, os, hashlib, math
 
 LAB = os.path.dirname(os.path.abspath(__file__))
@@ -12,6 +13,15 @@ OUT = os.path.join(RES, "s138_margin_rule.json")
 
 
 def load_jsonl(p):
+    for cand in (p, p + ".gz"):
+        if os.path.exists(cand):
+            op = gzip.open if cand.endswith(".gz") else open
+            with op(cand, "rt") as f:
+                return [json.loads(l) for l in f if l.strip()]
+    raise FileNotFoundError(p)
+
+
+def _load_jsonl_unused(p):
     with open(p) as f:
         return [json.loads(l) for l in f if l.strip()]
 

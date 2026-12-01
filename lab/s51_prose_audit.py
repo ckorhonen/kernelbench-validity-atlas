@@ -113,6 +113,27 @@ def _res_dir(here):
 
 
 RES = _res_dir(HERE)
+
+def _read(p):
+    for cand in (p, p + ".gz"):
+        try:
+            if cand.endswith(".gz"):
+                with gzip.open(cand, "rt") as f:
+                    return f.read()
+            with open(cand) as f:
+                return f.read()
+        except Exception:
+            continue
+    return ""
+
+def _rows(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            op = gzip.open if cand.endswith(".gz") else open
+            with op(cand, "rt") as f:
+                return [json.loads(l) for l in f if l.strip()]
+    raise FileNotFoundError(path)
+
 BASE = os.path.dirname(HERE)
 PAPER = os.path.join(BASE, "paper") if os.path.isdir(os.path.join(BASE, "paper")) else BASE
 
@@ -350,14 +371,14 @@ want = ["s2_reference_axis.md", "s3_atlas.md", "s3b_conv_anchor.md", "s4_certifi
 present = {}
 for f in want:
     p = os.path.join(PAPER, "sections", f)
-    txt = open(p).read() if os.path.exists(p) else ""
+    txt = _read(p)
     present[f] = bool(txt) and ("results/" in txt)
 ck("C30", all(present.values()), present)
 
 # --- §4.5e / §4.5f extension (declared extension of the fixed list; adds s94 and s95 to the audited set) ---
 s94rows = []
 try:
-    s94rows = [json.loads(l) for l in open(os.path.join(RES, "s94_nonconv_decomp.jsonl"))]
+    s94rows = _rows(os.path.join(RES, "s94_nonconv_decomp.jsonl"))
 except Exception:
     pass
 s94 = load("s94_analysis.json")
@@ -396,7 +417,7 @@ ck("C35", all(r.get("C3_compile_bit_identical_to_A") is True for r in s94rows)
 
 s95rows = []
 try:
-    s95rows = [json.loads(l) for l in open(os.path.join(RES, "s95_draw_repeat.jsonl"))]
+    s95rows = _rows(os.path.join(RES, "s95_draw_repeat.jsonl"))
 except Exception:
     pass
 s95 = load("s95_analysis.json") or {}
@@ -427,7 +448,7 @@ ck("C38", abs(sl.get("mean", 0) - 0.7713786472806671) < 1e-9 and abs(sl.get("sd"
 
 s96rows = []
 try:
-    s96rows = [json.loads(l) for l in open(os.path.join(RES, "s96_amplitude_mechanism.jsonl"))]
+    s96rows = _rows(os.path.join(RES, "s96_amplitude_mechanism.jsonl"))
 except Exception:
     pass
 s96 = load("s96_analysis.json") or {}
@@ -473,7 +494,7 @@ ck("C43", s96b.get("n_ok") == 32 and s96b.get("resid_max", 1) < 1e-6
    {"s96b": s96b.get("spearman"), "resid": s96b.get("resid_max"), "e": s96b.get("e_at_ratio_argmax")})
 
 try:
-    s99rows = [json.loads(l) for l in open(os.path.join(RES, "s99_conditioning.jsonl"))]
+    s99rows = _rows(os.path.join(RES, "s99_conditioning.jsonl"))
 except Exception:
     s99rows = []
 s99 = load("s99_analysis.json") or {}
@@ -515,7 +536,7 @@ ck("C47", all(v.get("frac_ship_mean") == 0.0 for v in d99.values() if isinstance
    {"engines": {k: v.get("engine") for k, v in d99.items() if isinstance(v, dict) and "engine" in v}})
 
 try:
-    s108rows = [json.loads(l) for l in open(os.path.join(RES, "s108_gate_decomp.jsonl"))]
+    s108rows = _rows(os.path.join(RES, "s108_gate_decomp.jsonl"))
 except Exception:
     s108rows = []
 s108 = load("s108_summary.json") or {}
@@ -554,7 +575,7 @@ ck("C51", abs(r14.get("spearman_x_rho", 0) - -0.6102859385420594) < 1e-9
     "18": [r18.get("frac_pred"), r18.get("frac_meas"), r18.get("mechanism")]})
 
 try:
-    s126rows = [json.loads(l) for l in open(os.path.join(RES, "s126_consequence.jsonl"))]
+    s126rows = _rows(os.path.join(RES, "s126_consequence.jsonl"))
 except Exception:
     s126rows = []
 s126 = load("s126_summary.json") or {}
@@ -582,7 +603,7 @@ ck("C53", fa_B == fr_off and fa_B == {66, 34, 81, 48, 77, 18} and fr_B == set() 
     "fr_off_1e2": sorted(fr_off_2), "fa_B_1e2": sorted(fa_B_2)})
 
 try:
-    s127rows = [json.loads(l) for l in open(os.path.join(RES, "s127_consequence_gemm.jsonl"))]
+    s127rows = _rows(os.path.join(RES, "s127_consequence_gemm.jsonl"))
 except Exception:
     s127rows = []
 s127 = load("s127_summary.json") or {}
@@ -629,12 +650,6 @@ ck("C56", all(r.get("refA_dev", {}).get("0.0001", {}).get("frac") == 0.0 for r i
    and abs(q4.get("rows", [{}])[0].get("ratio", 0) - 1.0003920443071297) < 1e-12,
    {"shares": shares, "q4": q4.get("verdict"), "ratio": [x.get("ratio") for x in q4.get("rows", [])]})
 
-def _read(p):
-    try:
-        with open(p) as f:
-            return f.read()
-    except Exception:
-        return ""
 s4t = _read(os.path.join(PAPER, "sections", "s4_certificates.md"))
 p2t = _read(os.path.join(PAPER, "split", "p2_protocol.md"))
 p3t = _read(os.path.join(PAPER, "split", "p3_results.md"))
@@ -667,7 +682,7 @@ ck("C58", scan129.get("hits") == 0 and decl.get("harness_declares_tf32") is Fals
    {"hits": scan129.get("hits"), "defaults": [pd.get("cudnn_tf32"), pd.get("matmul_tf32"), pd.get("f32_matmul_precision")],
     "shipped": [sp.get("cudnn_tf32"), sp.get("matmul_tf32"), sp.get("status")], "cards": s129.get("n_cards")})
 
-cards = _jsonl(os.path.join(RES, "s129_reference_cards.jsonl"))
+cards = _jsonl(os.path.join(RES, "s135_reference_cards_v2.jsonl"))  # v2 is a superset of s129 (declared change: one canonical cards file)
 def _dev(c, gate, proc):
     d = c.get("deviation", {}).get(gate, {}).get(proc) or {}
     return d.get("frac"), d.get("rho_ew")
@@ -916,8 +931,7 @@ def _recompute_s141():
     """Recompute every quoted s141 figure from the row artifacts, not from the analysis summary."""
     import collections
     cards = {}
-    for line in open(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
-        c = json.loads(line)
+    for c in _jsonl(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
         t = c.get("task") or {}
         cards["L%d/%s" % (t.get("level"), t.get("problem_id"))] = c
     labels = collections.Counter()
@@ -930,7 +944,7 @@ def _recompute_s141():
     tf32 = [t for t in rho if (cards[t].get("reference") or {}).get("label_B") == "TF32_TENSOROP" and rho[t] is not None]
     over = [t for t in tf32 if rho[t] > 1.0]
     within = collections.Counter(cards[t].get("op_class") for t in tf32 if not rho[t] > 1.0)
-    leg_b = [json.loads(l) for l in open(os.path.join(RES, "s141_blind_profile.jsonl"))]
+    leg_b = _jsonl(os.path.join(RES, "s141_blind_profile.jsonl"))
     ok = [r for r in leg_b if r.get("status") == "ok"]
     hidden = [r for r in ok if r.get("compute_class") not in (None, "OTHER", "NO_COMPUTE")
               and (r.get("compute_share") or 0) >= 0.01]

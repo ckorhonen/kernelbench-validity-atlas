@@ -62,6 +62,16 @@ def ck(cid, ok, detail):
     checks.append({"id": cid, "ok": bool(ok), "detail": detail})
 
 
+def _read_text(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            if cand.endswith(".gz"):
+                with gzip.open(cand, "rt") as f:
+                    return f.read()
+            return open(cand).read()
+    raise FileNotFoundError(path)
+
+
 def load(name):
     for cand in (os.path.join(RES, name), os.path.join(RES, name + ".gz")):
         if os.path.exists(cand):
@@ -180,11 +190,11 @@ ck("B12", deltas and max(deltas.values()) <= 0.13,
    {k: round(v, 4) for k, v in deltas.items()})
 
 rejs = [f for f in os.listdir(REJ_DIR) if f.startswith("rejection_review_")]
-tri = open(os.path.join(REJ_DIR, "rejection_triage_2CmvAb.md")).read()
+tri = _read_text(os.path.join(REJ_DIR, "rejection_triage_2CmvAb.md"))
 ck("B13", len(rejs) >= 3 and "t_b < t_g" in tri and "v* = P/(t_g - t_b)" in tri,
    f"reviews={len(rejs)} filter_named={'t_b < t_g' in tri}")
 
-s1 = open(os.path.join(PAPER, "sections", "s1_introduction.md")).read()
+s1 = _read_text(os.path.join(PAPER, "sections", "s1_introduction.md"))
 cited = set(re.findall(r"results/([A-Za-z0-9_\.\-]+\.jsonl?)", s1))
 missing = sorted(c for c in cited
                  if not (os.path.exists(os.path.join(RES, c))
@@ -194,7 +204,8 @@ ck("B14", len(cited) > 0 and not missing, f"cited={len(cited)} missing={missing}
 want = ["s1_introduction.md", "s2_reference_axis.md", "s3_atlas.md", "s3b_conv_anchor.md",
         "s4_certificates.md", "s5_tolerance.md", "s6_selector.md", "s7_threats.md", "s8_reproduction.md",
         "s9_related.md"]
-absent = [w for w in want if not os.path.exists(os.path.join(PAPER, "sections", w))]
+absent = [w for w in want if not (os.path.exists(os.path.join(PAPER, "sections", w))
+                                   or os.path.exists(os.path.join(PAPER, "sections", w + ".gz")))]
 ck("B15", not absent, f"present={len(want)-len(absent)}/{len(want)} missing={absent}")
 
 npass = sum(1 for c in checks if c["ok"])

@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 """s134 analysis — procedure-keyed variance decomposition on L2/39 and L2/62 (CPU, committed rows)."""
+import gzip
 import json
+
+def _kb_open(path):
+    for cand in (path, path + ".gz"):
+        if os.path.exists(cand):
+            return gzip.open(cand, "rt") if cand.endswith(".gz") else open(cand)
+    raise FileNotFoundError(path)
+
+
 import math
 import os
 import random
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(BASE, "results", "s134_procedure_decomp.jsonl")
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(_R):
+    _R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+SRC = os.path.join(_R, "s134_procedure_decomp.jsonl")
 
 
 def eta2(cells, seeds, arms):
@@ -16,7 +28,7 @@ def eta2(cells, seeds, arms):
     return ss_bet / ss_tot if ss_tot > 0 else float("nan")
 
 
-rows = [json.loads(l) for l in open(SRC)]
+rows = [json.loads(l) for l in _kb_open(SRC)]
 by_task = {}
 for r in rows:
     by_task.setdefault(r["task"], []).append(r)
@@ -90,5 +102,5 @@ out["branch"] = "PROCEDURE_IS_A_COORDINATE" if not kill else "PROCEDURE_NOT_A_CO
 out["prediction_eta2_ge_0.90"] = pred
 out["kill_fired"] = kill
 out["declared"].append("two tuples, one arch; draw term measured on these tuples only")
-json.dump(out, open(os.path.join(BASE, "results", "s134_summary.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(_R, "s134_summary.json"), "w"), indent=1)
 print(json.dumps(out, indent=1)[:4000])
