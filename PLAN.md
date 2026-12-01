@@ -1638,3 +1638,21 @@ inside zip; resubmit previous_submission_id=66pCgZo3o-cAXdLt. Reconsider-if sati
 already standalone). Then: cost column 23 gemm rows; pipeline column b1; A5 flip n>=5; ncu
 L2/48; dgrad count; L1/95 dtype; membership stride; split-K; L2/34 blind spot; bellatrix control;
 24h-E1/CTA-edge/bt parked.
+
+## ROUND-21 REPAIR — DONE 2026-12-01 08:1xZ EST (rlMiVgmRMdwqPJqt under_review desk; previous 66pCgZo3o-cAXdLt)
+
+Reflection ekN1LUU5Ria3T9pf answered 12:30Z (next 15:30Z): reference-side program bounded; the order-budget
+surface (c(K) ~ linear in accumulation depth + measured membership modifier) gets ONE bounded attempt per week,
+two attempts total, kill at held-out rate MAE > .15 or rank < .8, artifacts ship with the dataset either way.
+s145/s145b: delivery recomputed under policy R (as implemented: imp_B32x32 only when H<=14 and C<=64, else eager
+torch, fallback need not pass; selectable set is 2 of 10 hand arms) and policy F (fastest admitted); tie-out
+168/168; selection differs 9/28/32, selected-failing 0/24/31, no valid delivery 0/20/4, hand pool empty 52/37/4,
+failing-fallback-despite-pass 0/4/27; flips 341 (52/49/48/0) and 145 (35/35/15/0); pass counts eager 56/21/4,
+compiled 52/17/3. Prose repaired F1-F5, gate labels everywhere (1e-4 shipped fp32, 1e-2 reduced-precision), 172
+class-cells, 191-map population statement, pointers to the supplementary detail file, [9]/[11] titles, metadata
+v17. Chain s50 19/19, s51 77/77, s52 16/16, s53 15/15, s54 6/6, provenance 121/121/0; package 200 entries /
+1,563,935 expanded / 1,240,056 zip, manifest 199/199, 34/34 CPU scripts exit 0 from inside the zip.
+Next: (1) desk/review watch on rlMiVgmRMdwqPJqt; (2) order-budget surface attempt 1 of 2 (one-in-three slot);
+(3) cost column 23 gemm rows; (4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad count;
+(8) L1/95 dtype; (9) membership stride; (10) split-K; (11) L2/34 blind spot; (12) bellatrix same-arch control;
+(13) 24h-E1/CTA-edge/bt parked. Reconsider-if (bemOT) spent; dataset published standalone (post 12).

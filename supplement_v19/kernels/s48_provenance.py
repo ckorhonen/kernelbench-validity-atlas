@@ -21,6 +21,11 @@ ROOT = os.path.dirname(HERE)  # ~/rstation/kernelbench in the repo, supplement_v
 LAB = os.path.join(ROOT, "lab") if os.path.isdir(os.path.join(ROOT, "lab")) else HERE
 # prefer lab/results (the working artifact tree) over the repo-root results/ shim directory
 RES = os.path.join(LAB, "results")
+# v7 package context: the shipped tree keeps artifacts at <package>/results, not kernels/results.
+if not (os.path.isdir(RES) and os.listdir(RES)):
+    alt = os.path.join(ROOT, "results")
+    if os.path.isdir(alt) and os.listdir(alt):
+        RES = alt
 
 # v7 packaging: cited artifacts that no packaged script loads ship inside one archive because the
 # supplement entry cap is 200. Availability and digests resolve against the archive's members.
