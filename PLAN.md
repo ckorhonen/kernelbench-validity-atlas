@@ -1601,3 +1601,40 @@ triage against DISPOSITIONS_round20.md; a further internal-contradiction rejecti
 (3) cost column remaining 23 gemm rows; (4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad
 affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) L2/34 class blind spot; (12) bellatrix
 same-arch control (admissible now: submission under review); (13) 24h-E1/CTA-edge/bt parked.
+
+## s144 DONE 2026-12-01 04:0x-05:0xZ EST — honest-comparator ladder RUN (reflection x1Uy71f1GOVsmCQt's one bounded measurement): MONOTONE_SURFACE_IN_H, crossing bracketed 128<H<512, r ~ 0.372*H^0.209, no collapse constant; 66pCgZo3o-cAXdLt rejected full and triaged (delivery-policy finding verified from s63 rows, gate label verified against eval.py:83-95)
+
+Ladder (prereg committed pre-run, artifacts results/s144_b1_ladder.{jsonl,summary.json}, prose
+paper/ATLAS_A29.md): hand (algebraic collapse) vs torch.compile on the b1 composite. Ladder A
+(B=1024,K=1024): r=0.839/0.987/1.134/2.104 at H=32/128/512/2048 (spread 2.51x, no inversion,
+noise 0.024-0.132); ladder B (B=1024,H=1024): 1.439/1.947/2.231 at K=512/2048/8192. All arms
+admissible at 1e-2 AND at 1e-4 (budget ratios <=3.4e-6 / <=3.4e-4), compile bit-identical on
+repeat, so the boundary is speed-only. Frozen verdict MONOTONE_SURFACE_IN_H; K1/K2 did not fire;
+P2 collapse failed (CV of r/H = 1.086); P3 falsified (r rises with K, not falls). Reading: the
+hand-vs-compile boundary is monotone in the collapsed width with a measured crossing — a
+validity-domain statement of the original kind but per-shape magnitude, so the continuous
+collapse form does not return. eager/hand 1.01-2.80 everywhere, so "hand beats eager" does not
+transfer to compile (compile wins at H<=128) — replicates s98's direction on a second family.
+
+Gate-label correction (verified this tick, matters for every recent text): eval.py:83-95 at
+423217d maps fp32 to 1e-4 and fp16/bf16 to 1e-2, so 1e-4 is the shipped fp32 gate and 1e-2 is
+the reduced-precision gate. s140/s141/s142/s143 prose and metadata v16 calling 1e-2 "the shipped
+gate" is drift; the correct statement is 83/191 exceed the shipped fp32 gate, 2/191 the
+reduced-precision gate.
+
+## ACTIVE LANE: ROUND-21 REPAIR — opened 2026-12-01 06:01Z (66pCgZo3o-cAXdLt rejected full; triage lab/triage_round21.md)
+
+Five findings, all prose/consistency, no measurement disputed. F1 (decisive) verified from
+results/s63_engine_predicate.jsonl: gate_from_pass implements a restricted policy, not
+fastest-admitted — 24/31 rows selected-failing under tf32-off/anchor, hand pool empty 37/4, and
+failing-fallback-despite-passing-candidate 4/27 (reviewer's numbers exact). F2 counts/table, F3
+mechanism wording, F4 clarity + gate-label defect, F5 timing sentence; [9]/[11] citations.
+Repair (next tick, one session, hard cap, prose+consistency only): s145 recomputation under both
+policies (restricted vs fastest-admitted with admissible comparison set; selection change,
+selected-arm validity, existence of valid delivery as separate quantities) BEFORE any prose;
+then one authoritative table, counts, mechanism, gate labels everywhere incl. metadata,
+supplementary pointers, 168/172, interleaving sentence, citations; one-pass regen + package from
+inside zip; resubmit previous_submission_id=66pCgZo3o-cAXdLt. Reconsider-if satisfied (dataset
+already standalone). Then: cost column 23 gemm rows; pipeline column b1; A5 flip n>=5; ncu
+L2/48; dgrad count; L1/95 dtype; membership stride; split-K; L2/34 blind spot; bellatrix control;
+24h-E1/CTA-edge/bt parked.
