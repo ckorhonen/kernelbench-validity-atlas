@@ -1,0 +1,24 @@
+{
+ "s": "s143",
+ "what": "supplement builder ownership guard self-test (round-20 repair)",
+ "prereg": "docstring of lab/s143_guard_selftest.py, frozen before any run",
+ "builders": [
+  "s57_supplement_build_v9",
+  "s65_supplement_build_v19"
+ ],
+ "n_cases_per_builder": 8,
+ "n_assertions": 38,
+ "n_failed": 0,
+ "cases": [
+  "FOREIGN_NOMARKER",
+  "FOREIGN_OTHER",
+  "FOREIGN_OTHERPATH",
+  "OURS_JSON",
+  "OURS_LEGACY",
+  "EMPTY",
+  "ABSENT",
+  "PACKAGE_CONTEXT"
+ ],
+ "result": "PASS",
+ "log_tail": "builders_tested=2 n_failed=0"
+}
