@@ -156,10 +156,7 @@ s99_conditioning_summary.json s99_instrument.json
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v16.json": "submission_metadata_v16.json",
-              "submission_metadata_v15.json": "submission_metadata_v15.json",
-              "submission_metadata_v10.json": "submission_metadata_v10.json",
-              "submission_metadata_v14.json": "submission_metadata_v14.json"}
+ROOT_FILES = {"submission_metadata_v16.json": "submission_metadata_v16.json"}
 
 # v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
 # shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.
@@ -181,6 +178,8 @@ ATLAS = ["ATLAS_A9.md"]
 
 # outputs the packaged scripts rewrite when run from inside the package; regenerated rather than
 # byte-copied, and their shipped state is what MANIFEST.sha256 covers.
+PROTECTED_RESULTS = ["a6_refdistance.json", "a6b_ksweep.json", "a6c_conv_tf32pair.json", "a6d_crossing.json", "a6e_geometry_algo.json", "a6f_geom_repl_convmech.json", "a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "gate_stability_summary.json", "r1_conv_gated_summary.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s108_summary.json", "s126_summary.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_class_key.json", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json"]
+
 REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s48_provenance.json", "results/s50_prose_audit.json",
                "results/s51_prose_audit.json", "results/s52_prose_audit.json",
@@ -350,16 +349,14 @@ def main():
     # (b) cited artifacts that no packaged script loads ship as results/evidence_v7.tar.gz, and
     # s48_provenance resolves availability and digests against that archive's members.
     import tarfile
-    read_src = ""
-    for fn in sorted(os.listdir(os.path.join(OUT, "kernels"))):
-        if fn.endswith(".py"):
-            for ln in open(os.path.join(OUT, "kernels", fn), errors="replace"):
-                if any(k in ln for k in ("open(", "load(", "_jsonl(", "_rows(", "json.load")):
-                    read_src += ln + "\n"
+    # PROTECTED_RESULTS: the artifacts a packaged CPU script actually opens, recorded by an audit-hook
+    # trace (lab/s142_protected_results.json, PYTHONPATH sitecustomize logging every open()). Everything
+    # else is cited evidence and ships inside the archive; the verify loop below restores anything a
+    # script turns out to need.
     bundle_res = []
     for fn in sorted(os.listdir(os.path.join(OUT, "results"))):
         base = fn[:-3] if fn.endswith(".gz") else fn
-        if base in read_src:
+        if base in PROTECTED_RESULTS:
             continue
         bundle_res.append(fn)
     if bundle_res:
@@ -368,6 +365,42 @@ def main():
                 tf.add(os.path.join(OUT, "results", fn), arcname="results/" + fn)
         for fn in bundle_res:
             os.remove(os.path.join(OUT, "results", fn))
+    # preregs: only the two a packaged script opens by path stay loose (s58 reads its own from the archive).
+    keep_pre = {"r41_gate_stability_prereg.md", "r57_candidate_admission_prereg.md"}
+    bundle_pre = [n for n in dict.fromkeys(PREREGS) if n not in keep_pre
+                  and os.path.exists(os.path.join(OUT, "kernels", n))]
+    if bundle_pre:
+        with tarfile.open(os.path.join(OUT, "kernels", "preregs_v7.tar.gz"), "w:gz") as tf:
+            for fn in bundle_pre:
+                tf.add(os.path.join(OUT, "kernels", fn), arcname="kernels/" + fn)
+        for fn in bundle_pre:
+            os.remove(os.path.join(OUT, "kernels", fn))
+    # rejections: archive records ship as one tarball (s53 reads them through a gz-aware helper).
+    rej = [n for n in REJECTIONS if os.path.exists(os.path.join(OUT, "rejections", n + ".gz"))]
+    if rej:
+        with tarfile.open(os.path.join(OUT, "rejections", "reviews_v7.tar.gz"), "w:gz") as tf:
+            for fn in rej:
+                tf.add(os.path.join(OUT, "rejections", fn + ".gz"), arcname="rejections/" + fn + ".gz")
+        for fn in rej:
+            os.remove(os.path.join(OUT, "rejections", fn + ".gz"))
+    # split parts: s64 assembles the manuscript from paper/assembly_v7.tar.gz.
+    split_parts = [n for n in SPLIT if os.path.exists(os.path.join(OUT, "paper", "split", n))]
+    if split_parts:
+        with tarfile.open(os.path.join(OUT, "paper", "assembly_v7.tar.gz"), "w:gz") as tf:
+            for fn in split_parts:
+                tf.add(os.path.join(OUT, "paper", "split", fn), arcname="paper/split/" + fn)
+        for fn in split_parts:
+            os.remove(os.path.join(OUT, "paper", "split", fn))
+        os.rmdir(os.path.join(OUT, "paper", "split"))
+    # root receipts that are read as text: one docs archive.
+    docs = [n for n in ("DROPPED.md.gz", "DISPOSITIONS.md.gz", "env_manifest.json")
+            if os.path.exists(os.path.join(OUT, n))]
+    if docs:
+        with tarfile.open(os.path.join(OUT, "docs_v7.tar.gz"), "w:gz") as tf:
+            for fn in docs:
+                tf.add(os.path.join(OUT, fn), arcname=fn)
+        for fn in docs:
+            os.remove(os.path.join(OUT, fn))
     keep = {"s57_supplement_build_v9.py"}
     bundle_prod = [n for n in GPU_PRODUCERS if n not in keep
                    and os.path.exists(os.path.join(OUT, "kernels", n))]
@@ -380,35 +413,32 @@ def main():
     # Self-correcting: any artifact a packaged script actually opens (directly or via a variable) is
     # restored from the archive, and the archive is rebuilt without it. This is what keeps the shipped
     # gate honest after consolidation.
-    import re as _re
     restored = []
     for _ in range(25):
         bad = []
+        err_all = ""
         for script in CPU_RUNNABLE:
             sp = os.path.join(OUT, "kernels", script)
             r = subprocess.run([sys.executable, sp], cwd=os.path.join(OUT, "kernels"),
                                capture_output=True, text=True)
             if r.returncode != 0:
-                bad.append((script, (r.stderr or "") + (r.stdout or "")))
+                bad.append(script)
+                err_all += (r.stderr or "") + (r.stdout or "") + "\n"
         if not bad:
             break
-        names = set()
-        for _, err in bad:
-            names.update(_re.findall(r"results/([A-Za-z0-9_.\-]+)", err))
-            names.update(_re.findall(r"([A-Za-z0-9_.\-]+\.jsonl?)\b", err))
         moved = False
-        for nm in names:
-            for cand in (nm, nm + ".gz"):
-                if cand in bundle_res:
-                    with tarfile.open(os.path.join(OUT, "results", "evidence_v7.tar.gz"), "r:gz") as tf:
-                        member = tf.extractfile("results/" + cand).read()
-                    with open(os.path.join(OUT, "results", cand), "wb") as f:
-                        f.write(member)
-                    bundle_res.remove(cand)
-                    restored.append(cand)
-                    moved = True
+        for fn in list(bundle_res):
+            base = fn[:-3] if fn.endswith(".gz") else fn
+            if base in err_all:
+                with tarfile.open(os.path.join(OUT, "results", "evidence_v7.tar.gz"), "r:gz") as tf:
+                    member = tf.extractfile("results/" + fn).read()
+                with open(os.path.join(OUT, "results", fn), "wb") as f:
+                    f.write(member)
+                bundle_res.remove(fn)
+                restored.append(fn)
+                moved = True
         if not moved:
-            errors.append("consolidation left a script failing: " + "; ".join(s for s, _ in bad))
+            errors.append("consolidation left scripts failing: " + ", ".join(bad))
             break
     if bundle_res:
         import io
@@ -560,6 +590,16 @@ producers, preregs and artifacts registered in one pass. `paper/DETAIL_SECTIONS.
 regenerated in one command by `kernels/s52_manuscript.py` from the shipped `paper/sections/*.md`, because the
 2 MB expanded cap is the binding constraint. Large result artifacts that no packaged CPU script reads by name
 ship gzipped; every auditor resolves the `.gz` form of the files it does read.
+
+## Layout under the 200-entry cap
+
+The supplement accepts at most 200 zip entries, so three consolidations apply and are reversible in one
+command each: `results/evidence_v7.tar.gz` holds cited artifacts that no packaged script loads (extract
+with `tar xzf results/evidence_v7.tar.gz` from the package root; s48_provenance resolves availability and
+digests against its members); `kernels/producers_v7.tar.gz` holds the GPU producers (inspectable, not run
+by the CPU gate); `kernels/preregs_v7.tar.gz` holds preregs that no shipped auditor opens by path;
+`rejections/reviews_v7.tar.gz` holds the archived reviews s53 audits. Everything the 31-script CPU gate
+opens stays loose on disk.
 
 ## What changed in v7, and why
 

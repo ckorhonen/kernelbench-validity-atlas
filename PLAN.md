@@ -1557,3 +1557,18 @@ class as a cheap key: does a profiled class predict the realization cluster on t
 (4) cost column remaining 23 gemm rows; (5) pipeline column b1; (6) A5 flip n>=5; (7) ncu L2/48; (8) dgrad affected count;
 (9) L1/95 dtype; (10) membership stride; (11) split-K; (12) kb_draw._slice_rows + anchor_rho_stream fallback;
 (13) package repack (register s138, s139 producers/analysis); (14) 24h-E1/CTA-edge/bt parked.
+
+
+## s142 DONE 2026-11-30 21:2xZ EST — v7 SUBMITTED cVda6EGlnjLJ7nwM (under_review desk, previous f01MfLhPgzuuQ1_3)
+## The November legs (s133-s141) ship with the paper. Two undocumented supplement caps were measured, not assumed:
+## >200 zip entries => 422 too_many_files (200 pass, 210 fail), and 2 MB expanded. Consolidation layer: evidence/
+## producers/preregs/assembly/reviews/docs tarballs, with the protected set from an open()-trace
+## (lab/s142_protected_results.json) and a builder step that re-runs the gate and un-bundles anything needed.
+## Package 197 entries / 1,414,445 expanded / 1,176,535 zip; manifest 196/196 and 31/31 CPU scripts exit 0 from
+## inside the unpacked zip; s51 72/72, provenance 115/115/0; upload read back byte-identical. Metadata v16
+## (298-word abstract with 83/191 guard band + 76/105 class key).
+## Next: (1) desk/review watch on cVda6EGlnjLJ7nwM — triage against DISPOSITIONS.md first (desk rejections have
+## been 10-44 s, so a verdict may exist at tick open); (2) ship s142_protected_results.json + consolidation notes at
+## the next repack; (3) cost column remaining 23 gemm rows; (4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48;
+## (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) L2/34 blind spot;
+## (12) 24h-E1/CTA-edge/bt parked.

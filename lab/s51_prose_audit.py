@@ -114,7 +114,32 @@ def _res_dir(here):
 
 RES = _res_dir(HERE)
 
+def _tar_bytes(name):
+    """v7 packaging: cited evidence ships inside results/evidence_v7.tar.gz; auditors read members."""
+    tar = os.path.join(RES, "evidence_v7.tar.gz")
+    if not os.path.exists(tar):
+        return None
+    import tarfile
+    with tarfile.open(tar, "r:gz") as tf:
+        for m in tf.getmembers():
+            if not m.isfile():
+                continue
+            b = os.path.basename(m.name)
+            if b in (name, name + ".gz"):
+                data = tf.extractfile(m).read()
+                return gzip.decompress(data) if b.endswith(".gz") else data
+    return None
+
+
 def _read(p):
+    if not os.path.exists(p) and not os.path.exists(p + ".gz"):
+        tar = os.path.join(os.path.dirname(RES), "paper", "assembly_v7.tar.gz")
+        if os.path.exists(tar):
+            import tarfile
+            with tarfile.open(tar, "r:gz") as tf:
+                for m in tf.getmembers():
+                    if m.isfile() and os.path.basename(m.name) == os.path.basename(p):
+                        return tf.extractfile(m).read().decode("utf-8", "replace")
     for cand in (p, p + ".gz"):
         try:
             if cand.endswith(".gz"):
@@ -132,6 +157,9 @@ def _rows(path):
             op = gzip.open if cand.endswith(".gz") else open
             with op(cand, "rt") as f:
                 return [json.loads(l) for l in f if l.strip()]
+    data = _tar_bytes(os.path.basename(path))
+    if data is not None:
+        return [json.loads(l) for l in data.decode("utf-8", "replace").splitlines() if l.strip()]
     raise FileNotFoundError(path)
 
 BASE = os.path.dirname(HERE)
@@ -148,6 +176,9 @@ def load(name):
                 with gzip.open(cand, "rt") as f:
                     return json.load(f)
             return json.load(open(cand))
+    data = _tar_bytes(name)
+    if data is not None:
+        return json.loads(data.decode("utf-8", "replace"))
     return None
 
 

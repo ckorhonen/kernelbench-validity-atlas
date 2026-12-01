@@ -26,6 +26,20 @@ def _kb_res_dir(here):
     return os.path.join(here, "results")
 
 
+def _from_archive(path):
+    """v7 packaging: the split parts and Appendix A ship inside paper/assembly_v7.tar.gz."""
+    tar = os.path.join(ROOT, "paper", "assembly_v7.tar.gz")
+    if not os.path.exists(tar):
+        return None
+    import tarfile
+    with tarfile.open(tar, "r:gz") as tf:
+        for m in tf.getmembers():
+            if m.isfile() and os.path.basename(m.name) == os.path.basename(path):
+                data = tf.extractfile(m).read()
+                return __import__("gzip").decompress(data) if m.name.endswith(".gz") else data.decode("utf-8", "replace")
+    return None
+
+
 def _kb_open(path):
     if os.path.exists(path):
         return open(path)
@@ -102,9 +116,13 @@ parts.append(header)
 for name in ORDER:
     p = os.path.join(SPLIT, name)
     if not os.path.exists(p):
-        errors.append(f"missing part {name}")
+        alt = _from_archive(p)
+        if alt is None:
+            errors.append(f"missing part {name}")
+            continue
+        parts.append(alt.strip() + "\n")
         continue
-    txt = open(p).read().strip()
+    txt = open(p).read().strip() if os.path.exists(p) else (_from_archive(p) or "").strip()
     if len(txt) < 500:
         errors.append(f"part {name} suspiciously short ({len(txt)} chars)")
     parts.append(txt + "\n\n---\n\n")
@@ -113,7 +131,7 @@ APPX = os.path.join(ROOT, "paper", "APPENDIX_HISTORY.md")
 if not os.path.exists(APPX):
     errors.append("missing appendix paper/APPENDIX_HISTORY.md")
 else:
-    parts.append(open(APPX).read().strip() + "\n")
+    parts.append((open(APPX).read() if os.path.exists(APPX) else (_from_archive(APPX) or "")).strip() + "\n")
 
 body = "".join(parts)
 

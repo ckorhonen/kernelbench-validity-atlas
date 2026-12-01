@@ -62,6 +62,23 @@ def ck(cid, ok, detail):
     checks.append({"id": cid, "ok": bool(ok), "detail": detail})
 
 
+def _tar_members():
+    tar = os.path.join(REJ_DIR, "reviews_v7.tar.gz")
+    if not os.path.exists(tar):
+        return {}
+    import tarfile
+    with tarfile.open(tar, "r:gz") as tf:
+        out = {}
+        for m in tf.getmembers():
+            if not m.isfile():
+                continue
+            data = tf.extractfile(m).read()
+            if m.name.endswith(".gz"):
+                data = gzip.decompress(data)
+            out[os.path.basename(m.name)] = data.decode("utf-8", "replace")
+        return out
+
+
 def _read_text(path):
     for cand in (path, path + ".gz"):
         if os.path.exists(cand):
@@ -69,6 +86,12 @@ def _read_text(path):
                 with gzip.open(cand, "rt") as f:
                     return f.read()
             return open(cand).read()
+    mem = _tar_members()
+    base = os.path.basename(path)
+    if base in mem:
+        return mem[base]
+    if base + ".gz" in mem:
+        return mem[base + ".gz"]
     raise FileNotFoundError(path)
 
 
@@ -190,6 +213,8 @@ ck("B12", deltas and max(deltas.values()) <= 0.13,
    {k: round(v, 4) for k, v in deltas.items()})
 
 rejs = [f for f in os.listdir(REJ_DIR) if f.startswith("rejection_review_")]
+if len(rejs) < 3:
+    rejs = [f for f in _tar_members() if f.startswith("rejection_review_")]
 tri = _read_text(os.path.join(REJ_DIR, "rejection_triage_2CmvAb.md"))
 ck("B13", len(rejs) >= 3 and "t_b < t_g" in tri and "v* = P/(t_g - t_b)" in tri,
    f"reviews={len(rejs)} filter_named={'t_b < t_g' in tri}")

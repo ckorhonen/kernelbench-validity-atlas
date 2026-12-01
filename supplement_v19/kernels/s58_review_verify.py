@@ -25,7 +25,14 @@ def _kb_open(path):
 RES = _kb_res_dir(HERE)
 OUT = os.path.join(RES, "s58_review_verify.json")
 PREREG = os.path.join(HERE, "s58_review_verify_prereg.md")
-PREREG_SHA = hashlib.sha256(open(PREREG, "rb").read()).hexdigest()[:16]
+if not os.path.exists(PREREG):
+    import tarfile
+    _tar = os.path.join(HERE, "preregs_v7.tar.gz")
+    with tarfile.open(_tar, "r:gz") as _tf:
+        _data = _tf.extractfile("kernels/s58_review_verify_prereg.md").read()
+    PREREG_SHA = hashlib.sha256(_data).hexdigest()[:16]
+else:
+    PREREG_SHA = hashlib.sha256(open(PREREG, "rb").read()).hexdigest()[:16]
 
 def fam(a):
     return "torch" if a == "torch" else ("compile" if a == "torch_cmp" else "hand")
