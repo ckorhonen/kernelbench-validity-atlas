@@ -6,6 +6,20 @@ benchmark's own verdict machinery (§2.3), what is certified rather than promise
 resulting configuration-to-verdict chain looks like as a single table (§2.5). The input-draw axis is
 described in §2.6 because it interacts with the reference axis and must not be confused with it.
 
+**Table 1 — the populations this paper measures, and the procedure behind each number.** No number in this
+paper is quoted without the row below that produced it; where two numbers share a population but not a
+procedure, both are stated.
+
+| population | n | procedure | what it yields | stated limit |
+|---|---|---|---|---|
+| convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
+| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/228 per-arm label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it |
+| held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
+| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
+| anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
+| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
+| consequence matrix | 7 | five conv/convT compositions and two matmul rows, one draw each | existence of chained movement (§2.3) | an existence claim, not a rate |
+
 ## 2.1 The reference diagnostic
 
 The reference is measured against an fp64 anchor. For each shape the reference output is computed under the
@@ -40,12 +54,14 @@ timing re-read from the same recorded rows so that the only thing moving is the 
 Two arms of the intervention are reported separately because they answer different questions:
 
 - **Anchor swap (default → fp64).** This is the largest possible reference change on this device.
-  Delivered arm changes on 21/56 rows, admissible-set membership on 48/56, individual arm verdicts on 341
+  Delivered arm changes on 21/56 rows, set membership changes on 52/56 rows over the full declared pool of
+  twelve arms and on 48/56 over the hand-only subset, individual arm verdicts on 341
   cells (torch 52, torch_cmp 49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has
   median 0.0 and maximum 66.55 pp.
 - **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Delivered arm changes on 11/56 rows, membership on 15/56, and 145 arm verdicts
-  flip.
+  changing its precision. Delivered arm changes on 11/56 rows, membership on 35/56 full-pool and 15/56
+  hand-only, and 145 arm verdicts flip. The full-pool count equals the rows on which a baseline arm flips,
+  because the baseline is one of the twelve pool members.
 
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
@@ -91,10 +107,13 @@ The verdict-movement numbers are policy-conditional and are stated as such: the 
 deliveries; under policy F the same records give 28/56 and 32/56. What does not depend on the delivery policy
 is the per-arm label and set-membership movement, which s145b recomputes: the anchor swap flips 341 arm
 verdicts (baseline 52, compiled twin 49, each of the five IEEE tiles 48, every TF32 tile 0) and changes
-admissible-set membership on 48/56 rows; the engine-class swap flips 145 verdicts (baseline 35, compiled twin
-35, each IEEE tile 15, every TF32 tile 0) and changes membership on 15/56. Rows whose delivered arm's status
-changes — identity change or same-arm verdict flip — are 35/56 and 52/56, and that is the row the earlier
-draft mislabelled as admissible-set membership.
+set membership on 52/56 rows over the full declared pool and 48/56 over the hand-only subset; the
+engine-class swap flips 145 verdicts (baseline 35, compiled twin
+35, each IEEE tile 15, every TF32 tile 0) and changes membership on 35/56 full-pool and 15/56 hand-only.
+The full-pool figures are the ones an earlier draft reported as 35/52 and called "delivered-status change";
+they are also the correct full-pool membership counts, because the pool includes the baseline arm whose
+verdict flips on exactly those rows. Both sets are defined explicitly in §1.2 and recomputed in
+`results/s146_estimand_recompute.json`.
 
 The baseline row is the headline and needs both arms named. Eager torch, which is the benchmark's own
 baseline implementation and a candidate arm in the recorded pool, passes its own check on 56/56, 21/56 and
@@ -190,9 +209,10 @@ The instrument precedes the science, so the constants a reader needs in order to
 stated once. On GB10 the calibration run gives 48 SMs, 24 MB L2, a copy-bandwidth peak of 259 GB/s at 16 MiB
 falling to ~220 GB/s at large sizes, a single-shot launch floor of 7.5 µs and a back-to-back floor of 2.9 µs
 (a two-launch delta of 2.04 µs), and run-to-run drift of 0.2% (`results/calibration.json`,
-`results/e2b_floor.json`). Clock locking is unavailable on this host by permission, so every timing protocol
-here is interleaved A/B with L2 flush, 12 repetitions, and a reported spread; absolute times drift between
-days and ratios within a run do not.
+`results/e2b_floor.json`). Clock locking is unavailable on this host by permission, so the timing protocol
+is interleaved A/B with L2 flush and 12 repetitions wherever the run permits it, with a reported spread; the
+exceptions are stated in §4, where `r1_conv_gated.py` times arms in separate blocks. Absolute times drift
+between days, and only ratios from an interleaved run are treated as drift-robust.
 
 The elementwise triad boundary that opened the program replicated at 9.6 h with saturated bandwidth within
 0.13% (torch 229.8 → 229.6 GB/s, flat 227.2 → 226.9, persistent 220.3 → 220.4), and achieved effective

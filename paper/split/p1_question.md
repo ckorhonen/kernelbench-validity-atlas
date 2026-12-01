@@ -5,13 +5,13 @@
 Does a benchmark's pass/fail verdict measure the candidate kernel, or does it measure the reference the
 candidate is compared against? On one GB10 device the answer is the second, and the mechanism is specific:
 the vendor convolution library dispatches a *different numerical engine* depending on the declared tuple,
-and at the benchmark's shipped fp32 tolerance the reference's own deviation from exact arithmetic is the
+and at the benchmark's shipped fp32 tolerance the reference's own deviation from an fp64 accuracy anchor is the
 same order of magnitude as the gate's budget.
 
 The check itself is ordinary. KernelBench's evaluator compares a candidate output with a reference output
 and asks whether the difference exceeds a tolerance (`eval.py:get_tolerance_for_precision`: 1e-4 for fp32,
 1e-2 for fp16/bf16). The verdict is therefore a statement about $|e_c - e_r|$, where $e_c$ is the
-candidate's deviation from exact arithmetic and $e_r$ is the reference's. Nothing subtracts $e_r$ from a
+candidate's deviation from the fp64 accuracy anchor and $e_r$ is the reference's. Nothing subtracts $e_r$ from a
 shared allowance; a candidate that matches the reference closely passes whatever the reference's absolute
 error happens to be. That makes $e_r$ load-bearing, and $e_r$ is not a constant of the problem — it is an
 output of the reference's dispatch.
@@ -27,11 +27,15 @@ the reference realization changes, with shapes, inputs and candidate outputs hel
 The measurement that carries it is a paired intervention. On 56 convolution shapes from the benchmark's
 own contract set, holding every candidate output and every input fixed, swapping the reference realization
 from the library default to an fp64 anchor changes the restricted policy's selected arm on 21/56 rows
-(32/56 under the fastest-admitted policy of §2.3) and the admissible-set membership on 48/56, with 341
-individual arm verdicts flipping (`results/gate_stability.jsonl`, prereg sha 5ff93b20; recomputed in
-`results/s145b_authoritative_table.json`). A swap that changes only the numerical engine class — default to
-`allow_tf32=False`, no anchor — changes the selected arm on 11/56 rows and membership on 15/56, with 145
-flips. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
+(32/56 under the fastest-admitted policy of §2.3) and changes which arms pass the reference predicate:
+over the full declared pool of twelve arms, 52/56 rows change membership, and over the hand-only subset
+of that pool, 48/56; 341 individual arm verdicts flip (`results/gate_stability.jsonl`, prereg sha
+5ff93b20; recomputed in `results/s145b_authoritative_table.json` and `results/s146_estimand_recompute.json`).
+The full-pool count is 52 rather than 48 because the pool contains the benchmark's baseline arm, and the
+full-pool count equals exactly the number of rows on which a baseline arm flips. A swap that changes only
+the numerical engine class — default to `allow_tf32=False`, no anchor — changes the selected arm on 11/56
+rows, membership on 35/56 full-pool and 15/56 hand-only, with 145 flips. Every membership number in this
+paper names the set it is computed over. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
 56/56 rows against the default reference, on 21/56 against the tf32-off reference, and on 4/56 against the
 fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator
 `torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py`
@@ -47,7 +51,7 @@ with the inference it does and does not support. The definitions are deliberatel
 rounds of review that produced this paper found that every over-broad definition eventually collided with a
 number.
 
-**(Q1) Reference accuracy.** How far the recorded reference sits from exact arithmetic, measured as
+**(Q1) Reference accuracy.** How far the recorded reference sits from an fp64 accuracy anchor, measured as
 $\rho_{\max} = \max_{\text{elements}} |R_{\text{def}} - R_{64}| / (10^{-4} + 10^{-4}|R_{64}|)$ and
 $\text{frac\_over}$ = the fraction of elements whose deviation exceeds the gate's element budget. Both are
 **anchor-normalized diagnostics**, not evaluator-exact statements: they describe the reference against an

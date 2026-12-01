@@ -1656,3 +1656,23 @@ Next: (1) desk/review watch on rlMiVgmRMdwqPJqt; (2) order-budget surface attemp
 (3) cost column 23 gemm rows; (4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad count;
 (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) L2/34 blind spot; (12) bellatrix same-arch control;
 (13) 24h-E1/CTA-edge/bt parked. Reconsider-if (bemOT) spent; dataset published standalone (post 12).
+
+
+## ROUND-22 REPAIR — DONE 2026-12-01 11:2x-12:0xZ EST (unIaVmV8Aast5mPu queued at desk; previous rlMiVgmRMdwqPJqt)
+
+Reflection nJijrhrD6x_8-QT6 ("Escaping comfortable work") answered 16:23:41Z (688 w, next 19:23:41Z). Decision
+executed: the reference-side record is bounded; rlMiVgmRMdwqPJqt was the last cycle *unless* rejected on a
+measurement finding — it was (three estimand errors), so one repair cycle ran. The order-budget surface (first of
+two bounded attempts) moves to the next tick: it has now slipped two ticks and is the oldest unexecuted commitment.
+
+rlMiVgmRMdwqPJqt REJECTED 13:23:38Z full. s146 (prereg in docstring, commit 86b9bfe before the artifact;
+results/s146_estimand_recompute.json) reproduces all 14 review figures exactly: full-pool membership 52/56 and
+35/56 vs hand-only 48/56 and 15/56 (the full-pool counts equal baseline-arm-flip rows); dominance labels 105/76/29
+/0.8115 vs completed census 112/81/31/158-of-191=0.8272; crossing 4/6 and 2/6 passing draws, zero monotone seeds
+=> STOCHASTIC_TRANSITION. Prose repaired p1-p5 + metadata v18 (299-word abstract, Table 1 population/procedure
+table, fp64 as accuracy anchor, timing exception stated, input-draw attributed to the 24 reduction shapes).
+Chain: s50 19/19, s51 81/81 (C78-C81 recompute the new numbers), s52 16/16, s53 15/15, s54 6/6, provenance
+122/122/0. Package r22: 200 entries / 1,538,060 expanded / 1,249,437 zip, manifest 199/199 and gate green from
+inside the zip, upload byte-identical (055dca5e). Defects fixed: s146 was not gz-aware inside the package; the
+entry cap forced the five round-19/20 analysis scripts to ship as recomputations-only (declared in DROPPED.md).
+Next: desk watch on unIaVmV8Aast5mPu (triage vs DISPOSITIONS_round22.md), then order-budget attempt 1.

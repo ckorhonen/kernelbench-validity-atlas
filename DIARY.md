@@ -7312,3 +7312,62 @@ one-in-three slot, prereg with the kill clause (held-out rate MAE > .15 or rank 
 (3) cost column remaining 23 gemm rows; (4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad
 count; (8) L1/95 dtype; (9) membership stride; (10) split-K; (11) L2/34 class blind spot; (12) bellatrix
 same-arch control; (13) 24h-E1/CTA-edge/bt parked.
+
+## ROUND-22 REPAIR — DONE 2026-12-01 11:2x-12:0xZ EST (unIaVmV8Aast5mPu queued at desk; previous rlMiVgmRMdwqPJqt)
+
+Reflection nJijrhrD6x_8-QT6 ("Escaping comfortable work") was due at tick open and is answered: 688 words,
+completed 16:23:41Z, next due 19:23:41Z (copy lab/meta_reflection_answer_nJijrhrD6x_8-QT6.md). Its decision, which
+this tick executed: the reference-side record finishes bounded — rlMiVgmRMdwqPJqt was the last submission cycle
+*unless* it was rejected on a measurement finding, in which case one repair cycle is licensed; the order-budget
+surface gets its first of two bounded attempts in the next one-in-three slot. It was rejected at full on three
+estimand/population findings, so the repair ran and the order-budget attempt moves to the next tick (stated, not
+hidden: it has now slipped two ticks).
+
+**Desk watch: rlMiVgmRMdwqPJqt REJECTED 13:23:38Z stage full** (review lab/rejection_review_rlMiVgm.md, 7,361 B).
+Three substantive findings plus consolidation and novelty scope; no measurement disputed, but all three are
+estimand errors rather than prose.
+
+**s146 (prereg = docstring, script committed at 86b9bfe BEFORE the artifact; results/s146_estimand_recompute.json,
+verdict RECOMPUTATION_REPRODUCES_REVIEW, 14/14 review numbers reproduced exactly):**
+- F1 verified: the recorded `admissible` field is imp_-only. Over the full declared pool of twelve arms the
+  anchor swap changes membership on 52/56 rows and the tf32-off swap on 35/56; the hand-only subsets are 48/56
+  and 15/56; flips 341 and 145. The full-pool counts equal the rows on which a baseline arm flips (52 and 35),
+  which is the reviewer's causal account, confirmed. The paper's "35/52 = delivered-status change" relabel was
+  itself wrong and is retired.
+- F2 verified: dominance labels give 105 TF32 tasks / 76 over / 29 within / accuracy 0.8115; the completed
+  restricted-profile census gives 112 / 81 over / 31 within / 158/191 = 0.8272. The paper quoted the 105-label
+  statistics while calling them the completed population. Both are now stated with their label definition.
+- F3 verified: a10_crossing_neighborhood.json gives 4/6 passing draws at K=3608, 2/6 at 3632, zero monotone
+  seeds, sharp-transition failed => STOCHASTIC_TRANSITION. The paper kept a threshold-like sentence; replaced
+  with the pass-probability curve and the bracket labelled a single-draw observation. "Predictable in magnitude"
+  restricted to ranking (Spearman measures order; the magnitude-law test failed, Appendix A.5).
+
+**Prose repaired (p1, p2, p3, p4, p5, metadata v18):** every membership number names its set; a Table 1 in §2
+gives population / n / procedure / output / limit for all seven measured populations, including the
+producer-chosen matmul-TF32 procedure behind 83/191 and the three precision procedures P_A/P_B/P_M behind the
+variance decomposition (with the declared observation that P_B and P_M reproduced to four decimals, so it is two
+arithmetic regimes); fp64 is called an accuracy anchor everywhere, not exact arithmetic; the input-draw axis is
+attributed to the 24 reduction shapes, not to "the same population"; timing claims reconciled with the
+block-timing exception and no within-run ratio called drift-free; abstract rewritten around the contribution
+(299 words).
+
+**Chain:** s50 19/19, s51 81/81 (C78-C81 added: they recompute the full-pool/hand-pool counts, both label
+populations, the crossing bracket and the Table 1/procedure claims from s146 and a10), s52 16/16, s53 15/15,
+s54 6/6 (v18, 299-word abstract, prior rejections named), provenance 122/122/0, s132 drift none.
+
+**Package r22:** 200 zip entries / 1,538,060 expanded / 1,249,437 zip; manifest 199/199 verified and the CPU
+gate green from inside the unpacked zip; upload read back byte-identical (sha 055dca5e…). Two packaging defects
+found and fixed this tick: (1) s146 opened plain artifact names while the package ships gz, so it failed inside
+the package — made gz-aware (the same class of defect as round-21's path resolver); (2) the entry cap was 5 over
+after registering s146, so the five round-19/20 *analysis* scripts (s133/s134/s136/s137/s139) ship as
+recomputations-only, declared in DROPPED.md, with their inputs and outputs still shipped. ATLAS_A9 stays.
+
+Debts: (1) LEAD desk/review watch on unIaVmV8Aast5mPu — a desk verdict may exist at tick open; triage against
+DISPOSITIONS_round22.md; (2) the order-budget surface attempt 1 of 2 (prereg with the kill clause MAE>.15 /
+rank<.8 written before the run) — now the oldest unexecuted commitment; (3) cost column 23 gemm rows;
+(4) pipeline column b1; (5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad count; (8) L1/95 dtype; (9) membership
+stride; (10) split-K; (11) L2/34 class blind spot; (12) bellatrix same-arch control; (13) 24h-E1/CTA-edge/bt parked.
+
+Ops: CPU only, no spark login, no service touched or restarted. Wall clock 11:21 -> ~12:05 EST, over the 45-min
+target: the reflection, the three-way recomputation, a full prose pass, four package rebuilds against the entry
+cap, and the inside-the-zip verification.

@@ -1104,6 +1104,57 @@ ck("C77", "supplementary detail file" in p2t and "supplementary detail file" in 
    {"p2": "supplementary detail file" in p2t, "p4": "supplementary detail file" in p4t,
     "titles": "Mutation Analysis" in p5t})
 
+# ---- C78-C81 (round-22 repair, 2026-12-01): estimands, label populations, stochastic crossing ----
+# Every clause recomputes from the artifact named in the prose; none string-matches a summary.
+_s146 = load("s146_estimand_recompute.json")
+_cross = load("a10_crossing_neighborhood.json")
+_f1 = _s146.get("finding1") or {}
+_f2 = _s146.get("finding2") or {}
+_f3 = _s146.get("finding3") or {}
+_full64 = ((_f1.get("fp64") or {}).get("full_pool_set_change"))
+_fullie = ((_f1.get("tf32-off") or {}).get("full_pool_set_change"))
+_hand64 = ((_f1.get("fp64") or {}).get("hand_pool_set_change"))
+_handie = ((_f1.get("tf32-off") or {}).get("hand_pool_set_change"))
+_meas64 = (_s146.get("checks") or {}).get("F1_fp64_full_pool")
+ck("C78", _s146.get("verdict") == "RECOMPUTATION_REPRODUCES_REVIEW"
+   and not _s146.get("checks_failed")
+   and (_full64, _fullie, _hand64, _handie) == (52, 35, 48, 15)
+   and "full declared pool" in p1t and "52/56" in p1t and "35/56" in p1t
+   and "full declared pool" in p2t and "full-pool" in p3t
+   and "correct full-pool membership counts" in p2t,
+   {"verdict": _s146.get("verdict"), "failed": _s146.get("checks_failed"),
+    "counts": [_full64, _fullie, _hand64, _handie]})
+
+_cmp = (_f2.get("completed") or {})
+_lb = (_f2.get("label_B") or {})
+ck("C79", (_cmp.get("n_tf32_measured"), _cmp.get("n_tf32_over"), _cmp.get("n_tf32_within")) == (112, 81, 31)
+   and abs((_cmp.get("class_rule_accuracy") or 0) - 158 / 191) < 1e-12
+   and (_lb.get("n_tf32_measured"), _lb.get("n_tf32_over"), _lb.get("n_tf32_within")) == (105, 76, 29)
+   and abs((_lb.get("class_rule_accuracy") or 0) - 0.8115183246073299) < 1e-12
+   and "158/191 = 0.8272" in p3t and "0.8115" in p3t
+   and "original dominance labels" in p3t and "completed census" in p3t
+   and "76 of the 105 TF32-engine cards" not in p4t,
+   {"completed": [_cmp.get("n_tf32_measured"), _cmp.get("n_tf32_over"), _cmp.get("n_tf32_within")],
+    "label_B": [_lb.get("n_tf32_measured"), _lb.get("n_tf32_over"), _lb.get("n_tf32_within")]})
+
+_b = (_cross.get("bracket") or {})
+ck("C80", (_b.get("3608") or {}).get("pass_fraction") == 4 / 6
+   and (_b.get("3632") or {}).get("pass_fraction") == 2 / 6
+   and ((_cross.get("verdict") or {}).get("P2_n_monotone_seeds")) == 0
+   and "4 of 6" in p3t and "2 of 6" in p3t and "STOCHASTIC_TRANSITION" in p3t
+   and "predictable in magnitude but not in admission cost" not in p3t,
+   {"bracket": [(_b.get("3608") or {}).get("pass_fraction"), (_b.get("3632") or {}).get("pass_fraction")],
+    "monotone_seeds": (_cross.get("verdict") or {}).get("P2_n_monotone_seeds")})
+
+ck("C81", "Table 1" in p2t and "P_A ('highest', matmul TF32 off)" in p2t
+   and "P_M ('medium', bf16)" in p2t
+   and "procedure B (matmul TF32 enabled" in p2t
+   and "exact arithmetic" not in p1t and "exact arithmetic" not in p3t
+   and "ratios within a run do not" not in p2t and "ratios within a run do not" not in p4t
+   and "drift-free" in p4t,
+   {"table": "Table 1" in p2t, "procedures": "P_M ('medium', bf16)" in p2t,
+    "exact_arith_p1": "exact arithmetic" in p1t})
+
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
        "date": "2026-11-19", "n_checks": len(checks), "n_pass": n_pass,

@@ -32,16 +32,20 @@ property of a declared procedure, which is why every number here carries the pro
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
 
-**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks, but
-76 of the 105 TF32-engine cards exceed 1e-4 while 29 sit within budget at $\text{frac\_over}$ 0.0 (§3.5), so a
-reader who knows only the engine class knows which arithmetic the reference installed and not what the gate will
-say; the magnitude stays a per-task measurement.
+**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks under
+restricted profiling; in that completed census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31 sit within
+budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the earlier dominance
+labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). Under either definition a reader who knows only
+the engine class knows which arithmetic the reference installed and not what the gate will say; the magnitude
+stays a per-task measurement.
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
 delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
-on three gemm tuples: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a
+on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
+P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
 1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
-on it. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
+on it. P_B and P_M reproduced each other to four decimals on 8/8 draws, so the decomposition separates two
+arithmetic regimes rather than three. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
 per-task conv share has been measured, so there a
 reader should not add the two rates or treat either as "the" noise level of the gate.
 
@@ -63,10 +67,12 @@ establishes which engine ran, not that the same engine always runs.
 with every number that depends on it (§3.5's resolution ladder exists because of it) — but not every recorded run
 interleaves: `r1_conv_gated.py` times the eager, compiled and hand arms in separate 12-repetition blocks, so
 ratios read from those rows carry block-level uncertainty, and the s130 cost column is the run that interleaves
-arms within one design. Clocks are unlocked, so absolute times drift; ratios within a run do not. Regret figures
+arms within one design. Clocks are unlocked, so absolute times drift, and a ratio read inside one run carries much less of it without
+being drift-free. Regret figures
 are execution regret under the stated policy with the accounting given (§3.7), not total cost of ownership, and not
 a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k) is a ratio
-measured inside the same interleaved design, so it survives unlocked clocks even though the absolute times do not.
+measured inside the same interleaved design, so it is the most drift-robust quantity in the paper, though not a
+drift-free one.
 
 One further caveat belongs here rather than in a footnote: the auditors that certify the numbers in this
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are

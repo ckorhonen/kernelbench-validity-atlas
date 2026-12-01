@@ -35,13 +35,13 @@ is a candidate arm there, not the comparator, and it is named explicitly whereve
 Does a benchmark's pass/fail verdict measure the candidate kernel, or does it measure the reference the
 candidate is compared against? On one GB10 device the answer is the second, and the mechanism is specific:
 the vendor convolution library dispatches a *different numerical engine* depending on the declared tuple,
-and at the benchmark's shipped fp32 tolerance the reference's own deviation from exact arithmetic is the
+and at the benchmark's shipped fp32 tolerance the reference's own deviation from an fp64 accuracy anchor is the
 same order of magnitude as the gate's budget.
 
 The check itself is ordinary. KernelBench's evaluator compares a candidate output with a reference output
 and asks whether the difference exceeds a tolerance (`eval.py:get_tolerance_for_precision`: 1e-4 for fp32,
 1e-2 for fp16/bf16). The verdict is therefore a statement about $|e_c - e_r|$, where $e_c$ is the
-candidate's deviation from exact arithmetic and $e_r$ is the reference's. Nothing subtracts $e_r$ from a
+candidate's deviation from the fp64 accuracy anchor and $e_r$ is the reference's. Nothing subtracts $e_r$ from a
 shared allowance; a candidate that matches the reference closely passes whatever the reference's absolute
 error happens to be. That makes $e_r$ load-bearing, and $e_r$ is not a constant of the problem — it is an
 output of the reference's dispatch.
@@ -57,11 +57,15 @@ the reference realization changes, with shapes, inputs and candidate outputs hel
 The measurement that carries it is a paired intervention. On 56 convolution shapes from the benchmark's
 own contract set, holding every candidate output and every input fixed, swapping the reference realization
 from the library default to an fp64 anchor changes the restricted policy's selected arm on 21/56 rows
-(32/56 under the fastest-admitted policy of §2.3) and the admissible-set membership on 48/56, with 341
-individual arm verdicts flipping (`results/gate_stability.jsonl`, prereg sha 5ff93b20; recomputed in
-`results/s145b_authoritative_table.json`). A swap that changes only the numerical engine class — default to
-`allow_tf32=False`, no anchor — changes the selected arm on 11/56 rows and membership on 15/56, with 145
-flips. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
+(32/56 under the fastest-admitted policy of §2.3) and changes which arms pass the reference predicate:
+over the full declared pool of twelve arms, 52/56 rows change membership, and over the hand-only subset
+of that pool, 48/56; 341 individual arm verdicts flip (`results/gate_stability.jsonl`, prereg sha
+5ff93b20; recomputed in `results/s145b_authoritative_table.json` and `results/s146_estimand_recompute.json`).
+The full-pool count is 52 rather than 48 because the pool contains the benchmark's baseline arm, and the
+full-pool count equals exactly the number of rows on which a baseline arm flips. A swap that changes only
+the numerical engine class — default to `allow_tf32=False`, no anchor — changes the selected arm on 11/56
+rows, membership on 35/56 full-pool and 15/56 hand-only, with 145 flips. Every membership number in this
+paper names the set it is computed over. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
 56/56 rows against the default reference, on 21/56 against the tf32-off reference, and on 4/56 against the
 fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator
 `torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py`
@@ -77,7 +81,7 @@ with the inference it does and does not support. The definitions are deliberatel
 rounds of review that produced this paper found that every over-broad definition eventually collided with a
 number.
 
-**(Q1) Reference accuracy.** How far the recorded reference sits from exact arithmetic, measured as
+**(Q1) Reference accuracy.** How far the recorded reference sits from an fp64 accuracy anchor, measured as
 $\rho_{\max} = \max_{\text{elements}} |R_{\text{def}} - R_{64}| / (10^{-4} + 10^{-4}|R_{64}|)$ and
 $\text{frac\_over}$ = the fraction of elements whose deviation exceeds the gate's element budget. Both are
 **anchor-normalized diagnostics**, not evaluator-exact statements: they describe the reference against an
@@ -133,6 +137,20 @@ benchmark's own verdict machinery (§2.3), what is certified rather than promise
 resulting configuration-to-verdict chain looks like as a single table (§2.5). The input-draw axis is
 described in §2.6 because it interacts with the reference axis and must not be confused with it.
 
+**Table 1 — the populations this paper measures, and the procedure behind each number.** No number in this
+paper is quoted without the row below that produced it; where two numbers share a population but not a
+procedure, both are stated.
+
+| population | n | procedure | what it yields | stated limit |
+|---|---|---|---|---|
+| convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
+| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/228 per-arm label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it |
+| held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
+| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
+| anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
+| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
+| consequence matrix | 7 | five conv/convT compositions and two matmul rows, one draw each | existence of chained movement (§2.3) | an existence claim, not a rate |
+
 ## 2.1 The reference diagnostic
 
 The reference is measured against an fp64 anchor. For each shape the reference output is computed under the
@@ -167,12 +185,14 @@ timing re-read from the same recorded rows so that the only thing moving is the 
 Two arms of the intervention are reported separately because they answer different questions:
 
 - **Anchor swap (default → fp64).** This is the largest possible reference change on this device.
-  Delivered arm changes on 21/56 rows, admissible-set membership on 48/56, individual arm verdicts on 341
+  Delivered arm changes on 21/56 rows, set membership changes on 52/56 rows over the full declared pool of
+  twelve arms and on 48/56 over the hand-only subset, individual arm verdicts on 341
   cells (torch 52, torch_cmp 49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has
   median 0.0 and maximum 66.55 pp.
 - **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Delivered arm changes on 11/56 rows, membership on 15/56, and 145 arm verdicts
-  flip.
+  changing its precision. Delivered arm changes on 11/56 rows, membership on 35/56 full-pool and 15/56
+  hand-only, and 145 arm verdicts flip. The full-pool count equals the rows on which a baseline arm flips,
+  because the baseline is one of the twelve pool members.
 
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
@@ -218,10 +238,13 @@ The verdict-movement numbers are policy-conditional and are stated as such: the 
 deliveries; under policy F the same records give 28/56 and 32/56. What does not depend on the delivery policy
 is the per-arm label and set-membership movement, which s145b recomputes: the anchor swap flips 341 arm
 verdicts (baseline 52, compiled twin 49, each of the five IEEE tiles 48, every TF32 tile 0) and changes
-admissible-set membership on 48/56 rows; the engine-class swap flips 145 verdicts (baseline 35, compiled twin
-35, each IEEE tile 15, every TF32 tile 0) and changes membership on 15/56. Rows whose delivered arm's status
-changes — identity change or same-arm verdict flip — are 35/56 and 52/56, and that is the row the earlier
-draft mislabelled as admissible-set membership.
+set membership on 52/56 rows over the full declared pool and 48/56 over the hand-only subset; the
+engine-class swap flips 145 verdicts (baseline 35, compiled twin
+35, each IEEE tile 15, every TF32 tile 0) and changes membership on 35/56 full-pool and 15/56 hand-only.
+The full-pool figures are the ones an earlier draft reported as 35/52 and called "delivered-status change";
+they are also the correct full-pool membership counts, because the pool includes the baseline arm whose
+verdict flips on exactly those rows. Both sets are defined explicitly in §1.2 and recomputed in
+`results/s146_estimand_recompute.json`.
 
 The baseline row is the headline and needs both arms named. Eager torch, which is the benchmark's own
 baseline implementation and a candidate arm in the recorded pool, passes its own check on 56/56, 21/56 and
@@ -317,9 +340,10 @@ The instrument precedes the science, so the constants a reader needs in order to
 stated once. On GB10 the calibration run gives 48 SMs, 24 MB L2, a copy-bandwidth peak of 259 GB/s at 16 MiB
 falling to ~220 GB/s at large sizes, a single-shot launch floor of 7.5 µs and a back-to-back floor of 2.9 µs
 (a two-launch delta of 2.04 µs), and run-to-run drift of 0.2% (`results/calibration.json`,
-`results/e2b_floor.json`). Clock locking is unavailable on this host by permission, so every timing protocol
-here is interleaved A/B with L2 flush, 12 repetitions, and a reported spread; absolute times drift between
-days and ratios within a run do not.
+`results/e2b_floor.json`). Clock locking is unavailable on this host by permission, so the timing protocol
+is interleaved A/B with L2 flush and 12 repetitions wherever the run permits it, with a reported spread; the
+exceptions are stated in §4, where `r1_conv_gated.py` times arms in separate blocks. Absolute times drift
+between days, and only ratios from an interleaved run are treated as drift-robust.
 
 The elementwise triad boundary that opened the program replicated at 9.6 h with saturated bandwidth within
 0.13% (torch 229.8 → 229.6 GB/s, flat 227.2 → 226.9, persistent 220.3 → 220.4), and achieved effective
@@ -367,23 +391,32 @@ magnitude in both $\rho_{\max}$ and $\text{frac\_over}$: Winograd 10.195 / 0.005
 0.192). Inside the fp32 class there is a genuine depth law — $\rho_{\max}$ rises monotonically from 0.005 to
 5.82 with kernel depth — but that law does not cross classes.
 
-For fp32 matmul the reference crosses the budget between K = 3608 and K = 3632 at M=N=1024
-(`results/a6d_crossing.json`), which is a property of accumulation depth rather than of dispatch. The
-LayerNorm reference on the official L1/40 shape consumes 2.53x its budget at kappa 1000
+For fp32 matmul the reference crosses the budget near K = 3608-3632 at M=N=1024, but the crossing is a
+stochastic transition rather than a threshold: in the six-seed follow-up (`results/a10_crossing_neighborhood.json`,
+prereg frozen in its docstring) 4 of 6 draws pass at K=3608 and 2 of 6 at K=3632, no seed is monotone in
+$\rho$ across the neighborhood, and the sharp-transition test fails, so the artifact's own verdict is
+STOCHASTIC_TRANSITION and the measured object is a pass-probability curve (0.33 at 3584, 0.17 at 3600, 0.50 at
+3616, 0.33 at 3632, then 0.0 from 3680). The single-draw bracket in the earlier draft is retained only as an
+observation, and the attribution to accumulation depth is a hypothesis this follow-up does not settle.
+The LayerNorm reference on the official L1/40 shape consumes 2.53x its budget at kappa 1000
 (`results/a11_layernorm_reference_dist.json`), so the reference-side problem is not confined to convolution.
 
 Two things follow. First, the reference's own error is comparable to the gate's budget on shapes a kernel
 author would treat as interchangeable — which is why the paired intervention in §2.2 moves anything at all.
-Second, the deviation is *predictable in magnitude but not in admission cost*: $\rho_{\max}$ compresses
+Second, the deviation *ranks* better than it *prices*: $\rho_{\max}$ compresses
 out-of-fold at Spearman 0.833 from geometry alone and 0.986 with the engine class
 (`results/a8_analysis.json`), while $\text{frac\_over}$ does not compress without the class (bulk accuracy
-0.7917 without it, 1.0 with it). That asymmetry is why §1.3 defines Q1 as a diagnostic and Q3 as a
+0.7917 without it, 1.0 with it). Spearman measures ordering, not magnitude, and the magnitude law itself
+failed its own test (Appendix A.5), so "predictable in magnitude" is claimed here only in the ranking sense.
+That asymmetry is why §1.3 defines Q1 as a diagnostic and Q3 as a
 class-level predictor.
 
 ## 3.3 Verdict movement under the paired intervention
 
-The anchor swap changes the delivered arm on 21/56 rows, membership on 48/56, and 341 arm verdicts; the
-engine-class-only swap changes the delivered arm on 11/56, membership on 15/56, and 145 verdicts (§2.2).
+The anchor swap changes the delivered arm on 21/56 rows, set membership on 52/56 rows over the full declared
+pool (48/56 hand-only), and 341 arm verdicts; the
+engine-class-only swap changes the delivered arm on 11/56, membership on 35/56 full-pool and 15/56 hand-only,
+and 145 verdicts (§2.2).
 The regret consequence is bounded rather than dramatic: median regret delta 0.0, maximum 66.55 pp.
 
 The per-arm pattern is itself informative and was mislabelled in an earlier draft. Under the **anchor** swap
@@ -440,20 +473,22 @@ non-degenerate on the speed axis. Any "distinct behaviour" count in this paper c
 reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
-once, with one input draw per task and one fp64 anchor per task, and the engine label comes from restricted
+once, with one input draw per task and one fp64 accuracy anchor per task, and the engine label comes from restricted
 profiling of the reference call rather than from a dominance read (§2.6, `results/s107_summary.json`,
 `results/s141_analysis.json`). Because it is one draw per task, 180 of the 191 rows are diagnostics with no
 draw band and only 25 carry a measured band, so the 83/191 count is a population count under one declared
-procedure and one draw, not a rate. The engine class field is now complete on all 191 mapped tasks — 112 TF32
-tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after
-restricted-profiling the 46 dominance-blind cards under the shipped default with a whole-model fp64 anchor
-(46/46 ok, repeat control bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine,
-only 76 exceed 1e-4 (72.4%) and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm,
-transposed-conv and elementwise
-shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
-usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
-knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the
-gate remains a per-task measurement (`results/s141_analysis.json`).
+procedure and one draw, not a rate. Two label definitions exist in the record and each analysis here names
+the one it uses. Under the **original dominance labels** (`label_B` in the cards) 105 tasks carry a TF32
+tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within budget, with class-alone accuracy 0.8115
+against a base rate of 0.5654. Under the **completed census**, which substitutes restricted-profile labels
+for the 59 previously `OTHER` tasks — 13 from s114 and 46 from the leg-B rerun (46/46 ok, repeat control
+bit-identical 3/3, anchor repeat 0.0) — the population is 112 TF32 tensor-op engines, 16 fp32-SIMT, 36 other
+arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of which 81 exceed 1e-4 (72.3%), 31 sit within
+budget with $\text{frac\_over}$ exactly 0.0, and class-alone accuracy is 158/191 = 0.8272
+(`results/s146_estimand_recompute.json`). The earlier draft quoted the 105-task statistics while calling them
+the completed population; both are now stated as what they are. The frozen bar was 0.90, so under either
+definition the class is a usable prior and not a certificate: knowing the engine tells a reader what arithmetic
+the reference installed, while the magnitude that decides the gate remains a per-task measurement.
 
 ## 3.6 The tolerance frontier is descriptive
 
@@ -542,16 +577,20 @@ property of a declared procedure, which is why every number here carries the pro
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
 
-**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks, but
-76 of the 105 TF32-engine cards exceed 1e-4 while 29 sit within budget at $\text{frac\_over}$ 0.0 (§3.5), so a
-reader who knows only the engine class knows which arithmetic the reference installed and not what the gate will
-say; the magnitude stays a per-task measurement.
+**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks under
+restricted profiling; in that completed census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31 sit within
+budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the earlier dominance
+labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). Under either definition a reader who knows only
+the engine class knows which arithmetic the reference installed and not what the gate will say; the magnitude
+stays a per-task measurement.
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
 delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
-on three gemm tuples: eight draws × three declared procedures give eta²_procedure 0.9975-0.9993 against a
+on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
+P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
 1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
-on it. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
+on it. P_B and P_M reproduced each other to four decimals on 8/8 draws, so the decomposition separates two
+arithmetic regimes rather than three. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
 per-task conv share has been measured, so there a
 reader should not add the two rates or treat either as "the" noise level of the gate.
 
@@ -573,10 +612,12 @@ establishes which engine ran, not that the same engine always runs.
 with every number that depends on it (§3.5's resolution ladder exists because of it) — but not every recorded run
 interleaves: `r1_conv_gated.py` times the eager, compiled and hand arms in separate 12-repetition blocks, so
 ratios read from those rows carry block-level uncertainty, and the s130 cost column is the run that interleaves
-arms within one design. Clocks are unlocked, so absolute times drift; ratios within a run do not. Regret figures
+arms within one design. Clocks are unlocked, so absolute times drift, and a ratio read inside one run carries much less of it without
+being drift-free. Regret figures
 are execution regret under the stated policy with the accounting given (§3.7), not total cost of ownership, and not
 a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k) is a ratio
-measured inside the same interleaved design, so it survives unlocked clocks even though the absolute times do not.
+measured inside the same interleaved design, so it is the most drift-robust quantity in the paper, though not a
+drift-free one.
 
 One further caveat belongs here rather than in a footnote: the auditors that certify the numbers in this
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are
@@ -603,7 +644,8 @@ results) — so tolerance-dependent admissibility is already studied there. This
 variable. The object here is narrower: the per-shape minimum over a fixed candidate pool at a declared
 tolerance, and, separately, the reference-realization axis, which is varied rather than aggregated. The
 matched measurement is §2.2: at fixed shapes, inputs and candidate outputs, changing only the reference
-realization changes the restricted policy's selected arm on 21/56 rows and membership on 48/56, and a pure
+realization changes the restricted policy's selected arm on 21/56 rows and set membership on 52/56 over the full
+declared pool (48/56 over the hand-only subset), and a pure
 engine-class swap accounts for 11 of those rows (§2.3 states both delivery policies and the three separate
 quantities). A scope limit is stated rather than implied: the dispatch map is measured on
 the 56-shape contract set and only 2 of those shapes exactly match the Table 1 tuples, so the map explains
@@ -626,8 +668,9 @@ own verdict. The concrete novel facts are (a) the baseline arm's verdict is refe
 21/56, 4/56 against default, tf32-off and fp64 references on the same candidates and inputs; (b) the engine
 that produced each reference is observed rather than inferred, with its transition distribution printed
 (§3.1); (c) the evaluator-exact status of the swap labels is certified on 2,016 retained-margin cells rather
-than asserted; and (d) the input-draw axis is quantified on the same population (26/228 labels, median 5.9x
-ratio swing). None of the three checker papers varies the reference realization while holding candidates and
+than asserted; and (d) the input-draw axis is quantified on the 24 reduction shapes, a different population from the 56-shape
+convolution intervention (§2.6 separates the two), where fresh draws change 26/228 labels at a median 5.9x ratio
+swing. None of the three checker papers varies the reference realization while holding candidates and
 inputs fixed, and none reports the baseline arm's own pass rate as a function of the reference.
 
 **What is not new, and is stated as such.** Tolerance-conditional admissibility (Zhang); the observation

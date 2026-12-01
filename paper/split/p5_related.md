@@ -16,7 +16,8 @@ results) — so tolerance-dependent admissibility is already studied there. This
 variable. The object here is narrower: the per-shape minimum over a fixed candidate pool at a declared
 tolerance, and, separately, the reference-realization axis, which is varied rather than aggregated. The
 matched measurement is §2.2: at fixed shapes, inputs and candidate outputs, changing only the reference
-realization changes the restricted policy's selected arm on 21/56 rows and membership on 48/56, and a pure
+realization changes the restricted policy's selected arm on 21/56 rows and set membership on 52/56 over the full
+declared pool (48/56 over the hand-only subset), and a pure
 engine-class swap accounts for 11 of those rows (§2.3 states both delivery policies and the three separate
 quantities). A scope limit is stated rather than implied: the dispatch map is measured on
 the 56-shape contract set and only 2 of those shapes exactly match the Table 1 tuples, so the map explains
@@ -39,8 +40,9 @@ own verdict. The concrete novel facts are (a) the baseline arm's verdict is refe
 21/56, 4/56 against default, tf32-off and fp64 references on the same candidates and inputs; (b) the engine
 that produced each reference is observed rather than inferred, with its transition distribution printed
 (§3.1); (c) the evaluator-exact status of the swap labels is certified on 2,016 retained-margin cells rather
-than asserted; and (d) the input-draw axis is quantified on the same population (26/228 labels, median 5.9x
-ratio swing). None of the three checker papers varies the reference realization while holding candidates and
+than asserted; and (d) the input-draw axis is quantified on the 24 reduction shapes, a different population from the 56-shape
+convolution intervention (§2.6 separates the two), where fresh draws change 26/228 labels at a median 5.9x ratio
+swing. None of the three checker papers varies the reference realization while holding candidates and
 inputs fixed, and none reports the baseline arm's own pass rate as a function of the reference.
 
 **What is not new, and is stated as such.** Tolerance-conditional admissibility (Zhang); the observation

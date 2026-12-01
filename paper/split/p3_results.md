@@ -31,23 +31,32 @@ magnitude in both $\rho_{\max}$ and $\text{frac\_over}$: Winograd 10.195 / 0.005
 0.192). Inside the fp32 class there is a genuine depth law — $\rho_{\max}$ rises monotonically from 0.005 to
 5.82 with kernel depth — but that law does not cross classes.
 
-For fp32 matmul the reference crosses the budget between K = 3608 and K = 3632 at M=N=1024
-(`results/a6d_crossing.json`), which is a property of accumulation depth rather than of dispatch. The
-LayerNorm reference on the official L1/40 shape consumes 2.53x its budget at kappa 1000
+For fp32 matmul the reference crosses the budget near K = 3608-3632 at M=N=1024, but the crossing is a
+stochastic transition rather than a threshold: in the six-seed follow-up (`results/a10_crossing_neighborhood.json`,
+prereg frozen in its docstring) 4 of 6 draws pass at K=3608 and 2 of 6 at K=3632, no seed is monotone in
+$\rho$ across the neighborhood, and the sharp-transition test fails, so the artifact's own verdict is
+STOCHASTIC_TRANSITION and the measured object is a pass-probability curve (0.33 at 3584, 0.17 at 3600, 0.50 at
+3616, 0.33 at 3632, then 0.0 from 3680). The single-draw bracket in the earlier draft is retained only as an
+observation, and the attribution to accumulation depth is a hypothesis this follow-up does not settle.
+The LayerNorm reference on the official L1/40 shape consumes 2.53x its budget at kappa 1000
 (`results/a11_layernorm_reference_dist.json`), so the reference-side problem is not confined to convolution.
 
 Two things follow. First, the reference's own error is comparable to the gate's budget on shapes a kernel
 author would treat as interchangeable — which is why the paired intervention in §2.2 moves anything at all.
-Second, the deviation is *predictable in magnitude but not in admission cost*: $\rho_{\max}$ compresses
+Second, the deviation *ranks* better than it *prices*: $\rho_{\max}$ compresses
 out-of-fold at Spearman 0.833 from geometry alone and 0.986 with the engine class
 (`results/a8_analysis.json`), while $\text{frac\_over}$ does not compress without the class (bulk accuracy
-0.7917 without it, 1.0 with it). That asymmetry is why §1.3 defines Q1 as a diagnostic and Q3 as a
+0.7917 without it, 1.0 with it). Spearman measures ordering, not magnitude, and the magnitude law itself
+failed its own test (Appendix A.5), so "predictable in magnitude" is claimed here only in the ranking sense.
+That asymmetry is why §1.3 defines Q1 as a diagnostic and Q3 as a
 class-level predictor.
 
 ## 3.3 Verdict movement under the paired intervention
 
-The anchor swap changes the delivered arm on 21/56 rows, membership on 48/56, and 341 arm verdicts; the
-engine-class-only swap changes the delivered arm on 11/56, membership on 15/56, and 145 verdicts (§2.2).
+The anchor swap changes the delivered arm on 21/56 rows, set membership on 52/56 rows over the full declared
+pool (48/56 hand-only), and 341 arm verdicts; the
+engine-class-only swap changes the delivered arm on 11/56, membership on 35/56 full-pool and 15/56 hand-only,
+and 145 verdicts (§2.2).
 The regret consequence is bounded rather than dramatic: median regret delta 0.0, maximum 66.55 pp.
 
 The per-arm pattern is itself informative and was mislabelled in an earlier draft. Under the **anchor** swap
@@ -104,20 +113,22 @@ non-degenerate on the speed axis. Any "distinct behaviour" count in this paper c
 reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
-once, with one input draw per task and one fp64 anchor per task, and the engine label comes from restricted
+once, with one input draw per task and one fp64 accuracy anchor per task, and the engine label comes from restricted
 profiling of the reference call rather than from a dominance read (§2.6, `results/s107_summary.json`,
 `results/s141_analysis.json`). Because it is one draw per task, 180 of the 191 rows are diagnostics with no
 draw band and only 25 carry a measured band, so the 83/191 count is a population count under one declared
-procedure and one draw, not a rate. The engine class field is now complete on all 191 mapped tasks — 112 TF32
-tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after
-restricted-profiling the 46 dominance-blind cards under the shipped default with a whole-model fp64 anchor
-(46/46 ok, repeat control bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine,
-only 76 exceed 1e-4 (72.4%) and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm,
-transposed-conv and elementwise
-shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
-usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
-knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the
-gate remains a per-task measurement (`results/s141_analysis.json`).
+procedure and one draw, not a rate. Two label definitions exist in the record and each analysis here names
+the one it uses. Under the **original dominance labels** (`label_B` in the cards) 105 tasks carry a TF32
+tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within budget, with class-alone accuracy 0.8115
+against a base rate of 0.5654. Under the **completed census**, which substitutes restricted-profile labels
+for the 59 previously `OTHER` tasks — 13 from s114 and 46 from the leg-B rerun (46/46 ok, repeat control
+bit-identical 3/3, anchor repeat 0.0) — the population is 112 TF32 tensor-op engines, 16 fp32-SIMT, 36 other
+arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of which 81 exceed 1e-4 (72.3%), 31 sit within
+budget with $\text{frac\_over}$ exactly 0.0, and class-alone accuracy is 158/191 = 0.8272
+(`results/s146_estimand_recompute.json`). The earlier draft quoted the 105-task statistics while calling them
+the completed population; both are now stated as what they are. The frozen bar was 0.90, so under either
+definition the class is a usable prior and not a certificate: knowing the engine tells a reader what arithmetic
+the reference installed, while the magnitude that decides the gate remains a per-task measurement.
 
 ## 3.6 The tolerance frontier is descriptive
 

@@ -64,6 +64,13 @@ def _jsonl(name):
             return [json.loads(l) for l in _open(cand)]
     raise SystemExit("missing " + name)
 
+def _load_json(name):
+    for cand in (os.path.join(RES, name), os.path.join(RES, name + ".gz")):
+        if os.path.exists(cand):
+            return json.load(_open(cand))
+    raise SystemExit("missing " + name)
+
+
 gs = _jsonl("gate_stability.jsonl")
 arms = gs[0]["arms"]
 assert len(gs) == 56, len(gs)
@@ -96,7 +103,7 @@ for key, label in (("pass_ieee", "tf32-off"), ("pass_64", "fp64")):
 
 cards = _jsonl("s135_reference_cards_v2.jsonl")
 key = {"L%s/%s" % (c["task"]["level"], c["task"]["problem_id"]): c for c in cards}
-ck = json.load(open(os.path.join(RES, "s141_class_key.json")))
+ck = _load_json("s141_class_key.json")
 restricted = {r["task"]: r["restricted"] for r in ck["t1"]["rows"]}
 blind = {r["task"]: r["compute_class"] for r in _jsonl("s141_blind_profile.jsonl")}
 assert len(key) == 191 and len(restricted) == 13 and len(blind) == 46
@@ -131,7 +138,7 @@ def t2(defn):
 f2 = dict(label_B=t2({k: (c.get("reference") or {}).get("label_B") for k, c in key.items()}),
           completed=t2(completed))
 
-cross = json.load(open(os.path.join(RES, "a10_crossing_neighborhood.json")))
+cross = _load_json("a10_crossing_neighborhood.json")
 f3 = dict(frozen_verdict=cross["verdict"], bracket=cross["bracket"],
           n_monotone_seeds=cross["verdict"]["P2_n_monotone_seeds"],
           pass_fraction_by_K={K: v["pass_fraction"] for K, v in cross["by_K"].items()})

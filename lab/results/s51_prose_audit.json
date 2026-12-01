@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
- "n_checks": 77,
- "n_pass": 77,
+ "n_checks": 81,
+ "n_pass": 81,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 115,
-    "found": 115,
+    "cited": 121,
+    "found": 121,
     "missing": []
    }
   },
@@ -1101,6 +1101,56 @@
     "p2": true,
     "p4": true,
     "titles": true
+   }
+  },
+  {
+   "id": "C78",
+   "ok": true,
+   "detail": {
+    "verdict": "RECOMPUTATION_REPRODUCES_REVIEW",
+    "failed": [],
+    "counts": [
+     52,
+     35,
+     48,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C79",
+   "ok": true,
+   "detail": {
+    "completed": [
+     112,
+     81,
+     31
+    ],
+    "label_B": [
+     105,
+     76,
+     29
+    ]
+   }
+  },
+  {
+   "id": "C80",
+   "ok": true,
+   "detail": {
+    "bracket": [
+     0.6666666666666666,
+     0.3333333333333333
+    ],
+    "monotone_seeds": 0
+   }
+  },
+  {
+   "id": "C81",
+   "ok": true,
+   "detail": {
+    "table": true,
+    "procedures": true,
+    "exact_arith_p1": false
    }
   }
  ]
