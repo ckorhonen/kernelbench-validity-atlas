@@ -96,8 +96,8 @@ def fastest_admitted(passmap, times):
 
 def main():
     import gzip
-_rows = gzip.open(GS, "rt") if GS.endswith(".gz") else open(GS)
-rows = [json.loads(l) for l in _rows]
+    _rows = gzip.open(GS, "rt") if GS.endswith(".gz") else open(GS)
+    rows = [json.loads(l) for l in _rows]
     times = json.load(open(TIMES))
     assert len(rows) == 56, len(rows)
     out = []

@@ -1,0 +1,63 @@
+{
+ "prereg": "s145 docstring, frozen pre-run",
+ "inputs": {
+  "gate_stability.jsonl": "/Users/ckorhonen/rstation/kernelbench/supplement_v19/results/gate_stability.jsonl.gz",
+  "r1_times.json": "/Users/ckorhonen/rstation/kernelbench/supplement_v19/kernels/r1_times.json"
+ },
+ "tie_out_restricted": "168/168 (56 rows x 3 references) reproduce the recorded gate arm and gate_t",
+ "def_flags": {
+  "rows": 56,
+  "selection_change": 9,
+  "restricted_selected_failing": 0,
+  "pool_empty": 0,
+  "failing_fallback_despite_pass": 0,
+  "restricted_inrule": 25,
+  "restricted_selectable_arms": [
+   "imp_B32x32[ieee]",
+   "torch"
+  ],
+  "F_arms": {
+   "torch": 45,
+   "imp_B32x32[ieee]": 3,
+   "torch_cmp": 8
+  }
+ },
+ "ieee_tf32off": {
+  "rows": 56,
+  "selection_change": 28,
+  "restricted_selected_failing": 24,
+  "pool_empty": 20,
+  "failing_fallback_despite_pass": 4,
+  "restricted_inrule": 25,
+  "restricted_selectable_arms": [
+   "imp_B32x32[ieee]",
+   "torch"
+  ],
+  "F_arms": {
+   "imp_B32x32[ieee]": 18,
+   "torch": 15,
+   "torch_cmp": 3,
+   "null": 20
+  }
+ },
+ "anchor64": {
+  "rows": 56,
+  "selection_change": 32,
+  "restricted_selected_failing": 31,
+  "pool_empty": 4,
+  "failing_fallback_despite_pass": 27,
+  "restricted_inrule": 25,
+  "restricted_selectable_arms": [
+   "imp_B32x32[ieee]",
+   "torch"
+  ],
+  "F_arms": {
+   "imp_B32x32[ieee]": 45,
+   "imp_B64x32[ieee]": 3,
+   "null": 4,
+   "imp_B128x64[ieee]": 2,
+   "imp_B64x64[ieee]": 1,
+   "torch": 1
+  }
+ }
+}
