@@ -356,7 +356,7 @@
   }
  },
  "cushion": {
-  "date": "2026-12-01T02:06:27Z",
+  "date": "2026-12-01T02:06:47Z",
   "prereg": "lab/cushion_screen_prereg.md (thresholds frozen pre-run)",
   "train": {
    "n": 360,

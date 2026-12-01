@@ -40,8 +40,16 @@ CPU only; no GPU, no service touched.
 """
 import json, os, collections
 
+def _kb_res_dir(here):
+    for cand in (os.path.join(here, "results"), os.path.join(os.path.dirname(here), "results")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, "results")
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
+RES = _kb_res_dir(HERE)
+os.makedirs(RES, exist_ok=True)
 GS = os.path.join(RES, "gate_stability.jsonl")
 TIMES = os.path.join(HERE, "r1_times.json")
 OUT_ROWS = os.path.join(RES, "s145_delivery_policies.json")

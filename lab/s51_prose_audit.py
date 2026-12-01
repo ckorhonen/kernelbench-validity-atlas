@@ -1098,8 +1098,8 @@ ck("C76", "shipped 1e-2 gate" not in _allsrc and "shipped 1e-2 allclose" not in 
 
 ck("C77", "supplementary detail file" in p2t and "supplementary detail file" in p4t
    and "DETAIL_SECTIONS.md" in p4t
-   and "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles" in p5t
-   and "How Much of a Real Workload Can LLM-Generated GPU Kernels Actually Reach?" in p5t
+   and "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles" in " ".join(p5t.split())
+   and "How Much of a Real Workload Can LLM-Generated GPU Kernels Actually Reach?" in " ".join(p5t.split())
    and "not pinnable" not in p4t,
    {"p2": "supplementary detail file" in p2t, "p4": "supplementary detail file" in p4t,
     "titles": "Mutation Analysis" in p5t})
