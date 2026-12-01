@@ -46,11 +46,20 @@ def _git_worktree(path):
     return r.returncode == 0 and r.stdout.strip() == "true"
 
 
-# Deletion guard (round-19): recursive deletion only in a git work tree, or when OUT carries the marker
-# this builder writes on success. Anywhere else OUT is created if absent and files are overwritten.
-REPO_BUILD = _git_worktree(ROOT)
-OUT = os.path.join(ROOT, "supplement_v19") if REPO_BUILD else ROOT
-META_FILE = "submit_metadata_r19.json"
+# ROUND-20 FIX (desk rejection of cVda6EGlnjLJ7nwM). Ownership of the output directory is proven by
+# CONTENT, never by location. The round-19 guard granted deletion rights to any directory whenever the
+# process happened to run inside a git work tree; a repository can hold a supplement directory that this
+# builder did not create, and the round-19 code erased it. Now a directory is deleted only when it
+# carries a .build_output marker whose content names THIS builder (the JSON form also records the
+# absolute output path and is checked against it); the marker is written when the directory is claimed,
+# before anything is emitted, so even a failed build leaves proof of ownership behind. In package
+# context (a MANIFEST.sha256 beside ROOT) nothing is ever deleted and no marker is written: the shipped
+# copy verifies the manifest instead of rebuilding.
+BUILDER_ID = "s65_supplement_build_v19"
+PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
+REPO_BUILD = not PACKAGE_CONTEXT
+OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v19")
+META_FILE = "submit_metadata_r20.json"
 BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
@@ -59,7 +68,7 @@ s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_i
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
-s141_class_key.py s141_analysis.py
+s141_class_key.py s141_analysis.py s143_guard_selftest.py
 s133_analysis.py s134_analysis.py s136_analysis.py s137_analysis.py s139_analysis.py
 """.split()
 
@@ -71,7 +80,7 @@ a10_crossing_neighborhood.py a11_layernorm_reference_dist.py s56_heldout_contrac
 tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e59_epsilon_sweep.py
 r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
-s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py
+s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py s65_supplement_build_v19.py
 """.split()
 
 PREREGS = """
@@ -222,16 +231,55 @@ def git_pin():
     return r.stdout.strip()
 
 
+def _marker_ok(d):
+    """True only when d carries a marker naming THIS builder. Location is not evidence of ownership."""
+    p = os.path.join(d, MARKER)
+    if not os.path.isfile(p):
+        return False
+    try:
+        m = json.load(open(p))
+    except Exception:
+        m = None
+    if isinstance(m, dict):
+        if m.get("builder") != BUILDER_ID:
+            return False
+        out = m.get("out")
+        return out is None or os.path.abspath(str(out)) == os.path.abspath(d)
+    try:
+        return BUILDER_ID in open(p).read()   # legacy prose marker: accepted only because it names us
+    except Exception:
+        return False
+
+
+def _write_marker(d, state):
+    json.dump({"builder": BUILDER_ID, "out": os.path.abspath(d), "state": state,
+               "created": __import__("datetime").datetime.utcnow().isoformat() + "Z"},
+              open(os.path.join(d, MARKER), "w"), indent=1)
+
+
 def reset_out():
+    """Create OUT. Erase it only when it is provably this builder's own output."""
     if not os.path.isdir(OUT):
         os.makedirs(OUT, exist_ok=True)
+        if OUT != ROOT:
+            _write_marker(OUT, "building")
         return
-    if REPO_BUILD or os.path.exists(os.path.join(OUT, MARKER)):
+    if _marker_ok(OUT):
         shutil.rmtree(OUT)
-    os.makedirs(OUT, exist_ok=True)
-
+        os.makedirs(OUT, exist_ok=True)
+        _write_marker(OUT, "building")
+        return
+    if OUT == ROOT:
+        return                      # package context: rebuild in place, delete nothing, write no marker
+    if not os.listdir(OUT):
+        _write_marker(OUT, "building")   # empty directory: adopt it, nothing can be lost
+        return
+    sys.exit("refusing to erase %s: no %s marker naming %s. Delete it yourself if it is stale; "
+             "this builder does not guess." % (OUT, MARKER, BUILDER_ID))
 
 def main():
+    if PACKAGE_CONTEXT:
+        return verify_manifest()
     reset_out()
 
     pin = git_pin()
@@ -550,7 +598,7 @@ def main():
         for fn in sorted(files):
             p = os.path.join(dirpath, fn)
             rel = os.path.relpath(p, OUT)
-            if rel == "MANIFEST.sha256":
+            if rel in ("MANIFEST.sha256", MARKER):
                 continue
             total += os.path.getsize(p)
             manifest.append((sha(p), rel))
@@ -569,8 +617,8 @@ def main():
     except Exception as e:
         errors.append(f"manifest regeneration from package failed: {e}")
 
-    with open(os.path.join(OUT, MARKER), "w") as f:
-        f.write("written by s65_supplement_build_v19.py on a successful build\n")
+    if OUT != ROOT:
+        _write_marker(OUT, "complete")
     print(f"final files={len(manifest)} expanded_bytes={total}")
     if errors:
         for e in errors:
@@ -613,14 +661,42 @@ in that invocation. Two changes, at the producer:
 1. **The shipped copy deletes nothing.** Run from inside an unpacked package it now verifies
    `MANIFEST.sha256` against the files beside it and prints `verified N/N`; it rebuilds only inside a git
    work tree, where its output directory is its own product.
-2. **The deletion itself is guarded.** Recursive deletion happens only in a git work tree or when the
-   directory carries the `.build_output` marker this builder writes on a successful build. The builder
-   that produced this package is `lab/s65_supplement_build_v19.py` at the pinned commit; it carries the
-   same guard.
+2. **The deletion itself is guarded.** Recursive deletion happens only when the directory carries the
+   `.build_output` marker this builder writes on a successful build. The builder that produced this
+   package is `lab/s65_supplement_build_v19.py` at the pinned commit; it carries the same guard.
+   (Superseded in r20: location alone no longer grants deletion — see "What changed in r20" below.)
 
 Reproduce the check in one command from the unpacked package: `python3 kernels/s57_supplement_build_v9.py`
 — it must print `verified 184/184 manifest entries from inside the package` and exit 0, before any other
 packaged script has rewritten an artifact.
+
+## What changed in r20, and why (packaging only)
+
+The cVda6EGlnjLJ7nwM desk rejection named one shipped action: `kernels/s57_supplement_build_v9.py`'s
+`reset_out()` deleted its output directory because the process ran in a git work tree, not because the
+builder had created that directory. The r19 note above claimed an ownership guard that the code did not
+implement: `own = REPO_BUILD or marker`, where `REPO_BUILD` is a property of the location.
+
+The repair makes ownership content-proven rather than location-proven, and ships a self-test instead of a
+promise:
+
+1. **A directory is erased only when a `.build_output` marker inside it names this builder.** The JSON
+   form also records the absolute output path, which is checked against the directory being erased. A
+   marker naming another builder, a marker naming this builder but a different path, or no marker at all
+   means the builder refuses with a message and deletes nothing. A git work tree grants nothing.
+2. **The marker is written when the directory is claimed, before anything is emitted**, so a build that
+   dies halfway still leaves proof of ownership for the next run. Legacy prose markers are accepted only
+   because their text names the builder; the next build rewrites them in JSON.
+3. **Package context is detected by content** — a `MANIFEST.sha256` beside `ROOT` — not by git. There the
+   shipped copy verifies the manifest, deletes nothing, writes no marker, and rebuilds nothing.
+4. **The guard is exercised, not asserted.** `kernels/s143_guard_selftest.py` runs eight cases against
+   both builders from inside the package: foreign directory with no marker, marker naming another
+   builder, marker naming this builder with a different path, a valid JSON marker, a legacy marker, an
+   empty directory, an absent directory, and package context. Each case states its expected outcome and
+   the script exits non-zero if any departs from it. It runs in the package's CPU gate, so a regression
+   is a red build rather than a review finding.
+
+No manuscript, measurement or metadata change: the body and every artifact are byte-identical to r19/v7.
 
 ## What changed in r18, and why
 

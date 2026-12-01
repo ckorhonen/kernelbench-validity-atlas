@@ -37,14 +37,19 @@ def _git_worktree(path):
     return r.returncode == 0 and r.stdout.strip() == "true"
 
 
-# Round-19 fix (desk rejection of oAA0MKbE-sco-E-A): this file ships INSIDE the package and is run from
-# there, where ROOT is the package root and there is no git work tree. A plain rmtree(OUT) there deleted
-# a directory the builder had not created in that invocation. Two changes: (a) OUT is a sibling build
-# directory only in a repo build and the package root itself otherwise, so the shipped copy rebuilds in
-# place; (b) recursive deletion is guarded -- it happens only in a git work tree, or when OUT carries the
-# marker this builder writes on a successful build.
-REPO_BUILD = _git_worktree(ROOT)
-OUT = os.path.join(ROOT, "supplement_v9") if REPO_BUILD else ROOT
+# ROUND-20 FIX (desk rejection of cVda6EGlnjLJ7nwM). Ownership of the output directory is proven by
+# CONTENT, never by location. The round-19 guard granted deletion rights to any directory whenever the
+# process happened to run inside a git work tree; a repository can hold a supplement directory that this
+# builder did not create, and the round-19 code erased it. Now a directory is deleted only when it
+# carries a .build_output marker whose content names THIS builder (the JSON form also records the
+# absolute output path and is checked against it); the marker is written when the directory is claimed,
+# before anything is emitted, so even a failed build leaves proof of ownership behind. In package
+# context (a MANIFEST.sha256 beside ROOT) nothing is ever deleted and no marker is written: the shipped
+# copy verifies the manifest instead of rebuilding.
+BUILDER_ID = "s57_supplement_build_v9"
+PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
+REPO_BUILD = not PACKAGE_CONTEXT
+OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v9")
 META_FILE = "submit_metadata_r17.json"
 BUDGET = 2_000_000
 
@@ -175,16 +180,51 @@ def git_pin():
         return None
 
 
+def _marker_ok(d):
+    """True only when d carries a marker naming THIS builder. Location is not evidence of ownership."""
+    p = os.path.join(d, MARKER)
+    if not os.path.isfile(p):
+        return False
+    try:
+        m = json.load(open(p))
+    except Exception:
+        m = None
+    if isinstance(m, dict):
+        if m.get("builder") != BUILDER_ID:
+            return False
+        out = m.get("out")
+        return out is None or os.path.abspath(str(out)) == os.path.abspath(d)
+    try:
+        return BUILDER_ID in open(p).read()   # legacy prose marker: accepted only because it names us
+    except Exception:
+        return False
+
+
+def _write_marker(d, state):
+    json.dump({"builder": BUILDER_ID, "out": os.path.abspath(d), "state": state,
+               "created": __import__("datetime").datetime.utcnow().isoformat() + "Z"},
+              open(os.path.join(d, MARKER), "w"), indent=1)
+
+
 def reset_out():
-    """Create OUT. Never erase a directory this builder cannot identify as its own output."""
+    """Create OUT. Erase it only when it is provably this builder's own output."""
     if not os.path.isdir(OUT):
         os.makedirs(OUT, exist_ok=True)
+        if OUT != ROOT:
+            _write_marker(OUT, "building")
         return
-    own = REPO_BUILD or os.path.exists(os.path.join(OUT, MARKER))
-    if own:
+    if _marker_ok(OUT):
         shutil.rmtree(OUT)
-    os.makedirs(OUT, exist_ok=True)
-
+        os.makedirs(OUT, exist_ok=True)
+        _write_marker(OUT, "building")
+        return
+    if OUT == ROOT:
+        return                      # package context: rebuild in place, delete nothing, write no marker
+    if not os.listdir(OUT):
+        _write_marker(OUT, "building")   # empty directory: adopt it, nothing can be lost
+        return
+    sys.exit("refusing to erase %s: no %s marker naming %s. Delete it yourself if it is stale; "
+             "this builder does not guess." % (OUT, MARKER, BUILDER_ID))
 
 def verify_manifest():
     """Package context: the shipped copy verifies, it does not rebuild.
@@ -220,7 +260,7 @@ def verify_manifest():
 
 
 def main():
-    if not REPO_BUILD:
+    if PACKAGE_CONTEXT:
         return verify_manifest()
     reset_out()
 
@@ -383,7 +423,7 @@ def main():
         for fn in sorted(files):
             p = os.path.join(dirpath, fn)
             rel = os.path.relpath(p, OUT)
-            if rel == "MANIFEST.sha256":
+            if rel in ("MANIFEST.sha256", MARKER):
                 continue
             total += os.path.getsize(p)
             manifest.append((sha(p), rel))
@@ -407,8 +447,8 @@ def main():
         for e in errors:
             print("ERROR:", e, file=sys.stderr)
         sys.exit(1)
-    with open(os.path.join(OUT, MARKER), "w") as f:
-        f.write("written by s57_supplement_build_v9.py on a successful build\n")
+    if OUT != ROOT:
+        _write_marker(OUT, "complete")
     print("build OK")
 
 
