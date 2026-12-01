@@ -51,6 +51,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = _kb_res_dir(HERE)
 os.makedirs(RES, exist_ok=True)
 GS = os.path.join(RES, "gate_stability.jsonl")
+if not os.path.exists(GS) and os.path.exists(GS + ".gz"):
+    GS = GS + ".gz"
 TIMES = os.path.join(HERE, "r1_times.json")
 OUT_ROWS = os.path.join(RES, "s145_delivery_policies.json")
 OUT_SUM = os.path.join(RES, "s145_delivery_summary.json")
@@ -93,7 +95,9 @@ def fastest_admitted(passmap, times):
 
 
 def main():
-    rows = [json.loads(l) for l in open(GS)]
+    import gzip
+_rows = gzip.open(GS, "rt") if GS.endswith(".gz") else open(GS)
+rows = [json.loads(l) for l in _rows]
     times = json.load(open(TIMES))
     assert len(rows) == 56, len(rows)
     out = []

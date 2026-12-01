@@ -133,7 +133,7 @@ b2_failure_corpus.jsonl gate_stability_summary.json m3_r42_analysis.json m3_summ
 r39_text_support.json a8_compress_v2.json a8_analysis.json a8b_analysis.json a9_compose.json
 a9_analysis.json s48_provenance.json s50_prose_audit.json s51_prose_audit.json s52_prose_audit.json
 s53_intro_audit.json s54_metadata_audit.json s55_review_repair.json s56_heldout_contract.json
-s145_delivery_policies.json s145_delivery_summary.json s145b_authoritative_table.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl
+s145_delivery_policies.json s145_delivery_summary.json s145b_authoritative_table.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
 s56_analysis.json r57_candidate_admission.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
 a6f_geom_repl_convmech.json e1_analysis_v3.json e3_gridgeom.json m3_curve.json r42_gridfix.jsonl
 s46_e2_recount.json w4_v1.json s48_prose_audit.json b1_gatezero_v2.json
