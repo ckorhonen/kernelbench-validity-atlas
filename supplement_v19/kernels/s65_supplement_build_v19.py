@@ -64,7 +64,7 @@ BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
 CPU_RUNNABLE = """
-s65_supplement_build_v19.py s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_intro_audit.py
+s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_intro_audit.py
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
@@ -82,6 +82,8 @@ r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
 s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py
 """.split()
+
+SHIP_LOOSE = ["s65_supplement_build_v19.py"]
 
 PREREGS = """
 a6_refdistance_prereg.md a7_kernelclass_prereg.md a7b_precision_prereg.md a8_compress_prereg.md
@@ -291,7 +293,7 @@ def main():
             errors.append(f"missing result artifact {name}")
             continue
         emitted[f"results/{name}"] = sp
-    for name in CPU_RUNNABLE + GPU_PRODUCERS:
+    for name in CPU_RUNNABLE + GPU_PRODUCERS + SHIP_LOOSE:
         sp = find(name)
         if sp is None:
             errors.append(f"missing producer {name}")
