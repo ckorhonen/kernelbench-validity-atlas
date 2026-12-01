@@ -50,8 +50,14 @@ def expect(name, got, want, detail=""):
 
 def main():
     fails = 0
+    tested = 0
     for builder in BUILDERS:
-        m = load(os.path.join(LAB, builder))
+        path = os.path.join(LAB, builder)
+        if not os.path.exists(path):
+            print("skip %s (not shipped in this package)" % builder)
+            continue
+        tested += 1
+        m = load(path)
         print("\n=== %s  BUILDER_ID=%s" % (builder, m.BUILDER_ID))
         base = tempfile.mkdtemp(prefix="guard_")
         try:
@@ -103,8 +109,8 @@ def main():
         finally:
             shutil.rmtree(base, ignore_errors=True)
 
-    print("\nn_failed=%d" % fails)
-    sys.exit(1 if fails else 0)
+    print("\nbuilders_tested=%d n_failed=%d" % (tested, fails))
+    sys.exit(1 if (fails or not tested) else 0)
 
 
 if __name__ == "__main__":
