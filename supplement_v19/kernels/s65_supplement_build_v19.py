@@ -59,7 +59,7 @@ BUILDER_ID = "s65_supplement_build_v19"
 PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
 REPO_BUILD = not PACKAGE_CONTEXT
 OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v19")
-META_FILE = "submit_metadata_r20.json"
+META_FILE = "submit_metadata_r21.json"
 BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
@@ -68,7 +68,7 @@ s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_i
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
-s141_class_key.py s141_analysis.py s143_guard_selftest.py
+s141_class_key.py s141_analysis.py s143_guard_selftest.py s145_delivery_policies.py s145b_table.py
 s133_analysis.py s134_analysis.py s136_analysis.py s137_analysis.py s139_analysis.py
 """.split()
 
@@ -80,7 +80,7 @@ a10_crossing_neighborhood.py a11_layernorm_reference_dist.py s56_heldout_contrac
 tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e59_epsilon_sweep.py
 r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
-s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py
+s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py s144_b1_ladder.py
 """.split()
 
 SHIP_LOOSE = ["s65_supplement_build_v19.py"]
@@ -133,6 +133,7 @@ b2_failure_corpus.jsonl gate_stability_summary.json m3_r42_analysis.json m3_summ
 r39_text_support.json a8_compress_v2.json a8_analysis.json a8b_analysis.json a9_compose.json
 a9_analysis.json s48_provenance.json s50_prose_audit.json s51_prose_audit.json s52_prose_audit.json
 s53_intro_audit.json s54_metadata_audit.json s55_review_repair.json s56_heldout_contract.json
+s145_delivery_policies.json s145_delivery_summary.json s145b_authoritative_table.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl
 s56_analysis.json r57_candidate_admission.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
 a6f_geom_repl_convmech.json e1_analysis_v3.json e3_gridgeom.json m3_curve.json r42_gridfix.jsonl
 s46_e2_recount.json w4_v1.json s48_prose_audit.json b1_gatezero_v2.json
@@ -189,7 +190,7 @@ ATLAS = ["ATLAS_A9.md"]
 
 # outputs the packaged scripts rewrite when run from inside the package; regenerated rather than
 # byte-copied, and their shipped state is what MANIFEST.sha256 covers.
-PROTECTED_RESULTS = ["a6_refdistance.json", "a6b_ksweep.json", "a6c_conv_tf32pair.json", "a6d_crossing.json", "a6e_geometry_algo.json", "a6f_geom_repl_convmech.json", "a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "gate_stability_summary.json", "r1_conv_gated_summary.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s108_summary.json", "s126_summary.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_class_key.json", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json"]
+PROTECTED_RESULTS = ["a6_refdistance.json", "a6b_ksweep.json", "a6c_conv_tf32pair.json", "a6d_crossing.json", "a6e_geometry_algo.json", "a6f_geom_repl_convmech.json", "a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "gate_stability_summary.json", "r1_conv_gated_summary.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s108_summary.json", "s126_summary.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_class_key.json", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json", "submission_metadata_v17.json"]
 
 REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s48_provenance.json", "results/s50_prose_audit.json",

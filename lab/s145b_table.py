@@ -24,7 +24,11 @@ def _kb_res_dir(here):
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = _kb_res_dir(HERE)
 os.makedirs(RES, exist_ok=True)
-rows = [json.loads(l) for l in open(os.path.join(RES, "gate_stability.jsonl"))]
+import gzip
+_gs = os.path.join(RES, "gate_stability.jsonl")
+if not os.path.exists(_gs) and os.path.exists(_gs + ".gz"):
+    _gs = _gs + ".gz"
+rows = [json.loads(l) for l in (gzip.open(_gs, "rt") if _gs.endswith(".gz") else open(_gs))]
 times = json.load(open(os.path.join(HERE, "r1_times.json")))
 
 ARMS = [k for k in times[next(iter(times))] if True]
