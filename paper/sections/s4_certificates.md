@@ -210,7 +210,7 @@ within 1.8e-4 and 2.7e-4 relative; A-arm repeat bit-identical on 62/62 rows; no 
   four crossings below are measured points inside a final bracket, not interpolations.
 - **The boundary is a surface across tuples at a fixed gate.** Crossing rho=1 at the strict 1e-4 gate:
   T1 g=0.0639, |A|max 0.308, u=0.678; T2 g=0.0599, |A|max 0.314, u=0.690 — a cross-tuple ratio of **1.017**. At
-  the shipped 1e-2 gate: T1 g=8.354, |A|max 40.33, u=0.887; T2 g=7.336, |A|max 38.38, u=0.844 — ratio **1.051**.
+  the reduced-precision 1e-2 gate: T1 g=8.354, |A|max 40.33, u=0.887; T2 g=7.336, |A|max 38.38, u=0.844 — ratio **1.051**.
   A 4.88x difference in element count moves the crossing by 1.7% and 5.1%, so the boundary is not an
   element-count extremum artifact; it collapses in the coordinate u = 2.2e-4·|A|max/atol.
 - **It does not collapse across gates.** Per-tuple cross-gate ratio is 1.308 (T1) and 1.224 (T2): u* is 0.68-0.69
@@ -227,7 +227,7 @@ within 1.8e-4 and 2.7e-4 relative; A-arm repeat bit-identical on 62/62 rows; no 
 - **Class and population.** The tf32-off arm stays clean at every crossing scale (rho 8.4e-4 to 3.2e-3), and every
   crossing tuple labels TF32_TENSOROP, so the boundary is TF32-class. frac_over is exactly 0.0 at all four
   crossings: at the extremum boundary not one element is over budget yet. On the strict gate frac_over first
-  reaches 0.01 at g=0.25 and 0.5 at g=1.0; on the shipped gate it stays below 0.01 even at g=64 (|A|max 309). The
+  reaches 0.01 at g=0.25 and 0.5 at g=1.0; on the reduced-precision gate it stays below 0.01 even at g=64 (|A|max 309). The
   operative predicate is allclose, which fails a tensor on any single element, so the extremum boundary is the
   one that governs admission while the population fraction describes usability.
 
@@ -271,7 +271,7 @@ g with zero violations. Artifacts: `results/s92_frac_boundary.jsonl`, `results/s
 - **Class control holds.** The tf32-off arm has frac_over exactly 0.0 and rho ≤0.012 at both crossings, and both
   crossing tuples label TF32_TENSOROP, so the population boundary is TF32-class like the extremum one.
 
-Validity-domain update: at the shipped 1e-2 gate, on GB10 sm_120 with a default cudnn-TF32 conv reference, an exact
+Validity-domain update: at the reduced-precision 1e-2 gate, on GB10 sm_120 with a default cudnn-TF32 conv reference, an exact
 candidate fails allclose once |A|max exceeds ~38-40 (u*≈0.87), and the reference's failing fraction first exceeds
 1% once |A|max exceeds ~371-415 (u*≈9); above that the fraction converges to ~1.85% and never reaches half the
 output, so admission and usability are separate surfaces with separate coordinates. Scoped to conv/convT at these
@@ -311,7 +311,7 @@ absolute on frac_over and 1.3e-6 relative on rho; A-arm repeat bit-identical 10/
 - **Class control.** The tf32-off arm's frac_over is ≤7.3e-5 at every point (rho ≤14.7), so the constant belongs
   to the TF32 engine class, not to conv arithmetic as such.
 
-Validity-domain statement, replacing s92's point estimate: at the shipped 1e-2 gate on GB10 sm_120 with a default
+Validity-domain statement, replacing s92's point estimate: at the reduced-precision 1e-2 gate on GB10 sm_120 with a default
 cudnn-TF32 conv reference, the population statistic has a measured ceiling of 1.85-1.87% of outputs for any scale
 where the absolute floor is negligible (|A|max ≳ 2e4, u ≳ 4e2), approached from below (1.78% at |A|max 4.9e3);
 below |A|max ≈ 80 the same reference fails only 0.03% of elements because atol raises the effective relative
@@ -394,7 +394,7 @@ pooled draw standard deviation.
   12.7 / 11.1 / 6.6 / 14.3%, so the prereg's stability kill fires above 10% and no exponent claim is issued this
   tick. What the data support is a scaling law with a draw-dependent amplitude, `eps(K) = c(draw)·K^0.77`, and a
   per-tuple rho_ref is a sample from that distribution rather than a property of the tuple.
-- **The reference is clean at the shipped gate on this family at every draw.** frac_over_ref at 1e-2 is exactly 0.0
+- **The reference is clean at the reduced-precision gate on this family at every draw.** frac_over_ref at 1e-2 is exactly 0.0
   on all 32 rows; at the strict gate it is 0.0 at K≤2048, 3.6e-6 at 4096 and 1.9e-4 at 8192. The matmul reference's
   strict-gate exceedance is confined to K≥4096 and is three to four orders of magnitude below conv's 1.85% tail, so
   the conv tail constant is not a general reference property.
@@ -406,7 +406,7 @@ pooled draw standard deviation.
 
 Validity-domain statement: on GB10 sm_120, fp32 matmul at M=N=1024 with the benchmark's own flags, the reference's
 extremum is a draw-distributed quantity whose log-log depth slope is stable across draws (0.77 ± 0.08) while its
-amplitude varies up to 1.53x at fixed K, and the reference is clean at the shipped 1e-2 gate on every draw. Scoped to
+amplitude varies up to 1.53x at fixed K, and the reference is clean at the reduced-precision 1e-2 gate on every draw. Scoped to
 matmul, one geometry, fp32, eight draws per K; eight draws resolve a 3.7% effect but do not characterize the tail.
 
 ## 4.5g The amplitude has no input driver, no engine driver, and no location driver: it is a rounding-magnitude lottery (s96/s96b, 2026-11-13)
@@ -448,7 +448,7 @@ effect: the atol term varies only 1.006-1.41x across these draws.
 **Consequence for the certificate.** All 32 draws exceed rho_ref = 1 at K=4096 (minimum 1.046), so the upper end of
 s94's 2048 < K < 4096 crossing bracket is draw-robust even though its magnitude is a sample. The rule this supports
 is that a per-shape rho_ref is quoted with its draw distribution — not as a property of the shape — and that a
-reference-clean verdict at the shipped gate is the statistic to rely on, since the population tail moves by 2% while
+reference-clean verdict at the reduced-precision gate is the statistic to rely on, since the population tail moves by 2% while
 the extremum moves by 41%.
 
 Validity-domain statement: on GB10 sm_120, fp32 matmul, M=N=1024, K=4096, the reference's extremum-to-budget ratio is
@@ -480,7 +480,7 @@ from QR of Gaussian draws, log-spaced singular values, and Frobenius norm fixed 
   conditioning therefore does not shrink the lottery: the draw-to-draw spread is the same quantity s96 measured.
 - **Descriptive, not a verdict arm.** Spearman(median |X|, rho_ref) = +0.376 is the closest of the recorded covariates
   to the bar but was not predeclared; extremum cancellation depth gives −0.105 and sigma_max(b) −0.319. The strict-gate
-  population fraction stays at 3-5e-6 and the shipped 1e-2 fraction is exactly 0.0 on every row, so nothing here
+  population fraction stays at 3-5e-6 and the reduced-precision 1e-2 fraction is exactly 0.0 on every row, so nothing here
   changes any admission statement.
 
 Validity-domain statement: on GB10 sm_120, fp32 matmul, M=N=1024, K=4096, the reference's extremum-to-budget ratio is
@@ -489,9 +489,9 @@ with a within-conditioning draw spread of 5-23%. H1 (spectral amplification) is 
 caveat is discharged rather than carried forward. Scoped to one geometry, one family, five draws per level.
 
 
-## 4.5i The shipped gate is procedure-carried and certifies agreement, not accuracy (s108, 2026-11-15)
+## 4.5i The reduced-precision gate is procedure-carried and certifies agreement, not accuracy (s108, 2026-11-15)
 
-The s107 re-key left two tasks whose reference violates the shipped 1e-2 allclose predicate against exact fp64
+The s107 re-key left two tasks whose reference violates the reduced-precision 1e-2 allclose predicate against exact fp64
 (L2/14 rho_ew 16.48 frac 1.95%; L2/18 1.22 frac 0.098%). s108 decomposes them with five arms per task — reference
 under the benchmark's own flags (B), reference with matmul tf32 off (A), torch.compile under each, and a chunked
 fp64 anchor — prereg `lab/s108_prereg.md` committed at `253151a` before any row (artifacts
@@ -500,7 +500,7 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
 
 - **Ownership: procedure-carried, not reference-carried.** Under A the reference's shipped-gate fraction is exactly
   0.0 on both tasks (rho_ew 0.0603 and 0.00516) against 0.0195 and 0.00098 under B (16.48 and 1.22). The failing
-  elements do not survive the flag change, so the shipped gate binds on the arithmetic the reference runs, not on
+  elements do not survive the flag change, so the reduced-precision gate binds on the arithmetic the reference runs, not on
   the reference's algorithm. The paper's §4.5 gains a procedure-dependence instance rather than the third
   algorithm instance the debt anticipated.
 - **The predicate measures agreement between two approximations.** torch.compile under the same flags passes the
@@ -521,14 +521,14 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
   own magnitude can approach the per-element error scale.
 
 Validity-domain statement: on GB10 sm_120, fp32, a 1024x8192 gemm followed by a full-axis reduction, the
-reference's deviation from exact fp64 is TF32-procedure-carried and can exceed the shipped 1e-2 gate on rows whose
+reference's deviation from exact fp64 is TF32-procedure-carried and can exceed the reduced-precision 1e-2 gate on rows whose
 sum is small, so a gate pass certifies agreement with the recorded reference realization rather than numerical
 accuracy. Scoped to two tasks, one draw per task, no timing claims.
 
 
 ## 4.5j The consequence is an inversion, and it scales with the declared tolerance (s126/s127, 2026-11-19)
 
-§4.5i established that the shipped gate can bind on the reference's arithmetic rather than on its algorithm. s126 and
+§4.5i established that the reduced-precision gate can bind on the reference's arithmetic rather than on its algorithm. s126 and
 s127 ask the next question in the evaluator's own terms: given the reference as comparator, which candidate arm does
 the gate reward? Four arms per row — the reference under the benchmark's flags (ref_B), the reference with matmul TF32
 off (ref_A), `torch.compile` under the benchmark flags (compile_B), and `torch.compile` with both flags off
@@ -701,7 +701,7 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   task-draws** with sizes 6/6 and identical membership, but the partition is reproduced by `cudnn.allow_tf32` on
   6/6 while `matmul.allow_tf32` reproduces it 0/6 and the precision setting 0/6 — the inverse of the gemm result.
   The TF32 realization there is rho 4.609-5.506 at 1e-4 with frac_over .152-.206, the FP32_SIMT realization
-  0.0065-0.021 with frac_over exactly 0, separated by 224x-747x; both are admissible at the shipped 1e-2 gate
+  0.0065-0.021 with frac_over exactly 0, separated by 224x-747x; both are admissible at the reduced-precision 1e-2 gate
   (rho .046-.055, frac 0), and the engine class separates the clusters on 6/6 (on L1/66 the TF32-side top-1
   profiler label is an elementwise kernel, declared as a dominance observation). Neither frozen kill fired
   (≥6 clusters on ≥2 tasks for s137, ≥4 clusters on ≥2 tasks for s139), so the collapse is a property of the
@@ -721,7 +721,7 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   cards): at 1e-4 the reference exceeds the gate itself (`rho_ew` > 1) on **83 of 191** tasks (43.5%), 27 of them
   realization-split — over tolerance on the fp32 realization and within it on the shipped tf32 realization — and
   the draw block straddles the gate on 5 of the 25 banded tasks, leaving **108/191** (56.5%) decided. At the
-  shipped 1e-2 gate: 2 undecidable, 2 realization-split, **189/191** (99.0%) decided and 25/25 on the banded
+  reduced-precision 1e-2 gate: 2 undecidable, 2 realization-split, **189/191** (99.0%) decided and 25/25 on the banded
   subset. The frozen kill (movement <5% => decorative) did not fire. Read plainly: at 1e-4 a verdict on 83 tasks
   is a statement about agreement with a standard that is itself out of tolerance, which is why the 83 strict-gate
   exceedances and the 27 flag-keyed additions are the same population seen from the reference side; at 1e-2 the

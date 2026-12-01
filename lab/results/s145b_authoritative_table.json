@@ -1,0 +1,118 @@
+{
+ "def": {
+  "pass_counts": {
+   "imp_B128x64[ieee]": 4,
+   "imp_B128x64[tf32]": 0,
+   "imp_B32x32[ieee]": 4,
+   "imp_B32x32[tf32]": 0,
+   "imp_B32x64K64[ieee]": 4,
+   "imp_B32x64K64[tf32]": 0,
+   "imp_B64x32[ieee]": 4,
+   "imp_B64x32[tf32]": 0,
+   "imp_B64x64[ieee]": 4,
+   "imp_B64x64[tf32]": 0,
+   "torch": 56,
+   "torch_cmp": 52
+  },
+  "hand_pool_empty": 52,
+  "all_pool_empty": 0
+ },
+ "ieee": {
+  "pass_counts": {
+   "imp_B128x64[ieee]": 19,
+   "imp_B128x64[tf32]": 0,
+   "imp_B32x32[ieee]": 19,
+   "imp_B32x32[tf32]": 0,
+   "imp_B32x64K64[ieee]": 19,
+   "imp_B32x64K64[tf32]": 0,
+   "imp_B64x32[ieee]": 19,
+   "imp_B64x32[tf32]": 0,
+   "imp_B64x64[ieee]": 19,
+   "imp_B64x64[tf32]": 0,
+   "torch": 21,
+   "torch_cmp": 17
+  },
+  "hand_pool_empty": 37,
+  "all_pool_empty": 20
+ },
+ "64": {
+  "pass_counts": {
+   "imp_B128x64[ieee]": 52,
+   "imp_B128x64[tf32]": 0,
+   "imp_B32x32[ieee]": 52,
+   "imp_B32x32[tf32]": 0,
+   "imp_B32x64K64[ieee]": 52,
+   "imp_B32x64K64[tf32]": 0,
+   "imp_B64x32[ieee]": 52,
+   "imp_B64x32[tf32]": 0,
+   "imp_B64x64[ieee]": 52,
+   "imp_B64x64[tf32]": 0,
+   "torch": 4,
+   "torch_cmp": 3
+  },
+  "hand_pool_empty": 4,
+  "all_pool_empty": 4
+ },
+ "flips_def_to": {
+  "ieee": {
+   "per_arm": {
+    "imp_B128x64[ieee]": 15,
+    "imp_B128x64[tf32]": 0,
+    "imp_B32x32[ieee]": 15,
+    "imp_B32x32[tf32]": 0,
+    "imp_B32x64K64[ieee]": 15,
+    "imp_B32x64K64[tf32]": 0,
+    "imp_B64x32[ieee]": 15,
+    "imp_B64x32[tf32]": 0,
+    "imp_B64x64[ieee]": 15,
+    "imp_B64x64[tf32]": 0,
+    "torch": 35,
+    "torch_cmp": 35
+   },
+   "total": 145,
+   "n_rows_with_any_flip": 35
+  },
+  "64": {
+   "per_arm": {
+    "imp_B128x64[ieee]": 48,
+    "imp_B128x64[tf32]": 0,
+    "imp_B32x32[ieee]": 48,
+    "imp_B32x32[tf32]": 0,
+    "imp_B32x64K64[ieee]": 48,
+    "imp_B32x64K64[tf32]": 0,
+    "imp_B64x32[ieee]": 48,
+    "imp_B64x32[tf32]": 0,
+    "imp_B64x64[ieee]": 48,
+    "imp_B64x64[tf32]": 0,
+    "torch": 52,
+    "torch_cmp": 49
+   },
+   "total": 341,
+   "n_rows_with_any_flip": 52
+  }
+ },
+ "delivery_under_restricted": {
+  "ieee": {
+   "delivered_change": 11,
+   "admissible_set_change": 15
+  },
+  "64": {
+   "delivered_change": 21,
+   "admissible_set_change": 48
+  }
+ },
+ "ratio_class_tiles": {
+  "def": [
+   "ieee",
+   "tf32"
+  ],
+  "ieee": [
+   "ieee",
+   "tf32"
+  ],
+  "64": [
+   "ieee",
+   "tf32"
+  ]
+ }
+}

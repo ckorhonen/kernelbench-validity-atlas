@@ -98,6 +98,18 @@ Checks (fixed list, no post-hoc additions):
      36 other / 15 no-compute / 11 FP64 / 1 CUTLASS, residual L2/34 rho 18.33
  C72 §4.5k and §5.5 carry the class-key statement ("not a verdict key", 76 of the 105, 29 within budget,
      112 TF32 engines) and cite results/s141_analysis.json; p2 carries the class-is-a-prior clause
+ C73 s145 delivery policies: restricted recomputation reproduces 168/168 recorded arms, selectable set is
+     {imp_B32x32[ieee], torch}; selection differs from fastest-admitted 9/28/32, restricted selects a failing
+     arm 0/24/31, no valid delivery 0/20/4, failing-fallback-despite-passing 0/4/27; p2 states both policies
+ C74 s145b authoritative table: eager torch passes 56/21/4, compiled 52/17/3; anchor flips 341 (torch 52,
+     torch_cmp 49, ieee tile 48) and engine-class flips 145 (35/35/15); admissible-set change 15/48; hand pool
+     empty 52/37/4; p1 carries the compiled counts and p3 the per-arm attribution
+ C75 §3.5 class-cells are 172 (not 168), with four four-signature shapes; the 191-task map is a full population
+     (one draw per task, 180 diagnostics without a band) stated as such
+ C76 gate labels: no "shipped 1e-2 gate" remains in body or detail sections; 1e-4 is the shipped fp32 gate and
+     1e-2 the reduced-precision gate, stated in p1 and p4
+ C77 pointers: p2 and p4 name the supplementary detail file (DETAIL_SECTIONS.md); p5 carries [9]'s and [11]'s
+     full titles; "not pinnable" retired from p4
 """
 import gzip, json, os, re, sys
 
@@ -1020,6 +1032,77 @@ ck("C72", "not a verdict key" in s4t and ("not a verdict key" in s5t or "key, no
    and "results/s141_analysis.json" in s4t
    and "class is a prior" in p2t,
    {"s4": "not a verdict key" in s4t, "s5": "not a verdict key" in s5t, "p2": "class is a prior" in p2t})
+
+# ---- C73-C77 (round-21 repair, 2026-12-01): delivery policies, authoritative table, gate labels ----
+
+s145 = load("s145_delivery_summary.json") or {}
+s145b = load("s145b_authoritative_table.json") or {}
+p1t = _read(os.path.join(PAPER, "split", "p1_question.md"))
+p5t = _read(os.path.join(PAPER, "split", "p5_related.md"))
+p6t = _read(os.path.join(PAPER, "split", "p6_reproduction.md"))
+
+_d = s145.get("def_flags") or {}
+_i = s145.get("ieee_tf32off") or {}
+_a = s145.get("anchor64") or {}
+ck("C73", [_d.get("selection_change"), _i.get("selection_change"), _a.get("selection_change")] == [9, 28, 32]
+   and [_d.get("restricted_selected_failing"), _i.get("restricted_selected_failing"),
+        _a.get("restricted_selected_failing")] == [0, 24, 31]
+   and [_d.get("pool_empty"), _i.get("pool_empty"), _a.get("pool_empty")] == [0, 20, 4]
+   and [_d.get("failing_fallback_despite_pass"), _i.get("failing_fallback_despite_pass"),
+        _a.get("failing_fallback_despite_pass")] == [0, 4, 27]
+   and str(s145.get("tie_out_restricted", "")).startswith("168/168")
+   and all(x.get("restricted_selectable_arms") == ["imp_B32x32[ieee]", "torch"] for x in (_d, _i, _a))
+   and "Policy R" in p2t and "Policy F" in p2t and "28/56" in p2t and "32/56" in p2t and "27/56" in p2t,
+   {"sel": [_d.get("selection_change"), _i.get("selection_change"), _a.get("selection_change")],
+    "failing": [_d.get("restricted_selected_failing"), _i.get("restricted_selected_failing"),
+                _a.get("restricted_selected_failing")],
+    "tie": s145.get("tie_out_restricted"), "p2_policy": "Policy R" in p2t})
+
+_fl = s145b.get("flips_def_to") or {}
+_pc = s145b.get("pass_counts") if "pass_counts" in s145b else None
+_dpc = (s145b.get("def") or {}).get("pass_counts") or {}
+_ipc = (s145b.get("ieee") or {}).get("pass_counts") or {}
+_apc = (s145b.get("64") or {}).get("pass_counts") or {}
+_du = s145b.get("delivery_under_restricted") or {}
+ck("C74", [_dpc.get("torch"), _ipc.get("torch"), _apc.get("torch")] == [56, 21, 4]
+   and [_dpc.get("torch_cmp"), _ipc.get("torch_cmp"), _apc.get("torch_cmp")] == [52, 17, 3]
+   and (_fl.get("ieee") or {}).get("total") == 145
+   and (_fl.get("64") or {}).get("total") == 341
+   and ((_fl.get("64") or {}).get("per_arm") or {}).get("torch") == 52
+   and ((_fl.get("64") or {}).get("per_arm") or {}).get("torch_cmp") == 49
+   and ((_fl.get("64") or {}).get("per_arm") or {}).get("imp_B32x32[ieee]") == 48
+   and ((_fl.get("ieee") or {}).get("per_arm") or {}).get("torch") == 35
+   and ((_fl.get("ieee") or {}).get("per_arm") or {}).get("torch_cmp") == 35
+   and ((_fl.get("ieee") or {}).get("per_arm") or {}).get("imp_B32x32[ieee]") == 15
+   and (_du.get("ieee") or {}).get("admissible_set_change") == 15
+   and (_du.get("64") or {}).get("admissible_set_change") == 48
+   and [(s145b.get(r) or {}).get("hand_pool_empty") for r in ("def", "ieee", "64")] == [52, 37, 4]
+   and "52/56, 17/56 and 3/56" in p1t
+   and "52 (baseline)" not in p3t,
+   {"pass": [_dpc.get("torch"), _ipc.get("torch"), _apc.get("torch")],
+    "cmp": [_dpc.get("torch_cmp"), _ipc.get("torch_cmp"), _apc.get("torch_cmp")],
+    "totals": [(_fl.get("ieee") or {}).get("total"), (_fl.get("64") or {}).get("total")]})
+
+ck("C75", "172" in p3t and "168 class-cells" not in p3t
+   and "not 168" in p3t and "four signatures" in p3t
+   and "full population, not a sample" in p3t and "180 of the 191" in p3t,
+   {"172": "172" in p3t, "no_168": "168 class-cells" not in p3t,
+    "sample": "full population, not a sample" in p3t})
+
+_allsrc = "\n".join([p1t, p2t, p3t, p4t, p5t, p6t, s4t, s5t])
+ck("C76", "shipped 1e-2 gate" not in _allsrc and "shipped 1e-2 allclose" not in _allsrc
+   and "shipped fp32 gate at 1e-4" in p4t and "reduced-precision gate at 1e-2" in p4t
+   and "The shipped fp32 gate is 1e-4" in p1t
+   and "reduced-precision 1e-2 gate" in s4t,
+   {"no_drift": "shipped 1e-2 gate" not in _allsrc, "p4": "shipped fp32 gate at 1e-4" in p4t})
+
+ck("C77", "supplementary detail file" in p2t and "supplementary detail file" in p4t
+   and "DETAIL_SECTIONS.md" in p4t
+   and "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles" in p5t
+   and "How Much of a Real Workload Can LLM-Generated GPU Kernels Actually Reach?" in p5t
+   and "not pinnable" not in p4t,
+   {"p2": "supplementary detail file" in p2t, "p4": "supplementary detail file" in p4t,
+    "titles": "Mutation Analysis" in p5t})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",

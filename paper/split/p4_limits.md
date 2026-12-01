@@ -8,14 +8,20 @@ on one device. The *shape* of the argument — that a reference is a dispatch ar
 comparable to the gate — should transfer, but the specific classes and their $\rho$ values do not, and this
 paper makes no cross-architecture numeric claim. H100 folklore is re-derived here, not cited.
 
-**The reference is not pinnable.** On GB10 the reference is not a fixed object; it is a function of the
-declared tuple, and the dispatch decision is not fully predictable from that tuple (0.6042 accuracy against
-a 0.5625 majority, §3.5). So every admission statement in this paper is relative to a reference realization
-that was declared and recorded, not to "the reference" in the abstract. A reader should not infer that the
-benchmark's verdict is reproducible across runs unless the reference configuration is pinned too. On 83 of the 191
-mapped tasks the reference's own deviation exceeds the 1e-4 gate (27 of them realization-split, 5 draw-borderline),
-against 2 of 191 at the shipped 1e-2 gate, so at the strict gate a verdict is a statement about agreement rather
-than accuracy (§4.5k).
+**The reference is not recoverable from the declared tuple.** The dispatch decision is not fully predictable
+from the declared tuple (0.6042 accuracy against a 0.5625 majority, §3.5), and that is a statement about
+*prediction*, not about *variation*: measured directly, the realization is repeat-consistent — the engine
+class is identical across warm, cold, benchmark-mode and deterministic contexts on 26/26 rows, identical
+across three fresh interpreters and a constrained-memory allocator on 26/26 cells, and bit-identical outputs
+26/26 (`results/s66_foreign_warm_summary.json`, `results/s72_fresh_process_summary.json`,
+`results/s72b_analysis.json`). So
+every admission statement in this paper is relative to a reference realization that was declared and recorded,
+not to "the reference" in the abstract. A reader should not infer that the benchmark's verdict is reproducible
+across runs unless the reference configuration is pinned too. On 83 of the 191 mapped tasks the reference's own
+deviation exceeds the **shipped fp32 gate at 1e-4** (27 of them realization-split, 5 draw-borderline), against
+2 of 191 at the **reduced-precision gate at 1e-2** (the tolerance `eval.py` assigns to fp16/bf16), so at the
+strict gate a verdict is a statement about agreement rather than accuracy (§4.5k of the supplementary detail file,
+`DETAIL_SECTIONS.md`).
 
 **The procedure is undeclared.** The harness at the measured revision contains no tf32 declaration at all (zero
 hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's
@@ -23,7 +29,8 @@ arithmetic is whatever the calling process set. The shipped count was produced u
 name, and on the 85 rows measured under both procedures the strict-gate count moves 27 -> 54, with all 27 additions
 gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
-gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the benchmark's own 1e-2.
+gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
+1e-2 gate.
 
 **The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks, but
 76 of the 105 TF32-engine cards exceed 1e-4 while 29 sit within budget at $\text{frac\_over}$ 0.0 (§3.5), so a
@@ -46,16 +53,20 @@ matrix of §2.3 crosses families deliberately — five conv/convT compositions a
 seven rows at one draw each, so it is a measured existence claim, not a rate.
 
 **Determinism is repeat-consistency, not a proof.** "Deterministic" here means two repeats agree in one
-process, not that a fresh process reproduces the numbers. Fresh-process replication is named as the open
-condition and is the next measurement debt. The engine observation (§3.1) is a profiler read of one call per
-shape per flag set, so it establishes which engine ran, not that the same engine always runs.
+process; it is not a claim that a fresh process reproduces every number on every shape. Fresh-process
+replication has been measured on the 26-row anchor-swap population (engine class and bit-identity 26/26,
+`results/s72_fresh_process_summary.json`), so the scope of the statement is that population, not the full
+conv set. The engine observation (§3.1) is a profiler read of one call per shape per flag set, so it
+establishes which engine ran, not that the same engine always runs.
 
-**Timing.** Timing is interleaved with L2 flush and 12 repetitions, and the spread is carried with every
-number that depends on it (§3.5's resolution ladder exists because of it). Clocks are unlocked, so absolute
-times drift; ratios within a run do not. Regret figures are execution regret under one policy with the
-accounting stated (§3.7), not total cost of ownership, and not a claim about a dispatcher a reader might
-build differently. The cost-of-accuracy column (§4.5k) is a ratio measured inside the same interleaved design, so it
-survives unlocked clocks even though the absolute times do not.
+**Timing.** Timing protocols here are interleaved A/B with L2 flush and 12 repetitions, and the spread is carried
+with every number that depends on it (§3.5's resolution ladder exists because of it) — but not every recorded run
+interleaves: `r1_conv_gated.py` times the eager, compiled and hand arms in separate 12-repetition blocks, so
+ratios read from those rows carry block-level uncertainty, and the s130 cost column is the run that interleaves
+arms within one design. Clocks are unlocked, so absolute times drift; ratios within a run do not. Regret figures
+are execution regret under the stated policy with the accounting given (§3.7), not total cost of ownership, and not
+a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k) is a ratio
+measured inside the same interleaved design, so it survives unlocked clocks even though the absolute times do not.
 
 One further caveat belongs here rather than in a footnote: the auditors that certify the numbers in this
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are

@@ -1,0 +1,19 @@
+{
+ "problem_name": "kernelbench",
+ "statement_version": 1,
+ "title": "The Reference Is an Independent Variable: A Benchmark Verdict Is Reference-Conditional",
+ "abstract": "Benchmark verdicts are read as properties of a candidate kernel. They are not: on a DGX Spark (GB10, sm_120) the same candidates on the same inputs change their delivered arm when only the reference realization changes. Holding shapes, inputs and candidate outputs fixed, swapping the reference from the library default to an fp64 anchor changes the recorded delivery policy's selected arm on 21/56 convolution rows (32/56 under a fastest-admitted policy) and admissible-set membership on 48/56, with 341 arm verdicts flipping; an engine-class swap (allow_tf32=False) accounts for 11/56 rows and 145 verdicts. The two policies are stated separately because the producers implement a restricted rule that can select only two hand tiles or eager torch: it selects a failing arm on 0/24/31 rows under the default, tf32-off and anchor references. The baseline arm passes its own check on 56/56, 21/56 and 4/56 rows; the compiled comparator on 52/56, 17/56 and 3/56. The mechanism is observed: TF32_TENSOROP 35 / WINOGRAD 19 / FP32_SIMT 2 under default flags, WINOGRAD 37 / FP32_SIMT 18 / OTHER 1 under allow_tf32=False, FP64 56 under fp64, with the engine changing on 11/11 rows where the delivered arm changed. Evaluator-exact status is certified on 2,016 retained-margin cells. Input draw: 26/228 reduction labels flip at a median 5.9 gate-ratio swing, so admission at 1e-4 is a rate. Admission is a class decision plus a measured threshold: 96.4286% and AUC 0.974652; the hand-ieee stratum falls to AUC 0.7548, 0 of 20 admitted at 0.5. The tolerance frontier is descriptive (128/203/293/672 arms; 172 class-cells at 1e-1). The shipped fp32 gate is 1e-4 and 1e-2 is the reduced-precision gate: 83 of 191 mapped tasks exceed the fp32 gate, 2 the reduced-precision one, and the engine class is a prior, not a verdict rule (76 of 105 TF32 cards exceed, 29 within budget).",
+ "tags": [
+  "admissibility",
+  "benchmark evaluation",
+  "engine class",
+  "engine dispatch",
+  "guard band",
+  "input-draw rate",
+  "reference realization",
+  "reference-conditioned correctness",
+  "tolerance budget"
+ ],
+ "change_summary": "Revision v8 (round-21 repair; previous 66pCgZo3o-cAXdLt). Prose and consistency only, no new measurement: the delivery definition is restated as two policies with the producer's restricted rule described and the three quantities (selection change, selected-arm validity, existence of a valid delivery) reported separately from s145 (168/168 tie-out); the per-arm flip attribution is corrected (anchor 341 flips: torch 52, torch_cmp 49, IEEE 48, TF32 0; engine-class 145: 35/35/15) and the admissible-set changes are 48/56 and 15/56, with the 35/52 row relabelled as delivered-status change; baseline counts now name both arms (eager 56/21/4, compiled 52/17/3); gate labels corrected everywhere (1e-4 is the shipped fp32 gate, 1e-2 the reduced-precision gate, verified against eval.py:83-95); 168 class-cells corrected to 172; the 191-task map is described as a full population with one draw per task; \u00a74.5k/\u00a75.5/\u00a79.5 pointers name the supplementary detail file; the timing sentence is restricted to the runs that interleave; [9] and [11] carry full titles.",
+ "previous_submission_id": "66pCgZo3o-cAXdLt"
+}

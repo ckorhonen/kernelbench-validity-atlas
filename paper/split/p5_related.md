@@ -3,11 +3,11 @@
 The nearest work measures the checker rather than the candidate. Three 2026 papers and two older numerical
 lines bound the contribution.
 
-**Du et al.** (arXiv:2609.22220, "Measuring the Checker") measure tolerance blindness: 16.9% of witnessed
-faults escape the check, the blind band widens with reduction size, and official references violate their
-own tolerance on two problems. This paper's $\rho$ is that phenomenon expressed as a budget multiple. What
-Du does not do is attribute the reference's own error to a dispatch decision; the engine map in §3.1 is the
-addition.
+**Du et al.** (arXiv:2609.22220, "Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles",
+Mingzhe Du et al.) measure tolerance blindness: 16.9% of witnessed faults escape the check, the blind band
+widens with reduction size, and official references violate their own tolerance on two problems. This paper's
+$\rho$ is that phenomenon expressed as a budget multiple. What Du does not do is attribute the reference's own
+error to a dispatch decision; the engine map in §3.1 is the addition.
 
 **Zhang et al.** (arXiv:2607.16241, "KernelBench-Verified") measure how speedups move when the baseline is a
 TF32 kernel under hidden input distributions, and their Appendix J Table 6 evaluates tolerance sensitivity
@@ -16,14 +16,16 @@ results) — so tolerance-dependent admissibility is already studied there. This
 variable. The object here is narrower: the per-shape minimum over a fixed candidate pool at a declared
 tolerance, and, separately, the reference-realization axis, which is varied rather than aggregated. The
 matched measurement is §2.2: at fixed shapes, inputs and candidate outputs, changing only the reference
-realization changes the delivered arm on 21/56 rows and membership on 48/56, and a pure engine-class swap
-accounts for 11 of those rows. A scope limit is stated rather than implied: the dispatch map is measured on
+realization changes the restricted policy's selected arm on 21/56 rows and membership on 48/56, and a pure
+engine-class swap accounts for 11 of those rows (§2.3 states both delivery policies and the three separate
+quantities). A scope limit is stated rather than implied: the dispatch map is measured on
 the 56-shape contract set and only 2 of those shapes exactly match the Table 1 tuples, so the map explains
 the mechanism where it was measured and does not predict every frontier row.
 
-**Agarwal et al.** (arXiv:2609.21058) measure workload coverage and report that zeros pass on 4 of 60 L1
-problems. Coverage asks whether a kernel set exercises the operator; §3.6 asks whether the fastest arm is
-still the same arm when the tolerance moves, and finds it is not on 24 of 56 shapes at 1e-2.
+**Agarwal et al.** (arXiv:2609.21058, "How Much of a Real Workload Can LLM-Generated GPU Kernels Actually
+Reach?", Gaurav Agarwal, Ashish Garg and Isha Singhal) measure workload coverage and report that zeros pass on
+4 of 60 L1 problems. Coverage asks whether a kernel set exercises the operator; §3.6 asks whether the fastest
+arm is still the same arm when the tolerance moves, and finds it is not on 24 of 56 shapes at 1e-2.
 
 The older numerical line explains the mechanism without measuring it on this device. Barabasz et al. [7]
 analyze Winograd transform conditioning and rounding error — which is why the Winograd class in §3.2 has a
@@ -67,9 +69,10 @@ Winograd Convolution for Deep Neural Networks.* 2018, revised 2019. https://arxi
 [8] PyTorch. *Numerical accuracy.* Official documentation, including non-associativity, shape-dependent
 numerical differences and TF32 policy.
 
-[9] Y. Du et al. *Measuring the Checker: Tolerance Blindness in LLM-Generated Kernel Benchmarks.* 2026.
-https://arxiv.org/abs/2609.22220.
+[9] Y. Du, A. T. Luu, D. Huang, and S.-K. Ng. *Measuring the Checker: Mutation Analysis for GPU-Kernel
+Benchmark Oracles.* 2026. https://arxiv.org/abs/2609.22220.
 
 [10] Zhang et al. *KernelBench-Verified.* 2026. https://arxiv.org/abs/2607.16241.
 
-[11] Agarwal et al. 2026. https://arxiv.org/abs/2609.21058.
+[11] G. Agarwal, A. Garg, and I. Singhal. *How Much of a Real Workload Can LLM-Generated GPU Kernels Actually
+Reach?* 2026. https://arxiv.org/abs/2609.21058.

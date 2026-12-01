@@ -47,33 +47,59 @@ Two arms of the intervention are reported separately because they answer differe
   changing its precision. Delivered arm changes on 11/56 rows, membership on 15/56, and 145 arm verdicts
   flip.
 
-The decomposition matters: 11/56 is attributable to the engine class alone, and the remaining 10/56 requires
-the anchor. A reader who wants to argue that the benchmark's reference is stable has to explain both
-numbers, and the engine-class number is the harder one because it involves no precision upgrade at all.
+The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
+transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
+who wants to argue that the benchmark's reference is stable has to explain both numbers, and the engine-class
+number is the harder one because it involves no precision upgrade at all. The attribution is to the
+intervention and its observed transitions, not to "engine class alone" as an isolated causal factor: 19
+Winograd and 2 SIMT rows are flag-inert, and 18 rows move tensor-op → Winograd without changing the delivered
+arm (§3.1).
 
 ## 2.3 The admission consequence, stated in the evaluator's own terms
 
 The intervention produces verdict movement. Whether that movement is a *delivery* change depends on the
-convention used to define delivery, and the reviews caught this paper using two conventions without saying
-so. The convention used here is the benchmark-facing one: a delivery claim exists only where the gate
-admits at least one arm, and the delivered arm is the fastest admitted arm, with the benchmark's baseline
-arm as the fallback when nothing is admitted.
+policy used to define delivery, and the reviews found that this paper's definition and its producers'
+implementation were not the same rule. Both are now stated explicitly and both are reported.
 
-Under that convention the recorded decomposition is:
+**Policy R — as implemented in the recorded producers.** `gate_from_pass` in `r41_gate_stability.py` and
+`s63_engine_predicate.py` selects `imp_B32x32[ieee]` or `imp_B32x32[tf32]` only when H ≤ 14 and C ≤ 64, in a
+fixed precision order, and otherwise falls back to eager torch; the fallback need not pass. The rule can
+therefore ever select three of the twelve recorded arms — two hand tiles and the baseline — and never
+`torch_cmp`. Its regret oracle also includes eager torch unconditionally, even on rows where torch fails the
+predicate, so the comparison set is not consistently admissible.
 
-| quantity | default reference | tf32-off reference | fp64 anchor |
+**Policy F — fastest admitted.** The delivered arm is the minimum recorded time among the arms that pass the
+predicate for that reference; where no arm passes there is no valid delivery, and the baseline is reported as
+an invalid fallback rather than as a delivery.
+
+s145 recomputes both policies from the committed records (`results/gate_stability.jsonl` pass maps and
+`lab/r1_times.json`; artifacts `results/s145_delivery_policies.json`, `results/s145b_authoritative_table.json`,
+prereg frozen in the script docstring before computation). The restricted recomputation reproduces the
+recorded arm and gate time on 168/168 row-reference cells, so the two policies are compared on identical
+records. Three quantities are reported separately, because they answer different questions:
+
+| quantity (definition) | default reference | tf32-off reference | fp64 anchor |
 |---|---|---|---|
-| baseline arm passes its own check | 56/56 | 21/56 | 4/56 |
-| selected-arm changes vs default | — | 11/56 | 21/56 |
-| same-arm verdict flips | — | 24/56 | 31/56 |
-| delivery-status changes | — | 35/56 | 52/56 |
-| full admissible-set changes | — | 35/56 | 52/56 |
+| selection differs between R and F | 9/56 | 28/56 | 32/56 |
+| R selects an arm that fails the predicate | 0/56 | 24/56 | 31/56 |
+| no arm passes at all — no valid delivery exists | 0/56 | 20/56 | 4/56 |
+| hand pool empty (the reviewer's 37/4) | 52/56 | 37/56 | 4/56 |
+| R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 | 27/56 |
 
-The two right-hand columns are not independent decompositions of each other; they are the same decomposition
-applied to two different reference realizations. What they establish is that delivery status — not merely a
-label on one arm — changes on 35/56 rows from an engine-class swap alone, and on 52/56 rows when the anchor
-is used. The earlier published figures of 48/56 and 15/56 were hand-only membership counts and are
-superseded by this table.
+The verdict-movement numbers are policy-conditional and are stated as such: the delivered-arm changes of
+11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm, not fastest-admitted
+deliveries; under policy F the same records give 28/56 and 32/56. What does not depend on the delivery policy
+is the per-arm label and set-membership movement, which s145b recomputes: the anchor swap flips 341 arm
+verdicts (baseline 52, compiled twin 49, each of the five IEEE tiles 48, every TF32 tile 0) and changes
+admissible-set membership on 48/56 rows; the engine-class swap flips 145 verdicts (baseline 35, compiled twin
+35, each IEEE tile 15, every TF32 tile 0) and changes membership on 15/56. Rows whose delivered arm's status
+changes — identity change or same-arm verdict flip — are 35/56 and 52/56, and that is the row the earlier
+draft mislabelled as admissible-set membership.
+
+The baseline row is the headline and needs both arms named. Eager torch, which is the benchmark's own
+baseline implementation and a candidate arm in the recorded pool, passes its own check on 56/56, 21/56 and
+4/56 rows; the compiled arm `torch_cmp`, which is the comparator throughout this paper, passes on 52/56, 17/56
+and 3/56. Neither is "the baseline" for every purpose, and the 56/21/4 figure is the eager arm.
 
 **The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
 The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
@@ -144,7 +170,7 @@ within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`r
 the mapping from declarations to realizations and found it many-to-one — 12 nominal settings collapse to 2
 bit-identical realizations on all six task-draws, with both booleans inert — so the reference cache key is
 (task, measured realization), and the flag set, draw protocol and anchor method travel as the provenance that
-produces it (§4.5k, §5.5). s139 repeated that grid on three conv tuples and found the same count — 2 bit-identical
+produces it (§4.5k, §5.5 of the supplementary detail file). s139 repeated that grid on three conv tuples and found the same count — 2 bit-identical
 clusters on 6/6 task-draws, 224x-747x apart — so the realization key holds in both families, but the
 declaration→realization map is family-specific (precision on gemm, `cudnn.allow_tf32` on conv), which makes the
 declaration block provenance rather than a portable key. The scope is declared: three tuples per family, one

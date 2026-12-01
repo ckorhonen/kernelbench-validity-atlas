@@ -26,13 +26,16 @@ the reference realization changes, with shapes, inputs and candidate outputs hel
 
 The measurement that carries it is a paired intervention. On 56 convolution shapes from the benchmark's
 own contract set, holding every candidate output and every input fixed, swapping the reference realization
-from the library default to an fp64 anchor changes the delivered arm on 21/56 rows and the admissible
-membership on 48/56, with 341 individual arm verdicts flipping (`results/gate_stability.jsonl`, prereg sha
-5ff93b20). A swap that changes only the numerical engine class — default to `allow_tf32=False`, no anchor —
-changes the delivered arm on 11/56 rows and membership on 15/56, with 145 flips. The benchmark's own
-baseline arm is the cleanest single number: it passes its own check on 56/56 rows against the default
-reference, on 21/56 against the tf32-off reference, and on 4/56 against the fp64 anchor
-(`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`).
+from the library default to an fp64 anchor changes the restricted policy's selected arm on 21/56 rows
+(32/56 under the fastest-admitted policy of §2.3) and the admissible-set membership on 48/56, with 341
+individual arm verdicts flipping (`results/gate_stability.jsonl`, prereg sha 5ff93b20; recomputed in
+`results/s145b_authoritative_table.json`). A swap that changes only the numerical engine class — default to
+`allow_tf32=False`, no anchor — changes the selected arm on 11/56 rows and membership on 15/56, with 145
+flips. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
+56/56 rows against the default reference, on 21/56 against the tf32-off reference, and on 4/56 against the
+fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator
+`torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py`
+assigns to fp16/bf16, and both are reported wherever they appear.
 
 That last fact is the contribution in one line. A verdict that runs 56 → 21 → 4 on the same candidates and
 the same inputs is not a property of the candidate alone.

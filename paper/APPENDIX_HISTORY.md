@@ -72,14 +72,22 @@ reported as results.
 
 ## A.5 Open items carried forward
 
-Three measurements are registered; one of them has been run and is reported in §1.7 and §9.5. The
+Three measurements are registered; all three have since been run and are reported in §1.7 and §9.5 of the
+supplementary detail file (`DETAIL_SECTIONS.md`), which ships with the supplement. The
 **reference-swap flip table** (`results/gate_stability.jsonl`, 56 rows, prereg `lab/r41_gate_stability_prereg.md`
 sha 5ff93b20, run 2026-10-22) holds candidates and inputs fixed and varies only the reference realization:
-R_def→R_64 changes the delivered arm on 21/56 rows (all 21 inside the 25 in-rule rows), admissible-set membership
-on 48/56, and 341 per-arm verdicts; the pure engine-class swap R_def→R_ieee changes the delivered arm on 11/56 and
-membership on 15/56. The <10% adequacy clause therefore did not fire, and admission is at minimum a rate over
-reference realizations rather than a point predicate. Two remain unrun: a **fresh-process class-invariance
-probe** (cold cache and benchmark mode, since determinism here was measured across two repeats in one process)
-and an **out-of-family class prediction** with the frozen predictor (kill at the majority baseline). A within-class geometry sweep testing whether $\rho_{\max}$'s rank compressibility also holds as a magnitude law
-is registered too; the compression result is a rank result, not a bias statistic (§4.5, §2.5). A larger item is scoped but not started: a benchmark-wide reference-error audit
-across all KernelBench tasks, which is the generalisation this paper does not attempt.
+R_def→R_64 changes the restricted policy's selected arm on 21/56 rows (32/56 under the fastest-admitted policy
+of §2.3), admissible-set membership on 48/56, and 341 per-arm verdicts; the pure engine-class swap R_def→R_ieee
+changes the selected arm on 11/56 and membership on 15/56. The <10% adequacy clause therefore did not fire, and
+admission is at minimum a rate over reference realizations rather than a point predicate. The **fresh-process
+class-invariance probe** was run on the 26-row anchor-swap population: class and bit-identity hold 26/26 across
+three fresh interpreters and a constrained-memory allocator (`results/s72_fresh_process_summary.json`), so the
+determinism statement is measured at process scope on that population. The **out-of-family class prediction**
+was run as s141's class-key audit: the class is a realization key, not a verdict key (76/105 TF32 cards exceed),
+so the frozen kill fired and the class stays a prior. A within-class geometry sweep testing whether $\rho_{\max}$'s
+rank compressibility also holds as a magnitude law was run (s74/s85/s86): it does not, so the compression result
+stays a rank result (§4.5, §2.5 of the supplementary detail file). The larger item that this appendix once called
+"scoped but not started" has since been executed: the benchmark-wide reference-error audit covers all 191
+audited tasks (`results/s107_summary.json`, `results/s141_analysis.json`), with 83/191 exceeding the shipped
+fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 180 rows diagnostics
+without a draw band.

@@ -50,10 +50,13 @@ The anchor swap changes the delivered arm on 21/56 rows, membership on 48/56, an
 engine-class-only swap changes the delivered arm on 11/56, membership on 15/56, and 145 verdicts (§2.2).
 The regret consequence is bounded rather than dramatic: median regret delta 0.0, maximum 66.55 pp.
 
-The per-arm pattern is itself informative. Under the anchor swap every IEEE tile flips on 48 rows and every
-TF32 tile flips on 0 rows, because the TF32 tiles fail the gate under every reference and the IEEE tiles sit
-near it. Under the engine-class swap the baseline arm and its compiled twin flip on 52 and 49 rows
-respectively, while the hand tiles flip on 48. This is the mechanical reason the pool's apparent diversity
+The per-arm pattern is itself informative and was mislabelled in an earlier draft. Under the **anchor** swap
+every IEEE tile flips on 48 rows, the baseline arm on 52 and its compiled twin on 49, and every TF32 tile on
+0 rows, because the TF32 tiles fail the gate under every reference and the IEEE tiles sit near it. Under the
+**engine-class** swap those same arms flip on 15 (each IEEE tile), 35 (baseline), 35 (compiled twin) and 0
+(TF32) rows respectively. The 52/49/48 figures that an earlier draft attributed to the engine-class swap are
+the anchor-swap counts; both interventions are recomputed from the committed rows in
+`results/s145b_authoritative_table.json`. This is the mechanical reason the pool's apparent diversity
 overstates its behavioural content (§3.5): the five IEEE tiles share one candidate-scaled budget ratio per
 shape, so they flip together.
 
@@ -91,19 +94,26 @@ within-class selection is a measurement problem, and the threshold has to be cal
 
 That is consistent with the pool's structure. Twelve nominal arms per shape alias to 3-4 distinct
 candidate-scaled budget ratios (torch and torch_cmp at one value; the five IEEE tiles at 48.73; the five TF32
-tiles at 106.849), so 672 arm-checks at eps=1e-1 are 168 class-cells, and the admissible class-cells are
-60/75/93/172 at eps 1e-4/1e-3/1e-2/1e-1 (`results/s60_pool_diversity.json`, `results/s62_resolution.json`).
-The speed axis is *not* aliased — 654/672 joint (error, time) signatures are distinct, 600/672 at the
-recorded 12-repetition spread, 518/672 at a 5% decision resolution — so the pool is degenerate on the
-admission axis and non-degenerate on the speed axis. Any "distinct behaviour" count in this paper carries
-its resolution for that reason.
+tiles at 106.849), so 672 arm-checks at eps=1e-1 are **172** class-cells, not 168, and the admissible
+class-cells are 60/75/93/172 at eps 1e-4/1e-3/1e-2/1e-1 (`results/s60_pool_diversity.json`,
+`results/s62_resolution.json`, which reproduces both counts from the committed rows; the 172 also appears as
+the error-signature sum in `results/s61_round17_verify.json`, with four shapes carrying four signatures each).
+The speed axis is *not* aliased — 654/672 joint (error, time) signatures are distinct, 600/672 at the recorded
+12-repetition spread, 518/672 at a 5% decision resolution — so the pool is degenerate on the admission axis and
+non-degenerate on the speed axis. Any "distinct behaviour" count in this paper carries its resolution for that
+reason.
 
-The same asymmetry holds on the reference side, and it is why the class column is a prior rather than a verdict
-rule. The engine class field is now complete on all 191 mapped tasks — 112 TF32 tensor-op engines, 16 fp32-SIMT,
-36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after restricted-profiling the 46
-dominance-blind cards under the shipped default with a whole-model fp64 anchor (46/46 ok, repeat control
-bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine, only 76 exceed 1e-4 (72.4%)
-and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm, transposed-conv and elementwise
+The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
+once, with one input draw per task and one fp64 anchor per task, and the engine label comes from restricted
+profiling of the reference call rather than from a dominance read (§2.6, `results/s107_summary.json`,
+`results/s141_analysis.json`). Because it is one draw per task, 180 of the 191 rows are diagnostics with no
+draw band and only 25 carry a measured band, so the 83/191 count is a population count under one declared
+procedure and one draw, not a rate. The engine class field is now complete on all 191 mapped tasks — 112 TF32
+tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled, 1 CUTLASS — after
+restricted-profiling the 46 dominance-blind cards under the shipped default with a whole-model fp64 anchor
+(46/46 ok, repeat control bit-identical 3/3, anchor repeat 0.0). But of the 105 cards carrying a TF32 engine,
+only 76 exceed 1e-4 (72.4%) and 29 sit within budget with $\text{frac\_over}$ exactly 0.0 — small-K gemm,
+transposed-conv and elementwise
 shapes where a tensor-core realization still lands inside the gate. The frozen bar was 0.90, so the class is a
 usable prior (a class-alone gate rule reaches 0.8115 against a base-rate rule's 0.5654) and not a certificate:
 knowing the engine tells a reader what arithmetic the reference installed, while the magnitude that decides the

@@ -105,7 +105,15 @@ consistency checks, not independent re-measurements (§4).
 lattices rather than samples from the benchmark's distribution, unlocked clocks (clock lock denied by
 permission). H100 folklore is re-derived here, not cited.
 
-*Comparator.* torch.compile / recorded `torch_cmp` throughout, never eager PyTorch.
+*Where the detail sections live.* §4.5a-§4.5k, §5.5 and §9.5 are cited in the body and ship in the
+supplementary detail file (`DETAIL_SECTIONS.md`), which is regenerated in one command by
+`kernels/s52_manuscript.py` from `paper/sections/`. The body states every headline number itself, so a
+reader who never opens the supplement can check the contribution.
+
+*Comparator.* torch.compile / recorded `torch_cmp` throughout as the comparator, never eager PyTorch. The
+paired intervention also records eager torch, because it is the benchmark's own baseline implementation; it
+is a candidate arm there, not the comparator, and it is named explicitly wherever its pass counts appear
+(56/21/4 is the eager arm; the compiled arm is 52/17/3).
 
 ---
 
