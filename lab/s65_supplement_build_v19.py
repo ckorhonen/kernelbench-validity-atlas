@@ -345,6 +345,98 @@ def main():
             print("ERROR:", e, file=sys.stderr)
         sys.exit(1)
 
+    # ENTRY CAP (v7): the supplement accepts at most 200 zip entries. Two consolidations, both declared
+    # in README.md: (a) GPU producers ship as kernels/producers_v7.tar.gz except the shipped verifier;
+    # (b) cited artifacts that no packaged script loads ship as results/evidence_v7.tar.gz, and
+    # s48_provenance resolves availability and digests against that archive's members.
+    import tarfile
+    read_src = ""
+    for fn in sorted(os.listdir(os.path.join(OUT, "kernels"))):
+        if fn.endswith(".py"):
+            for ln in open(os.path.join(OUT, "kernels", fn), errors="replace"):
+                if any(k in ln for k in ("open(", "load(", "_jsonl(", "_rows(", "json.load")):
+                    read_src += ln + "\n"
+    bundle_res = []
+    for fn in sorted(os.listdir(os.path.join(OUT, "results"))):
+        base = fn[:-3] if fn.endswith(".gz") else fn
+        if base in read_src:
+            continue
+        bundle_res.append(fn)
+    if bundle_res:
+        with tarfile.open(os.path.join(OUT, "results", "evidence_v7.tar.gz"), "w:gz") as tf:
+            for fn in bundle_res:
+                tf.add(os.path.join(OUT, "results", fn), arcname="results/" + fn)
+        for fn in bundle_res:
+            os.remove(os.path.join(OUT, "results", fn))
+    keep = {"s57_supplement_build_v9.py"}
+    bundle_prod = [n for n in GPU_PRODUCERS if n not in keep
+                   and os.path.exists(os.path.join(OUT, "kernels", n))]
+    if bundle_prod:
+        with tarfile.open(os.path.join(OUT, "kernels", "producers_v7.tar.gz"), "w:gz") as tf:
+            for fn in bundle_prod:
+                tf.add(os.path.join(OUT, "kernels", fn), arcname="kernels/" + fn)
+        for fn in bundle_prod:
+            os.remove(os.path.join(OUT, "kernels", fn))
+    # Self-correcting: any artifact a packaged script actually opens (directly or via a variable) is
+    # restored from the archive, and the archive is rebuilt without it. This is what keeps the shipped
+    # gate honest after consolidation.
+    import re as _re
+    restored = []
+    for _ in range(25):
+        bad = []
+        for script in CPU_RUNNABLE:
+            sp = os.path.join(OUT, "kernels", script)
+            r = subprocess.run([sys.executable, sp], cwd=os.path.join(OUT, "kernels"),
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                bad.append((script, (r.stderr or "") + (r.stdout or "")))
+        if not bad:
+            break
+        names = set()
+        for _, err in bad:
+            names.update(_re.findall(r"results/([A-Za-z0-9_.\-]+)", err))
+            names.update(_re.findall(r"([A-Za-z0-9_.\-]+\.jsonl?)\b", err))
+        moved = False
+        for nm in names:
+            for cand in (nm, nm + ".gz"):
+                if cand in bundle_res:
+                    with tarfile.open(os.path.join(OUT, "results", "evidence_v7.tar.gz"), "r:gz") as tf:
+                        member = tf.extractfile("results/" + cand).read()
+                    with open(os.path.join(OUT, "results", cand), "wb") as f:
+                        f.write(member)
+                    bundle_res.remove(cand)
+                    restored.append(cand)
+                    moved = True
+        if not moved:
+            errors.append("consolidation left a script failing: " + "; ".join(s for s, _ in bad))
+            break
+    if bundle_res:
+        import io
+        tar_path = os.path.join(OUT, "results", "evidence_v7.tar.gz")
+        payload = {}
+        if os.path.exists(tar_path):
+            with tarfile.open(tar_path, "r:gz") as tf:
+                for m in tf.getmembers():
+                    if m.isfile():
+                        payload[os.path.basename(m.name)] = tf.extractfile(m).read()
+            os.remove(tar_path)
+        with tarfile.open(tar_path, "w:gz") as tf:
+            for fn in bundle_res:
+                data = payload.get(fn)
+                if data is None:
+                    with open(os.path.join(OUT, "results", fn), "rb") as f:
+                        data = f.read()
+                ti = tarfile.TarInfo("results/" + fn)
+                ti.size = len(data)
+                ti.mtime = 1750000000
+                tf.addfile(ti, io.BytesIO(data))
+        for fn in bundle_res:
+            fp = os.path.join(OUT, "results", fn)
+            if os.path.exists(fp):
+                os.remove(fp)
+    print(f"entry-cap consolidation: {len(bundle_res)} results -> evidence_v7.tar.gz "
+          f"(restored {len(restored)}), {len(bundle_prod)} producers -> producers_v7.tar.gz")
+
     # CONVENTION 1: run every CPU-only script from inside the package. This is the F5b repair.
     print("running packaged CPU scripts from inside the package:")
     for script in CPU_RUNNABLE:

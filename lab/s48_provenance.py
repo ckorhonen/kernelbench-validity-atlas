@@ -21,6 +21,39 @@ ROOT = os.path.dirname(HERE)  # ~/rstation/kernelbench in the repo, supplement_v
 LAB = os.path.join(ROOT, "lab") if os.path.isdir(os.path.join(ROOT, "lab")) else HERE
 # prefer lab/results (the working artifact tree) over the repo-root results/ shim directory
 RES = os.path.join(LAB, "results")
+
+# v7 packaging: cited artifacts that no packaged script loads ship inside one archive because the
+# supplement entry cap is 200. Availability and digests resolve against the archive's members.
+EVIDENCE_TAR = os.path.join(RES, "evidence_v7.tar.gz")
+_tar_cache = None
+
+
+def _tar_index():
+    global _tar_cache
+    if _tar_cache is None:
+        _tar_cache = {}
+        if os.path.exists(EVIDENCE_TAR):
+            import tarfile
+            with tarfile.open(EVIDENCE_TAR, "r:gz") as tf:
+                for m in tf.getmembers():
+                    if m.isfile():
+                        _tar_cache[os.path.basename(m.name)] = tf.extractfile(m).read()
+    return _tar_cache
+
+
+def fields_for_bytes(data, name):
+    try:
+        if name.endswith(".jsonl"):
+            rows = [l for l in data.decode("utf-8", "replace").splitlines() if l.strip()]
+            keys = sorted(json.loads(rows[0]).keys()) if rows else []
+            return {"kind": "jsonl", "rows": len(rows), "row_keys": keys}
+        d = json.loads(data.decode("utf-8", "replace"))
+        if isinstance(d, dict):
+            return {"kind": "json", "keys": sorted(d.keys())}
+        return {"kind": "json", "keys": [], "list_len": len(d)}
+    except Exception as e:
+        return {"kind": "unparseable", "error": type(e).__name__}
+
 if not os.path.isdir(RES):
     RES = os.path.join(ROOT, "results")
 PAPER = os.path.join(ROOT, "paper")
@@ -138,8 +171,24 @@ def main():
             # the packaging budget; the digest then refers to the compressed bytes and `uncompressed_bytes`
             # records what the plain file would be.
             path, gz = path + ".gz", True
+        member = None
         if not os.path.exists(path):
-            missing.append(name)
+            member = _tar_index().get(name)
+            if member is None:
+                missing.append(name)
+                continue
+        if member is not None:
+            entries.append({
+                "artifact": "results/evidence_v7.tar.gz#" + name,
+                "sha256_note": "member of results/evidence_v7.tar.gz",
+                "cited_in": sorted(cited[name]),
+                "sha256": __import__("hashlib").sha256(member).hexdigest(),
+                "bytes": len(member),
+                "mtime_utc": "tar member",
+                "producers": producer(name),
+                "content": fields_for_bytes(member, name),
+                "compressed": True,
+            })
             continue
         st = os.stat(path)
         self_ref = (name == "s48_provenance.json")
