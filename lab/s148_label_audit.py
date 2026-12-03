@@ -177,6 +177,7 @@ def main():
     tf32_over = tf32_all = 0
     over_all = 0
     rows_c3 = []
+    card_audit = {}
     for c in cards:
         key = (c["task"]["level"], c["task"]["problem_id"])
         ship = c["reference"].get("label_B")
@@ -189,7 +190,7 @@ def main():
             if aud2 not in ("OTHER_NONCOMPUTE", "UNKNOWN") or aud == "UNKNOWN":
                 aud = aud2
         census[aud] += 1
-        rho = ((c["reference"].get("deviation") or {}).get("gate_1e-4") or {}).get("rho_ew")
+        rho = (((c.get("deviation") or {}).get("gate_1e-4") or {}).get("B") or {}).get("rho_ew")
         strict = rho is not None and rho > 1.0
         if strict:
             over_all += 1
@@ -199,19 +200,32 @@ def main():
                 tf32_over += 1
         rows_c3.append(dict(task="L%d/%d" % key, op=c["op_class"], shipped=ship, audited=aud,
                             rho=rho, strict=strict))
+        card_audit[key] = aud
+    agree = 0
+    for r in rows_c3:
+        pred = r["audited"] == "TF32_TENSOROP"
+        if pred == bool(r["strict"]):
+            agree += 1
     out["T3_census"] = dict(n=len(cards), audited_census=dict(census),
                             n_strict_over=over_all,
                             tf32_rows=tf32_all, tf32_over=tf32_over,
                             tf32_over_fraction=(tf32_over / tf32_all) if tf32_all else None,
-                            class_rule_accuracy_audited=(tf32_over / over_all) if over_all else None,
+                            class_rule_accuracy_audited=(agree / len(rows_c3)) if rows_c3 else None,
                             shipped_census={"TF32_TENSOROP": 105, "OTHER": 59, "FP64": 11,
                                             "FP32_SIMT": 15, "CUTLASS": 1})
 
-    # T4: headline survival
-    t4 = dict(n_exceed=len(exceed), tf32_under_audit=0, non_tf32_under_audit={},
+    # T4: headline survival on the shipped population: the 83/191 strict-gate exceedances measured
+    # under procedure B (s107/s111), taken from the cards rather than s105's procedure-A 55/200.
+    card_exceed = set()
+    for c in cards:
+        rho = (((c.get("deviation") or {}).get("gate_1e-4") or {}).get("B") or {}).get("rho_ew")
+        if rho is not None and rho > 1.0:
+            card_exceed.add((c["task"]["level"], c["task"]["problem_id"]))
+    t4 = dict(n_exceed=len(card_exceed), n_exceed_s105_A=len(exceed),
+              tf32_under_audit=0, non_tf32_under_audit={},
               shipped_tf32_rows=0, shipped_tf32_still_tf32=0)
-    for key in exceed:
-        aud = shipped_vs_audit.get(key, (None, "UNKNOWN"))[1]
+    for key in card_exceed:
+        aud = card_audit.get(key) or shipped_vs_audit.get(key, (None, "UNKNOWN"))[1]
         if aud == "TF32_TENSOROP":
             t4["tf32_under_audit"] += 1
         else:
