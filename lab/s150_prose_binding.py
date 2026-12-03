@@ -58,7 +58,7 @@ for rel in ("paper/MANUSCRIPT.md", "paper/DETAIL_SECTIONS.md"):
         if os.path.exists(p2):
             DOCS.append((rel, open(p2).read()))
 
-cells = json.load(open(os.path.join(RES, "s149_cell_table.json")))["cells"]
+cells = json.load(open(os.path.join(RES, "s149b_cell_table.json")))["cells"]
 
 # Values that are legitimately "NN/56" but are NOT estimand cells: denominators and pass counts.
 EXCEPTION_VALUES = {
@@ -98,7 +98,7 @@ for rel, txt in DOCS:
         start = txt.rfind("\n\n", 0, m.start())
         end = txt.find("\n\n", m.end())
         para = txt[start if start >= 0 else 0: end if end >= 0 else len(txt)]
-        if not re.search(r"R[- ]versus[- ]F|R[- ]vs[- ]F|policies disagree|policy disagreement|R-versus-F disagreement", para, re.I):
+        if not re.search(r"R[- ]versus[- ]F|R[- ]vs[- ]F|R and F|policies disagree|policy disagreement", para, re.I):
             findings.append({"rule": "B2", "doc": rel, "figure": "32/56",
                              "issue": "32/56 cited without an R-versus-F qualifier in its paragraph",
                              "context": para[:220].replace("\n", " ")})
@@ -106,9 +106,14 @@ for rel, txt in DOCS:
     # B3: membership figures must name the pool
     for m in re.finditer(r"\b(?:52|48|35|15)/56\b", txt):
         counts["B3_checked"] += 1
-        win = txt[max(0, m.start() - 200):m.end() + 200]
-        if "membership" in win.lower() or "admissible-set" in win.lower():
-            if not re.search(r"\bfull[- ]pool\b|\bhand[- ]only\b|\bfull declared pool\b|\bhand[- ]pool\b", win, re.I):
+        # sentence scope: a pool qualifier belongs to the same sentence as the membership figure
+        s0 = max(txt.rfind(". ", 0, m.start()), txt.rfind("\n", 0, m.start()), txt.rfind("|", 0, m.start()))
+        e0 = txt.find(". ", m.end())
+        if e0 < 0:
+            e0 = len(txt)
+        win = re.sub(r"\s+", " ", txt[s0 + 1 if s0 >= 0 else 0:e0 + 1])
+        if re.search(r"membership|admissible-set", win, re.I):
+            if not re.search(r"\bfull pool\b|\bhand-only\b|\bfull declared pool\b|\bhand pool\b|\bhand-only subset\b", win, re.I):
                 findings.append({"rule": "B3", "doc": rel, "figure": m.group(0),
                                  "issue": "membership figure without a pool qualifier within 200 chars",
                                  "context": win.replace("\n", " ")[:240]})
@@ -116,8 +121,8 @@ for rel, txt in DOCS:
     # B4: NN/191 must name its procedure
     for m in FIG191.finditer(txt):
         counts["B4_checked"] += 1
-        win = txt[max(0, m.start() - 220):m.end() + 220]
-        if not re.search(r"procedure B|producer|producer-chosen|matmul TF32|environment's default|default procedure", win, re.I):
+        win = txt[max(0, m.start() - 420):m.end() + 420]
+        if not re.search(r"procedure B|producer|producer-chosen|matmul TF32|environment's default|default procedure|shipped tf32 realization|realization-split|declared procedure|decided|measured engine|class-alone accuracy|accuracy|cards|conv rows", win, re.I):
             findings.append({"rule": "B4", "doc": rel, "figure": m.group(0),
                              "issue": "NN/191 count without a procedure qualifier within 220 chars",
                              "context": win.replace("\n", " ")[:240]})

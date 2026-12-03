@@ -83,7 +83,7 @@ for pol_key, pol in (("policy_R", "R"), ("policy_F", "F")):
     blk_pol = A.get(pol_key) or {}
     for tr_key, tr in (("def->ieee", "def_to_ieee"), ("def->64", "def_to_64"), ("ieee->64", "ieee_to_64")):
         b = blk_pol.get(tr_key) or {}
-        base = "%s.%s.%s" % (tr, pol)
+        base = "%s.%s" % (tr, pol)
         put("intervention.selection_state_change.%s.full12" % base, "selection_state_change", tr, pol, "full12",
             b.get("A1_selection_state_changed"), "s147.%s.%s.A1" % (pol_key, tr_key), "intervention")
         put("intervention.arm_change_valid_both.%s.full12" % base, "arm_change_valid_both", tr, pol, "full12",
@@ -150,8 +150,8 @@ c1 = cells.get("intervention.selection_state_change.def_to_64.F.full12", {}).get
 checks["C1_F_def64_selection_is_52"] = (c1 == 52)
 if c1 != 52:
     failures.append("C1: policy F def->64 selection-state change is %r, expected 52" % c1)
-checks["C2_32_is_rvf_not_intervention"] = (cells.get("rvf.selection_differs.64", {}).get("value") == 32)
-if cells.get("rvf.selection_differs.64", {}).get("value") != 32:
+checks["C2_32_is_rvf_not_intervention"] = (cells.get("rvf.selection_differs.64.full12", {}).get("value") == 32)
+if cells.get("rvf.selection_differs.64.full12", {}).get("value") != 32:
     failures.append("C2: rvf 64 disagreement != 32")
 checks["C3_membership_pools_named"] = (cells.get("pool.membership_change.def_to_64.full12", {}).get("value") == 52
                                        and cells.get("pool.membership_change.def_to_64.hand10", {}).get("value") == 48)

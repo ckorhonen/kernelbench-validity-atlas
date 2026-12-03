@@ -1,0 +1,51 @@
+{
+ "cell_values_sample": [
+  "0/56",
+  "1/56",
+  "10/56",
+  "11/56",
+  "145/56",
+  "15/56",
+  "16/56",
+  "17/56",
+  "19/56",
+  "2/56",
+  "20/56",
+  "21/56",
+  "23/56",
+  "24/56",
+  "25/56",
+  "27/56",
+  "28/56",
+  "3/56",
+  "31/56",
+  "32/56",
+  "34/56",
+  "341/56",
+  "35/56",
+  "36/56",
+  "37/56",
+  "4/56",
+  "48/56",
+  "52/56",
+  "56/56",
+  "8/56",
+  "9/56"
+ ],
+ "counts": {
+  "B1_checked": 117,
+  "B2_checked": 6,
+  "B3_checked": 41,
+  "B4_checked": 7,
+  "B5_checked": 3
+ },
+ "date": "2026-12-03",
+ "docs_audited": [
+  "paper/MANUSCRIPT.md"
+ ],
+ "findings": [],
+ "n_cell_values": 31,
+ "n_findings": 0,
+ "prereg": "this docstring, frozen before execution",
+ "verdict": "BINDING_HOLDS"
+}

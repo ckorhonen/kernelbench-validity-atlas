@@ -1,0 +1,599 @@
+{
+ "cells": {
+  "baseline.pass.64.baseline_arm": {
+   "estimand": "baseline_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "source": "s145b.64.pass_counts.torch",
+   "transition": "fixed_reference",
+   "value": 4
+  },
+  "baseline.pass.def.baseline_arm": {
+   "estimand": "baseline_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "source": "s145b.def.pass_counts.torch",
+   "transition": "fixed_reference",
+   "value": 56
+  },
+  "baseline.pass.ieee.baseline_arm": {
+   "estimand": "baseline_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "source": "s145b.ieee.pass_counts.torch",
+   "transition": "fixed_reference",
+   "value": 21
+  },
+  "comparator.pass.64.comparator_arm": {
+   "estimand": "comparator_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "source": "s145b.64.pass_counts.torch_cmp",
+   "transition": "fixed_reference",
+   "value": 3
+  },
+  "comparator.pass.def.comparator_arm": {
+   "estimand": "comparator_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "source": "s145b.def.pass_counts.torch_cmp",
+   "transition": "fixed_reference",
+   "value": 52
+  },
+  "comparator.pass.ieee.comparator_arm": {
+   "estimand": "comparator_pass",
+   "namespace": "baseline",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "source": "s145b.ieee.pass_counts.torch_cmp",
+   "transition": "fixed_reference",
+   "value": 17
+  },
+  "derived.anchor_only_arm_change.def_to_64.R.full12": {
+   "estimand": "anchor_only_arm_change",
+   "namespace": "derived",
+   "policy": "R",
+   "pool": "full12",
+   "source": "derived: s147 policy_R def->64 A2 minus def->ieee A2 (=21-11)",
+   "transition": "def_to_64",
+   "value": 10
+  },
+  "diagnostic.failing_fallback_despite_pass.64.full12": {
+   "estimand": "failing_fallback_despite_pass",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.anchor64.failing_fallback_despite_pass",
+   "transition": "fixed_reference",
+   "value": 27
+  },
+  "diagnostic.failing_fallback_despite_pass.def.full12": {
+   "estimand": "failing_fallback_despite_pass",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.def_flags.failing_fallback_despite_pass",
+   "transition": "fixed_reference",
+   "value": 0
+  },
+  "diagnostic.failing_fallback_despite_pass.ieee.full12": {
+   "estimand": "failing_fallback_despite_pass",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.ieee_tf32off.failing_fallback_despite_pass",
+   "transition": "fixed_reference",
+   "value": 4
+  },
+  "diagnostic.pool_empty.64.full12": {
+   "estimand": "pool_empty",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.anchor64.pool_empty",
+   "transition": "fixed_reference",
+   "value": 4
+  },
+  "diagnostic.pool_empty.def.full12": {
+   "estimand": "pool_empty",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.def_flags.pool_empty",
+   "transition": "fixed_reference",
+   "value": 0
+  },
+  "diagnostic.pool_empty.ieee.full12": {
+   "estimand": "pool_empty",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.ieee_tf32off.pool_empty",
+   "transition": "fixed_reference",
+   "value": 20
+  },
+  "diagnostic.selected_failing.64.full12": {
+   "estimand": "selected_failing",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.anchor64.restricted_selected_failing",
+   "transition": "fixed_reference",
+   "value": 31
+  },
+  "diagnostic.selected_failing.def.full12": {
+   "estimand": "selected_failing",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.def_flags.restricted_selected_failing",
+   "transition": "fixed_reference",
+   "value": 0
+  },
+  "diagnostic.selected_failing.ieee.full12": {
+   "estimand": "selected_failing",
+   "namespace": "diagnostic",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s145.ieee_tf32off.restricted_selected_failing",
+   "transition": "fixed_reference",
+   "value": 24
+  },
+  "intervention.arm_change_denominator.def_to_64.F.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "valid_both",
+   "source": "s147.policy_F.def->64.A2_denominator",
+   "transition": "def_to_64",
+   "value": 52
+  },
+  "intervention.arm_change_denominator.def_to_64.R.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "valid_both",
+   "source": "s147.policy_R.def->64.A2_denominator",
+   "transition": "def_to_64",
+   "value": 25
+  },
+  "intervention.arm_change_denominator.def_to_ieee.F.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "valid_both",
+   "source": "s147.policy_F.def->ieee.A2_denominator",
+   "transition": "def_to_ieee",
+   "value": 36
+  },
+  "intervention.arm_change_denominator.def_to_ieee.R.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "valid_both",
+   "source": "s147.policy_R.def->ieee.A2_denominator",
+   "transition": "def_to_ieee",
+   "value": 32
+  },
+  "intervention.arm_change_denominator.ieee_to_64.F.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "valid_both",
+   "source": "s147.policy_F.ieee->64.A2_denominator",
+   "transition": "ieee_to_64",
+   "value": 35
+  },
+  "intervention.arm_change_denominator.ieee_to_64.R.valid_both": {
+   "estimand": "arm_change_denominator",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "valid_both",
+   "source": "s147.policy_R.ieee->64.A2_denominator",
+   "transition": "ieee_to_64",
+   "value": 23
+  },
+  "intervention.arm_change_valid_both.def_to_64.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->64.A2",
+   "transition": "def_to_64",
+   "value": 48
+  },
+  "intervention.arm_change_valid_both.def_to_64.R.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->64.A2",
+   "transition": "def_to_64",
+   "value": 21
+  },
+  "intervention.arm_change_valid_both.def_to_ieee.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->ieee.A2",
+   "transition": "def_to_ieee",
+   "value": 15
+  },
+  "intervention.arm_change_valid_both.def_to_ieee.R.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->ieee.A2",
+   "transition": "def_to_ieee",
+   "value": 11
+  },
+  "intervention.arm_change_valid_both.ieee_to_64.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.ieee->64.A2",
+   "transition": "ieee_to_64",
+   "value": 16
+  },
+  "intervention.arm_change_valid_both.ieee_to_64.R.full12": {
+   "estimand": "arm_change_valid_both",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.ieee->64.A2",
+   "transition": "ieee_to_64",
+   "value": 8
+  },
+  "intervention.gain_of_delivery.def_to_64.F.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->64.A3_from_none",
+   "transition": "def_to_64",
+   "value": 0
+  },
+  "intervention.gain_of_delivery.def_to_64.R.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->64.A3_from_none",
+   "transition": "def_to_64",
+   "value": 0
+  },
+  "intervention.gain_of_delivery.def_to_ieee.F.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->ieee.A3_from_none",
+   "transition": "def_to_ieee",
+   "value": 0
+  },
+  "intervention.gain_of_delivery.def_to_ieee.R.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->ieee.A3_from_none",
+   "transition": "def_to_ieee",
+   "value": 0
+  },
+  "intervention.gain_of_delivery.ieee_to_64.F.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.ieee->64.A3_from_none",
+   "transition": "ieee_to_64",
+   "value": 17
+  },
+  "intervention.gain_of_delivery.ieee_to_64.R.full12": {
+   "estimand": "gain_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.ieee->64.A3_from_none",
+   "transition": "ieee_to_64",
+   "value": 2
+  },
+  "intervention.loss_of_delivery.def_to_64.F.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->64.A3_to_none",
+   "transition": "def_to_64",
+   "value": 4
+  },
+  "intervention.loss_of_delivery.def_to_64.R.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->64.A3_to_none",
+   "transition": "def_to_64",
+   "value": 31
+  },
+  "intervention.loss_of_delivery.def_to_ieee.F.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->ieee.A3_to_none",
+   "transition": "def_to_ieee",
+   "value": 20
+  },
+  "intervention.loss_of_delivery.def_to_ieee.R.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->ieee.A3_to_none",
+   "transition": "def_to_ieee",
+   "value": 24
+  },
+  "intervention.loss_of_delivery.ieee_to_64.F.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.ieee->64.A3_to_none",
+   "transition": "ieee_to_64",
+   "value": 1
+  },
+  "intervention.loss_of_delivery.ieee_to_64.R.full12": {
+   "estimand": "loss_of_delivery",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.ieee->64.A3_to_none",
+   "transition": "ieee_to_64",
+   "value": 9
+  },
+  "intervention.selection_state_change.def_to_64.F.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->64.A1",
+   "transition": "def_to_64",
+   "value": 52
+  },
+  "intervention.selection_state_change.def_to_64.R.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->64.A1",
+   "transition": "def_to_64",
+   "value": 52
+  },
+  "intervention.selection_state_change.def_to_ieee.F.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.def->ieee.A1",
+   "transition": "def_to_ieee",
+   "value": 35
+  },
+  "intervention.selection_state_change.def_to_ieee.R.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.def->ieee.A1",
+   "transition": "def_to_ieee",
+   "value": 35
+  },
+  "intervention.selection_state_change.ieee_to_64.F.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "source": "s147.policy_F.ieee->64.A1",
+   "transition": "ieee_to_64",
+   "value": 34
+  },
+  "intervention.selection_state_change.ieee_to_64.R.full12": {
+   "estimand": "selection_state_change",
+   "namespace": "intervention",
+   "policy": "R",
+   "pool": "full12",
+   "source": "s147.policy_R.ieee->64.A1",
+   "transition": "ieee_to_64",
+   "value": 19
+  },
+  "pool.all_pool_empty.64.full12": {
+   "estimand": "all_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s145b.64.all_pool_empty",
+   "transition": "fixed_reference",
+   "value": 4
+  },
+  "pool.all_pool_empty.def.full12": {
+   "estimand": "all_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s145b.def.all_pool_empty",
+   "transition": "fixed_reference",
+   "value": 0
+  },
+  "pool.all_pool_empty.ieee.full12": {
+   "estimand": "all_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s145b.ieee.all_pool_empty",
+   "transition": "fixed_reference",
+   "value": 20
+  },
+  "pool.arm_verdict_flips.def_to_64.full12": {
+   "estimand": "arm_verdict_flips",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s146.finding1.fp64.verdict_flips",
+   "transition": "def_to_64",
+   "value": 341
+  },
+  "pool.arm_verdict_flips.def_to_ieee.full12": {
+   "estimand": "arm_verdict_flips",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s146.finding1.tf32-off.verdict_flips",
+   "transition": "def_to_ieee",
+   "value": 145
+  },
+  "pool.hand_pool_empty.64.hand10": {
+   "estimand": "hand_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "hand10",
+   "source": "s145b.64.hand_pool_empty",
+   "transition": "fixed_reference",
+   "value": 4
+  },
+  "pool.hand_pool_empty.def.hand10": {
+   "estimand": "hand_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "hand10",
+   "source": "s145b.def.hand_pool_empty",
+   "transition": "fixed_reference",
+   "value": 52
+  },
+  "pool.hand_pool_empty.ieee.hand10": {
+   "estimand": "hand_pool_empty",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "hand10",
+   "source": "s145b.ieee.hand_pool_empty",
+   "transition": "fixed_reference",
+   "value": 37
+  },
+  "pool.membership_change.def_to_64.full12": {
+   "estimand": "membership_change",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s146.finding1.fp64.full_pool_set_change",
+   "transition": "def_to_64",
+   "value": 52
+  },
+  "pool.membership_change.def_to_64.hand10": {
+   "estimand": "membership_change",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "hand10",
+   "source": "s146.finding1.fp64.hand_pool_set_change",
+   "transition": "def_to_64",
+   "value": 48
+  },
+  "pool.membership_change.def_to_ieee.full12": {
+   "estimand": "membership_change",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "full12",
+   "source": "s146.finding1.tf32-off.full_pool_set_change",
+   "transition": "def_to_ieee",
+   "value": 35
+  },
+  "pool.membership_change.def_to_ieee.hand10": {
+   "estimand": "membership_change",
+   "namespace": "pool",
+   "policy": "none",
+   "pool": "hand10",
+   "source": "s146.finding1.tf32-off.hand_pool_set_change",
+   "transition": "def_to_ieee",
+   "value": 15
+  },
+  "rvf.selection_differs.64.full12": {
+   "estimand": "rvf_disagreement",
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "source": "s147.B_policy_comparison.64",
+   "transition": "fixed_reference",
+   "value": 32
+  },
+  "rvf.selection_differs.def.full12": {
+   "estimand": "rvf_disagreement",
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "source": "s147.B_policy_comparison.def",
+   "transition": "fixed_reference",
+   "value": 9
+  },
+  "rvf.selection_differs.ieee.full12": {
+   "estimand": "rvf_disagreement",
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "source": "s147.B_policy_comparison.ieee",
+   "transition": "fixed_reference",
+   "value": 28
+  }
+ },
+ "checks": {
+  "C1_F_def64_selection_is_52": true,
+  "C2_32_is_rvf_not_intervention": true,
+  "C3_membership_pools_named": true,
+  "C4_R_and_F_distinct": true,
+  "C5_every_cell_sourced": true,
+  "D1_anchor_only_is_10": true
+ },
+ "date": "2026-12-03",
+ "distinct_values_56": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  8,
+  9,
+  10,
+  11,
+  15,
+  16,
+  17,
+  19,
+  20,
+  21,
+  23,
+  24,
+  25,
+  27,
+  28,
+  31,
+  32,
+  34,
+  35,
+  36,
+  37,
+  48,
+  52,
+  56,
+  145,
+  341
+ ],
+ "failures": [],
+ "n_cells": 61,
+ "prereg": "this docstring, frozen before execution",
+ "verdict": "CELL_TABLE_CONSISTENT"
+}

@@ -119,7 +119,8 @@ changing admitted population. Tolerance-dependent admissibility and performance 
 already studied there, and this paper does not claim that variable. The object here is narrower: the per-shape
 minimum over a fixed candidate pool at a declared tolerance. What the GB10 map adds is a matched measurement on the reference axis rather than an
 explanation of the aggregate curve: at fixed shapes, inputs and candidate outputs, changing only the reference
-realization changes the delivered arm on 21 of 56 conv rows (48/56 admissible-set membership), and a pure
+realization changes the delivered arm on 21 of 56 conv rows (admissible-set membership on 52/56 over the full
+declared pool of twelve arms and 48/56 over the hand-only subset), and a pure
 engine-class swap accounts for 11 of those rows (`results/gate_stability.jsonl`, prereg sha 5ff93b20). The
 engine class is a categorical dispatch decision over the declared tuple (Table 1), so the reference realization
 is a measured admission determinant at a different explanatory level from an aggregate sensitivity curve. Its scope is stated rather than implied: the
