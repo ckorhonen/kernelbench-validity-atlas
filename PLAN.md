@@ -1676,3 +1676,30 @@ Chain: s50 19/19, s51 81/81 (C78-C81 recompute the new numbers), s52 16/16, s53 
 inside the zip, upload byte-identical (055dca5e). Defects fixed: s146 was not gz-aware inside the package; the
 entry cap forced the five round-19/20 analysis scripts to ship as recomputations-only (declared in DROPPED.md).
 Next: desk watch on unIaVmV8Aast5mPu (triage vs DISPOSITIONS_round22.md), then order-budget attempt 1.
+
+## ACTIVE LANE: UNDERSTANDING — refereeability predicate — opened 2026-12-03 12:16Z
+
+Strategic reflection dj4LUxx-yMSrspo1 answered 17:16:45Z (951 words). Chosen direction: a refereeability
+predicate WITH instructions per task, not a taxonomy — the output is a tuple (gate, procedure, engine class,
+rho, frac, class) plus an action (judge against shipped reference / judge against anchor because the flag is
+undeclared / judge against anchor because the shipped reference is out of budget).
+
+Measured split already computed from committed rows (s135 cards, s107b): on the 85 dual-measured rows at 1e-4,
+27 both-exceed (conv, flag bit-inert), 27 producer-only (all gemm), 31 neither, 0 default-only. Reference-side
+failure count is 27 default vs 54 producer procedure on the same tasks.
+
+Next actions in dependency order:
+1. LEAD desk watch on RwmAt2iuSiGRKihx (queued). Triage against DISPOSITIONS before any response. If a further
+   consistency rejection lands, the artifact set (post 11/12 + repo + s111 repro) is the standalone deliverable.
+2. Ship the predicate: s151 script with class definitions prereg'd in its docstring, the mechanism test (conv
+   rows in the out-of-budget class must be flag-inert engine classes; a TF32-tensorop conv row there falsifies
+   it), and the instruction column. Publish post 13 + dataset revision. State five limits: 106 B-only rows, the
+   chunked fp64 anchor is an approximation, sm_120/rev423217d scope, the 27 conv rows rest on one effective
+   realization, and "unrefereeable" means the shipped reference is out of budget (the anchor remedy is the
+   instruction).
+3. Then the derived budget law: one bounded attempt, pre-declared exponent (0.5 mean-zero / 1.0 biased), kill at
+   held-out rank<.8 or MAE>.15. Instrument debt first: add sum|x| and max|out| to the cards so the conditioning
+   coordinate is measured, not inferred.
+4. Change-course triggers: mechanism test fails on >1/5 of the 27 conv rows => publish the split as a measured
+   observation with the mechanism open. Conditioning smooth across the class boundary AND class adds no variance
+   => single-coordinate model, spine's continuous form returns.

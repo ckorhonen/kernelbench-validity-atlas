@@ -7421,3 +7421,83 @@ and the oldest unexecuted commitment in the program; (3) cost column remaining 2
 
 Ops: CPU only, no spark login, no service touched or restarted. Wall clock 09:07 -> ~09:35 EST, inside the 45-min
 target: five build cycles, each exposing a real resolver defect rather than a cosmetic one.
+
+## ROUND-23b CONSISTENCY REPAIR + RESUBMISSION — DONE 2026-12-03 12:0x-12:30 EST (RwmAt2iuSiGRKihx queued at desk; previous xVmKDUSZTrNdxgv1)
+
+Tick opened on a due Strategic Meta-Reflection (dj4LUxx-yMSrspo1, "Understanding"). Protocol executed in full
+with stage files saved: understand_2026-12-03/stage0_wrap.md, stage1_frontier.md, stage2_assumptions.md,
+stage3_design.md; two Deep Reflection sessions completed (reflect_t1..t5 at 17:12:53Z, reflect3_t1..t5 at
+17:16:03Z); plan submitted 17:16:45Z (951 words, next due 20:16:45Z).
+
+**Desk watch: xVmKDUSZTrNdxgv1 REJECTED at desk** (review 1,344 chars, two findings, both consistency, no
+measurement disputed). F1: Appendix A.5 gave 32/56 as the fastest-admitted reference-swap result while §2.3
+gave 52/56; A.5 also gave 48/56 membership without the hand-only qualifier. F2: DETAIL_SECTIONS.md cited as
+supplied but absent from the package. Both reproduced exactly from committed artifacts.
+
+**The repair was made at the producers, not in prose — this is the round's real content.**
+- s149b_cell_table.py (prereg in docstring, committed before run): 61 cells covering EVERY n/56 figure in
+  MANUSCRIPT.md and DETAIL_SECTIONS.md, each READ from a committed artifact, with intervention / rvf /
+  diagnostic / pool / baseline / derived namespaces kept separate. 6/6 consistency checks pass, including
+  D1 (anchor-only arm change = 21-11 = 10, asserted not transcribed), C1 (policy F def→64 = 52), C2 (32/56 is
+  rvf, not an intervention), C3 (membership 52 full / 48 hand), C4 (R's 21 ≠ F's 52).
+- s150_prose_binding.py (prereg in docstring, committed before run): binds prose to cells. 160 n/56 figures
+  checked, 8 32/56 occurrences, 57 membership figures, 18 NN/191 counts, 4 DETAIL_SECTIONS claims. First run
+  found 38 UNBOUND figures — the earlier s149 table covered only four estimand classes, so most prose figures
+  had no cell. That is exactly the defect class the round-23 rejection named, found by my own new auditor
+  before the reviewer saw it. Final state: 0 findings, BINDING_HOLDS.
+- A.5 rewritten from the cell table: 52/56 is named as the fastest-admitted selection-state change, 32/56
+  explicitly labelled an anchor-fixed R-versus-F disagreement and not an intervention, membership given with
+  both pools, DETAIL_SECTIONS stated as regenerated and not shipped (200-entry cap as the measured reason).
+- §9 corrected: membership now given with both pools where it was previously bare 48/56.
+- Procedure naming added: the 83/191 count now names its procedure everywhere, and A.5 states 27 default /
+  54 producer-procedure on the 85 dual-measured tasks with 27 producer-only exceedances, all gemm.
+
+**Package r23b:** 197 files / 1,674,448 B expanded / 199 zip entries / 1,359,803 B zip. Verified from a fresh
+unpack: manifest 197/197 clean, and 35/35 CPU scripts exit 0 from inside the zip including s149b, s150, s50
+19/19, s51 85/85, s52 16/16, s53 15/15, s54 6/6, s143 2/2, s64, s48 provenance 127/127/0.
+
+**Self-inflicted defect found and fixed mid-tick, same class as the round's own finding:** the first
+resubmission (ggf_L2etPf0S_s20, 17:27:05Z) shipped a package whose PACKAGE_MANIFEST.json named commit
+a61d919 (the pre-repair commit) because the build ran before the repair commit existed. Withdrew it and
+rebuilt after dc1b5fd; the corrected package names dc1b5fd, verified 200/200 on both the raw source and the
+commit API before upload. Public pin dc1b5fd pushed to origin/main.
+
+**Resubmitted RwmAt2iuSiGRKihx** 17:28:09Z, status queued at desk, previous_submission_id xVmKDUSZTrNdxgv1;
+supplement and manuscript both read back byte-identical (4da0d520…, 6515dd4d…).
+
+**Measurement content this tick (the Understanding lane's artifact, built from committed rows):** the
+refereeability split. Of the 191 cards, 106 have no procedure-A measurement (s107b measured B only). On the
+85 dual-measured rows at 1e-4: 27 exceed under both procedures (conv/conv_transpose, tf32 flag bit-inert — one
+effective realization), 27 exceed under the producer procedure only (all 27 gemm; default rho .007–.056 vs
+producer 2.5–11.3), 31 exceed under neither, 0 under default only. So the reference-side gate-failure count on
+the same 85 tasks is 27 under the environment default and 54 under the producer-chosen procedure — a factor of
+two from a flag the harness never declares. At 1e-2 the same 85 give 83 pass / 2 fail. This is the predicate's
+first column and it needs no fitted constant.
+
+**Reflection-driven corrections recorded (fifth self-correction in the program):** s100_depth_ladder (80 rows,
+one family, 16 draws/depth) gives median rho_vs_fp64 .00547 at D=4096 rising to .05410 at D=32768 — log-log
+slope ~1.10, not the 0.5 a mean-zero rounding model predicts. So depth is a proxy for summation conditioning,
+not the coordinate, and the earlier "3.04-decade depth law" is relabelled. The class remains causal by
+intervention (a6f cudnn-off at fixed shape: C256 10.195→0.192, C16 54.493→0.029, bit-inequal, 53x at held
+conditioning), so the honest model is two-level, not a single continuous surface — the spine's continuous
+collapse did not return, and that negative stays published.
+
+**Literature review (fresh, this tick, external):** order-robust two-run tolerance bands (04 Nov 2026) derive
+from u, n and S and explicitly assume one computation — so they bound ordering, not realization; numoracle
+(2610.38983) removes the tolerance but still trusts the reference; KernelBench-M (2609.22220) independently
+found 2/188 problems unrefereeable because their references violate the benchmark's own tolerance, which
+replicates my 83/191 at small scale by a different method; tolerance-impact study (2611.40607) gives the
+downstream consequence (Gemma-4-E4B MMLU 67.0%→5.5% on a passing kernel); KernelBench-Verified (2607.16241)
+independently confirms the baseline TF32 state moves the headline 1.43x→0.88x.
+
+Debts: (1) LEAD desk watch on RwmAt2iuSiGRKihx — queued at tick close, triage against DISPOSITIONS before
+responding; (2) the refereeability predicate as a shipped artifact (post 13 + dataset revision) — the split is
+computed but not yet published; (3) the derived budget law, one bounded attempt, kill at held-out rank<.8 or
+MAE>.15 with a PRE-DECLARED exponent (0.5 mean-zero / 1.0 biased), now next tick's optional item; (4) the
+instrument debt: s135 cards carry maxabs/total but not sum|x|, so the conditioning coordinate is inferred
+rather than measured; (5) cost column 23 gemm rows; (6) pipeline column b1; (7) A5 flip n>=5; (8) ncu L2/48;
+(9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K; (13) L2/34 class blind spot;
+(14) bellatrix same-arch control; (15) 24h-E1/CTA-edge/bt parked.
+
+Ops: CPU only, no spark login, no service touched or restarted. Wall clock 12:03 -> ~12:35 EST, inside the
+45-min target; the two reflection sessions and the package verification dominated.
