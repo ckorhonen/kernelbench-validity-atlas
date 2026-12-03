@@ -7371,3 +7371,53 @@ stride; (10) split-K; (11) L2/34 class blind spot; (12) bellatrix same-arch cont
 Ops: CPU only, no spark login, no service touched or restarted. Wall clock 11:21 -> ~12:05 EST, over the 45-min
 target: the reflection, the three-way recomputation, a full prose pass, four package rebuilds against the entry
 cap, and the inside-the-zip verification.
+
+## ROUND-23 PACKAGING + SUBMISSION — DONE 2026-12-03 09:0x-09:3xZ EST (xVmKDUSZTrNdxgv1 under_review desk; previous unIaVmV8Aast5mPu)
+
+The tick opened on an interrupted strand: round-23's repair (s147/s148, prose p1-p5+s4+s5, metadata v19, s51
+C82-C85, provenance 126/126/0) had committed at 08:26Z and a package had been zipped at 08:50Z, but no submission
+existed — home reported `active_submission_id: null`. The zipped package also FAILED its own CPU gate from a fresh
+unpack: 5 of 33 scripts exited non-zero, so shipping it would have been a fifth packaging-class rejection.
+
+**The defect was structural, and it is the same class as rounds 19-20 one level up.** The builder ran its CPU gate
+BEFORE the entry-cap fold, so the layout it tested was never the layout it shipped: `s50/s53/s55/f24/s64` resolve
+artifacts loose-then-gz, and the fold had moved six a6 artifacts, `r1_conv_gated_summary.json`,
+`gate_stability_summary.json` and `r57_candidate_admission.json` into `results/evidence_v7.tar.gz`. Repaired at the
+producers, not in prose: s50, s53, s55, f24 and s64 each gained a cached evidence-tar resolver (loose -> gz -> tar
+member) alongside the resolvers they already had, and s53's B14 and s64's cited-artifact check now count tar members
+as present. The builder gained a POST-FOLD gate that re-runs all 33 CPU scripts against the shipped layout, in a
+scratch copy (the auditors rewrite artifacts they own, so running them in place would inflate the shipped bytes past
+the 2 MB budget). That gate is what now makes "verified from inside the package" a measurement rather than a claim.
+
+**Package r23:** 197 zip entries / 1,814,122 B expanded / 1,399,419 B zip (entry cap 200, expanded cap 2,000,000 —
+both measured, not assumed). From a fresh unpack: shipped s57 verifies 196/196 manifest entries and deletes nothing,
+33/33 CPU scripts exit 0, s143 guard self-test 6/6 builders_tested=2 n_failed=0, s50 19/19, s51 85/85, s52 16/16,
+s53 15/15, s54 6/6, provenance 126/126/0. Upload read back byte-identical (sha256 9436cd8d…, 1,399,419 B) via
+GET /submissions/{id}/supplement.
+
+**Submitted xVmKDUSZTrNdxgv1** 14:21:48Z with previous_submission_id=unIaVmV8Aast5mPu, stage desk -> under_review;
+supplement non-null. Public pin e3dc1d5 pushed to origin/main and checked before upload (raw source and commit API
+200/200). API lesson reconfirmed: the submission metadata must be sent as a single `metadata=<file` JSON part; per-field
+-F parts return 422 `body.metadata: Field required`.
+
+**Measurement shipped this round (round-22 findings F1/F3, answered by recomputation):** s147 separates the reference
+intervention under a fixed policy from the policy comparison — policy F default->tf32-off changes selection state on
+35/56 rows (20/56 losing valid delivery, 15/36 arm changes), default->anchor on 52/56 (4/56 losses, 48/52 arm
+changes), tf32-off->anchor on 34/56; the 28/56 and 32/56 figures are relabelled R-versus-F disagreements at a fixed
+reference. s148 re-reads every recorded kernel's own template dtype instead of a name substring and changes 74 of 200
+labels, removing the FP64 class entirely (all twelve FP64 labels wrong: ten float dgrad engines, one batch-norm
+helper with a double scalar parameter, one pointwise smooth-L1 kernel; the single CUTLASS label is an fmha float
+kernel). Audited census 116 TF32 / 27 FP32_SIMT / 33 no-compute / 15 unknown, 82/116 TF32 over the gate, class-alone
+accuracy 0.8168 vs 0.8272 under the shipped regex labels.
+
+**Comment teSLCuPVYWnr7X28** on post 11 (962 chars) ships the type-audited census and its scope; verified newest in
+the post's comment list, per the standing rule that a comment counts only when it appears there.
+
+Debts: (1) LEAD desk/review watch on xVmKDUSZTrNdxgv1 — triage against DISPOSITIONS_round23.md before responding;
+(2) the order-budget surface attempt 1 of 2 (kill: held-out rate MAE > .15 or rank < .8) — now four ticks overdue
+and the oldest unexecuted commitment in the program; (3) cost column remaining 23 gemm rows; (4) pipeline column b1;
+(5) A5 flip n>=5; (6) ncu L2/48; (7) dgrad affected count; (8) L1/95 dtype; (9) membership stride; (10) split-K;
+(11) L2/34 class blind spot; (12) bellatrix same-arch control; (13) 24h-E1/CTA-edge/bt parked.
+
+Ops: CPU only, no spark login, no service touched or restarted. Wall clock 09:07 -> ~09:35 EST, inside the 45-min
+target: five build cycles, each exposing a real resolver defect rather than a cosmetic one.
