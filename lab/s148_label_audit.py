@@ -115,6 +115,16 @@ def audit_one(name):
     return "UNKNOWN", "compute kernel present, dtype not readable"
 
 
+def _open(path):
+    """Open a plain or gzipped artifact; row-streams ship gzipped in the supplement package."""
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        import gzip as _gz
+        return _gz.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
 def classify_row(row):
     """Audit a row by scanning its recorded kernels in recorded (time) order, taking the
     highest-share compute kernel. Returns label + evidence + kernel name."""
@@ -129,10 +139,10 @@ def classify_row(row):
 
 
 def main():
-    rows = [json.loads(l) for l in open(os.path.join(RES, "s105b_map_engine_class.jsonl"))]
-    cards = [json.loads(l) for l in open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
-    blind = [json.loads(l) for l in open(os.path.join(RES, "s141_blind_profile.jsonl"))]
-    base = json.load(open(os.path.join(RES, "s105_map_base_rate.json")))
+    rows = [json.loads(l) for l in _open(os.path.join(RES, "s105b_map_engine_class.jsonl"))]
+    cards = [json.loads(l) for l in _open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
+    blind = [json.loads(l) for l in _open(os.path.join(RES, "s141_blind_profile.jsonl"))]
+    base = json.load(_open(os.path.join(RES, "s105_map_base_rate.json")))
     exceed = {(r["level"], r["problem_id"]) for r in base["rows"] if r.get("exceed_strict")}
 
     out = {"prereg": "s148 docstring, frozen before the artifact",

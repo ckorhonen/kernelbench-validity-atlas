@@ -21,18 +21,27 @@ if not os.path.isdir(RES):
     RES = os.path.join(os.path.dirname(HERE), "results")
 OUT = os.path.join(RES, "s148b_audited_census.json")
 
+def _open(path):
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        import gzip as _gz
+        return _gz.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
 spec = importlib.util.spec_from_file_location("s148", os.path.join(HERE, "s148_label_audit.py"))
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 
 def main():
-    cards = [json.loads(l) for l in open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
-    prof = [json.loads(l) for l in open(os.path.join(RES, "s105b_map_engine_class.jsonl"))]
+    cards = [json.loads(l) for l in _open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
+    prof = [json.loads(l) for l in _open(os.path.join(RES, "s105b_map_engine_class.jsonl"))]
     prof_by = {(r["level"], r["problem_id"]): r for r in prof}
-    blind = [json.loads(l) for l in open(os.path.join(RES, "s141_blind_profile.jsonl"))]
+    blind = [json.loads(l) for l in _open(os.path.join(RES, "s141_blind_profile.jsonl"))]
     blind_by = {(b["level"], b["problem_id"]): b for b in blind}
-    s114 = json.load(open(os.path.join(RES, "s114b_engine_relabel.json")))
+    s114 = json.load(_open(os.path.join(RES, "s114b_engine_relabel.json")))
 
     # s114 measured engines by task ("L/pid" -> (class, name)); re-audit the name, do not trust the class.
     meas = {}

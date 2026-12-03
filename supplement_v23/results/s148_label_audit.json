@@ -1,0 +1,81 @@
+{
+ "prereg": "s148 docstring, frozen before the artifact",
+ "evidence": "recorded kernel names only; no GPU run",
+ "T1_relabel": {
+  "n_rows": 200,
+  "n_changed": 74,
+  "transitions": {
+   "CUTLASS->FP32_SIMT": 1,
+   "FP64->FP32_SIMT": 10,
+   "FP64->OTHER_NONCOMPUTE": 2,
+   "OTHER->OTHER_NONCOMPUTE": 61
+  },
+  "shipped_census": {
+   "OTHER": 61,
+   "TF32_TENSOROP": 110,
+   "FP64": 12,
+   "FP32_SIMT": 16,
+   "CUTLASS": 1
+  },
+  "audited_census": {
+   "OTHER_NONCOMPUTE": 63,
+   "TF32_TENSOROP": 110,
+   "FP32_SIMT": 27
+  }
+ },
+ "T2_review_examples": {
+  "L1/72": {
+   "shipped": "FP64",
+   "audited": "FP32_SIMT",
+   "evidence": "template dtype float, no tensorop token",
+   "pass_": true,
+   "kernel": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsig"
+  },
+  "L1/75": {
+   "shipped": "FP64",
+   "audited": "FP32_SIMT",
+   "evidence": "template dtype float, no tensorop token",
+   "pass_": true,
+   "kernel": "void cudnn::detail::dgrad_engine<float, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_grad_params, unsigned lon"
+  },
+  "L1/96": {
+   "shipped": "FP64",
+   "audited": "OTHER_NONCOMPUTE",
+   "evidence": "no compute engine in recorded top kernels",
+   "pass_": true,
+   "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::smooth_l1_kernel_cuda(at::TensorIteratorBase&, double)::{lambda()#1}::operator()() const::{lambda("
+  }
+ },
+ "T3_census": {
+  "n": 191,
+  "audited_census": {
+   "TF32_TENSOROP": 109,
+   "OTHER_NONCOMPUTE": 55,
+   "FP32_SIMT": 27
+  },
+  "n_strict_over": 83,
+  "tf32_rows": 109,
+  "tf32_over": 77,
+  "tf32_over_fraction": 0.7064220183486238,
+  "class_rule_accuracy_audited": 0.8010471204188482,
+  "shipped_census": {
+   "TF32_TENSOROP": 105,
+   "OTHER": 59,
+   "FP64": 11,
+   "FP32_SIMT": 15,
+   "CUTLASS": 1
+  }
+ },
+ "T4_headline": {
+  "n_exceed": 83,
+  "n_exceed_s105_A": 55,
+  "tf32_under_audit": 77,
+  "non_tf32_under_audit": {
+   "OTHER_NONCOMPUTE": 6
+  },
+  "shipped_tf32_rows": 110,
+  "shipped_tf32_still_tf32": 110
+ },
+ "frozen_verdict": "CLASSIFIER_AUDIT_PARTIAL",
+ "tf32_delta": 0
+}

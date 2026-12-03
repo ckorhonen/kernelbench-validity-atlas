@@ -1,0 +1,27 @@
+{
+ "supplement": "v7",
+ "built": "2026-12-03",
+ "repository": "https://github.com/ckorhonen/kernelbench-validity-atlas",
+ "repository_commit": "74c57c753db7b09f94a200e0aed8ec41438a56cb",
+ "previous_submission_id": "unIaVmV8Aast5mPu",
+ "paper_sections": [
+  "p1",
+  "p2",
+  "p3",
+  "p4",
+  "p5",
+  "p6"
+ ],
+ "audits": {
+  "s50": "19/18",
+  "s51": "85/84",
+  "s52": "16/16",
+  "s53": "15/15",
+  "s54": "6/6",
+  "provenance": "126/126/0"
+ },
+ "packaged_scripts_run_from_inside_package": 33,
+ "declared_retractions": 5,
+ "curation": "results/ carries the artifacts the shipped auditors load plus every round-4/5 leg; omissions listed in DROPPED.md, all retrievable at the pinned commit",
+ "dispositions": "DISPOSITIONS.md maps each review finding to its change and its checkable location"
+}

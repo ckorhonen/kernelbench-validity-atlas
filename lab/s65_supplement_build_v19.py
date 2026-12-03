@@ -106,7 +106,8 @@ GZIP = {"b2_failure_corpus.jsonl", "b4_guard_v1.jsonl", "r1_conv_gated.jsonl", "
         "DETAIL_SECTIONS.md",
         # round-20 (v7): the November measurement legs ship as row-streams; every reader of these files
         # resolves the .gz form (s51 _jsonl, s141/s140/s138/s137/s139/s136/s133/s134 _kb_open).
-        "s135_reference_cards_v2.jsonl", "s141_blind_profile.jsonl", "s141_blind_profile_summary.json",
+        "s135_reference_cards_v2.jsonl", "s141_blind_profile.jsonl",
+        "s105b_map_engine_class.jsonl", "s105_map_base_rate.json", "s141_blind_profile_summary.json",
         "s137_flag_probe.jsonl", "s139_conv_grid.jsonl", "s136_benchmark_share.jsonl",
         "s133_procedure_decomp_v0.jsonl", "s133_procedure_decomp_v1.jsonl", "s134_procedure_decomp.jsonl",
         "s135_procedure_column.json", "s135_procedure_column_v1.json", "s136_column_patch.json",
@@ -163,6 +164,7 @@ s93_plateau_domain.jsonl s93_plateau_domain_summary.json s93b_threshold_model.js
 s94_analysis.json s94_nonconv_decomp.jsonl s94_nonconv_decomp_summary.json s95_analysis.json s95_draw_repeat.jsonl
 s96_amplitude_mechanism.jsonl s96_analysis.json s96b_ratio_argmax.jsonl s96b_analysis.json s99_analysis.json s99_conditioning.jsonl
 s99_conditioning_summary.json s99_instrument.json
+s105b_map_engine_class.jsonl s105_map_base_rate.json s105_map_base_rate.csv s114b_engine_relabel.json s105c_map_join.json s113_label_census.json
 """.split()
 
 # r1_times.json lives at lab/ (not lab/results/) and r45_rider_adm.py requires it; the reviewer flagged
@@ -192,7 +194,8 @@ ATLAS = ["ATLAS_A9.md"]
 
 # outputs the packaged scripts rewrite when run from inside the package; regenerated rather than
 # byte-copied, and their shipped state is what MANIFEST.sha256 covers.
-PROTECTED_RESULTS = ["a6_refdistance.json", "a6b_ksweep.json", "a6c_conv_tf32pair.json", "a6d_crossing.json", "a6e_geometry_algo.json", "a6f_geom_repl_convmech.json", "a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "gate_stability_summary.json", "r1_conv_gated_summary.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s108_summary.json", "s126_summary.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_class_key.json", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s146_estimand_recompute.json", "a10_crossing_neighborhood.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json", "submission_metadata_v17.json", "submission_metadata_v18.json"]
+PROTECTED_RESULTS = ["a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_blind_profile.jsonl", "s141_class_key.json",
+ "s105b_map_engine_class.jsonl", "s105_map_base_rate.json", "s114b_engine_relabel.json", "s135_reference_cards_v2.jsonl", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s146_estimand_recompute.json", "a10_crossing_neighborhood.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json", "submission_metadata_v17.json", "submission_metadata_v18.json"]
 
 REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s48_provenance.json", "results/s50_prose_audit.json",
@@ -565,11 +568,6 @@ def main():
     if pin and meta.get("repository_commit") != pin:
         errors.append("repository_commit in PACKAGE_MANIFEST.json does not match HEAD")
 
-    # CAP: compress large result artifacts that no packaged CPU script reads by name. Every packaged
-    # auditor resolves the .gz form of the files it does read (s51 _jsonl/load, s53 _read_text, s141/s140/s138
-    # _kb_open), and the gate above has already run on the raw files. Declared in README.md.
-    # Files a packaged script rewrites at build are left raw (their regenerated copy is the receipt);
-    # every other large result artifact is compressed and every reader resolves the .gz form.
     saved = 0
     for dirpath, _, files in os.walk(os.path.join(OUT, "results")):
         for fn in sorted(files):
@@ -601,6 +599,53 @@ def main():
             os.remove(p)
     print(f"cap compression: saved {saved} bytes")
 
+    # ENTRY COUNT: the platform rejects >200 zip entries (measured 422 too_many_files at 210; 200
+    # passes), so loose result files that no packaged script opens by name are folded into
+    # results/evidence_v7.tar.gz BEFORE the CPU gate. The gate then runs in the shipped layout, and
+    # the self-correcting restore loop below pulls back anything a script turns out to need.
+    import io as _io, tarfile as _tf
+    loose = [fn for fn in sorted(os.listdir(os.path.join(OUT, "results")))
+             if not fn.endswith(".tar.gz")]
+    # Fold only cited-only summaries that no packaged CPU script opens by name; the provenance
+    # auditor resolves them from the tar index. Sized to land at exactly the 200-entry cap.
+    CITED_ONLY = ["a6_refdistance.json", "a6b_ksweep.json", "a6c_conv_tf32pair.json", "a6d_crossing.json",
+                  "a6e_geometry_algo.json", "a6f_geom_repl_convmech.json", "s108_summary.json",
+                  "s126_summary.json", "r1_conv_gated_summary.json", "gate_stability_summary.json",
+                  "s108_screen.json", "r57_candidate_admission.json", "s107_summary.json",
+                  "s141_blind_rows.json", "s135_procedure_column.json", "s135_procedure_column_v1.json",
+                  "s136_column_patch.json", "s136b_column_merge.json", "s129_harness_flag_scan.json",
+                  "s130b_bandwidth.json", "s92b_mechanism.json", "s99_instrument.json", "e1_analysis_v3.json"]
+    def _entries():
+        n = 0
+        for _, ds, fs in os.walk(OUT):
+            n += len(ds) + len(fs)
+        return n
+    # dirs count as zip entries on this platform (measured 422 too_many_files above 200), so fold
+    # cited-only results until the tree is inside the cap with a little headroom.
+    while _entries() > 193:
+        cand = [fn for fn in CITED_ONLY if os.path.exists(os.path.join(OUT, "results", fn))]
+        if not cand:
+            break
+        fn = cand[0]
+        CITED_ONLY.remove(fn)
+        tar_path = os.path.join(OUT, "results", "evidence_v7.tar.gz")
+        payload = {}
+        if os.path.exists(tar_path):
+            with _tf.open(tar_path, "r:gz") as tf:
+                for m in tf.getmembers():
+                    if m.isfile():
+                        payload[os.path.basename(m.name)] = tf.extractfile(m).read()
+            os.remove(tar_path)
+        with open(os.path.join(OUT, "results", fn), "rb") as f:
+            payload[fn] = f.read()
+        os.remove(os.path.join(OUT, "results", fn))
+        with _tf.open(tar_path, "w:gz") as tf:
+            for k in sorted(payload):
+                ti = _tf.TarInfo("results/" + k)
+                ti.size = len(payload[k]); ti.mtime = 1750000000
+                tf.addfile(ti, _io.BytesIO(payload[k]))
+    print(f"entry-cap fold: entries now {_entries()}")
+
     manifest = []
     total = 0
     for dirpath, _, files in os.walk(OUT):
@@ -625,6 +670,14 @@ def main():
             f.write(build_meta(pin, base=OUT))
     except Exception as e:
         errors.append(f"manifest regeneration from package failed: {e}")
+    # the manifest hash list was written before PACKAGE_MANIFEST.json was regenerated; refresh its row
+    man_p = os.path.join(OUT, "MANIFEST.sha256")
+    rows = [l.rstrip("\n") for l in open(man_p)]
+    rows = [l for l in rows if not l.endswith("  PACKAGE_MANIFEST.json")]
+    rows.append(f"{sha(os.path.join(OUT, 'PACKAGE_MANIFEST.json'))}  PACKAGE_MANIFEST.json")
+    rows.sort(key=lambda l: l.split("  ", 1)[1])
+    with open(man_p, "w") as f:
+        f.write("\n".join(rows) + "\n")
 
     if OUT != ROOT:
         _write_marker(OUT, "complete")
