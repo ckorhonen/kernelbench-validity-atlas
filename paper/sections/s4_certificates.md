@@ -491,7 +491,7 @@ caveat is discharged rather than carried forward. Scoped to one geometry, one fa
 
 ## 4.5i The reduced-precision gate is procedure-carried and certifies agreement, not accuracy (s108, 2026-11-15)
 
-The s107 re-key left two tasks whose reference violates the reduced-precision 1e-2 allclose predicate against exact fp64
+The s107 re-key left two tasks whose reference violates the reduced-precision 1e-2 allclose predicate against the FP64 accuracy anchor
 (L2/14 rho_ew 16.48 frac 1.95%; L2/18 1.22 frac 0.098%). s108 decomposes them with five arms per task — reference
 under the benchmark's own flags (B), reference with matmul tf32 off (A), torch.compile under each, and a chunked
 fp64 anchor — prereg `lab/s108_prereg.md` committed at `253151a` before any row (artifacts
@@ -505,7 +505,7 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
   algorithm instance the debt anticipated.
 - **The predicate measures agreement between two approximations.** torch.compile under the same flags passes the
   benchmark's own check against the reference on both tasks (vs-reference rho_ew 0.0275 and 0.0004) while the
-  reference itself sits 16.48x and 1.22x the gate away from exact fp64. On L2/14 the compile arm's deviation from
+  reference itself sits 16.48x and 1.22x the gate away from the FP64 accuracy anchor. On L2/14 the compile arm's deviation from
   the anchor is identical to the reference's to every printed digit (rho_ew 16.4779 in both), so the deviation is
   a property of the shared TF32 arithmetic, not of either implementation.
 - **Mechanism: cancellation, and only partly a single coordinate.** Both tasks are `gemm -> sum(dim=1)` with a
@@ -521,7 +521,7 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
   own magnitude can approach the per-element error scale.
 
 Validity-domain statement: on GB10 sm_120, fp32, a 1024x8192 gemm followed by a full-axis reduction, the
-reference's deviation from exact fp64 is TF32-procedure-carried and can exceed the reduced-precision 1e-2 gate on rows whose
+reference's deviation from the FP64 accuracy anchor is TF32-procedure-carried and can exceed the reduced-precision 1e-2 gate on rows whose
 sum is small, so a gate pass certifies agreement with the recorded reference realization rather than numerical
 accuracy. Scoped to two tasks, one draw per task, no timing claims.
 
@@ -575,7 +575,7 @@ was frozen together with the anchor repair and the runner (`results/s126_consequ
 
 Validity-domain statement: on GB10 sm_120, fp32, seven decidable non-low benchmark tasks (five conv/convT compositions
 and two 32768x32768 matmuls) at one draw each, under the shipped evaluator's predicate, the arm numerically closer to
-exact fp64 is rejected and the arm sharing the reference's TF32 arithmetic is accepted at 1e-4; at 1e-2 the inversion
+the FP64 accuracy anchor is rejected and the arm sharing the reference's TF32 arithmetic is accepted at 1e-4; at 1e-2 the inversion
 survives only on the two tasks whose reference is itself outside the gate, and the gemm failing populations go to
 exactly zero. Scoped to compile arms, one draw per row, one torch build, no timing claim beyond indicative medians.
 

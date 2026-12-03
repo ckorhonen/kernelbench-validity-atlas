@@ -79,7 +79,7 @@ reference itself fails an anchor contract at that distribution (`results/a11_lay
 prereg frozen pre-run; (16,64,256,256), 4.19M values per row, fp64 anchor, six distributions, determinism
 2/2). The fitted exponent in kappa is 0.85 over 2.76 decades, i.e. the consumption is close to linear in the
 row's conditioning, consistent with the merge-error amplification derivation. This is the first row in this
-program where a candidate that fails the benchmark check is *closer to exact arithmetic* than the reference
+program where a candidate that fails the benchmark check is *closer to the FP64 accuracy anchor* than the reference
 it failed against: at kappa 1000 a split-statistics LayerNorm candidate sits at rho 0.663, anchor-clean on
 every element, while the reference sits at 2.529 with 19% of elements over budget. Both statements are true
 and they are different criteria — benchmark agreement is binary candidate-versus-reference and is not

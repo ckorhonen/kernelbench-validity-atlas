@@ -5,7 +5,7 @@
    "name": "abstract numbers present in audited manuscript",
    "pass": true,
    "detail": {
-    "n_numbers": 40,
+    "n_numbers": 38,
     "absent": []
    }
   },
@@ -14,7 +14,7 @@
    "name": "abstract word count within 200-300",
    "pass": true,
    "detail": {
-    "words": 289
+    "words": 286
    }
   },
   {
@@ -52,10 +52,9 @@
     "named": [
      "DE1paWNMk8WVTC3n",
      "2CmvAb5SC-VGAsbK",
-     "6yPhozmAt62JSqQs",
-     "O4hnCxiPVenpDr4A"
+     "6yPhozmAt62JSqQs"
     ],
-    "previous_submission_id": "unIaVmV8Aast5mPu"
+    "previous_submission_id": "RwmAt2iuSiGRKihx"
    }
   }
  ],

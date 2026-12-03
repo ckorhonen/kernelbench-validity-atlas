@@ -9,17 +9,19 @@ than as body prose.
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
 auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 85/85, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (126 cited / 126 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (127 cited / 127 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
 lattices rather than samples from the benchmark's distribution, unlocked clocks (clock lock denied by
 permission). H100 folklore is re-derived here, not cited.
 
-*Where the detail sections live.* §4.5a-§4.5k, §5.5 and §9.5 are cited in the body and ship in the
-supplementary detail file (`DETAIL_SECTIONS.md`), which is regenerated in one command by
-`kernels/s52_manuscript.py` from `paper/sections/`. The body states every headline number itself, so a
-reader who never opens the supplement can check the contribution.
+*Where the detail sections live.* §4.5a-§4.5k, §5.5 and §9.5 are cited in the body and live in the
+supplementary detail file (`DETAIL_SECTIONS.md`), which is **regenerated, not shipped**: the 200-entry
+supplement cap forces it out of the package, and `kernels/s52_manuscript.py` rebuilds it from the shipped
+`paper/sections/` in one command. Every citation of a §4.5x or §5.5 number in the body names that file
+explicitly. The body states every headline number itself, so a reader who never regenerates it can check
+the contribution.
 
 *Comparator.* torch.compile / recorded `torch_cmp` throughout as the comparator, never eager PyTorch. The
 paired intervention also records eager torch, because it is the benchmark's own baseline implementation; it
@@ -151,9 +153,9 @@ procedure, both are stated.
 | convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
 | reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/168 reduction arm-check label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it. 26/228 is the combined 34-shape figure and describes a different population |
 | held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
-| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
+| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 166 rows are diagnostics without a band (25 carry one: 23 at 16 draws, two at eight); the count belongs to procedure B, not to this environment's default |
 | anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
-| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
+| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5 of the detail file) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
 | consequence matrix | 7 | five conv/convT compositions and two matmul rows, one draw each | existence of chained movement (§2.3) | an existence claim, not a rate |
 
 ## 2.1 The reference diagnostic
@@ -195,8 +197,7 @@ Two arms of the intervention are reported separately because they answer differe
   4/56 losing valid delivery). Set membership changes on 52/56 rows over the full declared pool of twelve
   arms and on 48/56 over the hand-only subset, individual arm verdicts on 341 cells (torch 52, torch_cmp
   49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has median 0.0 and maximum 66.55 pp.
-- **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Under policy R the delivered arm changes on 11/56 rows; under policy F the
+- **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class while its storage dtype stays FP32: TF32 permission changes, so the mantissa path changes with it. The engine transitions this produces are reported as observations in §3.1, not as a claim that arithmetic changed and dispatch did not. Under policy R the delivered arm changes on 11/56 rows; under policy F the
   selection state changes on 35/56 rows (15/36 arm changes among rows valid under both, 20/56 losing valid
   delivery). Membership changes on 35/56 full-pool and 15/56 hand-only, and 145 arm verdicts flip. The
   full-pool count equals the rows on which a baseline arm flips, because the baseline is one of the twelve
@@ -275,7 +276,7 @@ and 3/56. Neither is "the baseline" for every purpose, and the 56/21/4 figure is
 **The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
 The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
 non-low tasks — five conv/convT compositions and two 32768x32768 matmuls — the arm whose arithmetic is closer
-to exact fp64 fails the check while the arm that shares the reference's TF32 path passes it
+to the FP64 accuracy anchor fails the check while the arm that shares the reference's TF32 path passes it
 (`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`; 7/7 rows, 0 counterexamples, one
 draw each, arms `compile_off` and `compile_B`). At 1e-2 both arms pass on those rows except the two COMP tasks
 (L2/14, L2/18), whose reference is itself outside the gate. The gemm rows make the scale measurable:
@@ -339,7 +340,7 @@ Neither number may be quoted as "the" variance.
 
 On gemm the two axes have now been separated. s133/s134 ran eight input draws × three declared procedures on three
 gemm tuples (L1/14, L2/39, L2/62) with one fp64 anchor per draw: the declared procedure accounts for
-$\\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\\rho$ at $10^{-4}$, against a 1.16-1.49x
+$\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\rho$ at $10^{-4}$, against a 1.16-1.49x
 within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`results/s133_summary.json`,
 `results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis; s137 then measured
 the mapping from declarations to realizations and found it many-to-one — 12 nominal settings collapse to 2
@@ -355,7 +356,7 @@ make a verdict draw-free.
 
 The realization key is not a verdict rule either. s141 completed the engine-class field on all 191 mapped tasks and
 then tested whether the class decides the gate: of the 105 cards carrying a TF32 engine, 76 exceed 1e-4 and 29 sit
-within budget with $\\text{frac\\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
+within budget with $\text{frac\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
 certificate — it says which arithmetic the reference installed, while the magnitude stays a per-task measurement
 (`results/s141_analysis.json`).
 
@@ -503,13 +504,13 @@ reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
 once, with one input draw per task and one fp64 accuracy anchor per task. Because it is one draw per task,
-180 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band, so the 83/191 count
+166 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band (23 at 16 draws, two at eight), so the 83/191 count
 is a population count under one declared procedure and one draw, not a rate. Two label definitions exist in
 the record and each analysis here names the one it uses. Under the **original dominance labels** (`label_B`
 in the cards) 105 tasks carry a TF32 tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within
 budget, with class-alone accuracy 0.8115 against a base rate of 0.5654. Under the **completed census**,
 which substitutes restricted-profile labels for the previously `OTHER` tasks, the population is 112 TF32
-tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of
+tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-recognised-engine, 11 FP64-labelled and 1 CUTLASS, of
 which 81 exceed 1e-4 (72.3%), 31 sit within budget with $\text{frac\_over}$ exactly 0.0, and class-alone
 accuracy is 158/191 = 0.8272 (`results/s146_estimand_recompute.json`).
 
@@ -519,8 +520,8 @@ s148 docstring before computation). Reading each kernel's own template dtype rat
 of the 200 recorded rows, 74 labels change. Every one of the twelve FP64 labels is wrong — ten are float
 dgrad engines relabelled FP32_SIMT (L1/72, L1/75, L1/77, L1/78, L2/50, L2/58, L2/60, L2/72, L2/89, L2/96),
 one is a norm helper with a `double` scalar parameter and one a pointwise smooth-L1 kernel (L1/34, L1/96),
-both no-compute; the single CUTLASS label is an fmha float kernel, FP32_SIMT. Under audit the 191-task
-census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown, with 82 of the 116 TF32 rows
+both no recognised engine; the single CUTLASS label is an fmha float kernel, FP32_SIMT. "No recognised engine" means no GEMM or convolution engine appears in the retained profile, not that the task computes nothing. Under audit the 191-task
+census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no recognised engine and 15 unknown, with 82 of the 116 TF32 rows
 exceeding 1e-4 (70.7%) and class-alone accuracy 0.8168; the FP64 class does not exist, and the two-class
 TF32-versus-rest split is the only part of the label column that survives (the shipped TF32 label is
 confirmed on 110/110 of its rows). The frozen 0.90 bar therefore fails under both label definitions, and
@@ -616,7 +617,7 @@ strict gate a verdict is a statement about agreement rather than accuracy (§4.5
 hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's
 arithmetic is whatever the calling process set. The shipped count was produced under a flag the benchmark does not
 name, and on the 85 rows measured under both procedures the strict-gate count moves 27 -> 54, with all 27 additions
-gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
+gemm and conv bit-inert (§2.4; §4.5k of the detail file). A reader should not treat the count as a property of the benchmark: it is a
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
@@ -625,7 +626,7 @@ gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound
 of arithmetic.** In the completed restricted-profile census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31
 sit within budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the dominance
 labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). A type-aware audit of those labels changes 74
-of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no-compute and 15 unknown,
+of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no recognised engine and 15 unknown,
 82 of 116 TF32 rows over the gate and accuracy 0.8168 (`results/s148_label_audit.json`,
 `results/s148b_audited_census.json`). Under every definition a reader who knows only the engine class knows
 that a tensor-op engine is installed and not what the gate will say; the magnitude stays a per-task
@@ -636,7 +637,7 @@ delivered-arm changes at fixed inputs under policy R; 52/56 selection-state chan
 draw (26/168 reduction arm-check flips at a fixed reference; 26/228 over the combined 34-shape population). They are decomposed
 on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
 P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
-1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
+1.16-1.49x within-procedure draw spread (§2.6; §5.5 of the detail file), so where a procedure is declared the draw is a perturbation
 on it. P_B and P_M reproduced each other to four decimals on 8/8 draws, so the decomposition separates two
 arithmetic regimes rather than three. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
 per-task conv share has been measured, so there a
@@ -663,7 +664,7 @@ ratios read from those rows carry block-level uncertainty, and the s130 cost col
 arms within one design. Clocks are unlocked, so absolute times drift, and a ratio read inside one run carries much less of it without
 being drift-free. Regret figures
 are execution regret under the stated policy with the accounting given (§3.7), not total cost of ownership, and not
-a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k) is a ratio
+a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k of the detail file) is a ratio
 measured inside the same interleaved design, so it is the most drift-robust quantity in the paper, though not a
 drift-free one.
 
@@ -750,7 +751,7 @@ Winograd Convolution for Deep Neural Networks.* 2018, revised 2019. https://arxi
 [8] PyTorch. *Numerical accuracy.* Official documentation, including non-associativity, shape-dependent
 numerical differences and TF32 policy.
 
-[9] Y. Du, A. T. Luu, D. Huang, and S.-K. Ng. *Measuring the Checker: Mutation Analysis for GPU-Kernel
+[9] M. Du, A. T. Luu, D. Huang, and S.-K. Ng. *Measuring the Checker: Mutation Analysis for GPU-Kernel
 Benchmark Oracles.* 2026. https://arxiv.org/abs/2609.22220.
 
 [10] Zhang et al. *KernelBench-Verified.* 2026. https://arxiv.org/abs/2607.16241.
@@ -880,8 +881,8 @@ rank compressibility also holds as a magnitude law was run (s74/s85/s86): it doe
 stays a rank result (§4.5, §2.5 of the supplementary detail file). The larger item that this appendix once called
 "scoped but not started" has since been executed: the benchmark-wide reference-error audit covers all 191
 audited tasks (`results/s107_summary.json`, `results/s141_analysis.json`), with 83/191 exceeding the shipped
-fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 180 rows diagnostics
-without a draw band. The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
+fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 166 rows diagnostics
+without a draw band (25 carry one: 23 at 16 draws, two at eight). The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
 this environment's default: on the 85 tasks where both procedures were measured the count is 27 under the
 default and 54 under the producer procedure, with 27 rows exceeding under the producer procedure only (all gemm)
 and none under the default only.

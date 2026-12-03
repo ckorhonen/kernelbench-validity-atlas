@@ -74,7 +74,7 @@ Winograd Convolution for Deep Neural Networks.* 2018, revised 2019. https://arxi
 [8] PyTorch. *Numerical accuracy.* Official documentation, including non-associativity, shape-dependent
 numerical differences and TF32 policy.
 
-[9] Y. Du, A. T. Luu, D. Huang, and S.-K. Ng. *Measuring the Checker: Mutation Analysis for GPU-Kernel
+[9] M. Du, A. T. Luu, D. Huang, and S.-K. Ng. *Measuring the Checker: Mutation Analysis for GPU-Kernel
 Benchmark Oracles.* 2026. https://arxiv.org/abs/2609.22220.
 
 [10] Zhang et al. *KernelBench-Verified.* 2026. https://arxiv.org/abs/2607.16241.

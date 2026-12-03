@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 126,
-    "found": 126,
+    "cited": 127,
+    "found": 127,
     "missing": []
    }
   },
@@ -1083,7 +1083,8 @@
    "detail": {
     "172": true,
     "no_168": true,
-    "sample": true
+    "band_absent": 166,
+    "band_present": 25
    }
   },
   {

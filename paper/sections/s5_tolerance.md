@@ -203,7 +203,7 @@ recorder replaced it.
 ## 5.5 The reference's budget share belongs to a declared procedure, not to the input draw
 
 Every statement above is about the candidate side of the budget. The reference side has coordinates of its own,
-and they are not the draw. A reference's budget share — the $\\rho$ and frac_over a certificate would quote — is a
+and they are not the draw. A reference's budget share — the $\rho$ and frac_over a certificate would quote — is a
 property of a **declared procedure**: the flag set (`cudnn.allow_tf32`, `torch.backends.cuda.matmul.allow_tf32`,
 `float32_matmul_precision`), the draw protocol that produced the reference, and the anchor method used to score it.
 That is not a bookkeeping preference. s133's first run measured two arms declared as differing only in the matmul
@@ -213,12 +213,12 @@ the v0 run was kept. A tolerance claim whose procedure is not stated is therefor
 benchmark itself does not flag, since the harness at rev 423217d contains no tf32 declaration at all (§4.5k).
 
 s133 and s134 then separated the procedure axis from the draw axis on three gemm tuples (L1/14, L2/39, L2/62), eight
-draws per tuple with one fp64 anchor per draw. On log $\\rho$ at $10^{-4}$ the procedure explains
-$\\eta^2 = 0.9993$ [0.9989, 0.9999], $0.99852$ [0.99806, 0.99947] and $0.99752$ [0.99623, 0.99933] of the deviation;
+draws per tuple with one fp64 anchor per draw. On log $\rho$ at $10^{-4}$ the procedure explains
+$\eta^2 = 0.9993$ [0.9989, 0.9999], $0.99852$ [0.99806, 0.99947] and $0.99752$ [0.99623, 0.99933] of the deviation;
 the between-procedure ratio is 77x / 205x / 166x against within-procedure draw spreads of 1.16x / 1.29x / 1.49x,
 and the shipped tf32 procedure exceeds the gate on 8/8 draws while the fp32 arm does so on 0/8
-(`results/s133_summary.json`, `results/s134_summary.json`). Combined $\\eta^2_{\\text{task}} = 0.0703$ against
-$\\eta^2_{\\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
+(`results/s133_summary.json`, `results/s134_summary.json`). Combined $\eta^2_{\text{task}} = 0.0703$ against
+$\eta^2_{\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
 (task, declared procedure), refined below to (task, measured realization) once the declared block is shown to map
 many-to-one onto realizations, and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
 all 191 cards and ships the 27-row procedure-keyed gemm column; the share starts as the s95 band 0.25-0.75 rather

@@ -30,7 +30,7 @@ strict gate a verdict is a statement about agreement rather than accuracy (§4.5
 hits for `allow_tf32`, `set_float32_matmul_precision` or `matmul_precision` in any `.py` file), so the reference's
 arithmetic is whatever the calling process set. The shipped count was produced under a flag the benchmark does not
 name, and on the 85 rows measured under both procedures the strict-gate count moves 27 -> 54, with all 27 additions
-gemm and conv bit-inert (§2.4, §4.5k). A reader should not treat the count as a property of the benchmark: it is a
+gemm and conv bit-inert (§2.4; §4.5k of the detail file). A reader should not treat the count as a property of the benchmark: it is a
 property of a declared procedure, which is why every number here carries the procedure it belongs to. Closing the
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
@@ -39,7 +39,7 @@ gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound
 of arithmetic.** In the completed restricted-profile census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31
 sit within budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the dominance
 labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). A type-aware audit of those labels changes 74
-of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no-compute and 15 unknown,
+of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no recognised engine and 15 unknown,
 82 of 116 TF32 rows over the gate and accuracy 0.8168 (`results/s148_label_audit.json`,
 `results/s148b_audited_census.json`). Under every definition a reader who knows only the engine class knows
 that a tensor-op engine is installed and not what the gate will say; the magnitude stays a per-task
@@ -50,7 +50,7 @@ delivered-arm changes at fixed inputs under policy R; 52/56 selection-state chan
 draw (26/168 reduction arm-check flips at a fixed reference; 26/228 over the combined 34-shape population). They are decomposed
 on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
 P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
-1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
+1.16-1.49x within-procedure draw spread (§2.6; §5.5 of the detail file), so where a procedure is declared the draw is a perturbation
 on it. P_B and P_M reproduced each other to four decimals on 8/8 draws, so the decomposition separates two
 arithmetic regimes rather than three. The realization count is measured on three conv tuples as well (2 clusters on 6/6 task-draws, §2.6), but no
 per-task conv share has been measured, so there a
@@ -77,7 +77,7 @@ ratios read from those rows carry block-level uncertainty, and the s130 cost col
 arms within one design. Clocks are unlocked, so absolute times drift, and a ratio read inside one run carries much less of it without
 being drift-free. Regret figures
 are execution regret under the stated policy with the accounting given (§3.7), not total cost of ownership, and not
-a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k) is a ratio
+a claim about a dispatcher a reader might build differently. The cost-of-accuracy column (§4.5k of the detail file) is a ratio
 measured inside the same interleaved design, so it is the most drift-robust quantity in the paper, though not a
 drift-free one.
 

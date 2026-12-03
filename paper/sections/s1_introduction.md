@@ -15,14 +15,14 @@ findings → limitations.
 Does a benchmark's pass/fail verdict measure the candidate, or does it measure the reference the candidate is
 compared against? On one GB10 device the answer is the second, and the mechanism is specific: the vendor
 convolution library dispatches a *different numerical engine* depending on the declared tuple, and at the
-benchmark's shipped fp32 tolerance the reference's own deviation from exact arithmetic is the same order of
+benchmark's shipped fp32 tolerance the reference's own deviation from the FP64 accuracy anchor is the same order of
 magnitude as the gate's budget. The engine therefore changes the numerical denominator and which
 implementations can match it, on shapes that a kernel author would reasonably treat as interchangeable. It
 does not decide a candidate's verdict by itself: on the 56 conv shapes of the held-out contract set every row
 has both passing and failing arms against the same recorded reference
 (`results/r57_candidate_admission.json`), so what separates a pass from a failure is the candidate's
 arithmetic relative to that reference. The check compares $|e_c - e_r|$ with the element budget, where $e_r$ is
-the reference's own deviation from exact arithmetic: the engine sets $e_r$, and agreement is a property of the
+the reference's own deviation from the FP64 accuracy anchor: the engine sets $e_r$, and agreement is a property of the
 difference rather than of either error magnitude alone. Nothing here subtracts the reference's error from a
 shared allowance; a candidate that matches the reference closely passes whatever the reference's absolute
 error is.

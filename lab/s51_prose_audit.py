@@ -1083,11 +1083,15 @@ ck("C74", [_dpc.get("torch"), _ipc.get("torch"), _apc.get("torch")] == [56, 21, 
     "cmp": [_dpc.get("torch_cmp"), _ipc.get("torch_cmp"), _apc.get("torch_cmp")],
     "totals": [(_fl.get("ieee") or {}).get("total"), (_fl.get("64") or {}).get("total")]})
 
+_s152 = load("s152_band_eligibility.json") or {}
+
 ck("C75", "172" in p3t and "168 class-cells" not in p3t
    and "not 168" in p3t and "four signatures" in p3t
-   and "full population, not a sample" in p3t and "180 of the 191" in p3t,
+   and "full population, not a sample" in p3t
+   and ("%d of the 191" % _s152.get("R2_band_absent", -1)) in p3t
+   and ("%d rows are diagnostics without a band" % _s152.get("R2_band_absent", -1)) in p2t,
    {"172": "172" in p3t, "no_168": "168 class-cells" not in p3t,
-    "sample": "full population, not a sample" in p3t})
+    "band_absent": _s152.get("R2_band_absent"), "band_present": _s152.get("R1_band_present")})
 
 _allsrc = "\n".join([p1t, p2t, p3t, p4t, p5t, p6t, s4t, s5t])
 ck("C76", "shipped 1e-2 gate" not in _allsrc and "shipped 1e-2 allclose" not in _allsrc
@@ -1188,6 +1192,7 @@ ck("C82", (_aF.get("def->ieee") or {}).get("A1_selection_state_changed") == 35
 
 _s148 = load("s148_label_audit.json") or {}
 _s148b = load("s148b_audited_census.json") or {}
+_s152 = load("s152_band_eligibility.json") or {}
 _t1 = (_s148.get("T1_relabel") or {})
 _t4 = (_s148.get("T4_headline") or {})
 _ac = (_s148b.get("audited_census") or {})
@@ -1203,7 +1208,7 @@ ck("C83", _t1.get("n_changed") == 74
    and "FP64" not in _ac
    and _s148b.get("tf32_over") == 82
    and abs((_s148b.get("class_rule_accuracy") or 0) - 0.8167539267015707) < 1e-12
-   and "116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown" in p3t
+   and "116 TF32 tensor-op, 27 fp32-SIMT, 33 no recognised engine and 15 unknown" in p3t
    and "82 of the 116 TF32 rows" in p3t
    and "s148_label_audit.json" in p3t and "s148_label_audit.json" in p4t
    and "s148_label_audit.json" in _allsrc

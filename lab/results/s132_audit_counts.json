@@ -7,7 +7,7 @@
   "s52": "16/16",
   "s53": "15/15",
   "s54": "6/6",
-  "prov": "126 cited / 126 found / 0 missing"
+  "prov": "127 cited / 127 found / 0 missing"
  },
  "inputs": {
   "s50_prose_audit.json": {
@@ -15,7 +15,7 @@
    "path": "lab/results/s50_prose_audit.json"
   },
   "s51_prose_audit.json": {
-   "sha256": "6ef3bcd0d57a120dcaeb0451741db0d6af80fbaf0c79d5d50aec88479336056b",
+   "sha256": "18dedd2285caad10867a366a1d5b811853256134a4c354f49d1a095302fa075a",
    "path": "lab/results/s51_prose_audit.json"
   },
   "s52_prose_audit.json": {
@@ -27,17 +27,17 @@
    "path": "lab/results/s53_intro_audit.json"
   },
   "s54_metadata_audit.json": {
-   "sha256": "83a827c195b7e12fa77cdcb8a49aeabb57edb76231c433fd2a12f7348c41e0e2",
+   "sha256": "d60be41e5d672b5982a7d07467d17e8e35f3f23dc41fbf8e56d419e92e17c392",
    "path": "lab/results/s54_metadata_audit.json"
   },
   "s48_provenance.json": {
-   "sha256": "4c3ce3cdee1afd1d3d70f52270d341b24094bc1e51898fc218d42abee19e29bd",
+   "sha256": "78c8c3809ad0a4aa0078aa6246351d2872ca28e6f32eee1e13745e56298a0cc9",
    "path": "lab/results/s48_provenance.json"
   }
  },
  "blocks_sha256": {
-  "paper/APPENDIX_HISTORY.md": "b5865cc4496aa740fe2d7148869d4d1c4ba8915b7c7f2a9c177bbab5b89b6e22",
-  "paper/sections/s8_reproduction.md": "04adec8734c8d5786aa85e51c322b28b83237a15681b83d98a0f0fb312ab14fc"
+  "paper/APPENDIX_HISTORY.md": "0f85ff5e9e354344304a1b28b8a4fdd6eb4f2ad610816fe0254ec72662bb8b09",
+  "paper/sections/s8_reproduction.md": "5f50e19db3da4e91517405665477cce84de136837030409eaa81fde000f4119c"
  },
  "drift": [],
  "mode": "check"

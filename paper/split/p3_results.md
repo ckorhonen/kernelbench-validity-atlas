@@ -118,13 +118,13 @@ reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
 once, with one input draw per task and one fp64 accuracy anchor per task. Because it is one draw per task,
-180 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band, so the 83/191 count
+166 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band (23 at 16 draws, two at eight), so the 83/191 count
 is a population count under one declared procedure and one draw, not a rate. Two label definitions exist in
 the record and each analysis here names the one it uses. Under the **original dominance labels** (`label_B`
 in the cards) 105 tasks carry a TF32 tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within
 budget, with class-alone accuracy 0.8115 against a base rate of 0.5654. Under the **completed census**,
 which substitutes restricted-profile labels for the previously `OTHER` tasks, the population is 112 TF32
-tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of
+tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-recognised-engine, 11 FP64-labelled and 1 CUTLASS, of
 which 81 exceed 1e-4 (72.3%), 31 sit within budget with $\text{frac\_over}$ exactly 0.0, and class-alone
 accuracy is 158/191 = 0.8272 (`results/s146_estimand_recompute.json`).
 
@@ -134,8 +134,8 @@ s148 docstring before computation). Reading each kernel's own template dtype rat
 of the 200 recorded rows, 74 labels change. Every one of the twelve FP64 labels is wrong — ten are float
 dgrad engines relabelled FP32_SIMT (L1/72, L1/75, L1/77, L1/78, L2/50, L2/58, L2/60, L2/72, L2/89, L2/96),
 one is a norm helper with a `double` scalar parameter and one a pointwise smooth-L1 kernel (L1/34, L1/96),
-both no-compute; the single CUTLASS label is an fmha float kernel, FP32_SIMT. Under audit the 191-task
-census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown, with 82 of the 116 TF32 rows
+both no recognised engine; the single CUTLASS label is an fmha float kernel, FP32_SIMT. "No recognised engine" means no GEMM or convolution engine appears in the retained profile, not that the task computes nothing. Under audit the 191-task
+census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no recognised engine and 15 unknown, with 82 of the 116 TF32 rows
 exceeding 1e-4 (70.7%) and class-alone accuracy 0.8168; the FP64 class does not exist, and the two-class
 TF32-versus-rest split is the only part of the label column that survives (the shipped TF32 label is
 confirmed on 110/110 of its rows). The frozen 0.90 bar therefore fails under both label definitions, and

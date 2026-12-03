@@ -3,7 +3,7 @@
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
 auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 85/85, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (126 cited / 126 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (127 cited / 127 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -33,14 +33,14 @@ findings → limitations.
 Does a benchmark's pass/fail verdict measure the candidate, or does it measure the reference the candidate is
 compared against? On one GB10 device the answer is the second, and the mechanism is specific: the vendor
 convolution library dispatches a *different numerical engine* depending on the declared tuple, and at the
-benchmark's shipped fp32 tolerance the reference's own deviation from exact arithmetic is the same order of
+benchmark's shipped fp32 tolerance the reference's own deviation from the FP64 accuracy anchor is the same order of
 magnitude as the gate's budget. The engine therefore changes the numerical denominator and which
 implementations can match it, on shapes that a kernel author would reasonably treat as interchangeable. It
 does not decide a candidate's verdict by itself: on the 56 conv shapes of the held-out contract set every row
 has both passing and failing arms against the same recorded reference
 (`results/r57_candidate_admission.json`), so what separates a pass from a failure is the candidate's
 arithmetic relative to that reference. The check compares $|e_c - e_r|$ with the element budget, where $e_r$ is
-the reference's own deviation from exact arithmetic: the engine sets $e_r$, and agreement is a property of the
+the reference's own deviation from the FP64 accuracy anchor: the engine sets $e_r$, and agreement is a property of the
 difference rather than of either error magnitude alone. Nothing here subtracts the reference's error from a
 shared allowance; a candidate that matches the reference closely passes whatever the reference's absolute
 error is.
@@ -283,7 +283,7 @@ reference itself fails an anchor contract at that distribution (`results/a11_lay
 prereg frozen pre-run; (16,64,256,256), 4.19M values per row, fp64 anchor, six distributions, determinism
 2/2). The fitted exponent in kappa is 0.85 over 2.76 decades, i.e. the consumption is close to linear in the
 row's conditioning, consistent with the merge-error amplification derivation. This is the first row in this
-program where a candidate that fails the benchmark check is *closer to exact arithmetic* than the reference
+program where a candidate that fails the benchmark check is *closer to the FP64 accuracy anchor* than the reference
 it failed against: at kappa 1000 a split-statistics LayerNorm candidate sits at rho 0.663, anchor-clean on
 every element, while the reference sits at 2.529 with 19% of elements over budget. Both statements are true
 and they are different criteria — benchmark agreement is binary candidate-versus-reference and is not
@@ -1212,7 +1212,7 @@ caveat is discharged rather than carried forward. Scoped to one geometry, one fa
 
 ## 4.5i The reduced-precision gate is procedure-carried and certifies agreement, not accuracy (s108, 2026-11-15)
 
-The s107 re-key left two tasks whose reference violates the reduced-precision 1e-2 allclose predicate against exact fp64
+The s107 re-key left two tasks whose reference violates the reduced-precision 1e-2 allclose predicate against the FP64 accuracy anchor
 (L2/14 rho_ew 16.48 frac 1.95%; L2/18 1.22 frac 0.098%). s108 decomposes them with five arms per task — reference
 under the benchmark's own flags (B), reference with matmul tf32 off (A), torch.compile under each, and a chunked
 fp64 anchor — prereg `lab/s108_prereg.md` committed at `253151a` before any row (artifacts
@@ -1226,7 +1226,7 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
   algorithm instance the debt anticipated.
 - **The predicate measures agreement between two approximations.** torch.compile under the same flags passes the
   benchmark's own check against the reference on both tasks (vs-reference rho_ew 0.0275 and 0.0004) while the
-  reference itself sits 16.48x and 1.22x the gate away from exact fp64. On L2/14 the compile arm's deviation from
+  reference itself sits 16.48x and 1.22x the gate away from the FP64 accuracy anchor. On L2/14 the compile arm's deviation from
   the anchor is identical to the reference's to every printed digit (rho_ew 16.4779 in both), so the deviation is
   a property of the shared TF32 arithmetic, not of either implementation.
 - **Mechanism: cancellation, and only partly a single coordinate.** Both tasks are `gemm -> sum(dim=1)` with a
@@ -1242,7 +1242,7 @@ reference repeat bit-identical 2/2, K2 anchor self-check 0.0).
   own magnitude can approach the per-element error scale.
 
 Validity-domain statement: on GB10 sm_120, fp32, a 1024x8192 gemm followed by a full-axis reduction, the
-reference's deviation from exact fp64 is TF32-procedure-carried and can exceed the reduced-precision 1e-2 gate on rows whose
+reference's deviation from the FP64 accuracy anchor is TF32-procedure-carried and can exceed the reduced-precision 1e-2 gate on rows whose
 sum is small, so a gate pass certifies agreement with the recorded reference realization rather than numerical
 accuracy. Scoped to two tasks, one draw per task, no timing claims.
 
@@ -1296,7 +1296,7 @@ was frozen together with the anchor repair and the runner (`results/s126_consequ
 
 Validity-domain statement: on GB10 sm_120, fp32, seven decidable non-low benchmark tasks (five conv/convT compositions
 and two 32768x32768 matmuls) at one draw each, under the shipped evaluator's predicate, the arm numerically closer to
-exact fp64 is rejected and the arm sharing the reference's TF32 arithmetic is accepted at 1e-4; at 1e-2 the inversion
+the FP64 accuracy anchor is rejected and the arm sharing the reference's TF32 arithmetic is accepted at 1e-4; at 1e-2 the inversion
 survives only on the two tasks whose reference is itself outside the gate, and the gemm failing populations go to
 exactly zero. Scoped to compile arms, one draw per row, one torch build, no timing claim beyond indicative medians.
 
@@ -1800,7 +1800,7 @@ recorder replaced it.
 ## 5.5 The reference's budget share belongs to a declared procedure, not to the input draw
 
 Every statement above is about the candidate side of the budget. The reference side has coordinates of its own,
-and they are not the draw. A reference's budget share — the $\\rho$ and frac_over a certificate would quote — is a
+and they are not the draw. A reference's budget share — the $\rho$ and frac_over a certificate would quote — is a
 property of a **declared procedure**: the flag set (`cudnn.allow_tf32`, `torch.backends.cuda.matmul.allow_tf32`,
 `float32_matmul_precision`), the draw protocol that produced the reference, and the anchor method used to score it.
 That is not a bookkeeping preference. s133's first run measured two arms declared as differing only in the matmul
@@ -1810,12 +1810,12 @@ the v0 run was kept. A tolerance claim whose procedure is not stated is therefor
 benchmark itself does not flag, since the harness at rev 423217d contains no tf32 declaration at all (§4.5k).
 
 s133 and s134 then separated the procedure axis from the draw axis on three gemm tuples (L1/14, L2/39, L2/62), eight
-draws per tuple with one fp64 anchor per draw. On log $\\rho$ at $10^{-4}$ the procedure explains
-$\\eta^2 = 0.9993$ [0.9989, 0.9999], $0.99852$ [0.99806, 0.99947] and $0.99752$ [0.99623, 0.99933] of the deviation;
+draws per tuple with one fp64 anchor per draw. On log $\rho$ at $10^{-4}$ the procedure explains
+$\eta^2 = 0.9993$ [0.9989, 0.9999], $0.99852$ [0.99806, 0.99947] and $0.99752$ [0.99623, 0.99933] of the deviation;
 the between-procedure ratio is 77x / 205x / 166x against within-procedure draw spreads of 1.16x / 1.29x / 1.49x,
 and the shipped tf32 procedure exceeds the gate on 8/8 draws while the fp32 arm does so on 0/8
-(`results/s133_summary.json`, `results/s134_summary.json`). Combined $\\eta^2_{\\text{task}} = 0.0703$ against
-$\\eta^2_{\\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
+(`results/s133_summary.json`, `results/s134_summary.json`). Combined $\eta^2_{\text{task}} = 0.0703$ against
+$\eta^2_{\text{procedure within task}} = 0.9279$, so the reference cache a reader builds should be keyed by
 (task, declared procedure), refined below to (task, measured realization) once the declared block is shown to map
 many-to-one onto realizations, and per-candidate anchoring is unnecessary on these tuples. s135 attaches that block to
 all 191 cards and ships the 27-row procedure-keyed gemm column; the share starts as the s95 band 0.25-0.75 rather
@@ -2279,7 +2279,7 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 126 cited / 126 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 127 cited / 127 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
 | `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 85/85 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
@@ -2332,7 +2332,7 @@ conflating them is the defect a review found in the first version of this sectio
    Run `lab/a8_compress.py`'s profiler path on that shape (one pass) to get the engine class and frac_over.
    This is diagnostic: it tells you how much of the tolerance budget the reference itself consumed, which is
    information the published tables omit. It does **not** upgrade criterion 1. A row whose reference is
-   0.77 of budget from exact arithmetic still either passes its allclose or does not.
+   0.77 of budget from the FP64 accuracy anchor still either passes its allclose or does not.
 3. **A relaxed application contract, if you want one** — declare it. If you accept a candidate that agrees
    with the reference on all but a stated fraction of elements, that is a different question from the
    benchmark's, and it must be named as such with its own threshold. The paper's 0.02 and 0.5 lines are
@@ -2535,7 +2535,7 @@ results, and TF32 controls. https://docs.pytorch.org/docs/2.14/notes/numerical_a
 principle that reduction order and precision flags change results; this paper supplies the per-shape
 measurement the documentation describes qualitatively.
 
-[9] Y. Du et al. *Measuring the Checker: Tolerance Blindness in LLM-Generated Kernel Benchmarks.* 2026.
+[9] M. Du et al. *Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles.* 2026.
 https://arxiv.org/abs/2609.22220. Cited for tolerance blindness (16.9% of witnessed faults missed, blind band
 growing with reduction size, official references violating their own tolerance on two problems).
 
@@ -2647,8 +2647,8 @@ rank compressibility also holds as a magnitude law was run (s74/s85/s86): it doe
 stays a rank result (§4.5, §2.5 of the supplementary detail file). The larger item that this appendix once called
 "scoped but not started" has since been executed: the benchmark-wide reference-error audit covers all 191
 audited tasks (`results/s107_summary.json`, `results/s141_analysis.json`), with 83/191 exceeding the shipped
-fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 180 rows diagnostics
-without a draw band. The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
+fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 166 rows diagnostics
+without a draw band (25 carry one: 23 at 16 draws, two at eight). The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
 this environment's default: on the 85 tasks where both procedures were measured the count is 27 under the
 default and 54 under the producer procedure, with 27 rows exceeding under the producer procedure only (all gemm)
 and none under the default only.

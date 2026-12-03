@@ -15,9 +15,9 @@ procedure, both are stated.
 | convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
 | reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/168 reduction arm-check label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it. 26/228 is the combined 34-shape figure and describes a different population |
 | held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
-| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
+| audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 166 rows are diagnostics without a band (25 carry one: 23 at 16 draws, two at eight); the count belongs to procedure B, not to this environment's default |
 | anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
-| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
+| gemm tuples | 3 | 8 draws × 3 declared precision procedures P_A ('highest', matmul TF32 off), P_B ('high', matmul TF32 on), P_M ('medium', bf16) | eta²_procedure 0.9975-0.9993 against a 1.16-1.49x within-procedure draw spread (§5.5 of the detail file) | P_B and P_M reproduced each other to four decimals on 8/8 draws, so the three procedures are two arithmetic regimes, not three |
 | consequence matrix | 7 | five conv/convT compositions and two matmul rows, one draw each | existence of chained movement (§2.3) | an existence claim, not a rate |
 
 ## 2.1 The reference diagnostic
@@ -59,8 +59,7 @@ Two arms of the intervention are reported separately because they answer differe
   4/56 losing valid delivery). Set membership changes on 52/56 rows over the full declared pool of twelve
   arms and on 48/56 over the hand-only subset, individual arm verdicts on 341 cells (torch 52, torch_cmp
   49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has median 0.0 and maximum 66.55 pp.
-- **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Under policy R the delivered arm changes on 11/56 rows; under policy F the
+- **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class while its storage dtype stays FP32: TF32 permission changes, so the mantissa path changes with it. The engine transitions this produces are reported as observations in §3.1, not as a claim that arithmetic changed and dispatch did not. Under policy R the delivered arm changes on 11/56 rows; under policy F the
   selection state changes on 35/56 rows (15/36 arm changes among rows valid under both, 20/56 losing valid
   delivery). Membership changes on 35/56 full-pool and 15/56 hand-only, and 145 arm verdicts flip. The
   full-pool count equals the rows on which a baseline arm flips, because the baseline is one of the twelve
@@ -139,7 +138,7 @@ and 3/56. Neither is "the baseline" for every purpose, and the 56/21/4 figure is
 **The direction of that movement, measured.** The table shows that verdicts move when the reference moves.
 The sharper statement is that at the benchmark's 1e-4 gate they move in a direction: on seven decidable
 non-low tasks — five conv/convT compositions and two 32768x32768 matmuls — the arm whose arithmetic is closer
-to exact fp64 fails the check while the arm that shares the reference's TF32 path passes it
+to the FP64 accuracy anchor fails the check while the arm that shares the reference's TF32 path passes it
 (`results/s126_consequence.jsonl`, `results/s127_consequence_gemm.jsonl`; 7/7 rows, 0 counterexamples, one
 draw each, arms `compile_off` and `compile_B`). At 1e-2 both arms pass on those rows except the two COMP tasks
 (L2/14, L2/18), whose reference is itself outside the gate. The gemm rows make the scale measurable:
@@ -203,7 +202,7 @@ Neither number may be quoted as "the" variance.
 
 On gemm the two axes have now been separated. s133/s134 ran eight input draws × three declared procedures on three
 gemm tuples (L1/14, L2/39, L2/62) with one fp64 anchor per draw: the declared procedure accounts for
-$\\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\\rho$ at $10^{-4}$, against a 1.16-1.49x
+$\eta^2 = 0.9975$-$0.9993$ of the deviation in log $\rho$ at $10^{-4}$, against a 1.16-1.49x
 within-procedure draw spread and a 77x / 205x / 166x between-procedure ratio (`results/s133_summary.json`,
 `results/s134_summary.json`). So the reference axis is a procedure axis before it is a draw axis; s137 then measured
 the mapping from declarations to realizations and found it many-to-one — 12 nominal settings collapse to 2
@@ -219,7 +218,7 @@ make a verdict draw-free.
 
 The realization key is not a verdict rule either. s141 completed the engine-class field on all 191 mapped tasks and
 then tested whether the class decides the gate: of the 105 cards carrying a TF32 engine, 76 exceed 1e-4 and 29 sit
-within budget with $\\text{frac\\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
+within budget with $\text{frac\_over}$ exactly 0.0, so the frozen 0.90 bar failed and the class is a prior, not a
 certificate — it says which arithmetic the reference installed, while the magnitude stays a per-task measurement
 (`results/s141_analysis.json`).
 

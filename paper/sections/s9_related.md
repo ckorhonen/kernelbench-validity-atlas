@@ -174,7 +174,7 @@ results, and TF32 controls. https://docs.pytorch.org/docs/2.14/notes/numerical_a
 principle that reduction order and precision flags change results; this paper supplies the per-shape
 measurement the documentation describes qualitatively.
 
-[9] Y. Du et al. *Measuring the Checker: Tolerance Blindness in LLM-Generated Kernel Benchmarks.* 2026.
+[9] M. Du et al. *Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles.* 2026.
 https://arxiv.org/abs/2609.22220. Cited for tolerance blindness (16.9% of witnessed faults missed, blind band
 growing with reduction size, official references violating their own tolerance on two problems).
 

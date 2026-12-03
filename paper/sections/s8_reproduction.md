@@ -49,7 +49,7 @@ the class that let a unit error through — see the note above):
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
 | script | what it audits | status from inside the package |
 |---|---|---|
-| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 126 cited / 126 found / 0 missing |
+| `s48_provenance.py` | number-to-artifact provenance table; hard-fails on a cited-but-absent artifact | exit 0, 127 cited / 127 found / 0 missing |
 | `s50_prose_audit.py` | every number cited in §2 and §4 | exit 0, 19/19 |
 | `s51_prose_audit.py` | every number cited in §4.5-§8, incl. §4.5j and §4.5k | exit 0, 85/85 |
 | `s52_prose_audit.py` | §4.5 and §5.2 composition numbers, computed from the artifacts rather than string-matched | exit 0, 16/16 |
@@ -102,7 +102,7 @@ conflating them is the defect a review found in the first version of this sectio
    Run `lab/a8_compress.py`'s profiler path on that shape (one pass) to get the engine class and frac_over.
    This is diagnostic: it tells you how much of the tolerance budget the reference itself consumed, which is
    information the published tables omit. It does **not** upgrade criterion 1. A row whose reference is
-   0.77 of budget from exact arithmetic still either passes its allclose or does not.
+   0.77 of budget from the FP64 accuracy anchor still either passes its allclose or does not.
 3. **A relaxed application contract, if you want one** — declare it. If you accept a candidate that agrees
    with the reference on all but a stated fraction of elements, that is a different question from the
    benchmark's, and it must be named as such with its own threshold. The paper's 0.02 and 0.5 lines are

@@ -1,0 +1,5447 @@
+{
+ "summary": {
+  "script": "lab/s151_refereeability_predicate.py",
+  "prereg": "docstring, frozen before run",
+  "inputs": [
+   "results/s135_reference_cards_v2.jsonl"
+  ],
+  "gate": "1e-4",
+  "n_cards": 191,
+  "class_counts": {
+   "C3": 27,
+   "C1": 31,
+   "C2": 27,
+   "C5": 106
+  },
+  "P_dual": 85,
+  "prereg_counts": {
+   "C1": 31,
+   "C2": 27,
+   "C3": 27,
+   "C4": 0,
+   "C5": 106,
+   "P_dual": 85
+  },
+  "prereg_drift": {},
+  "mechanism_test": {
+   "population": 26,
+   "flag_inert": 26,
+   "frac_flag_inert": 1.0,
+   "bar": 0.8,
+   "non_inert_rows": [],
+   "engine_labels_in_C3_conv": {
+    "TF32_TENSOROP": 23,
+    "OTHER": 3
+   },
+   "verdict": "MECHANISM_SUPPORTED"
+  },
+  "engine_label_by_class": {
+   "C1": {
+    "OTHER": 8,
+    "TF32_TENSOROP": 23
+   },
+   "C2": {
+    "TF32_TENSOROP": 27
+   },
+   "C3": {
+    "TF32_TENSOROP": 24,
+    "OTHER": 3
+   },
+   "C4": {}
+  },
+  "op_class_by_class": {
+   "C1": {
+    "conv_transpose": 7,
+    "gemm": 18,
+    "conv": 6
+   },
+   "C2": {
+    "gemm": 27
+   },
+   "C3": {
+    "conv_transpose": 24,
+    "conv": 2,
+    "gemm": 1
+   },
+   "C4": {},
+   "C5": {
+    "elementwise": 16,
+    "conv_transpose": 16,
+    "conv": 42,
+    "gemm": 1,
+    "reduction": 12,
+    "norm": 2,
+    "pool": 5,
+    "other": 9,
+    "softmax": 2,
+    "attention": 1
+   }
+  },
+  "class_alone": {
+   "n_dual": 85,
+   "tf32_n": 74,
+   "tf32_exceed": 51,
+   "nontf32_n": 11,
+   "nontf32_exceed": 3,
+   "rule_predict_all_tf32_exceed": 0.6941176470588235,
+   "note": "class-alone accuracy is descriptive; s148 audited census gives 0.8168 on the 200-label population"
+  },
+  "limits": [
+   "L1 106/191 cards have no procedure-A measurement; class provisional",
+   "L2 chunked fp64 anchor is an approximation; whole-model fallback declared per card",
+   "L3 sm_120, rev 423217d, one draw per task for the card population",
+   "L4 the 27 C3 conv rows rest on one effective realization; cudnn.allow_tf32 does move conv (s139)",
+   "L5 'unrefereeable' = the shipped reference is out of the benchmark's own budget; the anchor remedy is the instruction"
+  ]
+ },
+ "rows": [
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 81,
+    "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.300849452697532,
+    "frac_1e-4": 3.3501286449399656e-06,
+    "rho_1e-2": 0.013008494526975322
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.300849452697532,
+    "frac_1e-4": 3.3501286449399656e-06,
+    "rho_1e-2": 0.013008494526975322
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 15,
+    "name": "15_ConvTranspose3d_BatchNorm_Subtract.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.6732870363824872,
+    "frac_1e-4": 0.00018423401319906697,
+    "rho_1e-2": 0.016732870363824873
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.6732870363824872,
+    "frac_1e-4": 0.00018423401319906697,
+    "rho_1e-2": 0.016732870363824873
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 49,
+    "name": "49_ConvTranspose3d_Softmax_Sigmoid.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.006402876973225939,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.402876973225938e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.006402876973225939,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.402876973225938e-05
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::cunn_SpatialSoftMaxForward<float, float, float, int, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 7,
+    "name": "7_Matmul_with_small_K_dimension_.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.007131940509287631,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.131940509287632e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.555501213817389,
+    "frac_1e-4": 0.014472204260528088,
+    "rho_1e-2": 0.02555501213817389
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_nn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 48,
+    "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.1002360489260508,
+    "frac_1e-4": 1.8146322654972497e-08,
+    "rho_1e-2": 0.011002360489260508
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.1002360489260508,
+    "frac_1e-4": 1.8146322654972497e-08,
+    "rho_1e-2": 0.011002360489260508
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 15,
+    "name": "15_Matmul_for_lower_triangular_matrices.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.042487409491845055,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00042487409491845065
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.211138306544073,
+    "frac_1e-4": 0.0014691352844238281,
+    "rho_1e-2": 0.03211138306544073
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 13,
+    "name": "13_Matmul_for_symmetric_matrices.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.048820840296245865,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0004882084029624587
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.5418797615122362,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.005418797615122362
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 14,
+    "name": "14_Matmul_for_upper_triangular_matrices.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.039346413928893424,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0003934641392889343
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.973695227912556,
+    "frac_1e-4": 0.001437842845916748,
+    "rho_1e-2": 0.029736952279125563
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 73,
+    "name": "73_conv_transposed_3D_asymmetric_input_square_kernel__strided_padded__grouped.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 2.432533470922077,
+    "frac_1e-4": 0.004370551260749269,
+    "rho_1e-2": 0.024325334709220773
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.432533470922077,
+    "frac_1e-4": 0.004370551260749269,
+    "rho_1e-2": 0.024325334709220773
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 8,
+    "name": "8_Matmul_with_irregular_shapes_.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0464827845664818,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.000464827845664818
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.5843693654314694,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.005843693654314695
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align1>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align1::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 37,
+    "name": "37_Matmul_Swish_Sum_GroupNorm.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.020505485567846038,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00020505485567846036
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.3967781772294408,
+    "frac_1e-4": 0.007298082113265991,
+    "rho_1e-2": 0.033967781772294404
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 61,
+    "name": "61_ConvTranspose3d_ReLU_GroupNorm.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 29.835843383465136,
+    "frac_1e-4": 0.35571108926174816,
+    "rho_1e-2": 0.2983584338346514
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 29.835843383465136,
+    "frac_1e-4": 0.35571108926174816,
+    "rho_1e-2": 0.2983584338346514
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 58,
+    "name": "58_conv_transposed_3D__asymmetric_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 5.4250056435481016,
+    "frac_1e-4": 0.20626128127755733,
+    "rho_1e-2": 0.05425005643548101
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.4250056435481016,
+    "frac_1e-4": 0.20626128127755733,
+    "rho_1e-2": 0.05425005643548101
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 79,
+    "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.6639056785461377,
+    "frac_1e-4": 0.05165433923138912,
+    "rho_1e-2": 0.03663905678546138
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.6639056785461377,
+    "frac_1e-4": 0.05165433923138912,
+    "rho_1e-2": 0.03663905678546138
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 39,
+    "name": "39_Gemm_Scale_BatchNorm.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.05595757174555871,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0005595757174555871
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 11.32179884783622,
+    "frac_1e-4": 0.10879296064376831,
+    "rho_1e-2": 0.1132179884783622
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 79,
+    "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 20.65338083795524,
+    "frac_1e-4": 0.23527901785714286,
+    "rho_1e-2": 0.2065338083795524
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 20.65338083795524,
+    "frac_1e-4": 0.23527901785714286,
+    "rho_1e-2": 0.2065338083795524
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 41,
+    "name": "41_Gemm_BatchNorm_GELU_ReLU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.030368460003572878,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00030368460003572876
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.8577759271266165,
+    "frac_1e-4": 0.02598056197166443,
+    "rho_1e-2": 0.028577759271266167
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 40,
+    "name": "40_Matmul_Scaling_ResidualAdd.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.03780763351191288,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0003780763351191289
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 6.836051477329685,
+    "frac_1e-4": 0.2934147119522095,
+    "rho_1e-2": 0.06836051477329685
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 18,
+    "name": "18_Matmul_with_transposed_both.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.007717524876778923,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.717524876778922e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.41281943782070907,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00412819437820709
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tt_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tt_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 16,
+    "name": "16_Matmul_with_transposed_A.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.025120687261375396,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00025120687261375395
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.4288419299435856,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.004288419299435855
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_nt_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_nt_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 17,
+    "name": "17_Matmul_with_transposed_B.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.05968697763599242,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0005968697763599241
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.7597366712670152,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0075973667126701516
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 14,
+    "name": "14_Gemm_Divide_Sum_Scaling.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 6.03059581062949,
+    "frac_1e-4": 0.0048828125,
+    "rho_1e-2": 0.06030595810629491
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1647.7939423259418,
+    "frac_1e-4": 0.8662109375,
+    "rho_1e-2": 16.477939423259418
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 22,
+    "name": "22_Matmul_Scale_ResidualAdd_Clamp_LogSumExp_Mish.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0038717586738854877,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.871758673885487e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.18391751998469255,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0018391751998469257
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 30,
+    "name": "30_Gemm_GroupNorm_Hardtanh.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.09998224318215872,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0009998224318215872
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 13.237398931252956,
+    "frac_1e-4": 0.5258811712265015,
+    "rho_1e-2": 0.13237398931252958
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 33,
+    "name": "33_Gemm_Scale_BatchNorm.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.054812033552992134,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0005481203355299214
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 12.896344195803682,
+    "frac_1e-4": 0.1316664218902588,
+    "rho_1e-2": 0.12896344195803683
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 62,
+    "name": "62_Matmul_GroupNorm_LeakyReLU_Sum.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.2583730118346151,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.002583730118346151
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 37.147201676902505,
+    "frac_1e-4": 0.3221461772918701,
+    "rho_1e-2": 0.371472016769025
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 63,
+    "name": "63_Gemm_ReLU_Divide.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.02323178850745052,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00023231788507450517
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.288380117431224,
+    "frac_1e-4": 0.009436964988708496,
+    "rho_1e-2": 0.02288380117431224
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 75,
+    "name": "75_Gemm_GroupNorm_Min_BiasAdd.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.06621813355125199,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0006621813355125199
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 7.7864570575719645,
+    "frac_1e-4": 0.04716193675994873,
+    "rho_1e-2": 0.07786457057571965
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 80,
+    "name": "80_Gemm_Max_Subtract_GELU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 84,
+    "name": "84_Gemm_BatchNorm_Scaling_Softmax.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.0512865658913657e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.051286565891366e-07
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0015770978704362322,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.577097870436232e-05
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 88,
+    "name": "88_Gemm_GroupNorm_Swish_Multiply_Swish.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.11556001016436057,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0011556001016436058
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 16.318644507739332,
+    "frac_1e-4": 0.09192228317260742,
+    "rho_1e-2": 0.16318644507739333
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 12,
+    "name": "12_Gemm_Multiply_LeakyReLU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.06567945688597629,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0006567945688597628
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 9.061400893315385,
+    "frac_1e-4": 0.21659433841705322,
+    "rho_1e-2": 0.09061400893315386
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 97,
+    "name": "97_Matmul_BatchNorm_BiasAdd_Divide_Swish.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0355177548035009,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.000355177548035009
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.6927102748710623,
+    "frac_1e-4": 0.03774154186248779,
+    "rho_1e-2": 0.026927102748710626
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 99,
+    "name": "99_Matmul_GELU_Softmax.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.009332698246375e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.0093326982463754e-07
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0016125753662569497,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.61257536625695e-05
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 61,
+    "name": "61_conv_transposed_3D__square_input__square_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 4.424531498618509,
+    "frac_1e-4": 0.12468115498418529,
+    "rho_1e-2": 0.04424531498618509
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.424531498618509,
+    "frac_1e-4": 0.12468115498418529,
+    "rho_1e-2": 0.04424531498618509
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 51,
+    "name": "51_Gemm_Subtract_GlobalAvgPool_LogSumExp_GELU_ResidualAdd.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.00033905936811647974,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.390593681164798e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.01631060214700083,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00016310602147000827
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 53,
+    "name": "53_Gemm_Scaling_Hardtanh_GELU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.022411180027341188,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0002241118002734119
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.377986088113659,
+    "frac_1e-4": 0.00010204315185546875,
+    "rho_1e-2": 0.013779860881136587
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 28,
+    "name": "28_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.11869643769168918,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.001186964376916892
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 11.13301034431776,
+    "frac_1e-4": 0.26650309562683105,
+    "rho_1e-2": 0.11133010344317762
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 81,
+    "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.020676801082528073,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00020676801082528077
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.4735331203961504,
+    "frac_1e-4": 0.00016009807586669922,
+    "rho_1e-2": 0.014735331203961505
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 86,
+    "name": "86_Matmul_Divide_GELU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0038149848406879142,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.8149848406879144e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.2494464583464003,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0024944645834640033
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 29,
+    "name": "29_Matmul_Mish_Mish.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.04194612581208717,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00041946125812087167
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.6510316471773,
+    "frac_1e-4": 0.016640543937683105,
+    "rho_1e-2": 0.026510316471773005
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 70,
+    "name": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.07996600716277617,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0007996600716277618
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.788412604033955,
+    "frac_1e-4": 0.17615699768066406,
+    "rho_1e-2": 0.05788412604033956
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 76,
+    "name": "76_Gemm_Add_ReLU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.021644789353845367,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00021644789353845366
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.275507563806659,
+    "frac_1e-4": 0.04764580726623535,
+    "rho_1e-2": 0.04275507563806659
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 64,
+    "name": "64_Gemm_LogSumExp_LeakyReLU_LeakyReLU_GELU_GELU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0007810251401218103,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.810251401218104e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.005597207086122481,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 5.597207086122481e-05
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 98,
+    "name": "98_Matmul_AvgPool_GELU_Scale_Max.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.006063200604424786,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.0632006044247864e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.8138242266857457,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.008138242266857457
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 18,
+    "name": "18_Matmul_Sum_Max_AvgPool_LogSumExp_LogSumExp.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.5162829629684408,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.005162829629684409
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 122.31567471646204,
+    "frac_1e-4": 0.8388671875,
+    "rho_1e-2": 1.2231567471646203
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 94,
+    "name": "94_Gemm_BiasAdd_Hardtanh_Mish_GroupNorm.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.11731582526477566,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0011731582526477565
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 7.486477770826957,
+    "frac_1e-4": 0.146384596824646,
+    "rho_1e-2": 0.07486477770826958
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 95,
+    "name": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.02705287839572341,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0002705287839572341
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.9859459325148932,
+    "frac_1e-4": 0.0023113489151000977,
+    "rho_1e-2": 0.019859459325148935
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 9,
+    "name": "9_Matmul_Subtract_Multiply_ReLU.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 69,
+    "name": "69_conv_transposed_2D__asymmetric_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.828121115727915,
+    "frac_1e-4": 0.0855542497804179,
+    "rho_1e-2": 0.03828121115727916
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.828121115727915,
+    "frac_1e-4": 0.0855542497804179,
+    "rho_1e-2": 0.03828121115727916
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 68,
+    "name": "68_conv_transposed_3D__square_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.3162703535371136,
+    "frac_1e-4": 0.059786745071211136,
+    "rho_1e-2": 0.03316270353537114
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.3162703535371136,
+    "frac_1e-4": 0.059786745071211136,
+    "rho_1e-2": 0.03316270353537114
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 71,
+    "name": "71_conv_transposed_2D__asymmetric_input__square_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 4.603328128469756,
+    "frac_1e-4": 0.16368871435336882,
+    "rho_1e-2": 0.046033281284697566
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.603328128469756,
+    "frac_1e-4": 0.16368871435336882,
+    "rho_1e-2": 0.046033281284697566
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 74,
+    "name": "74_conv_transposed_1D_dilated.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 3.2963422756795917,
+    "frac_1e-4": 0.06294469561860143,
+    "rho_1e-2": 0.03296342275679592
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.2963422756795917,
+    "frac_1e-4": 0.06294469561860143,
+    "rho_1e-2": 0.03296342275679592
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 16,
+    "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 2.3220369902926685,
+    "frac_1e-4": 0.002873701974749565,
+    "rho_1e-2": 0.023220369902926682
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.3220369902926685,
+    "frac_1e-4": 0.002873701974749565,
+    "rho_1e-2": 0.023220369902926682
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 23,
+    "name": "23_Conv3d_GroupNorm_Mean.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.00026715724710059836,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.671572471005984e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00026715724710059836,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.671572471005984e-06
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 2,
+    "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 2.7895667976088157,
+    "frac_1e-4": 0.0014601703733205795,
+    "rho_1e-2": 0.027895667976088157
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.7895667976088157,
+    "frac_1e-4": 0.0014601703733205795,
+    "rho_1e-2": 0.027895667976088157
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 5,
+    "name": "5_ConvTranspose2d_Subtract_Tanh.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 2.2272599940645845,
+    "frac_1e-4": 0.0014135663240636245,
+    "rho_1e-2": 0.022272599940645843
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.2272599940645845,
+    "frac_1e-4": 0.0014135663240636245,
+    "rho_1e-2": 0.022272599940645843
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 36,
+    "name": "36_ConvTranspose2d_Min_Sum_GELU_Add.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 77,
+    "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.1470089282607188,
+    "frac_1e-4": 0.03125,
+    "rho_1e-2": 0.011470089282607187
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.1470089282607188,
+    "frac_1e-4": 0.03125,
+    "rho_1e-2": 0.011470089282607187
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 45,
+    "name": "45_Gemm_Sigmoid_LogSumExp.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0007786317289164696,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.786317289164697e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.011641886976341418,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00011641886976341419
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 65,
+    "name": "65_conv_transposed_2D__square_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 5.194893786502106,
+    "frac_1e-4": 0.1899542289236325,
+    "rho_1e-2": 0.051948937865021055
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.194893786502106,
+    "frac_1e-4": 0.1899542289236325,
+    "rho_1e-2": 0.051948937865021055
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 11,
+    "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 21.71993966616336,
+    "frac_1e-4": 0.576252234435824,
+    "rho_1e-2": 0.2171993966616336
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 21.71993966616336,
+    "frac_1e-4": 0.576252234435824,
+    "rho_1e-2": 0.2171993966616336
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 100,
+    "name": "100_ConvTranspose3d_Clamp_Min_Divide.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.9444898440971159,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.009444898440971159
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.9444898440971159,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.009444898440971159
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 74,
+    "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 2.6510021631953062,
+    "frac_1e-4": 0.0029343366622924805,
+    "rho_1e-2": 0.02651002163195306
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.6510021631953062,
+    "frac_1e-4": 0.0029343366622924805,
+    "rho_1e-2": 0.02651002163195306
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::leaky_relu_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::leaky_relu_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 85,
+    "name": "85_conv_depthwise_2D_asymmetric_input_asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0022274614100964343,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.227461410096435e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0022274614100964343,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.227461410096435e-05
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 42,
+    "name": "42_ConvTranspose2d_GlobalAvgPool_BiasAdd_LogSumExp_Sum_Multiply.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.01277997926195479,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0001277997926195479
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.01277997926195479,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0001277997926195479
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 83,
+    "name": "83_conv_depthwise_2D_square_input_asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0004910792210091336,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.910792210091335e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0004910792210091336,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.910792210091335e-06
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 44,
+    "name": "44_ConvTranspose2d_Multiply_GlobalAvgPool_GlobalAvgPool_Mean.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.12236227876502194,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0012236227876502193
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.12236227876502194,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0012236227876502193
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 78,
+    "name": "78_ConvTranspose3d_Max_Max_Sum.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.4833776270519234,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.004833776270519234
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.4833776270519234,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.004833776270519234
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 66,
+    "name": "66_Matmul_Dropout_Softmax.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.67741068597467e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.67741068597467e-07
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0006622578004541338,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.622578004541339e-06
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 68,
+    "name": "68_Matmul_Min_Subtract.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0483580289751262,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.000483580289751262
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.862667844621947,
+    "frac_1e-4": 0.0013518333435058594,
+    "rho_1e-2": 0.01862667844621947
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 82,
+    "name": "82_conv_depthwise_2D_square_input_square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.001206776581158042,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.206776581158042e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.001206776581158042,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.206776581158042e-05
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel<3, float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 64,
+    "name": "64_conv_transposed_1D.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 4.9679227891886315,
+    "frac_1e-4": 0.17576511439749173,
+    "rho_1e-2": 0.049679227891886314
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.9679227891886315,
+    "frac_1e-4": 0.17576511439749173,
+    "rho_1e-2": 0.049679227891886314
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 10,
+    "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 1.322703152852366,
+    "frac_1e-4": 0.03125,
+    "rho_1e-2": 0.01322703152852366
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.322703152852366,
+    "frac_1e-4": 0.03125,
+    "rho_1e-2": 0.01322703152852366
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 13,
+    "name": "13_ConvTranspose3d_Mean_Add_Softmax_Tanh_Scaling.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.07578419812058364,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0007578419812058365
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.07578419812058364,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0007578419812058365
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 57,
+    "name": "57_conv_transposed_2D__square_input__square_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 5.0292404410259115,
+    "frac_1e-4": 0.19684501169519397,
+    "rho_1e-2": 0.05029240441025911
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.0292404410259115,
+    "frac_1e-4": 0.19684501169519397,
+    "rho_1e-2": 0.05029240441025911
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 70,
+    "name": "70_conv_transposed_3D__asymmetric_input__square_kernel.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 7.975669033053892,
+    "frac_1e-4": 0.29515911294755304,
+    "rho_1e-2": 0.07975669033053892
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 7.975669033053892,
+    "frac_1e-4": 0.29515911294755304,
+    "rho_1e-2": 0.07975669033053892
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 6,
+    "name": "6_Matmul_with_large_K_dimension_.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.024948318746741385,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0002494831874674139
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.3701846600700316,
+    "frac_1e-4": 1.0,
+    "rho_1e-2": 0.03370184660070031
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 3,
+    "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 5.624093020548974,
+    "frac_1e-4": 0.08319905400276184,
+    "rho_1e-2": 0.05624093020548974
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.624093020548974,
+    "frac_1e-4": 0.08319905400276184,
+    "rho_1e-2": 0.05624093020548974
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 19,
+    "name": "19_ConvTranspose2d_GELU_GroupNorm.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C3",
+   "instruction": "judge against an accuracy anchor: shipped reference is out of budget under both procedures",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 18.630938634850786,
+    "frac_1e-4": 0.5169414462725722,
+    "rho_1e-2": 0.18630938634850785
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 18.630938634850786,
+    "frac_1e-4": 0.5169414462725722,
+    "rho_1e-2": 0.18630938634850785
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 55,
+    "name": "55_Matmul_MaxPool_Sum_Scale.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0017554045641187687,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.7554045641187686e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.7263556976428817,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.007263556976428817
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 59,
+    "name": "59_Matmul_Swish_Scaling.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C2",
+   "instruction": "judge against an accuracy anchor: exceedance exists only under an undeclared flag",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.11543471523275195,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0011543471523275198
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.825290405562088,
+    "frac_1e-4": 0.2053234577178955,
+    "rho_1e-2": 0.048252904055620875
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_verdict",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 56,
+    "name": "56_Matmul_Sigmoid_Sum.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0006535270114046305,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.5352701140463045e-06
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.008293536821563266,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 8.293536821563267e-05
+   },
+   "bit_identical_A_B": false,
+   "procedure_effect": "flag_keyed_below_gate",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 83,
+    "name": "83_Conv3d_GroupNorm_Min_Clamp_Dropout.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormKernelImplInternal<float, float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, float, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float)#2}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormKernelImplInternal<float, float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, float, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float)#2} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormKernelImplInternal<float, float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, float, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float)#2}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormKernelImplInternal<float, float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, float, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float)#2} const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 84,
+    "name": "84_conv_depthwise_2D_asymmetric_input_square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C1",
+   "instruction": "judge against the shipped reference (reference inside budget under both procedures)",
+   "procedure_A": {
+    "measured": true,
+    "rho_1e-4": 0.0015110882027337565,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.5110882027337565e-05
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0015110882027337565,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.5110882027337565e-05
+   },
+   "bit_identical_A_B": true,
+   "procedure_effect": "inert",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel<3, float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, float const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 9,
+    "name": "9_Tall_skinny_matrix_multiplication_.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.1427935007252423,
+    "frac_1e-4": 0.06622266676276922,
+    "rho_1e-2": 0.031427935007252425
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 72,
+    "name": "72_conv_transposed_3D_asymmetric_input_asymmetric_kernel___strided_padded_grouped_.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0010984935882874616,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.0984935882874616e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 77,
+    "name": "77_conv_transposed_3D_square_input_square_kernel___padded____dilated____strided__.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0018800001086133843,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.8800001086133844e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 512, 6, 5, 3, 3, 3, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 66,
+    "name": "66_conv_standard_3D__asymmetric_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.839172166866513,
+    "frac_1e-4": 0.1563413982675219,
+    "rho_1e-2": 0.04839172166866513
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 12,
+    "name": "12_Matmul_with_diagonal_matrices_.py"
+   },
+   "op_class": "gemm",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0001986381098518047,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.986381098518047e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 60,
+    "name": "60_conv_standard_3D__square_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.566568268705461,
+    "frac_1e-4": 0.1507528483978147,
+    "rho_1e-2": 0.04566568268705461
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 75,
+    "name": "75_conv_transposed_2D_asymmetric_input_asymmetric_kernel_strided__grouped____padded____dilated__.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0007359432113223175,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.3594321132231755e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void cudnn::detail::dgrad_engine<float, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_grad_params, unsigned long long, int, unsigned long long, int, float, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 57,
+    "name": "57_Conv2d_ReLU_HardSwish.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.003523859858585986,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.523859858585986e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 69,
+    "name": "69_Conv2d_HardSwish_ReLU.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0037904705362284048,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.790470536228405e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 73,
+    "name": "73_Conv2d_BatchNorm_Scaling.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.007145070905512385,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.145070905512385e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 34,
+    "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 18.33358600804077,
+    "frac_1e-4": 0.32449403032660484,
+    "rho_1e-2": 0.18333586008040767
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 71,
+    "name": "71_Conv2d_Divide_LeakyReLU.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0022600853254938977,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.260085325493898e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 59,
+    "name": "59_conv_standard_3D__asymmetric_input__square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00226111103363857,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.2611110336385703e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolveNd_sgemm<float, 3, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 1,
+    "name": "1_Square_matrix_multiplication_.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.5633361309601264,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.005633361309601265
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 91,
+    "name": "91_ConvTranspose2d_Softmax_BiasAdd_Scaling_Sigmoid.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.005497603647278848,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 5.497603647278848e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::cunn_SpatialSoftMaxForward<float, float, float, int, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 6,
+    "name": "6_Conv3d_Softmax_MaxPool_MaxPool.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.361247698911574,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0036124769891157397
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 56,
+    "name": "56_conv_standard_2D__asymmetric_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.844513907612702,
+    "frac_1e-4": 0.19620481668307085,
+    "rho_1e-2": 0.04844513907612703
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 80,
+    "name": "80_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.651351648600673,
+    "frac_1e-4": 0.15146460810499746,
+    "rho_1e-2": 0.046513516486006726
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 21,
+    "name": "21_Conv2d_Add_Scale_Sigmoid_GroupNorm.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.030574027539924272,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00030574027539924273
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 52,
+    "name": "52_Conv2d_Activation_BatchNorm.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.205476160766507,
+    "frac_1e-4": 0.06704672700243292,
+    "rho_1e-2": 0.03205476160766508
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 90,
+    "name": "90_Conv3d_LeakyReLU_Sum_Clamp_GELU.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00900872676950182,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 9.008726769501819e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolveNd_sgemm<float, 3, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 62,
+    "name": "62_conv_standard_2D__square_input__asymmetric_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.67737844462221,
+    "frac_1e-4": 0.152098327796916,
+    "rho_1e-2": 0.0467737844462221
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 7,
+    "name": "7_Conv3d_ReLU_LeakyReLU_GELU_Sigmoid_BiasAdd.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.002362579432545585,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.362579432545585e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolveNd_sgemm<float, 3, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 87,
+    "name": "87_Conv2d_Subtract_Subtract_Mish.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0052014869443277115,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 5.2014869443277106e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 24,
+    "name": "24_Conv3d_Min_Softmax.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.2975186460644341,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0029751864606443416
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 88,
+    "name": "88_MinGPTNewGelu.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0006344840685347361,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.3448406853473605e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 40,
+    "name": "40_LayerNorm.py"
+   },
+   "op_class": "norm",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.01243906899209288,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0001243906899209288
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 54,
+    "name": "54_conv_standard_3D__square_input__square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.853874603118525,
+    "frac_1e-4": 0.16929848501198977,
+    "rho_1e-2": 0.048538746031185256
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 2,
+    "name": "2_Standard_matrix_multiplication_.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.39312198224606254,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.003931219822460625
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 78,
+    "name": "78_conv_transposed_2D_asymmetric_input_asymmetric_kernel___padded__.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.012667166976118685,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00012667166976118685
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void cudnn::detail::dgrad_alg1_engine<float, 512, 6, 5, 3, 3, 3, false, false>(int, int, int, float const*, int, float const*, int, float*, kernel_grad_params, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 50,
+    "name": "50_conv_standard_2D__square_input__square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.010092797685237315,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00010092797685237317
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 512, 6, 8, 3, 3, 5, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 47,
+    "name": "47_Conv3d_Mish_Tanh.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.384487368797624,
+    "frac_1e-4": 0.045790636245881026,
+    "rho_1e-2": 0.03384487368797624
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 43,
+    "name": "43_Conv3d_Max_LogSumExp_ReLU.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.08893259274501689,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0008893259274501689
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 55,
+    "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.208630974001384,
+    "frac_1e-4": 0.20850539996606518,
+    "rho_1e-2": 0.05208630974001384
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 89,
+    "name": "89_ConvTranspose3d_MaxPool_Softmax_Subtract_Swish_Max.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0012732161945945692,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.273216194594569e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 67,
+    "name": "67_conv_standard_1D.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.782185690464808,
+    "frac_1e-4": 0.1916375586667668,
+    "rho_1e-2": 0.04782185690464808
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 63,
+    "name": "63_conv_standard_2D__square_input__square_kernel.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.346083684828771,
+    "frac_1e-4": 0.1946069683653304,
+    "rho_1e-2": 0.05346083684828771
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 85,
+    "name": "85_Conv2d_GroupNorm_Scale_MaxPool_Clamp.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.009597622830083514,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 9.597622830083515e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 60,
+    "name": "60_ConvTranspose3d_Swish_GroupNorm_HardSwish.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.006467720830972964,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.467720830972963e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 20,
+    "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.87929368751712,
+    "frac_1e-4": 0.01925697922706604,
+    "rho_1e-2": 0.04879293687517121
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 8,
+    "name": "8_Conv3d_Divide_Max_GlobalAvgPool_BiasAdd_Sum.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0015450846801811143,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.5450846801811143e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolveNd_sgemm<float, 3, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 31,
+    "name": "31_Conv2d_Min_Add_Multiply.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 8.968115068005364,
+    "frac_1e-4": 0.23134613229333978,
+    "rho_1e-2": 0.08968115068005365
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 17,
+    "name": "17_Conv2d_InstanceNorm_Divide.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 12.887756774457761,
+    "frac_1e-4": 0.5184067206888543,
+    "rho_1e-2": 0.12887756774457762
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 1,
+    "name": "1_Conv2D_ReLU_BiasAdd.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 4.489338235634384,
+    "frac_1e-4": 0.046883008077001055,
+    "rho_1e-2": 0.044893382356343846
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 35,
+    "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.9283809228440052,
+    "frac_1e-4": 0.0003921689480190224,
+    "rho_1e-2": 0.01928380922844005
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 46,
+    "name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.948019009942748,
+    "frac_1e-4": 0.016473756205317776,
+    "rho_1e-2": 0.02948019009942748
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 27,
+    "name": "27_Conv3d_HardSwish_GroupNorm_Mean.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 2.808629129320277,
+    "frac_1e-4": 0.4375,
+    "rho_1e-2": 0.028086291293202767
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 38,
+    "name": "38_ConvTranspose3d_AvgPool_Clamp_Softmax_Multiply.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.4000641316445705e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.4000641316445704e-07
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 54,
+    "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.958886247042943,
+    "frac_1e-4": 0.05571092965916401,
+    "rho_1e-2": 0.05958886247042943
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 58,
+    "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0010559350098529308,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.055935009852931e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 44,
+    "name": "44_Average_Pooling_1D.py"
+   },
+   "op_class": "pool",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0009208721285250179,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 9.20872128525018e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::avg_pool2d_out_cuda_frame<float, float>(int, float const*, long, long, long, long, int, int, int, int, int, int, int, float*, int, bool, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 72,
+    "name": "72_ConvTranspose3d_BatchNorm_AvgPool_AvgPool.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00014516684668573643,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.4516684668573644e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 50,
+    "name": "50_ConvTranspose3d_Scaling_AvgPool_BiasAdd_Scaling.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0003947927218309729,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.947927218309729e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 96,
+    "name": "96_ConvTranspose3d_Multiply_Max_GlobalAvgPool_Clamp.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 6.535966591459425e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.535966591459425e-07
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 10,
+    "name": "10_3D_tensor_matrix_multiplication.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.5115328749604259,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00511532874960426
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 25,
+    "name": "25_Conv2d_Min_Tanh_Tanh.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.7572122943236397,
+    "frac_1e-4": 0.00045240715481430964,
+    "rho_1e-2": 0.017572122943236398
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 3,
+    "name": "3_Batched_matrix_multiplication.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.6871297279797429,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.006871297279797429
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 4,
+    "name": "4_Conv2d_Mish_Mish.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.512955920548453,
+    "frac_1e-4": 0.021670748114445446,
+    "rho_1e-2": 0.03512955920548453
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 32,
+    "name": "32_Conv2d_Scaling_Min.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.5171483211945875,
+    "frac_1e-4": 0.13871849618699236,
+    "rho_1e-2": 0.03517148321194588
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 86,
+    "name": "86_conv_depthwise_separable_2D.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 3.106326738175045,
+    "frac_1e-4": 0.033398089930415154,
+    "rho_1e-2": 0.03106326738175045
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 41,
+    "name": "41_Max_Pooling_1D.py"
+   },
+   "op_class": "pool",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float, int>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 92,
+    "name": "92_Conv2d_GroupNorm_Tanh_HardSwish_ResidualAdd_LogSumExp.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.000981776926304716,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 9.817769263047162e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 42,
+    "name": "42_Max_Pooling_2D.py"
+   },
+   "op_class": "pool",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::max_pool_forward_nchw<float, int>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 67,
+    "name": "67_Conv2d_GELU_GlobalAvgPool.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0005279131990740308,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 5.279131990740308e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 82,
+    "name": "82_Conv2d_Tanh_Scaling_BiasAdd_Max.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00824709271316866,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 8.24709271316866e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 90,
+    "name": "90_cumprod.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00043533295304628883,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.353329530462889e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::tensor_kernel_scan_innermost_dim<float, std::multiplies<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::multiplies<float>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 91,
+    "name": "91_cumsum_reverse.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.05231326533570925,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0005231326533570924
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::index_elementwise_kernel<128, 4, at::native::flip_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&)::{lambda(int)#1}>(long, at::native::flip_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 5,
+    "name": "5_Matrix_scalar_multiplication.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0006198818407376079,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.198818407376079e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 89,
+    "name": "89_cumsum.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.04548751201248784,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0004548751201248783
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::plus<float>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 92,
+    "name": "92_cumsum_exclusive.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.04548751201248784,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0004548751201248783
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::plus<float>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 33,
+    "name": "33_BatchNorm.py"
+   },
+   "op_class": "norm",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00048063330897069804,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.80633308970698e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, cudnnTensorStruct, float*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 87,
+    "name": "87_conv_pointwise_2D.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 5.31543746653886,
+    "frac_1e-4": 0.1670007100328803,
+    "rho_1e-2": 0.053154374665388596
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 93,
+    "name": "93_masked_cumsum.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.040001679730711226,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.00040001679730711226
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 65,
+    "name": "65_Conv2d_AvgPool_Sigmoid_Sum.py"
+   },
+   "op_class": "conv",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0010457269550096914,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.0457269550096912e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP32_SIMT",
+   "engine_top1_B": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 93,
+    "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.541681398755662,
+    "frac_1e-4": 2.3113905325443787e-07,
+    "rho_1e-2": 0.015416813987556618
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 26,
+    "name": "26_GELU_.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0004829058889954231,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.829058889954231e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 27,
+    "name": "27_SELU_.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.000463553327348843,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 4.63553327348843e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::elu_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::elu_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 28,
+    "name": "28_HardSigmoid.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0002980231972316015,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.980231972316015e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardsigmoid_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardsigmoid_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 29,
+    "name": "29_Softplus.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.000789160520577981,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.89160520577981e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::softplus_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::softplus_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 32,
+    "name": "32_HardTanh.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 2,
+    "problem_id": 26,
+    "name": "26_ConvTranspose3d_Add_HardSwish.py"
+   },
+   "op_class": "conv_transpose",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.6617822488260856,
+    "frac_1e-4": 5.6546181440353394e-05,
+    "rho_1e-2": 0.01661782248826086
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 22,
+    "name": "22_Tanh.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0006956194283982778,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.9561942839827786e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 23,
+    "name": "23_Softmax.py"
+   },
+   "op_class": "softmax",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 9.051712722487994e-09,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 9.051712722487995e-11
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 31,
+    "name": "31_ELU.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::elu_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::elu_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 24,
+    "name": "24_LogSoftmax.py"
+   },
+   "op_class": "softmax",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0007844641624334287,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.844641624334287e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 21,
+    "name": "21_Sigmoid.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0005124251161926887,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 5.124251161926887e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::sigmoid_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 43,
+    "name": "43_Max_Pooling_3D.py"
+   },
+   "op_class": "pool",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::max_pool3d_with_indices_single_out_frame<float>(float const*, float*, long*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, bool)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 20,
+    "name": "20_LeakyReLU.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::leaky_relu_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::leaky_relu_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 99,
+    "name": "99_TripletMarginLoss.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0002832015348228711,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.8320153482287115e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 98,
+    "name": "98_KLDivLoss.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.5613889032250915e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.5613889032250916e-07
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 30,
+    "name": "30_Softsign.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0002111466253799761,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.111466253799761e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 25,
+    "name": "25_Swish.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0006332681939011673,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 6.332681939011673e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 11,
+    "name": "11_4D_tensor_matrix_multiplication.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.3652466808625843,
+    "frac_1e-4": 4.130105177561442e-06,
+    "rho_1e-2": 0.013652466808625842
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "TF32_TENSOROP",
+   "engine_top1_B": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 51,
+    "name": "51_Argmax_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 46,
+    "name": "46_Average_Pooling_3D.py"
+   },
+   "op_class": "pool",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0015671787154427506,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.5671787154427505e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::(anonymous namespace)::avg_pool3d_cuda_update_output<3, float, float>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float const, 4ul, torch::headeronly::DefaultPtrTraits, long>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float, 4ul, torch::headeronly::DefaultPtrTraits, long>, int, int, int, int, int, int, int, int, bool, int, int)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 47,
+    "name": "47_Sum_reduction_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0021065054237084492,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.106505423708449e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 49,
+    "name": "49_Max_reduction_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MaxOps<float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MaxOps<float>, unsigned int, float, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 52,
+    "name": "52_Argmin_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 48,
+    "name": "48_Mean_reduction_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0007062881366449726,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 7.062881366449727e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 53,
+    "name": "53_Min_reduction_over_a_dimension.py"
+   },
+   "op_class": "reduction",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MinOps<float>, unsigned int, float, 4, 4>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 4,
+    "name": "4_Matrix_vector_multiplication_.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0017139930260727458,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.7139930260727458e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 100,
+    "name": "100_HingeLoss.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.00026668200953824944,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 2.6668200953824944e-06
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 96,
+    "name": "96_HuberLoss.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 8.877013363334187e-06,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 8.877013363334187e-08
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "FP64",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::smooth_l1_kernel_cuda(at::TensorIteratorBase&, double)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}, std::array<char*, 3ul>, false>(int, at::native::smooth_l1_kernel_cuda(at::TensorIteratorBase&, double)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float, float)#1}, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 94,
+    "name": "94_MSELoss.py"
+   },
+   "op_class": "other",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 1.648172960495533e-05,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 1.6481729604955328e-07
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 97,
+    "name": "97_ScaledDotProductAttention.py"
+   },
+   "op_class": "attention",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.003217541665943516,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 3.217541665943516e-05
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "CUTLASS",
+   "engine_top1_B": "fmha_cutlassF_f32_aligned_32x128_gmem_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 32, 128, 65536, true, true>::Params)",
+   "declaration_status": "producer_chosen_not_declared"
+  },
+  {
+   "task": {
+    "level": 1,
+    "problem_id": 19,
+    "name": "19_ReLU.py"
+   },
+   "op_class": "elementwise",
+   "gate": "1e-4",
+   "class": "C5",
+   "instruction": "judge against an accuracy anchor; class provisional (no procedure-A measurement)",
+   "procedure_A": {
+    "measured": false,
+    "rho_1e-4": null,
+    "frac_1e-4": null,
+    "rho_1e-2": null
+   },
+   "procedure_B": {
+    "measured": true,
+    "rho_1e-4": 0.0,
+    "frac_1e-4": 0.0,
+    "rho_1e-2": 0.0
+   },
+   "bit_identical_A_B": null,
+   "procedure_effect": "unmeasured_A",
+   "engine_label_B": "OTHER",
+   "engine_top1_B": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "declaration_status": "producer_chosen_not_declared"
+  }
+ ]
+}
