@@ -242,9 +242,11 @@ ck("B13", len(rejs) >= 3 and "t_b < t_g" in tri and "v* = P/(t_g - t_b)" in tri,
 
 s1 = _read_text(os.path.join(PAPER, "sections", "s1_introduction.md"))
 cited = set(re.findall(r"results/([A-Za-z0-9_\.\-]+\.jsonl?)", s1))
+_ev = _evidence_members()
 missing = sorted(c for c in cited
                  if not (os.path.exists(os.path.join(RES, c))
-                         or os.path.exists(os.path.join(RES, c + ".gz"))))
+                         or os.path.exists(os.path.join(RES, c + ".gz"))
+                         or c in _ev))
 ck("B14", len(cited) > 0 and not missing, f"cited={len(cited)} missing={missing}")
 
 want = ["s1_introduction.md", "s2_reference_axis.md", "s3_atlas.md", "s3b_conv_anchor.md",
