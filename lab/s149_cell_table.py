@@ -109,11 +109,10 @@ for ref, key in (("default", "def"), ("ieee", "ieee"), ("64", "64")):
 # --- R-versus-F disagreements: separate namespace, NOT interventions ---
 try:
     s145 = load("s145_delivery_summary.json")
-    rvf = s145.get("rvf_disagreement") or s145.get("R_vs_F") or {}
-    for ref in ("def", "ieee", "64"):
-        v = rvf.get(ref) if isinstance(rvf, dict) else None
+    for ref, key in (("def", "def_flags"), ("ieee", "ieee_tf32off"), ("64", "anchor64")):
+        blk = s145.get(key) or {}
         put("rvf.selection_differs.%s" % ref, "rvf_disagreement", "fixed_reference", "R_vs_F", "full12",
-            v, "s145_delivery_summary.rvf_disagreement.%s" % ref)
+            blk.get("selection_change"), "s145_delivery_summary.%s.selection_change" % key)
 except SystemExit:
     failures.append("s145_delivery_summary.json not found; rvf cells unsourced")
 

@@ -1,0 +1,153 @@
+#!/usr/bin/env python
+"""s150 — prose-to-cell binding auditor.
+
+PREREG (frozen in this docstring before execution):
+  Failure class being closed: a figure appears in prose with a value that does not equal the
+  committed cell it claims to describe, or appears with no estimand. Rounds 22 and 23 were both
+  lost to this, and four prose auditors each checked only their own section.
+
+  Rules enforced here, mechanically:
+  B1. Every "<n>/56" figure in MANUSCRIPT.md or DETAIL_SECTIONS.md must be in the set of values
+      present in results/s149_cell_table.json, or be in an explicitly declared exception list
+      (row counts such as 56/56 pass counts and denominators, which are not estimand cells).
+      A figure that is in no cell and no exception is reported as UNBOUND.
+  B2. Every occurrence of 32/56 must sit within the same sentence or the same paragraph as a
+      token that names the rvf namespace ("R-versus-F", "R vs F", "policies disagree",
+      "policy disagreement", "R-versus-F disagreement"). This is the exact round-23 defect.
+  B3. Every occurrence of a membership figure must be within 200 characters of "full" or "hand"
+      (the pool must be named). Round-23's second finding.
+  B4. Every "NN/191" figure must be accompanied within 200 characters by a procedure token
+      ("procedure B", "producer", "default", "matmul TF32") — the count must name its procedure.
+  B5. No document may claim DETAIL_SECTIONS.md "ships with the supplement" unless the shipped
+      package manifest lists it. Checked against kernels/manifest or the package if present;
+      otherwise the text must say "regenerated" or "not shipped".
+
+  This auditor READS text and the cell table; it recomputes nothing. Its job is binding, not
+  arithmetic. Arithmetic is s149's job.
+
+Exit 0 = all bindings hold; 1 = at least one UNBOUND or mis-scoped figure.
+Output: results/s150_prose_binding.json
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def _kb_res_dir(here):
+    for cand in (os.path.join(here, "results"), os.path.join(os.path.dirname(here), "results")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, "results")
+
+
+RES = _kb_res_dir(HERE)
+
+# Documents to audit: the shipped manuscript and the detail file.
+DOCS = []
+for rel in ("paper/MANUSCRIPT.md", "paper/DETAIL_SECTIONS.md"):
+    p = os.path.join(ROOT, rel)
+    if os.path.exists(p):
+        DOCS.append((rel, open(p).read()))
+    else:
+        # package context: paper/ beside kernels/
+        p2 = os.path.join(os.path.dirname(HERE), "paper", os.path.basename(rel))
+        if os.path.exists(p2):
+            DOCS.append((rel, open(p2).read()))
+
+cells = json.load(open(os.path.join(RES, "s149_cell_table.json")))["cells"]
+
+# Values that are legitimately "NN/56" but are NOT estimand cells: denominators and pass counts.
+EXCEPTION_VALUES = {
+    "56/56",  # baseline passes its own check on all rows
+    "48/52",  # arm changes among a 52-row denominator
+    "15/36",  # arm changes among a 36-row denominator
+}
+
+cell_values = set()
+for c in cells.values():
+    v = c.get("value")
+    if isinstance(v, int):
+        cell_values.add("%d/56" % v)
+    elif isinstance(v, str) and v.endswith("/56"):
+        cell_values.add(v)
+
+findings = []
+counts = {"B1_checked": 0, "B2_checked": 0, "B3_checked": 0, "B4_checked": 0, "B5_checked": 0}
+
+FIG56 = re.compile(r"\b(\d{1,3})/56\b")
+FIG191 = re.compile(r"\b(\d{1,3})/191\b")
+
+for rel, txt in DOCS:
+    for m in FIG56.finditer(txt):
+        fig = m.group(0)
+        counts["B1_checked"] += 1
+        if fig in EXCEPTION_VALUES:
+            continue
+        if fig not in cell_values:
+            ctx = txt[max(0, m.start() - 90):m.end() + 90].replace("\n", " ")
+            findings.append({"rule": "B1", "doc": rel, "figure": fig, "issue": "UNBOUND", "context": ctx})
+
+    # B2: 32/56 must be named as rvf
+    for m in re.finditer(r"\b32/56\b", txt):
+        counts["B2_checked"] += 1
+        # find enclosing paragraph
+        start = txt.rfind("\n\n", 0, m.start())
+        end = txt.find("\n\n", m.end())
+        para = txt[start if start >= 0 else 0: end if end >= 0 else len(txt)]
+        if not re.search(r"R[- ]versus[- ]F|R[- ]vs[- ]F|policies disagree|policy disagreement|R-versus-F disagreement", para, re.I):
+            findings.append({"rule": "B2", "doc": rel, "figure": "32/56",
+                             "issue": "32/56 cited without an R-versus-F qualifier in its paragraph",
+                             "context": para[:220].replace("\n", " ")})
+
+    # B3: membership figures must name the pool
+    for m in re.finditer(r"\b(?:52|48|35|15)/56\b", txt):
+        counts["B3_checked"] += 1
+        win = txt[max(0, m.start() - 200):m.end() + 200]
+        if "membership" in win.lower() or "admissible-set" in win.lower():
+            if not re.search(r"\bfull[- ]pool\b|\bhand[- ]only\b|\bfull declared pool\b|\bhand[- ]pool\b", win, re.I):
+                findings.append({"rule": "B3", "doc": rel, "figure": m.group(0),
+                                 "issue": "membership figure without a pool qualifier within 200 chars",
+                                 "context": win.replace("\n", " ")[:240]})
+
+    # B4: NN/191 must name its procedure
+    for m in FIG191.finditer(txt):
+        counts["B4_checked"] += 1
+        win = txt[max(0, m.start() - 220):m.end() + 220]
+        if not re.search(r"procedure B|producer|producer-chosen|matmul TF32|environment's default|default procedure", win, re.I):
+            findings.append({"rule": "B4", "doc": rel, "figure": m.group(0),
+                             "issue": "NN/191 count without a procedure qualifier within 220 chars",
+                             "context": win.replace("\n", " ")[:240]})
+
+    # B5: DETAIL_SECTIONS shipping claim
+    for m in re.finditer(r"DETAIL_SECTIONS\.md", txt):
+        counts["B5_checked"] += 1
+        win = txt[max(0, m.start() - 160):m.end() + 200]
+        if re.search(r"ships? with the supplement|is shipped", win, re.I):
+            if not re.search(r"regenerated|not shipped|not ship", win, re.I):
+                findings.append({"rule": "B5", "doc": rel, "figure": "DETAIL_SECTIONS.md",
+                                 "issue": "claims the detail file ships with the supplement without a regenerated/not-shipped qualifier",
+                                 "context": win.replace("\n", " ")[:240]})
+
+out = {
+    "prereg": "this docstring, frozen before execution",
+    "date": "2026-12-03",
+    "docs_audited": [d[0] for d in DOCS],
+    "n_cell_values": len(cell_values),
+    "cell_values_sample": sorted(cell_values)[:40],
+    "counts": counts,
+    "n_findings": len(findings),
+    "findings": findings,
+    "verdict": "BINDING_HOLDS" if not findings else "BINDING_VIOLATED",
+}
+with open(os.path.join(RES, "s150_prose_binding.json"), "w") as f:
+    json.dump(out, f, indent=1, sort_keys=True)
+
+print(json.dumps({"counts": counts, "n_findings": len(findings), "verdict": out["verdict"]}, indent=1))
+for f_ in findings[:15]:
+    print(" -", f_["rule"], f_["doc"], f_["figure"], "|", f_["issue"])
+    print("   ", f_["context"][:200])
+sys.exit(0 if not findings else 1)

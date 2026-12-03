@@ -1,0 +1,286 @@
+{
+ "cells": {
+  "arm_change_valid_both.def_to_64.F.denominator": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "denominator",
+   "reference_transition": "def_to_64",
+   "source": "s147.policy_F.def->64.A2_denominator",
+   "value": 52
+  },
+  "arm_change_valid_both.def_to_64.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_64",
+   "source": "s147.policy_F.def->64.A2",
+   "value": 48
+  },
+  "arm_change_valid_both.def_to_ieee.F.denominator": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "denominator",
+   "reference_transition": "def_to_ieee",
+   "source": "s147.policy_F.def->ieee.A2_denominator",
+   "value": 36
+  },
+  "arm_change_valid_both.def_to_ieee.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_ieee",
+   "source": "s147.policy_F.def->ieee.A2",
+   "value": 15
+  },
+  "arm_change_valid_both.ieee_to_64.F.denominator": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "denominator",
+   "reference_transition": "ieee_to_64",
+   "source": "s147.policy_F.ieee->64.A2_denominator",
+   "value": 35
+  },
+  "arm_change_valid_both.ieee_to_64.F.full12": {
+   "estimand": "arm_change_valid_both",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "ieee_to_64",
+   "source": "s147.policy_F.ieee->64.A2",
+   "value": 16
+  },
+  "arm_verdict_flips.def_to_64.none.full12": {
+   "estimand": "arm_verdict_flips",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "full12",
+   "reference_transition": "def_to_64",
+   "source": "s146.finding1.fp64.verdict_flips",
+   "value": 341
+  },
+  "arm_verdict_flips.def_to_ieee.none.full12": {
+   "estimand": "arm_verdict_flips",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "full12",
+   "reference_transition": "def_to_ieee",
+   "source": "s146.finding1.tf32-off.verdict_flips",
+   "value": 145
+  },
+  "baseline_arm.pass.64.none.full12": {
+   "estimand": "baseline_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "reference_transition": "64",
+   "source": "s145b.64.pass_counts.torch",
+   "value": 4
+  },
+  "baseline_arm.pass.default.none.full12": {
+   "estimand": "baseline_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "reference_transition": "default",
+   "source": "s145b.def.pass_counts.torch",
+   "value": 56
+  },
+  "baseline_arm.pass.ieee.none.full12": {
+   "estimand": "baseline_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "baseline_arm",
+   "reference_transition": "ieee",
+   "source": "s145b.ieee.pass_counts.torch",
+   "value": 21
+  },
+  "comparator_arm.pass.64.none.full12": {
+   "estimand": "comparator_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "reference_transition": "64",
+   "source": "s145b.64.pass_counts.torch_cmp",
+   "value": 3
+  },
+  "comparator_arm.pass.default.none.full12": {
+   "estimand": "comparator_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "reference_transition": "default",
+   "source": "s145b.def.pass_counts.torch_cmp",
+   "value": 52
+  },
+  "comparator_arm.pass.ieee.none.full12": {
+   "estimand": "comparator_pass",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "comparator_arm",
+   "reference_transition": "ieee",
+   "source": "s145b.ieee.pass_counts.torch_cmp",
+   "value": 17
+  },
+  "loss_of_delivery.def_to_64.F.full12": {
+   "estimand": "loss_of_delivery",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_64",
+   "source": "s147.policy_F.def->64.A3",
+   "value": 4
+  },
+  "loss_of_delivery.def_to_ieee.F.full12": {
+   "estimand": "loss_of_delivery",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_ieee",
+   "source": "s147.policy_F.def->ieee.A3",
+   "value": 20
+  },
+  "loss_of_delivery.ieee_to_64.F.full12": {
+   "estimand": "loss_of_delivery",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "ieee_to_64",
+   "source": "s147.policy_F.ieee->64.A3",
+   "value": 1
+  },
+  "membership_change.def_to_64.none.full12": {
+   "estimand": "membership_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "full12",
+   "reference_transition": "def_to_64",
+   "source": "s146.finding1.fp64.full_pool_set_change",
+   "value": 52
+  },
+  "membership_change.def_to_64.none.hand10": {
+   "estimand": "membership_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "hand10",
+   "reference_transition": "def_to_64",
+   "source": "s146.finding1.fp64.hand_pool_set_change",
+   "value": 48
+  },
+  "membership_change.def_to_ieee.none.full12": {
+   "estimand": "membership_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "full12",
+   "reference_transition": "def_to_ieee",
+   "source": "s146.finding1.tf32-off.full_pool_set_change",
+   "value": 35
+  },
+  "membership_change.def_to_ieee.none.hand10": {
+   "estimand": "membership_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "none",
+   "pool": "hand10",
+   "reference_transition": "def_to_ieee",
+   "source": "s146.finding1.tf32-off.hand_pool_set_change",
+   "value": 15
+  },
+  "rvf.selection_differs.64": {
+   "estimand": "rvf_disagreement",
+   "n_rows": 56,
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "reference_transition": "fixed_reference",
+   "source": "s145_delivery_summary.anchor64.selection_change",
+   "value": 32
+  },
+  "rvf.selection_differs.def": {
+   "estimand": "rvf_disagreement",
+   "n_rows": 56,
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "reference_transition": "fixed_reference",
+   "source": "s145_delivery_summary.def_flags.selection_change",
+   "value": 9
+  },
+  "rvf.selection_differs.ieee": {
+   "estimand": "rvf_disagreement",
+   "n_rows": 56,
+   "namespace": "rvf",
+   "policy": "R_vs_F",
+   "pool": "full12",
+   "reference_transition": "fixed_reference",
+   "source": "s145_delivery_summary.ieee_tf32off.selection_change",
+   "value": 28
+  },
+  "selection_state_change.def_to_64.F.full12": {
+   "estimand": "selection_state_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_64",
+   "source": "s147.policy_F.def->64.A1",
+   "value": 52
+  },
+  "selection_state_change.def_to_ieee.F.full12": {
+   "estimand": "selection_state_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "def_to_ieee",
+   "source": "s147.policy_F.def->ieee.A1",
+   "value": 35
+  },
+  "selection_state_change.ieee_to_64.F.full12": {
+   "estimand": "selection_state_change",
+   "n_rows": 56,
+   "namespace": "intervention",
+   "policy": "F",
+   "pool": "full12",
+   "reference_transition": "ieee_to_64",
+   "source": "s147.policy_F.ieee->64.A1",
+   "value": 34
+  }
+ },
+ "checks": {
+  "C1_F_def64_selection_is_52": true,
+  "C2_32_belongs_to_rvf_not_intervention": true,
+  "C3_membership_pools_distinct": true,
+  "C4_R_and_F_are_different_cells": true,
+  "C5_all_cells_sourced": true
+ },
+ "date": "2026-12-03",
+ "failures": [],
+ "n_cells": 27,
+ "script_sha_note": "prereg frozen in this docstring before execution",
+ "verdict": "CELL_TABLE_CONSISTENT"
+}
