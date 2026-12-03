@@ -1,4 +1,454 @@
 {
+ "ambiguous_q2": [
+  {
+   "context": "of that pool, 48/56; 341 individual arm verdicts flip (`results/gate_stability.jsonl`, prereg sha 5ff93b20; recomputed in `results/s145b_authoritative_table.json`, `results/s146_estimand_recompute.json` and, as a separate estimand, `results",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "and 15/56 hand-only, with 145 flips.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "15/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "delivered-arm changes of 11/56 and 21/56 are policy R's, and the 28/56 and 32/56 figures are R-versus-F disagreements at a fixed reference, not reference interventions.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_denominator",
+    "rvf_disagreement"
+   ],
+   "figure": "32/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "21/56 against the tf32-off reference, and on 4/56 against the fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator `torch_cmp` passes on 52/56, 17/56 and 3/56.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "21/56 against the tf32-off reference, and on 4/56 against the fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator `torch_cmp` passes on 52/56, 17/56 and 3/56.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " arms and on 48/56 over the hand-only subset, individual arm verdicts on 341 cells (torch 52, torch_cmp 49, each of the five IEEE tiles 48, every TF32 tile 0).",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "reference*, and 28/56 and 32/56 are not reference interventions.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_denominator",
+    "rvf_disagreement"
+   ],
+   "figure": "32/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "4/56 rows; the compiled arm `torch_cmp`, which is the comparator throughout this paper, passes on 52/56, 17/56 and 3/56.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "4/56 under the anchor.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " Independently, the reference fails the fp64 anchor on 52/56 rows at the gate (`results/f24_verify.json`), which is the same fact stated from the other side. ## 3.4 The input-draw rate On the 24 reduction rows, fresh input draws change 26 o",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "measured against a single reference realization, so its error budget contains the 21/56 delivered-arm variation of \u00a72.2 that the selector cannot see.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "21/56, 4/56 against default, tf32-off and fp64 references on the same candidates and inputs; (b) the engine that produced each reference is observed rather than inferred, with its transition distribution printed (\u00a73.1); (c) the evaluator-ex",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "21/56, 4/56 against default, tf32-off and fp64 references on the same candidates and inputs; (b) the engine that produced each reference is observed rather than inferred, with its transition distribution printed (\u00a73.1); (c) the evaluator-ex",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "on 48/56 over the hand-only subset; 341 individual arm verdicts flip.",
+   "doc": "paper/MANUSCRIPT.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "therefore torch on 52/56 rows, and the conv delivery claim for hand kernels is withdrawn rather than reinterpreted. **Magnitude compresses; admission compresses as a class decision, not as a calibrated threshold.** The magnitude field is pr",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "delivered selection equals torch on 52/56 rows with zero regret where a hand arm passes, and the paired difference against `torch.compile` is +11.9/+12.1/+10.3 pp at t = 2.44/1.64/1.60 (`results/r42_analysis.json`). ## 1.5 Limitations One a",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "56/56 rows at default precision, 21/56 under ieee, and 4/56 against the fp64 anchor (`results/r45_rider_adm.json`, `torch_pass_own_check`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "56/56 rows at default precision, 21/56 under ieee, and 4/56 against the fp64 anchor (`results/r45_rider_adm.json`, `torch_pass_own_check`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "**Result 1 \u2014 under the contract-letter reading the gate delivers torch on 52/56.** Recomputing delivery from the day-1 records (`results/r1_conv_gated.jsonl`, audit `r1_gate_delivery`) gives 52 torch deliveries (m3m2 35, w4 8, a2 9) and 4 h",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "delivered arm on 52/56 rows going from R_def to R_64: 21 rows move baseline\u2192hand, exactly the 21 the earlier report published, and 31 rows move to no admissible delivery, which was not reported; 4 rows are unchanged and zero rows go none\u2192ar",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "empty (oracle undefined 20/56 ieee, 4/56 64; no admissible delivery 24/56 and 31/56), median pool size 2/2/5 \u2014 thinness is stated, not apologized for. **Result 3 \u2014 the baseline is the arm that fails admissibility most often.** torch passes ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "20/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "empty (oracle undefined 20/56 ieee, 4/56 64; no admissible delivery 24/56 and 31/56), median pool size 2/2/5 \u2014 thinness is stated, not apologized for. **Result 3 \u2014 the baseline is the arm that fails admissibility most often.** torch passes ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "24/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "empty (oracle undefined 20/56 ieee, 4/56 64; no admissible delivery 24/56 and 31/56), median pool size 2/2/5 \u2014 thinness is stated, not apologized for. **Result 3 \u2014 the baseline is the arm that fails admissibility most often.** torch passes ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "31/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "56/56 rows under R_def but only 21/56 under R_ieee and 4/56 under R_64 (`r45.torch_pass_own_check`), and against the fp64 anchor it fails on 52/56 with a bootstrap flip median of 1.0 (`f24_verify.f3`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "baseline_pass"
+   ],
+   "figure": "21/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "56/56 rows under R_def but only 21/56 under R_ieee and 4/56 under R_64 (`r45.torch_pass_own_check`), and against the fp64 anchor it fails on 52/56 with a bootstrap flip median of 1.0 (`f24_verify.f3`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "against the fp64 anchor it fails on 52/56 with a bootstrap flip median of 1.0 (`f24_verify.f3`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "on 48/56 rows (0.857), flat on 4, nested on 4; exact ieee~64 agreement is 39.3% (`cf43.cf2_anchor_profile`, `iee64_exact_agreement 0.3929`).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " and **4/56** against the fp64 anchor.",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " admissible delivery** on 24/56 rows (ieee) and 31/56 (64); and the admissible pool is empty \u2014 oracle undefined \u2014 on 20/56 (ieee) and 4/56 (64).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "24/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " admissible delivery** on 24/56 rows (ieee) and 31/56 (64); and the admissible pool is empty \u2014 oracle undefined \u2014 on 20/56 (ieee) and 4/56 (64).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "31/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " undefined \u2014 on 20/56 (ieee) and 4/56 (64).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "20/56",
+   "rule": "Q2"
+  },
+  {
+   "context": " undefined \u2014 on 20/56 (ieee) and 4/56 (64).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "all_pool_empty",
+    "baseline_pass",
+    "failing_fallback_despite_pass",
+    "hand_pool_empty",
+    "loss_of_delivery",
+    "pool_empty"
+   ],
+   "figure": "4/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "conditional: under enforced admission there is no admissible delivery on 24/56 rows (ieee) and 31/56 (fp64), and on conv the delivered arm is the baseline on 52/56.",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "24/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "conditional: under enforced admission there is no admissible delivery on 24/56 rows (ieee) and 31/56 (fp64), and on conv the delivered arm is the baseline on 52/56.",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "loss_of_delivery",
+    "selected_failing"
+   ],
+   "figure": "31/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "and on conv the delivered arm is the baseline on 52/56.",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "52/56 rows (`results/r45_rider_adm.json`), which is a fact about the baseline, not about our kernels. **The mechanism gap we cannot close.** We measure that the winograd path consumes 10.2 budget units at C256/H7 and that the same shape wit",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_denominator",
+    "comparator_pass",
+    "hand_pool_empty",
+    "membership_change",
+    "selection_state_change"
+   ],
+   "figure": "52/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "declared pool of twelve arms and 48/56 over the hand-only subset), and a pure engine-class swap accounts for 11 of those rows (`results/gate_stability.jsonl`, prereg sha 5ff93b20).",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  },
+  {
+   "context": "on 48/56 over the hand-only subset; 341 individual arm verdicts flip.",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "estimands": [
+    "arm_change_valid_both",
+    "membership_change"
+   ],
+   "figure": "48/56",
+   "rule": "Q2"
+  }
+ ],
  "cell_values_sample": [
   "0/56",
   "1/56",
@@ -37,7 +487,8 @@
   "B2_checked": 8,
   "B3_checked": 57,
   "B4_checked": 18,
-  "B5_checked": 4
+  "B5_checked": 4,
+  "Q2_checked": 160
  },
  "date": "2026-12-03",
  "docs_audited": [
@@ -45,6 +496,7 @@
   "paper/DETAIL_SECTIONS.md"
  ],
  "findings": [],
+ "n_ambiguous_q2": 39,
  "n_cell_values": 31,
  "n_findings": 0,
  "prereg": "this docstring, frozen before execution",

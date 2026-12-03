@@ -162,6 +162,15 @@ checks["C4_R_and_F_distinct"] = (cells.get("intervention.selection_state_change.
 if not checks["C4_R_and_F_distinct"]:
     failures.append("C4: policy R def->64 A1/A2 not 52/21")
 checks["C5_every_cell_sourced"] = all(c["source"] for c in cells.values())
+# Q1 (reflection NkA-G_BIw3ByoWZ9): every cell must carry the full quadruple
+# (estimand, transition=reference realization, policy, pool=population) non-empty. This is the
+# estimand-keyed requirement: a figure that lacks any component cannot be matched to a sentence.
+_missing_q = {cid: [f for f in ("estimand", "transition", "policy", "pool")
+                    if not str(c.get(f) or "").strip()] for cid, c in cells.items()}
+_missing_q = {k: v for k, v in _missing_q.items() if v}
+checks["Q1_quadruple_complete"] = not _missing_q
+if _missing_q:
+    failures.append("Q1: cells missing a quadruple component: %s" % sorted(_missing_q)[:5])
 
 values56 = set()
 for c in cells.values():

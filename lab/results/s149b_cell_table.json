@@ -556,7 +556,8 @@
   "C3_membership_pools_named": true,
   "C4_R_and_F_distinct": true,
   "C5_every_cell_sourced": true,
-  "D1_anchor_only_is_10": true
+  "D1_anchor_only_is_10": true,
+  "Q1_quadruple_complete": true
  },
  "date": "2026-12-03",
  "distinct_values_56": [
