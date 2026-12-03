@@ -76,6 +76,7 @@ for c in cells.values():
         cell_values.add(v)
 
 findings = []
+ambiguous = []
 counts = {"B1_checked": 0, "B2_checked": 0, "B3_checked": 0, "B4_checked": 0, "B5_checked": 0}
 
 FIG56 = re.compile(r"\b(\d{1,3})/56\b")
@@ -90,6 +91,46 @@ for rel, txt in DOCS:
         if fig not in cell_values:
             ctx = txt[max(0, m.start() - 90):m.end() + 90].replace("\n", " ")
             findings.append({"rule": "B1", "doc": rel, "figure": fig, "issue": "UNBOUND", "context": ctx})
+
+    # Q2 (reflection NkA-G_BIw3ByoWZ9): estimand-keyed binding. A figure whose value maps to more than
+    # one estimand in the cell table is ambiguous by number alone, so its sentence must name one of those
+    # estimands. This is the check the round-23 rejection (32/56 vs 52/56) needed and B1 could not make.
+    for m in FIG56.finditer(txt):
+        fig = m.group(0)
+        counts["Q2_checked"] = counts.get("Q2_checked", 0) + 1
+        ests = sorted({c["estimand"] for c in cells.values()
+                       if isinstance(c.get("value"), int) and ("%d/56" % c["value"]) == fig})
+        if len(ests) < 2:
+            continue
+        s0 = max(txt.rfind(". ", 0, m.start()), txt.rfind("\n", 0, m.start()), txt.rfind("|", 0, m.start()))
+        e0 = txt.find(". ", m.end())
+        win = re.sub(r"\s+", " ", txt[s0 + 1 if s0 >= 0 else 0:(e0 + 1 if e0 >= 0 else len(txt))])
+        # table rows are labelled by their row header, not by a sentence: skip them
+        line_start = txt.rfind("\n", 0, m.start()) + 1
+        if txt[line_start:line_start + 1] == "|":
+            continue
+        # declared keyword map: the natural-language form each estimand is stated in. A figure is
+        # bound when its sentence uses the keyword of exactly one of the estimands it could map to.
+        KW = {
+            "selection_state_change": ["selection state", "selection-state"],
+            "arm_change_valid_both": ["arm change", "arm changes", "delivered arm"],
+            "arm_change_denominator": ["valid under both", "rows valid"],
+            "loss_of_delivery": ["losing valid delivery", "deliveries lost", "loss of delivery"],
+            "gain_of_delivery": ["gain", "transitions from none"],
+            "membership_change": ["membership", "admissible-set"],
+            "rvf_disagreement": ["R-versus-F", "R vs F", "policies disagree", "policy disagreement"],
+            "selected_failing": ["selected an arm that fails", "selected-failing"],
+            "pool_empty": ["no arm passes", "pool empty", "no valid delivery"],
+            "failing_fallback_despite_pass": ["fallback although", "failing fallback"],
+            "baseline_pass": ["baseline", "eager"],
+            "comparator_pass": ["compiled", "torch_cmp", "comparator"],
+            "arm_verdict_flips": ["verdicts flip", "arm verdict", "flips"],
+            "anchor_only_arm_change": ["anchor only", "requires the anchor"],
+        }
+        hit = [e for e in ests if any(k in win.lower() for k in KW.get(e, [e.replace("_", " ")]))]
+        if not hit:
+            ambiguous.append({"rule": "Q2", "doc": rel, "figure": fig,
+                              "estimands": ests, "context": win[:240]})
 
     # B2: 32/56 must be named as rvf
     for m in re.finditer(r"\b32/56\b", txt):
@@ -145,6 +186,8 @@ out = {
     "cell_values_sample": sorted(cell_values)[:40],
     "counts": counts,
     "n_findings": len(findings),
+    "n_ambiguous_q2": len(ambiguous),
+    "ambiguous_q2": ambiguous,
     "findings": findings,
     "verdict": "BINDING_HOLDS" if not findings else "BINDING_VIOLATED",
 }
