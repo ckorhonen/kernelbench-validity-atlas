@@ -144,10 +144,19 @@ else:
 body = "".join(parts)
 
 cited = set(re.findall(r"results/([A-Za-z0-9_\.\-]+\.jsonl?)", body))
+_ev = {}
+_evp = os.path.join(RES, "evidence_v7.tar.gz")
+if os.path.exists(_evp):
+    import tarfile as _tf
+    with _tf.open(_evp, "r:gz") as _t:
+        for _m in _t.getmembers():
+            if _m.isfile():
+                _ev[os.path.basename(_m.name)] = True
 missing = sorted(c for c in cited
                  if not (os.path.exists(os.path.join(RES, c))
                          or os.path.exists(os.path.join(RES, c + ".gz"))
-                         or os.path.exists(os.path.join(ROOT, "results", c))))
+                         or os.path.exists(os.path.join(ROOT, "results", c))
+                         or c in _ev))
 if missing:
     errors.append(f"cited artifacts absent: {missing}")
 

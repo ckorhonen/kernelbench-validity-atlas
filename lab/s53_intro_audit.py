@@ -95,6 +95,24 @@ def _read_text(path):
     raise FileNotFoundError(path)
 
 
+_EVIDENCE_CACHE = {}
+
+
+def _evidence_members():
+    """Cited-only artifacts ship inside results/evidence_v7.tar.gz under the entry cap."""
+    if not _EVIDENCE_CACHE:
+        import tarfile
+        for base in (RES, os.path.dirname(RES)):
+            p = os.path.join(base, "evidence_v7.tar.gz")
+            if os.path.exists(p):
+                with tarfile.open(p, "r:gz") as tf:
+                    for m in tf.getmembers():
+                        if m.isfile():
+                            _EVIDENCE_CACHE[os.path.basename(m.name)] = tf.extractfile(m).read()
+                break
+    return _EVIDENCE_CACHE
+
+
 def load(name):
     for cand in (os.path.join(RES, name), os.path.join(RES, name + ".gz")):
         if os.path.exists(cand):
@@ -102,6 +120,9 @@ def load(name):
                 with gzip.open(cand, "rt") as f:
                     return json.load(f)
             return json.load(open(cand))
+    data = _evidence_members().get(name)
+    if data is not None:
+        return json.loads(data.decode("utf-8", "replace"))
     return None
 
 

@@ -2,7 +2,7 @@
  "supplement": "v7",
  "built": "2026-12-03",
  "repository": "https://github.com/ckorhonen/kernelbench-validity-atlas",
- "repository_commit": "8efcf16ec8cf42d89b075368b1516622fedeec71",
+ "repository_commit": "dda704afec7dbc79767b45d35697037d57f71a39",
  "previous_submission_id": "unIaVmV8Aast5mPu",
  "paper_sections": [
   "p1",
@@ -13,8 +13,8 @@
   "p6"
  ],
  "audits": {
-  "s50": "19/18",
-  "s51": "85/84",
+  "s50": "19/19",
+  "s51": "85/85",
   "s52": "16/16",
   "s53": "15/15",
   "s54": "6/6",

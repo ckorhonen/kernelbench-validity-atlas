@@ -646,6 +646,24 @@ def main():
                 tf.addfile(ti, _io.BytesIO(payload[k]))
     print(f"entry-cap fold: entries now {_entries()}")
 
+    # POST-FOLD GATE (round-23 defect): the CPU gate above runs BEFORE the entry-cap fold, so the
+    # tested layout was never the shipped layout and four auditors (s53/f24/s55/s64) died from a
+    # fresh unpack because their inputs had moved into results/evidence_v7.tar.gz. Re-run every
+    # CPU-gate script here, in the layout that actually ships, and fail the build on any non-zero.
+    print("post-fold CPU gate (shipped layout):")
+    for script in CPU_RUNNABLE:
+        p = os.path.join(OUT, "kernels", script)
+        if not os.path.exists(p):
+            errors.append(f"post-fold: script {script} not in package")
+            continue
+        r = subprocess.run([sys.executable, p], cwd=os.path.join(OUT, "kernels"),
+                           capture_output=True, text=True)
+        tail = (r.stdout.strip().splitlines() or [""])[-1]
+        print(f"  {script}: exit={r.returncode} {tail[:100]}")
+        if r.returncode != 0:
+            errors.append(f"post-fold packaged script {script} failed (exit {r.returncode}): "
+                          f"{(r.stderr.strip().splitlines() or [''])[-1][:160]}")
+
     manifest = []
     total = 0
     for dirpath, _, files in os.walk(OUT):

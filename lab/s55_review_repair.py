@@ -48,13 +48,35 @@ def _kb_res_dir(here):
     return os.path.join(here, "results")
 
 
+_TAR_CACHE = {}
+
+
+def _kb_tar_bytes(name):
+    """Resolve a cited-only artifact from results/evidence_v7.tar.gz (entry-cap consolidation)."""
+    if not _TAR_CACHE:
+        import tarfile
+        for base in (RES, os.path.dirname(RES)):
+            p = os.path.join(base, "evidence_v7.tar.gz")
+            if os.path.exists(p):
+                with tarfile.open(p, "r:gz") as tf:
+                    for m in tf.getmembers():
+                        if m.isfile():
+                            _TAR_CACHE[os.path.basename(m.name)] = tf.extractfile(m).read()
+                break
+    return _TAR_CACHE.get(name)
+
+
 def _kb_open(path):
-    """Open a plain or gzipped artifact; row-streams may ship gzipped in the package."""
+    """Open a plain, gzipped or evidence-tar artifact; cited-only evidence ships in the tar."""
     if os.path.exists(path):
         return open(path)
     if os.path.exists(path + ".gz"):
         import gzip as _gz
         return _gz.open(path + ".gz", "rt")
+    import io
+    data = _kb_tar_bytes(os.path.basename(path))
+    if data is not None:
+        return io.StringIO(data.decode("utf-8", "replace"))
     raise FileNotFoundError(path)
 RES = _kb_res_dir(HERE)
 OUT = os.path.join(RES, "s55_review_repair.json")
