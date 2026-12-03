@@ -1,0 +1,324 @@
+[
+ {
+  "level": 2,
+  "problem_id": 49,
+  "task": "L2/49",
+  "op_class": "conv_transpose",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 85,
+  "task": "L1/85",
+  "op_class": "conv",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 83,
+  "task": "L1/83",
+  "op_class": "conv",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 82,
+  "task": "L1/82",
+  "op_class": "conv",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 84,
+  "task": "L1/84",
+  "op_class": "conv",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 12,
+  "task": "L1/12",
+  "op_class": "gemm",
+  "label": "OTHER"
+ },
+ {
+  "level": 2,
+  "problem_id": 34,
+  "task": "L2/34",
+  "op_class": "conv_transpose",
+  "label": "OTHER"
+ },
+ {
+  "level": 2,
+  "problem_id": 91,
+  "task": "L2/91",
+  "op_class": "conv_transpose",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 88,
+  "task": "L1/88",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 40,
+  "task": "L1/40",
+  "op_class": "norm",
+  "label": "OTHER"
+ },
+ {
+  "level": 2,
+  "problem_id": 38,
+  "task": "L2/38",
+  "op_class": "conv_transpose",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 44,
+  "task": "L1/44",
+  "op_class": "pool",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 41,
+  "task": "L1/41",
+  "op_class": "pool",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 42,
+  "task": "L1/42",
+  "op_class": "pool",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 90,
+  "task": "L1/90",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 5,
+  "task": "L1/5",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 89,
+  "task": "L1/89",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 92,
+  "task": "L1/92",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 33,
+  "task": "L1/33",
+  "op_class": "norm",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 26,
+  "task": "L1/26",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 27,
+  "task": "L1/27",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 28,
+  "task": "L1/28",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 29,
+  "task": "L1/29",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 32,
+  "task": "L1/32",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 22,
+  "task": "L1/22",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 23,
+  "task": "L1/23",
+  "op_class": "softmax",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 31,
+  "task": "L1/31",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 24,
+  "task": "L1/24",
+  "op_class": "softmax",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 21,
+  "task": "L1/21",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 43,
+  "task": "L1/43",
+  "op_class": "pool",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 20,
+  "task": "L1/20",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 99,
+  "task": "L1/99",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 98,
+  "task": "L1/98",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 30,
+  "task": "L1/30",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 25,
+  "task": "L1/25",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 51,
+  "task": "L1/51",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 46,
+  "task": "L1/46",
+  "op_class": "pool",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 47,
+  "task": "L1/47",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 49,
+  "task": "L1/49",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 52,
+  "task": "L1/52",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 48,
+  "task": "L1/48",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 53,
+  "task": "L1/53",
+  "op_class": "reduction",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 4,
+  "task": "L1/4",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 100,
+  "task": "L1/100",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 94,
+  "task": "L1/94",
+  "op_class": "other",
+  "label": "OTHER"
+ },
+ {
+  "level": 1,
+  "problem_id": 19,
+  "task": "L1/19",
+  "op_class": "elementwise",
+  "label": "OTHER"
+ }
+]

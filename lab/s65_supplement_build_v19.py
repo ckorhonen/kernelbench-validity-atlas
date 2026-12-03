@@ -649,20 +649,26 @@ def main():
     # POST-FOLD GATE (round-23 defect): the CPU gate above runs BEFORE the entry-cap fold, so the
     # tested layout was never the shipped layout and four auditors (s53/f24/s55/s64) died from a
     # fresh unpack because their inputs had moved into results/evidence_v7.tar.gz. Re-run every
-    # CPU-gate script here, in the layout that actually ships, and fail the build on any non-zero.
-    print("post-fold CPU gate (shipped layout):")
+    # CPU-gate script in a SCRATCH COPY of the shipped tree: the auditors rewrite artifacts they
+    # own, so running them in place would inflate the shipped bytes and break the 2 MB budget.
+    import shutil as _sh, tempfile as _tmp
+    scratch = _tmp.mkdtemp(prefix="kb_postfold_")
+    _sh.copytree(OUT, os.path.join(scratch, "pkg"))
+    SPKG = os.path.join(scratch, "pkg")
+    print("post-fold CPU gate (scratch copy of the shipped layout):")
     for script in CPU_RUNNABLE:
-        p = os.path.join(OUT, "kernels", script)
+        p = os.path.join(SPKG, "kernels", script)
         if not os.path.exists(p):
             errors.append(f"post-fold: script {script} not in package")
             continue
-        r = subprocess.run([sys.executable, p], cwd=os.path.join(OUT, "kernels"),
+        r = subprocess.run([sys.executable, p], cwd=os.path.join(SPKG, "kernels"),
                            capture_output=True, text=True)
         tail = (r.stdout.strip().splitlines() or [""])[-1]
         print(f"  {script}: exit={r.returncode} {tail[:100]}")
         if r.returncode != 0:
             errors.append(f"post-fold packaged script {script} failed (exit {r.returncode}): "
                           f"{(r.stderr.strip().splitlines() or [''])[-1][:160]}")
+    _sh.rmtree(scratch, ignore_errors=True)
 
     manifest = []
     total = 0

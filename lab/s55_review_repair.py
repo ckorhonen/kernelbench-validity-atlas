@@ -86,7 +86,7 @@ FAILS = []
 
 def load(name, sub=""):
     p = os.path.join(RES, sub, name) if sub else os.path.join(RES, name)
-    if not os.path.exists(p) and not os.path.exists(p + ".gz"):
+    if not os.path.exists(p) and not os.path.exists(p + ".gz") and _kb_tar_bytes(name) is None:
         FAILS.append(p)
         return None
     if p.endswith(".json"):

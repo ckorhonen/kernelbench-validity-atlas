@@ -1,0 +1,4158 @@
+[
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016063999384641647,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "torch",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.012095999903976917,
+  "R_ora_t": 0.012095999903976917,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.012095999903976917,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.012095999903976917,
+  "R_ora_t": 0.012095999903976917,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.012095999903976917,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.02425600029528141,
+  "R_ora_t": 0.02425600029528141,
+  "F_arm": "torch",
+  "F_gate_t": 0.02425600029528141,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.030432000756263733,
+  "R_ora_t": 0.02425600029528141,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.030432000756263733,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.030432000756263733,
+  "R_ora_t": 0.02425600029528141,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.030432000756263733,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1143999993801117,
+  "R_ora_t": 0.1143999993801117,
+  "F_arm": "torch",
+  "F_gate_t": 0.1143999993801117,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1143999993801117,
+  "R_ora_t": 0.1143999993801117,
+  "F_arm": "torch",
+  "F_gate_t": 0.1143999993801117,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1143999993801117,
+  "R_ora_t": 0.1143999993801117,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.11641599982976913,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016063999384641647,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "torch",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.028896000236272812,
+  "R_ora_t": 0.028896000236272812,
+  "F_arm": "torch",
+  "F_gate_t": 0.028896000236272812,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.028896000236272812,
+  "R_ora_t": 0.028896000236272812,
+  "F_arm": "torch",
+  "F_gate_t": 0.028896000236272812,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03452799841761589,
+  "R_ora_t": 0.028896000236272812,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03452799841761589,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.11542399972677231,
+  "R_ora_t": 0.11542399972677231,
+  "F_arm": "torch",
+  "F_gate_t": 0.11542399972677231,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.11542399972677231,
+  "R_ora_t": 0.11542399972677231,
+  "F_arm": "torch",
+  "F_gate_t": 0.11542399972677231,
+  "pool_empty": false,
+  "n_admissible": 1,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 4,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.11542399972677231,
+  "R_ora_t": 0.11542399972677231,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.11849600076675415,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016127999871969223,
+  "R_ora_t": 0.016127999871969223,
+  "F_arm": "torch",
+  "F_gate_t": 0.016127999871969223,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.013919999822974205,
+  "R_ora_t": 0.013919999822974205,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.013919999822974205,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.013919999822974205,
+  "R_ora_t": 0.013919999822974205,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.013919999822974205,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0344959981739521,
+  "R_ora_t": 0.0344959981739521,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.0344959981739521,
+  "pool_empty": false,
+  "n_admissible": 6,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0344959981739521,
+  "R_ora_t": 0.0344959981739521,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.0344959981739521,
+  "pool_empty": false,
+  "n_admissible": 6,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0344959981739521,
+  "R_ora_t": 0.0344959981739521,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.0344959981739521,
+  "pool_empty": false,
+  "n_admissible": 6,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1287360042333603,
+  "R_ora_t": 0.1287360042333603,
+  "F_arm": "torch",
+  "F_gate_t": 0.1287360042333603,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1287360042333603,
+  "R_ora_t": 0.1287360042333603,
+  "F_arm": "torch",
+  "F_gate_t": 0.1287360042333603,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1287360042333603,
+  "R_ora_t": 0.12054400146007538,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.12054400146007538,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016127999871969223,
+  "R_ora_t": 0.016127999871969223,
+  "F_arm": "torch",
+  "F_gate_t": 0.016127999871969223,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.03759999945759773,
+  "R_ora_t": 0.03759999945759773,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.03670400008559227,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.03759999945759773,
+  "R_ora_t": 0.03759999945759773,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.03670400008559227,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03657599911093712,
+  "R_ora_t": 0.03657599911093712,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03657599911093712,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.12985600531101227,
+  "R_ora_t": 0.12985600531101227,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.1297599971294403,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.12985600531101227,
+  "R_ora_t": 0.12985600531101227,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.1297599971294403,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 7,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.12985600531101227,
+  "R_ora_t": 0.12985600531101227,
+  "F_arm": "imp_B64x32[ieee]",
+  "F_gate_t": 0.19916799664497375,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "torch",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.012160000391304493,
+  "R_ora_t": 0.012160000391304493,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.012160000391304493,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.012160000391304493,
+  "R_ora_t": 0.012160000391304493,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.012160000391304493,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.05087999999523163,
+  "R_ora_t": 0.05087999999523163,
+  "F_arm": "torch",
+  "F_gate_t": 0.05087999999523163,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.05087999999523163,
+  "R_ora_t": 0.05087999999523163,
+  "F_arm": "torch",
+  "F_gate_t": 0.05087999999523163,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03452799841761589,
+  "R_ora_t": 0.03452799841761589,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03452799841761589,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21782399713993073,
+  "R_ora_t": 0.21782399713993073,
+  "F_arm": "torch",
+  "F_gate_t": 0.21782399713993073,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21782399713993073,
+  "R_ora_t": 0.21782399713993073,
+  "F_arm": "torch",
+  "F_gate_t": 0.21782399713993073,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21782399713993073,
+  "R_ora_t": 0.13078400492668152,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.13078400492668152,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "torch",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.05190400034189224,
+  "R_ora_t": 0.05190400034189224,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.050944000482559204,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.05190400034189224,
+  "R_ora_t": 0.05190400034189224,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.050944000482559204,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03862399980425835,
+  "R_ora_t": 0.03862399980425835,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03862399980425835,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21881599724292755,
+  "R_ora_t": 0.21881599724292755,
+  "F_arm": "torch",
+  "F_gate_t": 0.21881599724292755,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21881599724292755,
+  "R_ora_t": 0.21881599724292755,
+  "F_arm": "torch",
+  "F_gate_t": 0.21881599724292755,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 10,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.21881599724292755,
+  "R_ora_t": 0.21881599724292755,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "torch",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.06115199998021126,
+  "R_ora_t": 0.06115199998021126,
+  "F_arm": "torch",
+  "F_gate_t": 0.06115199998021126,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.06115199998021126,
+  "R_ora_t": 0.06115199998021126,
+  "F_arm": "torch",
+  "F_gate_t": 0.06115199998021126,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.034591998904943466,
+  "R_ora_t": 0.034591998904943466,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.034591998904943466,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.07548800110816956,
+  "R_ora_t": 0.07548800110816956,
+  "F_arm": "torch",
+  "F_gate_t": 0.07548800110816956,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.07548800110816956,
+  "R_ora_t": 0.07548800110816956,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.07548800110816956,
+  "R_ora_t": 0.07548800110816956,
+  "F_arm": "imp_B64x32[ieee]",
+  "F_gate_t": 0.19750399887561798,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "torch",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.06412799656391144,
+  "R_ora_t": 0.06412799656391144,
+  "F_arm": "torch",
+  "F_gate_t": 0.06412799656391144,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.06412799656391144,
+  "R_ora_t": 0.06412799656391144,
+  "F_arm": "torch",
+  "F_gate_t": 0.06412799656391144,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.07334399968385696,
+  "R_ora_t": 0.06412799656391144,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.07334399968385696,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10822399705648422,
+  "R_ora_t": 0.10822399705648422,
+  "F_arm": "torch",
+  "F_gate_t": 0.10822399705648422,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10822399705648422,
+  "R_ora_t": 0.10822399705648422,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 14,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10822399705648422,
+  "R_ora_t": 0.10822399705648422,
+  "F_arm": "imp_B128x64[ieee]",
+  "F_gate_t": 0.33558401465415955,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016127999871969223,
+  "R_ora_t": 0.016127999871969223,
+  "F_arm": "torch",
+  "F_gate_t": 0.016127999871969223,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016127999871969223,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016127999871969223,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.024288000538945198,
+  "R_ora_t": 0.024288000538945198,
+  "F_arm": "torch",
+  "F_gate_t": 0.024288000538945198,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.024288000538945198,
+  "R_ora_t": 0.024288000538945198,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.024288000538945198,
+  "R_ora_t": 0.024288000538945198,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03862399980425835,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.08163200318813324,
+  "R_ora_t": 0.08163200318813324,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.08060800284147263,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.08163200318813324,
+  "R_ora_t": 0.08163200318813324,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.08163200318813324,
+  "R_ora_t": 0.08163200318813324,
+  "F_arm": "imp_B64x64[ieee]",
+  "F_gate_t": 0.29257598519325256,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020320000126957893,
+  "R_ora_t": 0.020320000126957893,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.02022399939596653,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020320000126957893,
+  "R_ora_t": 0.020320000126957893,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020320000126957893,
+  "R_ora_t": 0.020320000126957893,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03340800106525421,
+  "R_ora_t": 0.03340800106525421,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.03270399942994118,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03340800106525421,
+  "R_ora_t": 0.03340800106525421,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03340800106525421,
+  "R_ora_t": 0.03340800106525421,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.11337599903345108,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1430719941854477,
+  "R_ora_t": 0.1430719941854477,
+  "F_arm": "torch",
+  "F_gate_t": 0.1430719941854477,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1430719941854477,
+  "R_ora_t": 0.1430719941854477,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 20,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.1430719941854477,
+  "R_ora_t": 0.1430719941854477,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.018144000321626663,
+  "R_ora_t": 0.018144000321626663,
+  "F_arm": "torch",
+  "F_gate_t": 0.018144000321626663,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.018144000321626663,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.018144000321626663,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "torch",
+  "F_gate_t": 0.028384000062942505,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.07340800017118454,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10924799740314484,
+  "R_ora_t": 0.10924799740314484,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.10825599730014801,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10924799740314484,
+  "R_ora_t": 0.10924799740314484,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 1,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.10924799740314484,
+  "R_ora_t": 0.10924799740314484,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 16,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.026335999369621277,
+  "R_ora_t": 0.026335999369621277,
+  "F_arm": "torch",
+  "F_gate_t": 0.026335999369621277,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 16,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.026335999369621277,
+  "R_ora_t": 0.026335999369621277,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03452799841761589,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 16,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.026335999369621277,
+  "R_ora_t": 0.026335999369621277,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03452799841761589,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 64,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04787199944257736,
+  "R_ora_t": 0.04787199944257736,
+  "F_arm": "torch",
+  "F_gate_t": 0.04787199944257736,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 64,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04787199944257736,
+  "R_ora_t": 0.04787199944257736,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 64,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04787199944257736,
+  "R_ora_t": 0.04787199944257736,
+  "F_arm": "imp_B128x64[ieee]",
+  "F_gate_t": 0.16761599481105804,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 256,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.20659199357032776,
+  "R_ora_t": 0.20659199357032776,
+  "F_arm": "torch",
+  "F_gate_t": 0.20659199357032776,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 256,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.20659199357032776,
+  "R_ora_t": 0.20659199357032776,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "m3m2",
+  "H": 28,
+  "N": 4,
+  "C": 256,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.20659199357032776,
+  "R_ora_t": 0.20659199357032776,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 32,
+  "ref": "def",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 32,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 32,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 96,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0488319993019104,
+  "R_ora_t": 0.0488319993019104,
+  "F_arm": "torch",
+  "F_gate_t": 0.0488319993019104,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 96,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0488319993019104,
+  "R_ora_t": 0.0488319993019104,
+  "F_arm": "torch",
+  "F_gate_t": 0.0488319993019104,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 5,
+  "N": 2,
+  "C": 96,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0488319993019104,
+  "R_ora_t": 0.04678399860858917,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.04678399860858917,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 32,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.02223999984562397,
+  "R_ora_t": 0.02223999984562397,
+  "F_arm": "torch",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 32,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.02223999984562397,
+  "R_ora_t": 0.02223999984562397,
+  "F_arm": "torch",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 32,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.02223999984562397,
+  "R_ora_t": 0.02223999984562397,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 96,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": "torch",
+  "F_gate_t": 0.03145600110292435,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 96,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 8,
+  "N": 2,
+  "C": 96,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.050912000238895416,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 32,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "torch",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 32,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 32,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.02223999984562397,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.02223999984562397,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 96,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": "torch",
+  "F_gate_t": 0.03145600110292435,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 96,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 12,
+  "N": 2,
+  "C": 96,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03145600110292435,
+  "R_ora_t": 0.03145600110292435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.052960000932216644,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 32,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "torch",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 32,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 32,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03046399913728237,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 96,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03961599990725517,
+  "R_ora_t": 0.03961599990725517,
+  "F_arm": "torch",
+  "F_gate_t": 0.03961599990725517,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 96,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03961599990725517,
+  "R_ora_t": 0.03961599990725517,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 24,
+  "N": 2,
+  "C": 96,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.03961599990725517,
+  "R_ora_t": 0.03961599990725517,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.15331199765205383,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 5,
+  "ref": "def",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 5,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 5,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.014047999866306782,
+  "R_ora_t": 0.014047999866306782,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.014047999866306782,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 12,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.018144000321626663,
+  "R_ora_t": 0.018144000321626663,
+  "F_arm": "torch",
+  "F_gate_t": 0.018144000321626663,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 12,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016063999384641647,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "w4",
+  "H": 3,
+  "N": 2,
+  "C": 12,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016063999384641647,
+  "R_ora_t": 0.016063999384641647,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016063999384641647,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 48,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "torch",
+  "F_gate_t": 0.028384000062942505,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 48,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "torch",
+  "F_gate_t": 0.028384000062942505,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 48,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.028384000062942505,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 128,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.06015999987721443,
+  "R_ora_t": 0.06015999987721443,
+  "F_arm": "torch",
+  "F_gate_t": 0.06015999987721443,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 128,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.06015999987721443,
+  "R_ora_t": 0.06015999987721443,
+  "F_arm": "torch",
+  "F_gate_t": 0.06015999987721443,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 6,
+  "N": 2,
+  "C": 128,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.06015999987721443,
+  "R_ora_t": 0.05910399928689003,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.05910399928689003,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 48,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "torch",
+  "F_gate_t": 0.020191999152302742,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 48,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020191999152302742,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 48,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028511999174952507,
+  "R_ora_t": 0.020191999152302742,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.028511999174952507,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 128,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0846719965338707,
+  "R_ora_t": 0.0846719965338707,
+  "F_arm": "torch",
+  "F_gate_t": 0.0846719965338707,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 128,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0846719965338707,
+  "R_ora_t": 0.0846719965338707,
+  "F_arm": "torch",
+  "F_gate_t": 0.0846719965338707,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 10,
+  "N": 2,
+  "C": 128,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.0846719965338707,
+  "R_ora_t": 0.06524799764156342,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.06524799764156342,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 48,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.02236800082027912,
+  "R_ora_t": 0.02236800082027912,
+  "F_arm": "torch",
+  "F_gate_t": 0.02236800082027912,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 48,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.02236800082027912,
+  "R_ora_t": 0.02236800082027912,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 48,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.02236800082027912,
+  "R_ora_t": 0.02236800082027912,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.03657599911093712,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 128,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04479999840259552,
+  "R_ora_t": 0.04479999840259552,
+  "F_arm": "torch_cmp",
+  "F_gate_t": 0.043776001781225204,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 128,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04479999840259552,
+  "R_ora_t": 0.04479999840259552,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 18,
+  "N": 2,
+  "C": 128,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.04479999840259552,
+  "R_ora_t": 0.04479999840259552,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.13900800049304962,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 48,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "torch",
+  "F_gate_t": 0.028384000062942505,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 48,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 48,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.028384000062942505,
+  "R_ora_t": 0.028384000062942505,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.05503999814391136,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 128,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.05516799911856651,
+  "R_ora_t": 0.05516799911856651,
+  "F_arm": "torch",
+  "F_gate_t": 0.05516799911856651,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 128,
+  "ref": "ieee",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.05516799911856651,
+  "R_ora_t": 0.05516799911856651,
+  "F_arm": null,
+  "F_gate_t": null,
+  "pool_empty": true,
+  "n_admissible": 0,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 26,
+  "N": 2,
+  "C": 128,
+  "ref": "64",
+  "R_arm": "torch",
+  "R_valid": false,
+  "R_inrule": false,
+  "R_chain": [
+   [
+    "torch",
+    true
+   ]
+  ],
+  "R_gate_t": 0.05516799911856651,
+  "R_ora_t": 0.05516799911856651,
+  "F_arm": "imp_B64x32[ieee]",
+  "F_gate_t": 0.20550400018692017,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": true,
+  "failing_fallback_despite_pass": true
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 9,
+  "ref": "def",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.01414399966597557,
+  "R_ora_t": 0.009952000342309475,
+  "F_arm": "torch",
+  "F_gate_t": 0.009952000342309475,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 9,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.01414399966597557,
+  "R_ora_t": 0.009952000342309475,
+  "F_arm": "torch",
+  "F_gate_t": 0.009952000342309475,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 9,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.01414399966597557,
+  "R_ora_t": 0.009952000342309475,
+  "F_arm": "torch",
+  "F_gate_t": 0.009952000342309475,
+  "pool_empty": false,
+  "n_admissible": 7,
+  "selection_change": true,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 20,
+  "ref": "def",
+  "R_arm": "torch",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    false
+   ],
+   [
+    "imp_B32x32[tf32]",
+    false
+   ]
+  ],
+  "R_gate_t": 0.020160000771284103,
+  "R_ora_t": 0.020160000771284103,
+  "F_arm": "torch",
+  "F_gate_t": 0.020160000771284103,
+  "pool_empty": false,
+  "n_admissible": 2,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 20,
+  "ref": "ieee",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ },
+ {
+  "tag": "a2",
+  "H": 4,
+  "N": 2,
+  "C": 20,
+  "ref": "64",
+  "R_arm": "imp_B32x32[ieee]",
+  "R_valid": true,
+  "R_inrule": true,
+  "R_chain": [
+   [
+    "imp_B32x32[ieee]",
+    true
+   ]
+  ],
+  "R_gate_t": 0.016095999628305435,
+  "R_ora_t": 0.016095999628305435,
+  "F_arm": "imp_B32x32[ieee]",
+  "F_gate_t": 0.016095999628305435,
+  "pool_empty": false,
+  "n_admissible": 5,
+  "selection_change": false,
+  "failing_fallback_despite_pass": false
+ }
+]
