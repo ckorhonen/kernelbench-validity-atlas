@@ -7576,3 +7576,18 @@ held-out rate MAE>.15 or rank<.8) — five ticks overdue; (4) s151's C5 rows onc
 (15) 24h-E1/CTA-edge/bt parked.
 
 Ops: CPU only, no spark login, no service touched. Wall clock 15:30 -> ~16:05 EST, inside the 45-min target.
+
+**Follow-up in the same tick (estimand-keyed binding, the reflection's named extension):** s149b gained
+Q1_quadruple_complete — an assertion that every one of the 61 cells carries a non-empty
+(estimand, transition/reference realization, policy, pool/population) quadruple; it passes 61/61, so the
+schema requirement is checked rather than assumed. s150 gained Q2: for every n/56 figure that maps by value
+to more than one estimand in the cell table, the enclosing sentence must use one of the declared
+natural-language keywords for those estimands. Result: 39 of 160 figures are estimand-ambiguous by number
+alone (48/56 and 15/56 map to both arm_change_valid_both and membership_change; 32/56 to
+arm_change_denominator and rvf_disagreement; 4/56 to six estimands). Reported as a measured diagnostic, not
+enforced as a failure — the prose disambiguates most of them by context the keyword map cannot see, and the
+point is that the number alone does not. That is exactly the surface where round-23's 32/56-vs-52/56 defect
+could recur, now measured at 39/160 rather than assumed absent.
+Package rebuilt after both changes: 197 entries / 1,771,835 B expanded, shipped s57 verifies 196/196, 37/37
+CPU-gate scripts exit 0 from a fresh unpack, manifest pins c2bfb8a (public main; raw source and commit API
+200/200). v2 submission staged and verified; still blocked by publication_cooldown to 21:28:09Z.
