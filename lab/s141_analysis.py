@@ -33,14 +33,14 @@ RES = os.path.join(HERE, "results")
 if not os.path.isdir(RES):
     RES = os.path.join(os.path.dirname(HERE), "results")
 
-leg_a = json.load(open(os.path.join(RES, "s141_class_key.json")))
+leg_a = json.load(_kb_open(os.path.join(RES, "s141_class_key.json")))
 cards = {}
 for line in _kb_open(os.path.join(RES, "s135_reference_cards_v2.jsonl")):
     c = json.loads(line)
     t = c.get("task") or {}
     cards["L%d/%s" % (t.get("level"), t.get("problem_id"))] = c
 leg_b = [json.loads(l) for l in _kb_open(os.path.join(RES, "s141_blind_profile.jsonl"))]
-ctrl = json.load(open(os.path.join(RES, "s141b_k1.json")))
+ctrl = json.load(_kb_open(os.path.join(RES, "s141b_k1.json")))
 
 # recompute label census from cards
 labels = collections.Counter()
