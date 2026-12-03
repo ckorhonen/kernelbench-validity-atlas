@@ -27,6 +27,27 @@ TOP = os.path.join(os.path.dirname(HERE), "results")
 _OUTDIR = RES if os.path.isdir(RES) else TOP
 OUT = os.path.join(_OUTDIR, "s50_prose_audit.json")
 
+# The supplement ships cited-only artifacts inside results/evidence_v7.tar.gz to stay under the 200-entry
+# cap, so a resolver that only looks for loose files dies from inside the package (round-23 defect: the
+# six a6 artifacts and r1_conv_gated_summary are cited evidence, and s50 is a CPU-gate script). Resolve
+# loose -> gz -> evidence tar, in that order, exactly as s51/s48 do.
+_tar_cache = {}
+
+
+def _tar_bytes(name):
+    if not _tar_cache:
+        for base in (RES, TOP):
+            p = os.path.join(base, "evidence_v7.tar.gz")
+            if os.path.exists(p):
+                import tarfile
+                with tarfile.open(p, "r:gz") as tf:
+                    for m in tf.getmembers():
+                        if m.isfile():
+                            _tar_cache[os.path.basename(m.name)] = tf.extractfile(m).read()
+                break
+    return _tar_cache.get(name)
+
+
 def load(name, prefer_top=False):
     """Load an artifact, accepting a gzipped copy when the plain file is absent (row-streams cited but
     never loaded may ship gzipped inside the packaging budget)."""
@@ -38,6 +59,9 @@ def load(name, prefer_top=False):
                         return json.load(f), cand
                 with open(cand) as f:
                     return json.load(f), cand
+    data = _tar_bytes(name)
+    if data is not None:
+        return json.loads(data.decode("utf-8", "replace")), "results/evidence_v7.tar.gz#" + name
     return None, None
 
 report = {"checks": [], "unsupported": [], "header": {"prose_audit": "s50", "note": "pre-prose regeneration; UNSUPPORTED = cited but not regenerable"}}

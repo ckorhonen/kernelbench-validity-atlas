@@ -57,7 +57,15 @@ TRANSITIONS = [("def", "ieee"), ("def", "64"), ("ieee", "64")]
 
 
 def main():
-    rows = json.load(open(os.path.join(RES, "s145_delivery_policies.json")))
+    def _open(path):
+        if os.path.exists(path):
+            return open(path)
+        if os.path.exists(path + ".gz"):
+            import gzip as _gz
+            return _gz.open(path + ".gz", "rt")
+        raise FileNotFoundError(path)
+
+    rows = json.load(_open(os.path.join(RES, "s145_delivery_policies.json")))
     by = {}
     for r in rows:
         by.setdefault((r["tag"], r["H"], r["N"], r["C"]), {})[r["ref"]] = r
