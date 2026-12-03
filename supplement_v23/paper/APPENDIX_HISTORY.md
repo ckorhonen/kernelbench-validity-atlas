@@ -98,8 +98,8 @@ rank compressibility also holds as a magnitude law was run (s74/s85/s86): it doe
 stays a rank result (§4.5, §2.5 of the supplementary detail file). The larger item that this appendix once called
 "scoped but not started" has since been executed: the benchmark-wide reference-error audit covers all 191
 audited tasks (`results/s107_summary.json`, `results/s141_analysis.json`), with 83/191 exceeding the shipped
-fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 180 rows diagnostics
-without a draw band. The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
+fp32 gate at 1e-4 and 2/191 the reduced-precision gate at 1e-2, one draw per task and 166 rows diagnostics
+without a draw band (25 carry one: 23 at 16 draws, two at eight). The 83/191 figure belongs to the producer-chosen procedure (matmul TF32 enabled), not to
 this environment's default: on the 85 tasks where both procedures were measured the count is 27 under the
 default and 54 under the producer procedure, with 27 rows exceeding under the producer procedure only (all gemm)
 and none under the default only.

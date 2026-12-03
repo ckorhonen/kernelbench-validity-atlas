@@ -22,14 +22,31 @@ disagreement as a defect rather than repairing the prose to match a guess.
 
 Output: results/s152_band_eligibility.json
 """
-import json, os, collections
+import json, os, collections, gzip
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
+
+
+def _kb_res_dir(here):
+    for cand in (os.path.join(here, "results"), os.path.join(os.path.dirname(here), "results")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, "results")
+
+
+def _kb_open(path):
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        return gzip.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
+RES = _kb_res_dir(HERE)
 CARDS = os.path.join(RES, "s135_reference_cards_v2.jsonl")
 OUT = os.path.join(RES, "s152_band_eligibility.json")
 
-cards = [json.loads(l) for l in open(CARDS) if l.strip()]
+cards = [json.loads(l) for l in _kb_open(CARDS) if l.strip()]
 n = len(cards)
 
 ta = [c for c in cards if c.get("type_a")]
