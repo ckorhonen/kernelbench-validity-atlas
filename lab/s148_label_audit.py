@@ -68,7 +68,7 @@ HELPER = re.compile(
 
 COMPUTE = re.compile(
     r"tf32|tensorop|1688|16816|h1688|s1688|d1688|sgemm|dgemm|hgemm|fprop|dgrad|wgrad|"
-    r"winograd|implicit_gemm|implicit_convolve|convolve|gemm|mma", re.I)
+    r"winograd|implicit_gemm|implicit_convolve|convolve|gemm|mma|fmha|cutlass", re.I)
 
 # dtype evidence: leading template dtype token of the kernel itself
 DTYPE_LEAD = re.compile(r"<[^<>]{0,40}?\b(float|double|__half|half|__nv_bfloat16|bfloat16)\b", re.I)

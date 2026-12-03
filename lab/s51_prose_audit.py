@@ -1155,6 +1155,81 @@ ck("C81", "Table 1" in p2t and "P_A ('highest', matmul TF32 off)" in p2t
    {"table": "Table 1" in p2t, "procedures": "P_M ('medium', bf16)" in p2t,
     "exact_arith_p1": "exact arithmetic" in p1t})
 
+# ---- C82-C85 (round-23 repair, 2026-12-03): reference-intervention estimand, label audit,
+# ---- input-draw denominators, architecture label. Every clause recomputes from the artifact named.
+_s147 = load("s147_reference_intervention.json") or {}
+_aF = ((_s147.get("A_reference_intervention") or {}).get("policy_F") or {})
+_aR = ((_s147.get("A_reference_intervention") or {}).get("policy_R") or {})
+_b = (_s147.get("B_policy_comparison") or {})
+_c = (_s147.get("C_denominator") or {})
+ck("C82", (_aF.get("def->ieee") or {}).get("A1_selection_state_changed") == 35
+   and (_aF.get("def->ieee") or {}).get("A2_arm_changed_among_rows_valid_under_both") == 15
+   and (_aF.get("def->ieee") or {}).get("A2_denominator_rows_valid_under_both") == 36
+   and (_aF.get("def->ieee") or {}).get("A3_transitions_to_no_valid_delivery") == 20
+   and (_aF.get("def->64") or {}).get("A1_selection_state_changed") == 52
+   and (_aF.get("def->64") or {}).get("A2_arm_changed_among_rows_valid_under_both") == 48
+   and (_aF.get("def->64") or {}).get("A3_transitions_to_no_valid_delivery") == 4
+   and (_aR.get("def->64") or {}).get("A3_transitions_to_no_valid_delivery") == 31
+   and (_b.get("def") or {}).get("rows_where_R_and_F_select_different_arm") == 9
+   and (_b.get("ieee") or {}).get("rows_where_R_and_F_select_different_arm") == 28
+   and (_b.get("64") or {}).get("rows_where_R_and_F_select_different_arm") == 32
+   and _s147.get("frozen_verdict") == "INTERVENTION_CONSEQUENCE_CONFIRMED"
+   and "52/56 rows under a fixed" in p1t and "35/56 rows under the same policy" in p1t
+   and "not reference interventions" in p1t
+   and "35/56 | 52/56 | 34/56" in p2t and "s147_reference_intervention.json" in p2t
+   and "s147_reference_intervention.json" in p3t,
+   {"F_def_ieee": (_aF.get("def->ieee") or {}).get("A1_selection_state_changed"),
+    "F_def_64": (_aF.get("def->64") or {}).get("A1_selection_state_changed"),
+    "R_def_64_loss": (_aR.get("def->64") or {}).get("A3_transitions_to_no_valid_delivery"),
+    "B": [_b.get("def", {}).get("rows_where_R_and_F_select_different_arm"),
+          _b.get("ieee", {}).get("rows_where_R_and_F_select_different_arm"),
+          _b.get("64", {}).get("rows_where_R_and_F_select_different_arm")],
+    "verdict": _s147.get("frozen_verdict")})
+
+_s148 = load("s148_label_audit.json") or {}
+_s148b = load("s148b_audited_census.json") or {}
+_t1 = (_s148.get("T1_relabel") or {})
+_t4 = (_s148.get("T4_headline") or {})
+_ac = (_s148b.get("audited_census") or {})
+ck("C83", _t1.get("n_changed") == 74
+   and _t1.get("transitions") == {"CUTLASS->FP32_SIMT": 1, "FP64->FP32_SIMT": 10,
+                                  "FP64->OTHER_NONCOMPUTE": 2, "OTHER->OTHER_NONCOMPUTE": 61}
+   and (_t4.get("shipped_tf32_still_tf32"), _t4.get("shipped_tf32_rows")) == (110, 110)
+   and _s148.get("T2_review_examples", {}).get("L1/72", {}).get("audited") == "FP32_SIMT"
+   and _s148.get("T2_review_examples", {}).get("L1/75", {}).get("audited") == "FP32_SIMT"
+   and _s148.get("T2_review_examples", {}).get("L1/96", {}).get("audited") == "OTHER_NONCOMPUTE"
+   and _ac.get("TF32_TENSOROP") == 116 and _ac.get("FP32_SIMT") == 27
+   and _ac.get("OTHER_NONCOMPUTE") == 33 and _ac.get("UNKNOWN") == 15
+   and "FP64" not in _ac
+   and _s148b.get("tf32_over") == 82
+   and abs((_s148b.get("class_rule_accuracy") or 0) - 0.8167539267015707) < 1e-12
+   and "116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown" in p3t
+   and "82 of the 116 TF32 rows" in p3t
+   and "s148_label_audit.json" in p3t and "s148_label_audit.json" in p4t
+   and "s148_label_audit.json" in _allsrc
+   and "removes the FP64 class entirely" in p4t,
+   {"changed": _t1.get("n_changed"), "census": _ac, "tf32_over": _s148b.get("tf32_over")})
+
+ck("C84", (_c.get("reduction_specific_fraction") or {}).get("numerator") == 26
+   and (_c.get("reduction_specific_fraction") or {}).get("denominator") == 168
+   and abs((_c.get("reduction_specific_fraction") or {}).get("value") - 26 / 168) < 1e-12
+   and (_c.get("combined_34_shape_fraction") or {}).get("denominator") == 228
+   and abs((_c.get("combined_34_shape_fraction") or {}).get("value") - 26 / 228) < 1e-12
+   and _c.get("convolution_flips") == 0
+   and "26/168 reduction arm-check label flips" in p2t
+   and "26 of 168 reduction arm-checks" in p2t and "26 of 168 reduction arm-checks" in p3t
+   and "26/228 = 11.40%" in p2t
+   and "26/228" not in p1t.split("The measured input-draw")[0]
+   and "calibrated per-task" in p2t,
+   {"red": _c.get("reduction_specific_fraction"), "combined": _c.get("combined_34_shape_fraction"),
+    "conv_flips": _c.get("convolution_flips")})
+
+ck("C85", "not recoverable" not in p4t
+   and "poorly predicted from the declared tuple" in p4t
+   and "compute capability 12.1" in p4t and "sm_120" in p4t,
+   {"recoverable": "not recoverable" in p4t,
+    "cap": "compute capability 12.1" in p4t})
+
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
        "date": "2026-11-19", "n_checks": len(checks), "n_pass": n_pass,

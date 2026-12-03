@@ -13,7 +13,7 @@ procedure, both are stated.
 | population | n | procedure | what it yields | stated limit |
 |---|---|---|---|---|
 | convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
-| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/228 per-arm label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it |
+| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/168 reduction arm-check label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it. 26/228 is the combined 34-shape figure and describes a different population |
 | held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
 | audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
 | anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
@@ -54,14 +54,17 @@ timing re-read from the same recorded rows so that the only thing moving is the 
 Two arms of the intervention are reported separately because they answer different questions:
 
 - **Anchor swap (default → fp64).** This is the largest possible reference change on this device.
-  Delivered arm changes on 21/56 rows, set membership changes on 52/56 rows over the full declared pool of
-  twelve arms and on 48/56 over the hand-only subset, individual arm verdicts on 341
-  cells (torch 52, torch_cmp 49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has
-  median 0.0 and maximum 66.55 pp.
+  Under the restricted policy R its delivered arm changes on 21/56 rows; under the fastest-admitted policy
+  F the selection state changes on 52/56 rows (48/52 arm changes among rows valid under both references,
+  4/56 losing valid delivery). Set membership changes on 52/56 rows over the full declared pool of twelve
+  arms and on 48/56 over the hand-only subset, individual arm verdicts on 341 cells (torch 52, torch_cmp
+  49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has median 0.0 and maximum 66.55 pp.
 - **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Delivered arm changes on 11/56 rows, membership on 35/56 full-pool and 15/56
-  hand-only, and 145 arm verdicts flip. The full-pool count equals the rows on which a baseline arm flips,
-  because the baseline is one of the twelve pool members.
+  changing its precision. Under policy R the delivered arm changes on 11/56 rows; under policy F the
+  selection state changes on 35/56 rows (15/36 arm changes among rows valid under both, 20/56 losing valid
+  delivery). Membership changes on 35/56 full-pool and 15/56 hand-only, and 145 arm verdicts flip. The
+  full-pool count equals the rows on which a baseline arm flips, because the baseline is one of the twelve
+  pool members.
 
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
@@ -102,9 +105,22 @@ records. Three quantities are reported separately, because they answer different
 | hand pool empty (the reviewer's 37/4) | 52/56 | 37/56 | 4/56 |
 | R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 | 27/56 |
 
-The verdict-movement numbers are policy-conditional and are stated as such: the delivered-arm changes of
-11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm, not fastest-admitted
-deliveries; under policy F the same records give 28/56 and 32/56. What does not depend on the delivery policy
+The verdict-movement numbers are policy-conditional and are stated as such. The delivered-arm changes of
+11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm. The R-versus-F row
+(9/56, 28/56, 32/56) is a different estimand: it counts rows where the two policies disagree *at a fixed
+reference*, and 28/56 and 32/56 are not reference interventions. The reference intervention under a fixed
+policy is tabulated separately in `results/s147_reference_intervention.json`, whose definitions were frozen
+in its docstring before computation:
+
+| reference intervention under policy F | def→tf32-off | def→anchor | tf32-off→anchor |
+|---|---:|---:|---:|
+| selection state changed (incl. loss of delivery) | 35/56 | 52/56 | 34/56 |
+| arm changed among rows valid under both | 15/36 | 48/52 | 16/35 |
+| transitions to no valid delivery | 20/56 | 4/56 | 1/56 |
+| transitions from none to valid | 0/56 | 0/56 | 17/56 |
+
+Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes with 24/56, 31/56 and
+9/56 deliveries lost. What does not depend on the delivery policy
 is the per-arm label and set-membership movement, which s145b recomputes: the anchor swap flips 341 arm
 verdicts (baseline 52, compiled twin 49, each of the five IEEE tiles 48, every TF32 tile 0) and changes
 set membership on 52/56 rows over the full declared pool and 48/56 over the hand-only subset; the
@@ -170,12 +186,16 @@ paper decomposes them only where it has measured a nested design: on three gemm 
 population, where the honest gap named in §4 stands.
 
 The measured input-draw effect (`results/s59_f1_input_draw.json`): re-running the selector with fresh
-per-shape seeds, holding the reference fixed, changes 26/228 per-arm pass labels (16 fail→pass, 10
-pass→fail) across 11 of the 24 reduction rows; the reference's own max-abs value differs by a median 9.3%
+per-shape seeds, holding the reference fixed, changes 26 of 168 reduction arm-checks (15.48%) — 16
+fail→pass, 10 pass→fail — across 11 of the 24 reduction rows; the combined 34-shape figure over both
+families' 228 arm-checks is 26/228 = 11.40%, and it describes a different population, since all 26 flips sit
+in reductions and none in the 60 convolution arm-checks. The reference's own max-abs value differs by a median 9.3%
 and a maximum 121% (22/34 shapes above 1%); hand-passing rows go 9/12 → 12/12; and the gate arm's identity
 is unchanged on all 16 rows where a gate fired. All 26 flips straddle the gate with a ratio swing of median
 5.9x. The recorded run carries no seed — a producer defect, now fixed — so the flip rate is a property of
-the population, not of a specific seed choice.
+the population, not of a specific seed choice. Both fractions are disagreements between two recorded draws,
+one of which carries no recorded seed, so the observation is input sensitivity, not a calibrated per-task
+pass probability.
 
 What this means for §2.3: the reference-swap numbers are computed at fixed inputs, so they isolate the
 reference axis; the input-draw numbers are computed at a fixed reference, so they isolate the other axis.

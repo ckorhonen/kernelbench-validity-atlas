@@ -1,7 +1,7 @@
 {
- "date": "2026-12-01T16:34:05Z",
- "n_cited": 122,
- "n_found": 122,
+ "date": "2026-12-03T13:25:56Z",
+ "n_cited": 126,
+ "n_found": 126,
  "missing": [],
  "entries": [
   {
@@ -901,6 +901,7 @@
     "lab/s145_delivery_policies.py",
     "lab/s145b_table.py",
     "lab/s146_estimand_recompute.py",
+    "lab/s147_reference_intervention.py",
     "lab/s52_supplement_build.py",
     "lab/s57_supplement_build_v7.py",
     "lab/s57_supplement_build_v9.py",
@@ -1064,6 +1065,7 @@
     "lab/r45_rider_adm.py",
     "lab/s145_delivery_policies.py",
     "lab/s145b_table.py",
+    "lab/s147_reference_intervention.py",
     "lab/s48_provenance.py",
     "lab/s52_supplement_build.py",
     "lab/s57_supplement_build_v7.py",
@@ -2310,6 +2312,123 @@
    "compressed": false
   },
   {
+   "artifact": "results/s147_reference_intervention.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/MANUSCRIPT.md"
+   ],
+   "sha256": "926246de924f73927e81e4d2629cb294efad000d54dd1dda3a0767b54707bb84",
+   "bytes": 3910,
+   "mtime_utc": "2026-12-02T15:14:54Z",
+   "producers": [
+    "lab/s147_reference_intervention.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "A_reference_intervention",
+     "B_policy_comparison",
+     "C_denominator",
+     "frozen_verdict",
+     "n_rows",
+     "prereg",
+     "source"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s148_label_audit.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/MANUSCRIPT.md",
+    "paper/sections/s4_certificates.md",
+    "paper/sections/s5_tolerance.md"
+   ],
+   "sha256": "d35ced32627bcdc949519c61f47ce0a053fd4f5be2524d1cf715e3578533496b",
+   "bytes": 2206,
+   "mtime_utc": "2026-12-03T12:51:47Z",
+   "producers": [
+    "lab/s148_label_audit.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "T1_relabel",
+     "T2_review_examples",
+     "T3_census",
+     "T4_headline",
+     "evidence",
+     "frozen_verdict",
+     "prereg",
+     "tf32_delta"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s148_relabel.jsonl",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "ef84a6673c197a7182e5f4841bfc362d5a0a591f1a0f2ed7181b2f6ecdd92ffd",
+   "bytes": 27059,
+   "mtime_utc": "2026-12-03T12:51:47Z",
+   "producers": [
+    "lab/s148_label_audit.py",
+    "lab/s65_supplement_build_v19.py"
+   ],
+   "content": {
+    "kind": "jsonl",
+    "rows": 74,
+    "row_keys": [
+     "audited",
+     "evidence",
+     "kernel",
+     "name",
+     "op_class",
+     "shipped",
+     "task"
+    ]
+   },
+   "compressed": false
+  },
+  {
+   "artifact": "results/s148b_audited_census.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/MANUSCRIPT.md",
+    "paper/sections/s4_certificates.md",
+    "paper/sections/s5_tolerance.md"
+   ],
+   "sha256": "1e9db97ad7bd021ee41777a5adb09f1b78daba2ddef099101ed6b8c2001ce812",
+   "bytes": 735,
+   "mtime_utc": "2026-12-03T13:06:18Z",
+   "producers": [
+    "lab/s148b_audited_census.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "audited_census",
+     "class_rule_accuracy",
+     "exceedances_by_class",
+     "fp64_rows_after_audit",
+     "n",
+     "n_strict_over",
+     "non_tf32_exceeders",
+     "prereg",
+     "s141_completed_census",
+     "s141_quoted",
+     "tf32_over",
+     "tf32_over_fraction",
+     "tf32_rows"
+    ]
+   },
+   "compressed": false
+  },
+  {
    "artifact": "results/s46_e2_recount.json",
    "sha256_note": null,
    "cited_in": [
@@ -2398,7 +2517,7 @@
    ],
    "sha256": "2fb3bc150a5e18615d45a6efde1b8425317f2f2cf84cb48229595ecb820b10db",
    "bytes": 7782,
-   "mtime_utc": "2026-12-01T16:33:05Z",
+   "mtime_utc": "2026-12-03T13:21:04Z",
    "producers": [
     "lab/s50_prose_audit.py"
    ],
@@ -2429,9 +2548,9 @@
     "paper/sections/s5_tolerance.md",
     "paper/sections/s8_reproduction.md"
    ],
-   "sha256": "9a257b69554291aba275e2f390869b3747de5f0df3a0a9f2f03d8682f4d57d74",
-   "bytes": 18692,
-   "mtime_utc": "2026-12-01T16:34:05Z",
+   "sha256": "6ef3bcd0d57a120dcaeb0451741db0d6af80fbaf0c79d5d50aec88479336056b",
+   "bytes": 19522,
+   "mtime_utc": "2026-12-03T13:25:55Z",
    "producers": [
     "lab/s51_prose_audit.py"
    ],
@@ -2456,7 +2575,7 @@
    ],
    "sha256": "9fbcd0b3b68e5308b37c3844f1fa35dd6a046a13b9527bab7c82de86b2f02e6e",
    "bytes": 1764,
-   "mtime_utc": "2026-12-01T16:33:05Z",
+   "mtime_utc": "2026-12-03T13:21:01Z",
    "producers": [
     "lab/s53_intro_audit.py"
    ],

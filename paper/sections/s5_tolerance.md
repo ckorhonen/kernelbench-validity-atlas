@@ -254,8 +254,12 @@ default with a whole-model fp64 anchor (46/46 ok; 112 TF32 tensorop engines, 16 
 no-compute, 11 FP64-labelled by name pattern), but the verdict test failed the frozen bar: of the 105 TF32-engine
 cards, 76 exceed 1e-4 (72.4%) and 29 sit within budget with frac_over exactly 0.0 — small-K gemm, convT and
 elementwise shapes. A class-alone rule reaches 0.8115 against a base-rate rule's 0.5654, so the class is a usable
-prior and not a certificate. The consequence for this section is that the realization key fixes which arithmetic the
-reference installed, while the tolerance verdict still needs the per-task measured magnitude: a reader who knows the
+prior and not a certificate. A type-aware audit of the same labels (`results/s148_label_audit.json`,
+`results/s148b_audited_census.json`) changes 74 of 200 rows, removes the FP64 class entirely — every FP64 label was a
+`dgrad` name match on a float engine or a `double` scalar parameter in a pointwise kernel — and leaves 116 TF32
+tensor-op, 27 FP32_SIMT, 33 no-compute and 15 unknown, with 82 of 116 TF32 rows over the gate and accuracy 0.8168.
+So the class field fixes that a tensor-op engine is installed, not which arithmetic each reference installed, and the
+tolerance verdict still needs the per-task measured magnitude: a reader who knows the
 engine class knows what to expect, not what the gate will say.
 
 Two limits stay attached. The decomposition is three tuples per family (gemm for the procedure/draw split, gemm and

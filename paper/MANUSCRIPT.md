@@ -7,9 +7,9 @@ experiments, the retraction ledger and the repair history now ship as Appendix A
 than as body prose.
 
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 77/77, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 85/85, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (121 cited / 121 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (126 cited / 126 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
@@ -56,20 +56,25 @@ the reference realization changes, with shapes, inputs and candidate outputs hel
 
 The measurement that carries it is a paired intervention. On 56 convolution shapes from the benchmark's
 own contract set, holding every candidate output and every input fixed, swapping the reference realization
-from the library default to an fp64 anchor changes the restricted policy's selected arm on 21/56 rows
-(32/56 under the fastest-admitted policy of §2.3) and changes which arms pass the reference predicate:
+from the library default to an fp64 anchor changes the selection state on 52/56 rows under a fixed
+fastest-admitted policy — 48/52 arm changes among the rows deliverable under both references, 4/56
+transitions to no valid delivery — and changes which arms pass the reference predicate:
 over the full declared pool of twelve arms, 52/56 rows change membership, and over the hand-only subset
 of that pool, 48/56; 341 individual arm verdicts flip (`results/gate_stability.jsonl`, prereg sha
-5ff93b20; recomputed in `results/s145b_authoritative_table.json` and `results/s146_estimand_recompute.json`).
-The full-pool count is 52 rather than 48 because the pool contains the benchmark's baseline arm, and the
-full-pool count equals exactly the number of rows on which a baseline arm flips. A swap that changes only
-the numerical engine class — default to `allow_tf32=False`, no anchor — changes the selected arm on 11/56
-rows, membership on 35/56 full-pool and 15/56 hand-only, with 145 flips. Every membership number in this
-paper names the set it is computed over. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
-56/56 rows against the default reference, on 21/56 against the tf32-off reference, and on 4/56 against the
-fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator
-`torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py`
-assigns to fp16/bf16, and both are reported wherever they appear.
+5ff93b20; recomputed in `results/s145b_authoritative_table.json`, `results/s146_estimand_recompute.json`
+and, as a separate estimand, `results/s147_reference_intervention.json`). The full-pool count is 52 rather
+than 48 because the pool contains the benchmark's baseline arm, and the full-pool count equals exactly the
+number of rows on which a baseline arm flips. A swap that changes only the numerical engine class — default
+to `allow_tf32=False`, no anchor — changes the selection state on 35/56 rows under the same policy
+(15/36 arm changes among rows valid under both, 20/56 losing valid delivery), membership on 35/56 full-pool
+and 15/56 hand-only, with 145 flips. Every membership number in this paper names the set it is computed
+over, and the reference-intervention numbers are kept apart from the policy comparison of §2.3: the
+delivered-arm changes of 11/56 and 21/56 are policy R's, and the 28/56 and 32/56 figures are R-versus-F
+disagreements at a fixed reference, not reference interventions. The benchmark's own baseline arm is the
+cleanest single number: eager torch passes its own check on 56/56 rows against the default reference, on
+21/56 against the tf32-off reference, and on 4/56 against the fp64 anchor (`results/r45_rider_adm.json`,
+`results/s63_engine_predicate.jsonl`); the compiled comparator `torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py` assigns to fp16/bf16, and both are
+reported wherever they appear.
 
 That last fact is the contribution in one line. A verdict that runs 56 → 21 → 4 on the same candidates and
 the same inputs is not a property of the candidate alone.
@@ -144,7 +149,7 @@ procedure, both are stated.
 | population | n | procedure | what it yields | stated limit |
 |---|---|---|---|---|
 | convolution contract shapes | 56 | paired intervention: 12 recorded arms × 3 reference realizations, candidates and inputs fixed, one draw per shape | verdict movement, per-arm labels, set membership (§2.2-2.3, §3.3) | one draw per shape; engine identity is one profiler read per shape per flag set |
-| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/228 per-arm label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it |
+| reduction shapes | 24 | input-draw axis at a fixed reference, fresh seeds | 26/168 reduction arm-check label flips (§2.6, §3.4) | a different population from the convolution intervention; not additive with it. 26/228 is the combined 34-shape figure and describes a different population |
 | held-out contract shapes | 34 | per-arm contract table, one draw per arm | delivery admissibility and its time cost (§3.7) | held out from the 56-shape fits |
 | audited benchmark tasks | 191 | one draw per task, one fp64 accuracy anchor, restricted-profile engine label, procedure B (matmul TF32 enabled, producer-chosen) for the 83/191 count | population counts at 1e-4 (§3.5) | population count, not a rate; 180 rows are diagnostics without a band; the count belongs to procedure B, not to this environment's default |
 | anchor-swap shapes | 26 | fresh-process replication of engine class and bit-identity | 26/26 (§4) | scope of that statement only |
@@ -185,14 +190,17 @@ timing re-read from the same recorded rows so that the only thing moving is the 
 Two arms of the intervention are reported separately because they answer different questions:
 
 - **Anchor swap (default → fp64).** This is the largest possible reference change on this device.
-  Delivered arm changes on 21/56 rows, set membership changes on 52/56 rows over the full declared pool of
-  twelve arms and on 48/56 over the hand-only subset, individual arm verdicts on 341
-  cells (torch 52, torch_cmp 49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has
-  median 0.0 and maximum 66.55 pp.
+  Under the restricted policy R its delivered arm changes on 21/56 rows; under the fastest-admitted policy
+  F the selection state changes on 52/56 rows (48/52 arm changes among rows valid under both references,
+  4/56 losing valid delivery). Set membership changes on 52/56 rows over the full declared pool of twelve
+  arms and on 48/56 over the hand-only subset, individual arm verdicts on 341 cells (torch 52, torch_cmp
+  49, each of the five IEEE tiles 48, every TF32 tile 0). Regret delta has median 0.0 and maximum 66.55 pp.
 - **Engine-class swap (default → tf32-off).** This changes the reference's arithmetic class without
-  changing its precision. Delivered arm changes on 11/56 rows, membership on 35/56 full-pool and 15/56
-  hand-only, and 145 arm verdicts flip. The full-pool count equals the rows on which a baseline arm flips,
-  because the baseline is one of the twelve pool members.
+  changing its precision. Under policy R the delivered arm changes on 11/56 rows; under policy F the
+  selection state changes on 35/56 rows (15/36 arm changes among rows valid under both, 20/56 losing valid
+  delivery). Membership changes on 35/56 full-pool and 15/56 hand-only, and 145 arm verdicts flip. The
+  full-pool count equals the rows on which a baseline arm flips, because the baseline is one of the twelve
+  pool members.
 
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
@@ -233,9 +241,22 @@ records. Three quantities are reported separately, because they answer different
 | hand pool empty (the reviewer's 37/4) | 52/56 | 37/56 | 4/56 |
 | R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 | 27/56 |
 
-The verdict-movement numbers are policy-conditional and are stated as such: the delivered-arm changes of
-11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm, not fastest-admitted
-deliveries; under policy F the same records give 28/56 and 32/56. What does not depend on the delivery policy
+The verdict-movement numbers are policy-conditional and are stated as such. The delivered-arm changes of
+11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm. The R-versus-F row
+(9/56, 28/56, 32/56) is a different estimand: it counts rows where the two policies disagree *at a fixed
+reference*, and 28/56 and 32/56 are not reference interventions. The reference intervention under a fixed
+policy is tabulated separately in `results/s147_reference_intervention.json`, whose definitions were frozen
+in its docstring before computation:
+
+| reference intervention under policy F | def→tf32-off | def→anchor | tf32-off→anchor |
+|---|---:|---:|---:|
+| selection state changed (incl. loss of delivery) | 35/56 | 52/56 | 34/56 |
+| arm changed among rows valid under both | 15/36 | 48/52 | 16/35 |
+| transitions to no valid delivery | 20/56 | 4/56 | 1/56 |
+| transitions from none to valid | 0/56 | 0/56 | 17/56 |
+
+Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes with 24/56, 31/56 and
+9/56 deliveries lost. What does not depend on the delivery policy
 is the per-arm label and set-membership movement, which s145b recomputes: the anchor swap flips 341 arm
 verdicts (baseline 52, compiled twin 49, each of the five IEEE tiles 48, every TF32 tile 0) and changes
 set membership on 52/56 rows over the full declared pool and 48/56 over the hand-only subset; the
@@ -301,12 +322,16 @@ paper decomposes them only where it has measured a nested design: on three gemm 
 population, where the honest gap named in §4 stands.
 
 The measured input-draw effect (`results/s59_f1_input_draw.json`): re-running the selector with fresh
-per-shape seeds, holding the reference fixed, changes 26/228 per-arm pass labels (16 fail→pass, 10
-pass→fail) across 11 of the 24 reduction rows; the reference's own max-abs value differs by a median 9.3%
+per-shape seeds, holding the reference fixed, changes 26 of 168 reduction arm-checks (15.48%) — 16
+fail→pass, 10 pass→fail — across 11 of the 24 reduction rows; the combined 34-shape figure over both
+families' 228 arm-checks is 26/228 = 11.40%, and it describes a different population, since all 26 flips sit
+in reductions and none in the 60 convolution arm-checks. The reference's own max-abs value differs by a median 9.3%
 and a maximum 121% (22/34 shapes above 1%); hand-passing rows go 9/12 → 12/12; and the gate arm's identity
 is unchanged on all 16 rows where a gate fired. All 26 flips straddle the gate with a ratio swing of median
 5.9x. The recorded run carries no seed — a producer defect, now fixed — so the flip rate is a property of
-the population, not of a specific seed choice.
+the population, not of a specific seed choice. Both fractions are disagreements between two recorded draws,
+one of which carries no recorded seed, so the observation is input sensitivity, not a calibrated per-task
+pass probability.
 
 What this means for §2.3: the reference-swap numbers are computed at fixed inputs, so they isolate the
 reference axis; the input-draw numbers are computed at a fixed reference, so they isolate the other axis.
@@ -413,10 +438,12 @@ class-level predictor.
 
 ## 3.3 Verdict movement under the paired intervention
 
-The anchor swap changes the delivered arm on 21/56 rows, set membership on 52/56 rows over the full declared
-pool (48/56 hand-only), and 341 arm verdicts; the
-engine-class-only swap changes the delivered arm on 11/56, membership on 35/56 full-pool and 15/56 hand-only,
-and 145 verdicts (§2.2).
+The anchor swap changes the delivered arm on 21/56 rows under policy R, and under policy F it changes the
+selection state on 52/56 rows (48/52 arm changes among rows valid under both, 4/56 deliveries lost); set
+membership on 52/56 rows over the full declared pool (48/56 hand-only), and 341 arm verdicts; the
+engine-class-only swap changes the delivered arm on 11/56 under R and the selection state on 35/56 under F
+(15/36 arm changes, 20/56 deliveries lost), membership on 35/56 full-pool and 15/56 hand-only,
+and 145 verdicts (§2.2, `results/s147_reference_intervention.json`).
 The regret consequence is bounded rather than dramatic: median regret delta 0.0, maximum 66.55 pp.
 
 The per-arm pattern is itself informative and was mislabelled in an earlier draft. Under the **anchor** swap
@@ -437,10 +464,12 @@ arithmetic. Independently, the reference fails the fp64 anchor on 52/56 rows at 
 
 ## 3.4 The input-draw rate
 
-On the 24 reduction rows, fresh input draws change 26/228 per-arm labels at a median gate-ratio swing of
-5.9x, with hand delivery improving 9/12 → 12/12 and gate identity unchanged (`results/s59_f1_input_draw.json`,
-§2.6). Admission at 1e-4 on this population is therefore a rate over input draws for boundary-adjacent
-arms, not a deterministic property of the arm. The rate is 11.4% of arm-checks on this population, and it is
+On the 24 reduction rows, fresh input draws change 26 of 168 reduction arm-checks (15.48%) at a median
+gate-ratio swing of 5.9x, with hand delivery improving 9/12 → 12/12 and gate identity unchanged
+(`results/s59_f1_input_draw.json`, §2.6). Admission at 1e-4 on this population is therefore a rate over
+input draws for boundary-adjacent arms, not a deterministic property of the arm. The rate is 15.48% of
+reduction arm-checks; the 11.40% figure is the combined 34-shape population (26 of 228 checks, all 26 flips
+in reductions, none in the 60 convolution checks), and the two fractions describe different populations. It is
 concentrated exactly where the ratio sits within a factor of a few of the gate — which is where a
 dispatcher has to decide.
 
@@ -473,22 +502,34 @@ non-degenerate on the speed axis. Any "distinct behaviour" count in this paper c
 reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
-once, with one input draw per task and one fp64 accuracy anchor per task, and the engine label comes from restricted
-profiling of the reference call rather than from a dominance read (§2.6, `results/s107_summary.json`,
-`results/s141_analysis.json`). Because it is one draw per task, 180 of the 191 rows are diagnostics with no
-draw band and only 25 carry a measured band, so the 83/191 count is a population count under one declared
-procedure and one draw, not a rate. Two label definitions exist in the record and each analysis here names
-the one it uses. Under the **original dominance labels** (`label_B` in the cards) 105 tasks carry a TF32
-tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within budget, with class-alone accuracy 0.8115
-against a base rate of 0.5654. Under the **completed census**, which substitutes restricted-profile labels
-for the 59 previously `OTHER` tasks — 13 from s114 and 46 from the leg-B rerun (46/46 ok, repeat control
-bit-identical 3/3, anchor repeat 0.0) — the population is 112 TF32 tensor-op engines, 16 fp32-SIMT, 36 other
-arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of which 81 exceed 1e-4 (72.3%), 31 sit within
-budget with $\text{frac\_over}$ exactly 0.0, and class-alone accuracy is 158/191 = 0.8272
-(`results/s146_estimand_recompute.json`). The earlier draft quoted the 105-task statistics while calling them
-the completed population; both are now stated as what they are. The frozen bar was 0.90, so under either
-definition the class is a usable prior and not a certificate: knowing the engine tells a reader what arithmetic
-the reference installed, while the magnitude that decides the gate remains a per-task measurement.
+once, with one input draw per task and one fp64 accuracy anchor per task. Because it is one draw per task,
+180 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band, so the 83/191 count
+is a population count under one declared procedure and one draw, not a rate. Two label definitions exist in
+the record and each analysis here names the one it uses. Under the **original dominance labels** (`label_B`
+in the cards) 105 tasks carry a TF32 tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within
+budget, with class-alone accuracy 0.8115 against a base rate of 0.5654. Under the **completed census**,
+which substitutes restricted-profile labels for the previously `OTHER` tasks, the population is 112 TF32
+tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of
+which 81 exceed 1e-4 (72.3%), 31 sit within budget with $\text{frac\_over}$ exactly 0.0, and class-alone
+accuracy is 158/191 = 0.8272 (`results/s146_estimand_recompute.json`).
+
+**Both of those label columns are regex inferences over profiler names, and they do not survive a type-aware
+audit** (`results/s148_label_audit.json`, `results/s148b_audited_census.json`; definitions frozen in the
+s148 docstring before computation). Reading each kernel's own template dtype rather than a name substring:
+of the 200 recorded rows, 74 labels change. Every one of the twelve FP64 labels is wrong — ten are float
+dgrad engines relabelled FP32_SIMT (L1/72, L1/75, L1/77, L1/78, L2/50, L2/58, L2/60, L2/72, L2/89, L2/96),
+one is a norm helper with a `double` scalar parameter and one a pointwise smooth-L1 kernel (L1/34, L1/96),
+both no-compute; the single CUTLASS label is an fmha float kernel, FP32_SIMT. Under audit the 191-task
+census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown, with 82 of the 116 TF32 rows
+exceeding 1e-4 (70.7%) and class-alone accuracy 0.8168; the FP64 class does not exist, and the two-class
+TF32-versus-rest split is the only part of the label column that survives (the shipped TF32 label is
+confirmed on 110/110 of its rows). The frozen 0.90 bar therefore fails under both label definitions, and
+what the class field establishes is narrower than "which arithmetic each reference installed": it is a
+profiler-name observation, type-audited, that separates a tensor-op engine from everything else on this
+population. The magnitude that decides a verdict remains a per-task measurement.
+
+The earlier draft quoted the 105-task statistics while calling them the completed population; all three
+populations are now stated as what they are.
 
 ## 3.6 The tolerance frontier is descriptive
 
@@ -548,14 +589,17 @@ calibration table for magnitude plus a measured per-shape cost for admission, no
 Seven limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
-(clock lock denied by permission). The engine map is a statement about one vendor library's dispatch table
+(clock lock denied by permission). The device reports compute capability 12.1 while the build's SASS targets
+`sm_120` (`torch.cuda.get_arch_list()` contains sm_80 through sm_120 and not sm_121), so "sm_120" here names
+the compiled target, not the numeric capability. The engine map is a statement about one vendor library's dispatch table
 on one device. The *shape* of the argument — that a reference is a dispatch artifact whose error is
 comparable to the gate — should transfer, but the specific classes and their $\rho$ values do not, and this
 paper makes no cross-architecture numeric claim. H100 folklore is re-derived here, not cited.
 
-**The reference is not recoverable from the declared tuple.** The dispatch decision is not fully predictable
-from the declared tuple (0.6042 accuracy against a 0.5625 majority, §3.5), and that is a statement about
-*prediction*, not about *variation*: measured directly, the realization is repeat-consistent — the engine
+**The reference is poorly predicted from the declared tuple, though it is stable once measured.** The
+dispatch decision is not fully predictable from the declared tuple (0.6042 accuracy against a 0.5625
+majority, §3.5) — that is a statement about *prediction*, not impossibility, and not about *variation*:
+measured directly, the realization is repeat-consistent — the engine
 class is identical across warm, cold, benchmark-mode and deterministic contexts on 26/26 rows, identical
 across three fresh interpreters and a constrained-memory allocator on 26/26 cells, and bit-identical outputs
 26/26 (`results/s66_foreign_warm_summary.json`, `results/s72_fresh_process_summary.json`,
@@ -577,15 +621,19 @@ property of a declared procedure, which is why every number here carries the pro
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
 
-**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks under
-restricted profiling; in that completed census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31 sit within
-budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the earlier dominance
-labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). Under either definition a reader who knows only
-the engine class knows which arithmetic the reference installed and not what the gate will say; the magnitude
-stays a per-task measurement.
+**The engine class is a prior, not a verdict rule — and the label column is an inference, not an observation
+of arithmetic.** In the completed restricted-profile census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31
+sit within budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the dominance
+labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). A type-aware audit of those labels changes 74
+of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no-compute and 15 unknown,
+82 of 116 TF32 rows over the gate and accuracy 0.8168 (`results/s148_label_audit.json`,
+`results/s148b_audited_census.json`). Under every definition a reader who knows only the engine class knows
+that a tensor-op engine is installed and not what the gate will say; the magnitude stays a per-task
+measurement, and the class should be read as a profiler-name observation that has been type-audited.
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
-delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
+delivered-arm changes at fixed inputs under policy R; 52/56 selection-state changes under policy F) and input
+draw (26/168 reduction arm-check flips at a fixed reference; 26/228 over the combined 34-shape population). They are decomposed
 on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
 P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
 1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
@@ -644,10 +692,12 @@ results) — so tolerance-dependent admissibility is already studied there. This
 variable. The object here is narrower: the per-shape minimum over a fixed candidate pool at a declared
 tolerance, and, separately, the reference-realization axis, which is varied rather than aggregated. The
 matched measurement is §2.2: at fixed shapes, inputs and candidate outputs, changing only the reference
-realization changes the restricted policy's selected arm on 21/56 rows and set membership on 52/56 over the full
+realization changes the selection state under a fixed fastest-admitted policy on 52/56 rows for the anchor
+swap (35/56 for the engine-class swap) and set membership on 52/56 over the full
 declared pool (48/56 over the hand-only subset), and a pure
-engine-class swap accounts for 11 of those rows (§2.3 states both delivery policies and the three separate
-quantities). A scope limit is stated rather than implied: the dispatch map is measured on
+engine-class swap accounts for 11 of the 21 delivered-arm changes under the restricted policy (§2.3 states
+both delivery policies and the three separate quantities, and `results/s147_reference_intervention.json`
+reports the intervention under a fixed policy). A scope limit is stated rather than implied: the dispatch map is measured on
 the 56-shape contract set and only 2 of those shapes exactly match the Table 1 tuples, so the map explains
 the mechanism where it was measured and does not predict every frontier row.
 
@@ -669,7 +719,8 @@ own verdict. The concrete novel facts are (a) the baseline arm's verdict is refe
 that produced each reference is observed rather than inferred, with its transition distribution printed
 (§3.1); (c) the evaluator-exact status of the swap labels is certified on 2,016 retained-margin cells rather
 than asserted; and (d) the input-draw axis is quantified on the 24 reduction shapes, a different population from the 56-shape
-convolution intervention (§2.6 separates the two), where fresh draws change 26/228 labels at a median 5.9x ratio
+convolution intervention (§2.6 separates the two), where fresh draws change 26 of 168 reduction arm-checks
+(15.48%; 26/228 over the combined 34-shape population) at a median 5.9x ratio
 swing. None of the three checker papers varies the reference realization while holding candidates and
 inputs fixed, and none reports the baseline arm's own pass rate as a function of the reference.
 
@@ -777,7 +828,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 77/77, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 85/85, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit

@@ -53,10 +53,12 @@ class-level predictor.
 
 ## 3.3 Verdict movement under the paired intervention
 
-The anchor swap changes the delivered arm on 21/56 rows, set membership on 52/56 rows over the full declared
-pool (48/56 hand-only), and 341 arm verdicts; the
-engine-class-only swap changes the delivered arm on 11/56, membership on 35/56 full-pool and 15/56 hand-only,
-and 145 verdicts (§2.2).
+The anchor swap changes the delivered arm on 21/56 rows under policy R, and under policy F it changes the
+selection state on 52/56 rows (48/52 arm changes among rows valid under both, 4/56 deliveries lost); set
+membership on 52/56 rows over the full declared pool (48/56 hand-only), and 341 arm verdicts; the
+engine-class-only swap changes the delivered arm on 11/56 under R and the selection state on 35/56 under F
+(15/36 arm changes, 20/56 deliveries lost), membership on 35/56 full-pool and 15/56 hand-only,
+and 145 verdicts (§2.2, `results/s147_reference_intervention.json`).
 The regret consequence is bounded rather than dramatic: median regret delta 0.0, maximum 66.55 pp.
 
 The per-arm pattern is itself informative and was mislabelled in an earlier draft. Under the **anchor** swap
@@ -77,10 +79,12 @@ arithmetic. Independently, the reference fails the fp64 anchor on 52/56 rows at 
 
 ## 3.4 The input-draw rate
 
-On the 24 reduction rows, fresh input draws change 26/228 per-arm labels at a median gate-ratio swing of
-5.9x, with hand delivery improving 9/12 → 12/12 and gate identity unchanged (`results/s59_f1_input_draw.json`,
-§2.6). Admission at 1e-4 on this population is therefore a rate over input draws for boundary-adjacent
-arms, not a deterministic property of the arm. The rate is 11.4% of arm-checks on this population, and it is
+On the 24 reduction rows, fresh input draws change 26 of 168 reduction arm-checks (15.48%) at a median
+gate-ratio swing of 5.9x, with hand delivery improving 9/12 → 12/12 and gate identity unchanged
+(`results/s59_f1_input_draw.json`, §2.6). Admission at 1e-4 on this population is therefore a rate over
+input draws for boundary-adjacent arms, not a deterministic property of the arm. The rate is 15.48% of
+reduction arm-checks; the 11.40% figure is the combined 34-shape population (26 of 228 checks, all 26 flips
+in reductions, none in the 60 convolution checks), and the two fractions describe different populations. It is
 concentrated exactly where the ratio sits within a factor of a few of the gate — which is where a
 dispatcher has to decide.
 
@@ -113,22 +117,34 @@ non-degenerate on the speed axis. Any "distinct behaviour" count in this paper c
 reason.
 
 The 191-task map that follows is a full population, not a sample: every task in the audited set is measured
-once, with one input draw per task and one fp64 accuracy anchor per task, and the engine label comes from restricted
-profiling of the reference call rather than from a dominance read (§2.6, `results/s107_summary.json`,
-`results/s141_analysis.json`). Because it is one draw per task, 180 of the 191 rows are diagnostics with no
-draw band and only 25 carry a measured band, so the 83/191 count is a population count under one declared
-procedure and one draw, not a rate. Two label definitions exist in the record and each analysis here names
-the one it uses. Under the **original dominance labels** (`label_B` in the cards) 105 tasks carry a TF32
-tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within budget, with class-alone accuracy 0.8115
-against a base rate of 0.5654. Under the **completed census**, which substitutes restricted-profile labels
-for the 59 previously `OTHER` tasks — 13 from s114 and 46 from the leg-B rerun (46/46 ok, repeat control
-bit-identical 3/3, anchor repeat 0.0) — the population is 112 TF32 tensor-op engines, 16 fp32-SIMT, 36 other
-arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of which 81 exceed 1e-4 (72.3%), 31 sit within
-budget with $\text{frac\_over}$ exactly 0.0, and class-alone accuracy is 158/191 = 0.8272
-(`results/s146_estimand_recompute.json`). The earlier draft quoted the 105-task statistics while calling them
-the completed population; both are now stated as what they are. The frozen bar was 0.90, so under either
-definition the class is a usable prior and not a certificate: knowing the engine tells a reader what arithmetic
-the reference installed, while the magnitude that decides the gate remains a per-task measurement.
+once, with one input draw per task and one fp64 accuracy anchor per task. Because it is one draw per task,
+180 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band, so the 83/191 count
+is a population count under one declared procedure and one draw, not a rate. Two label definitions exist in
+the record and each analysis here names the one it uses. Under the **original dominance labels** (`label_B`
+in the cards) 105 tasks carry a TF32 tensor-op engine, 76 of them exceed 1e-4 (72.4%) and 29 sit within
+budget, with class-alone accuracy 0.8115 against a base rate of 0.5654. Under the **completed census**,
+which substitutes restricted-profile labels for the previously `OTHER` tasks, the population is 112 TF32
+tensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of
+which 81 exceed 1e-4 (72.3%), 31 sit within budget with $\text{frac\_over}$ exactly 0.0, and class-alone
+accuracy is 158/191 = 0.8272 (`results/s146_estimand_recompute.json`).
+
+**Both of those label columns are regex inferences over profiler names, and they do not survive a type-aware
+audit** (`results/s148_label_audit.json`, `results/s148b_audited_census.json`; definitions frozen in the
+s148 docstring before computation). Reading each kernel's own template dtype rather than a name substring:
+of the 200 recorded rows, 74 labels change. Every one of the twelve FP64 labels is wrong — ten are float
+dgrad engines relabelled FP32_SIMT (L1/72, L1/75, L1/77, L1/78, L2/50, L2/58, L2/60, L2/72, L2/89, L2/96),
+one is a norm helper with a `double` scalar parameter and one a pointwise smooth-L1 kernel (L1/34, L1/96),
+both no-compute; the single CUTLASS label is an fmha float kernel, FP32_SIMT. Under audit the 191-task
+census becomes 116 TF32 tensor-op, 27 fp32-SIMT, 33 no-compute and 15 unknown, with 82 of the 116 TF32 rows
+exceeding 1e-4 (70.7%) and class-alone accuracy 0.8168; the FP64 class does not exist, and the two-class
+TF32-versus-rest split is the only part of the label column that survives (the shipped TF32 label is
+confirmed on 110/110 of its rows). The frozen 0.90 bar therefore fails under both label definitions, and
+what the class field establishes is narrower than "which arithmetic each reference installed": it is a
+profiler-name observation, type-audited, that separates a tensor-op engine from everything else on this
+population. The magnitude that decides a verdict remains a per-task measurement.
+
+The earlier draft quoted the 105-task statistics while calling them the completed population; all three
+populations are now stated as what they are.
 
 ## 3.6 The tolerance frontier is descriptive
 

@@ -26,20 +26,25 @@ the reference realization changes, with shapes, inputs and candidate outputs hel
 
 The measurement that carries it is a paired intervention. On 56 convolution shapes from the benchmark's
 own contract set, holding every candidate output and every input fixed, swapping the reference realization
-from the library default to an fp64 anchor changes the restricted policy's selected arm on 21/56 rows
-(32/56 under the fastest-admitted policy of §2.3) and changes which arms pass the reference predicate:
+from the library default to an fp64 anchor changes the selection state on 52/56 rows under a fixed
+fastest-admitted policy — 48/52 arm changes among the rows deliverable under both references, 4/56
+transitions to no valid delivery — and changes which arms pass the reference predicate:
 over the full declared pool of twelve arms, 52/56 rows change membership, and over the hand-only subset
 of that pool, 48/56; 341 individual arm verdicts flip (`results/gate_stability.jsonl`, prereg sha
-5ff93b20; recomputed in `results/s145b_authoritative_table.json` and `results/s146_estimand_recompute.json`).
-The full-pool count is 52 rather than 48 because the pool contains the benchmark's baseline arm, and the
-full-pool count equals exactly the number of rows on which a baseline arm flips. A swap that changes only
-the numerical engine class — default to `allow_tf32=False`, no anchor — changes the selected arm on 11/56
-rows, membership on 35/56 full-pool and 15/56 hand-only, with 145 flips. Every membership number in this
-paper names the set it is computed over. The benchmark's own baseline arm is the cleanest single number: eager torch passes its own check on
-56/56 rows against the default reference, on 21/56 against the tf32-off reference, and on 4/56 against the
-fp64 anchor (`results/r45_rider_adm.json`, `results/s63_engine_predicate.jsonl`); the compiled comparator
-`torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py`
-assigns to fp16/bf16, and both are reported wherever they appear.
+5ff93b20; recomputed in `results/s145b_authoritative_table.json`, `results/s146_estimand_recompute.json`
+and, as a separate estimand, `results/s147_reference_intervention.json`). The full-pool count is 52 rather
+than 48 because the pool contains the benchmark's baseline arm, and the full-pool count equals exactly the
+number of rows on which a baseline arm flips. A swap that changes only the numerical engine class — default
+to `allow_tf32=False`, no anchor — changes the selection state on 35/56 rows under the same policy
+(15/36 arm changes among rows valid under both, 20/56 losing valid delivery), membership on 35/56 full-pool
+and 15/56 hand-only, with 145 flips. Every membership number in this paper names the set it is computed
+over, and the reference-intervention numbers are kept apart from the policy comparison of §2.3: the
+delivered-arm changes of 11/56 and 21/56 are policy R's, and the 28/56 and 32/56 figures are R-versus-F
+disagreements at a fixed reference, not reference interventions. The benchmark's own baseline arm is the
+cleanest single number: eager torch passes its own check on 56/56 rows against the default reference, on
+21/56 against the tf32-off reference, and on 4/56 against the fp64 anchor (`results/r45_rider_adm.json`,
+`results/s63_engine_predicate.jsonl`); the compiled comparator `torch_cmp` passes on 52/56, 17/56 and 3/56. The shipped fp32 gate is 1e-4; 1e-2 is the tolerance `eval.py` assigns to fp16/bf16, and both are
+reported wherever they appear.
 
 That last fact is the contribution in one line. A verdict that runs 56 → 21 → 4 on the same candidates and
 the same inputs is not a property of the candidate alone.

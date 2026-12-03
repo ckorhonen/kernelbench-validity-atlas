@@ -5,7 +5,7 @@
   "n_rows": 200,
   "n_changed": 74,
   "transitions": {
-   "CUTLASS->OTHER_NONCOMPUTE": 1,
+   "CUTLASS->FP32_SIMT": 1,
    "FP64->FP32_SIMT": 10,
    "FP64->OTHER_NONCOMPUTE": 2,
    "OTHER->OTHER_NONCOMPUTE": 61
@@ -18,9 +18,9 @@
    "CUTLASS": 1
   },
   "audited_census": {
-   "OTHER_NONCOMPUTE": 64,
+   "OTHER_NONCOMPUTE": 63,
    "TF32_TENSOROP": 110,
-   "FP32_SIMT": 26
+   "FP32_SIMT": 27
   }
  },
  "T2_review_examples": {
@@ -50,8 +50,8 @@
   "n": 191,
   "audited_census": {
    "TF32_TENSOROP": 109,
-   "OTHER_NONCOMPUTE": 56,
-   "FP32_SIMT": 26
+   "OTHER_NONCOMPUTE": 55,
+   "FP32_SIMT": 27
   },
   "n_strict_over": 83,
   "tf32_rows": 109,

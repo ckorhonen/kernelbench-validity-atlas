@@ -749,8 +749,21 @@ and `lab/s130_prereg.md` (frozen at `a196242`) were committed before their runs;
   at 1e-4 while the extract's compute candidate is a layer_norm kernel (share 0.277), so the class field is blind to
   that row's tf32 realization.
   Declared limits: the class is a top-1 dominance observation on 132 cards and a restricted-profile measurement on
-  59; the completion leg covers only the 46 OTHER rows without a prior restricted profile; the FP64 label is a name
-  pattern (`dgrad`/`dgemm`) and those 11 cards read rho 0.0-0.013, i.e. near-anchor in magnitude whatever the name.
+  59; the completion leg covers only the 46 OTHER rows without a prior restricted profile.
+
+  **The label column was then audited for type, and the audit removes the FP64 class.** s148 re-reads every recorded
+  kernel name's own template dtype instead of a name substring (`results/s148_label_audit.json`,
+  `results/s148_relabel.jsonl`, `results/s148b_audited_census.json`; definitions frozen in the docstring before
+  computation, no GPU). Of the 200 recorded rows 74 labels change: all twelve FP64 labels are wrong — ten are
+  `convolveNd_dgrad_float_engine<float,...>` / `cudnn::detail::dgrad_engine<float,...>` float engines and become
+  FP32_SIMT (L1/72, L1/75, L1/77, L1/78, L2/50, L2/58, L2/60, L2/72, L2/89, L2/96), one is a batch-norm helper whose
+  `double` is a scalar parameter (L1/34) and one a smooth-L1 pointwise kernel (L1/96), both no-compute; the single
+  CUTLASS label is an `fmha_cutlassF_f32` kernel and becomes FP32_SIMT. Under the same completion procedure the
+  191-card census becomes 116 TF32 tensor-op, 27 FP32_SIMT, 33 no-compute and 15 unknown, with 82 of 116 TF32 rows
+  over the gate (70.7%) and class-alone accuracy 0.8168. The shipped TF32 label is confirmed on 110/110 of its rows,
+  so the TF32-versus-rest split is the only part of the column that survives audit; the frozen 0.90 bar fails under
+  every definition, and the class field is a profiler-name observation that has been type-audited rather than a
+  statement of which arithmetic each reference installed.
 
 Validity-domain statement: on GB10 sm_120, fp32, torch 2.14.1+cu130, the benchmark harness at rev 423217d declares
 no tf32 setting, and on the 85 rows measured under both procedures the strict-gate exceedance count moves 27 -> 54

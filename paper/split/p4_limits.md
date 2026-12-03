@@ -3,14 +3,17 @@
 Seven limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
-(clock lock denied by permission). The engine map is a statement about one vendor library's dispatch table
+(clock lock denied by permission). The device reports compute capability 12.1 while the build's SASS targets
+`sm_120` (`torch.cuda.get_arch_list()` contains sm_80 through sm_120 and not sm_121), so "sm_120" here names
+the compiled target, not the numeric capability. The engine map is a statement about one vendor library's dispatch table
 on one device. The *shape* of the argument — that a reference is a dispatch artifact whose error is
 comparable to the gate — should transfer, but the specific classes and their $\rho$ values do not, and this
 paper makes no cross-architecture numeric claim. H100 folklore is re-derived here, not cited.
 
-**The reference is not recoverable from the declared tuple.** The dispatch decision is not fully predictable
-from the declared tuple (0.6042 accuracy against a 0.5625 majority, §3.5), and that is a statement about
-*prediction*, not about *variation*: measured directly, the realization is repeat-consistent — the engine
+**The reference is poorly predicted from the declared tuple, though it is stable once measured.** The
+dispatch decision is not fully predictable from the declared tuple (0.6042 accuracy against a 0.5625
+majority, §3.5) — that is a statement about *prediction*, not impossibility, and not about *variation*:
+measured directly, the realization is repeat-consistent — the engine
 class is identical across warm, cold, benchmark-mode and deterministic contexts on 26/26 rows, identical
 across three fresh interpreters and a constrained-memory allocator on 26/26 cells, and bit-identical outputs
 26/26 (`results/s66_foreign_warm_summary.json`, `results/s72_fresh_process_summary.json`,
@@ -32,15 +35,19 @@ property of a declared procedure, which is why every number here carries the pro
 gap costs 1.95x-5.12x on compute-bound gemm rows and nothing on the memory-bound row or at the reduced-precision
 1e-2 gate.
 
-**The engine class is a prior, not a verdict rule.** The class field is complete on all 191 mapped tasks under
-restricted profiling; in that completed census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31 sit within
-budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the earlier dominance
-labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). Under either definition a reader who knows only
-the engine class knows which arithmetic the reference installed and not what the gate will say; the magnitude
-stays a per-task measurement.
+**The engine class is a prior, not a verdict rule — and the label column is an inference, not an observation
+of arithmetic.** In the completed restricted-profile census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31
+sit within budget at $\text{frac\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, while the dominance
+labels give 76 of 105, 29 within, and 0.8115 (§3.5 states both). A type-aware audit of those labels changes 74
+of 200 rows and removes the FP64 class entirely, giving 116 TF32, 27 fp32-SIMT, 33 no-compute and 15 unknown,
+82 of 116 TF32 rows over the gate and accuracy 0.8168 (`results/s148_label_audit.json`,
+`results/s148b_audited_census.json`). Under every definition a reader who knows only the engine class knows
+that a tensor-op engine is installed and not what the gate will say; the magnitude stays a per-task
+measurement, and the class should be read as a profiler-name observation that has been type-audited.
 
 **Only a partial variance decomposition.** Two axes are measured separately — reference realization (21/56
-delivered-arm changes at fixed inputs) and input draw (26/228 label flips at a fixed reference). They are decomposed
+delivered-arm changes at fixed inputs under policy R; 52/56 selection-state changes under policy F) and input
+draw (26/168 reduction arm-check flips at a fixed reference; 26/228 over the combined 34-shape population). They are decomposed
 on three gemm tuples: eight draws × three declared procedures — P_A (precision 'highest', matmul TF32 off),
 P_B ('high', matmul TF32 on) and P_M ('medium', bf16) — give eta²_procedure 0.9975-0.9993 against a
 1.16-1.49x within-procedure draw spread (§2.6, §5.5), so where a procedure is declared the draw is a perturbation
