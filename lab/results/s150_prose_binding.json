@@ -1,0 +1,307 @@
+{
+ "cell_values_sample": [
+  "1/56",
+  "145/56",
+  "15/56",
+  "16/56",
+  "17/56",
+  "20/56",
+  "21/56",
+  "28/56",
+  "3/56",
+  "32/56",
+  "34/56",
+  "341/56",
+  "35/56",
+  "36/56",
+  "4/56",
+  "48/56",
+  "52/56",
+  "56/56",
+  "9/56"
+ ],
+ "counts": {
+  "B1_checked": 159,
+  "B2_checked": 8,
+  "B3_checked": 56,
+  "B4_checked": 18,
+  "B5_checked": 4
+ },
+ "date": "2026-12-03",
+ "docs_audited": [
+  "paper/MANUSCRIPT.md",
+  "paper/DETAIL_SECTIONS.md"
+ ],
+ "findings": [
+  {
+   "context": "n numbers are kept apart from the policy comparison of \u00a72.3: the delivered-arm changes of 11/56 and 21/56 are policy R's, and the 28/56 and 32/56 figures are R-versus-F disagreements at",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "metic class without   changing its precision. Under policy R the delivered arm changes on 11/56 rows; under policy F the   selection state changes on 35/56 rows (15/36 arm changes among",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ps, because the baseline is one of the twelve   pool members.  The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class transition und",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "rved engine-class transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader who wants to argue that the benchmark's reference is stable",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "10/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "rs between R and F | 9/56 | 28/56 | 32/56 | | R selects an arm that fails the predicate | 0/56 | 24/56 | 31/56 | | no arm passes at all \u2014 no valid delivery exists | 0/56 | 20/56 | 4/56",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "0/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "een R and F | 9/56 | 28/56 | 32/56 | | R selects an arm that fails the predicate | 0/56 | 24/56 | 31/56 | | no arm passes at all \u2014 no valid delivery exists | 0/56 | 20/56 | 4/56 | | han",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "24/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "d F | 9/56 | 28/56 | 32/56 | | R selects an arm that fails the predicate | 0/56 | 24/56 | 31/56 | | no arm passes at all \u2014 no valid delivery exists | 0/56 | 20/56 | 4/56 | | hand pool e",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "31/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "he predicate | 0/56 | 24/56 | 31/56 | | no arm passes at all \u2014 no valid delivery exists | 0/56 | 20/56 | 4/56 | | hand pool empty (the reviewer's 37/4) | 52/56 | 37/56 | 4/56 | | R pic",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "0/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "delivery exists | 0/56 | 20/56 | 4/56 | | hand pool empty (the reviewer's 37/4) | 52/56 | 37/56 | 4/56 | | R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 |",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "37/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "52/56 | 37/56 | 4/56 | | R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 | 27/56 |  The verdict-movement numbers are policy-conditional and are stated as s",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "0/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "| 4/56 | | R picks a failing fallback although a passing candidate exists | 0/56 | 4/56 | 27/56 |  The verdict-movement numbers are policy-conditional and are stated as such. The delive",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "27/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ement numbers are policy-conditional and are stated as such. The delivered-arm changes of 11/56 (engine-class swap) and 21/56 (anchor) are changes in policy R's selected arm. The R-vers",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ansitions to no valid delivery | 20/56 | 4/56 | 1/56 | | transitions from none to valid | 0/56 | 0/56 | 17/56 |  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-st",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "0/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ns to no valid delivery | 20/56 | 4/56 | 1/56 | | transitions from none to valid | 0/56 | 0/56 | 17/56 |  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state cha",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "0/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ne to valid | 0/56 | 0/56 | 17/56 |  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes with 24/56, 31/56 and 9/56 deliveries lost. What does not depend ",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "19/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes with 24/56, 31/56 and 9/56 deliveries lost. What does not depend on the delivery policy is the per-a",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "24/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": " policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes with 24/56, 31/56 and 9/56 deliveries lost. What does not depend on the delivery policy is the per-arm labe",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "31/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "hand-only), and 341 arm verdicts; the engine-class-only swap changes the delivered arm on 11/56 under R and the selection state on 35/56 under F (15/36 arm changes, 20/56 deliveries los",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": ". The pure engine-class swap R_def\u2192R_ieee changes the restricted policy's selected arm on 11/56 rows, the fastest-admitted selection state on 35/56, and membership on 35/56 full-pool an",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "  | quantity (definition) | default reference | tf32-off reference | fp64 anchor | |---|---|---|---| | selection differs between R and F | 9/56 | 28/56 | 32/56 | | R selects an arm that fails the predicate | 0/56 | 24/56",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "32/56",
+   "issue": "32/56 cited without an R-versus-F qualifier in its paragraph",
+   "rule": "B2"
+  },
+  {
+   "context": "ows valid under both | 15/36 | 48/52 | 16/35 | | transitions to no valid delivery | 20/56 | 4/56 | 1/56 | | transitions from none to valid | 0/56 | 0/56 | 17/56 |  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state c",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "35/56",
+   "issue": "membership figure without a pool qualifier within 200 chars",
+   "rule": "B3"
+  },
+  {
+   "context": "id under both | 15/36 | 48/52 | 16/35 | | transitions to no valid delivery | 20/56 | 4/56 | 1/56 | | transitions from none to valid | 0/56 | 0/56 | 17/56 |  Under policy R the same table reads 35/56, 52/56 and 19/56 selection-state changes ",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "52/56",
+   "issue": "membership figure without a pool qualifier within 200 chars",
+   "rule": "B3"
+  },
+  {
+   "context": " set is measured once, with one input draw per task and one fp64 accuracy anchor per task. Because it is one draw per task, 180 of the 191 rows are diagnostics with no draw band and only 25 carry a measured band, so the 83/191 count is a po",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "83/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": "ensor-op engines, 16 fp32-SIMT, 36 other arithmetic, 15 no-compute, 11 FP64-labelled and 1 CUTLASS, of which 81 exceed 1e-4 (72.3%), 31 sit within budget with $\\text{frac\\_over}$ exactly 0.0, and class-alone accuracy is 158/191 = 0.8272 (`r",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "158/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": " is an inference, not an observation of arithmetic.** In the completed restricted-profile census 81 of the 112 TF32-engine tasks exceed 1e-4 and 31 sit within budget at $\\text{frac\\_over}$ 0.0, with class-alone accuracy 158/191 = 0.8272, wh",
+   "doc": "paper/MANUSCRIPT.md",
+   "figure": "158/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": "is thin and sometimes empty (oracle undefined 20/56 ieee, 4/56 64; no admissible delivery 24/56 and 31/56), median pool size 2/2/5 \u2014 thinness is stated, not apologized for.  **Result 3 ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "24/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "d sometimes empty (oracle undefined 20/56 ieee, 4/56 64; no admissible delivery 24/56 and 31/56), median pool size 2/2/5 \u2014 thinness is stated, not apologized for.  **Result 3 \u2014 the base",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "31/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": " disagreement A2-vs-A1 is 0/24/31 (def/ieee/64); there is **no   admissible delivery** on 24/56 rows (ieee) and 31/56 (64); and the admissible pool is empty \u2014 oracle   undefined \u2014 on 20",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "24/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": " is 0/24/31 (def/ieee/64); there is **no   admissible delivery** on 24/56 rows (ieee) and 31/56 (64); and the admissible pool is empty \u2014 oracle   undefined \u2014 on 20/56 (ieee) and 4/56 (6",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "31/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "that delivery is conditional: under enforced admission there is no admissible delivery on 24/56 rows (ieee) and 31/56 (fp64), and on conv the delivered arm is the baseline on 52/56. A s",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "24/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "tional: under enforced admission there is no admissible delivery on 24/56 rows (ieee) and 31/56 (fp64), and on conv the delivered arm is the baseline on 52/56. A selector over inadmissi",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "31/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": ". The pure engine-class swap R_def\u2192R_ieee changes the restricted policy's selected arm on 11/56 rows, the fastest-admitted selection state on 35/56, and membership on 35/56 full-pool an",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "11/56",
+   "issue": "UNBOUND",
+   "rule": "B1"
+  },
+  {
+   "context": "ference axis rather than an explanation of the aggregate curve: at fixed shapes, inputs and candidate outputs, changing only the reference realization changes the delivered arm on 21 of 56 conv rows (48/56 admissible-set membership), and a ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "48/56",
+   "issue": "membership figure without a pool qualifier within 200 chars",
+   "rule": "B3"
+  },
+  {
+   "context": ", all gemm). - **Scope of the column, stated on the cards.** Four of 191 cards gain `cost_of_accuracy` and `compile_cost`; the   other 187 keep the declared no-column status. The reference engine instance is measured on 13/191 cards (s114  ",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "13/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": "191** tasks (43.5%), 27 of them   realization-split \u2014 over tolerance on the fp32 realization and within it on the shipped tf32 realization \u2014 and   the draw block straddles the gate on 5 of the 25 banded tasks, leaving **108/191** (56.5%) de",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "108/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": " it on the shipped tf32 realization \u2014 and   the draw block straddles the gate on 5 of the 25 banded tasks, leaving **108/191** (56.5%) decided. At the   reduced-precision 1e-2 gate: 2 undecidable, 2 realization-split, **189/191** (99.0%) de",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "189/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": "nd spans four decades in frac, so it ships per task; the reference's own deviation exceeds the 1e-4 gate on 83 of 191 tasks (43.5%, 27 realization-split, 5 draw-borderline) against 2 of 191 at 1e-2, so decision power is 108/191 at the stric",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "108/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  },
+  {
+   "context": "so it ships per task; the reference's own deviation exceeds the 1e-4 gate on 83 of 191 tasks (43.5%, 27 realization-split, 5 draw-borderline) against 2 of 191 at 1e-2, so decision power is 108/191 at the strict gate and 189/191 at the shipp",
+   "doc": "paper/DETAIL_SECTIONS.md",
+   "figure": "189/191",
+   "issue": "NN/191 count without a procedure qualifier within 220 chars",
+   "rule": "B4"
+  }
+ ],
+ "n_cell_values": 19,
+ "n_findings": 38,
+ "prereg": "this docstring, frozen before execution",
+ "verdict": "BINDING_VIOLATED"
+}
