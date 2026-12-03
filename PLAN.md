@@ -1703,3 +1703,37 @@ Next actions in dependency order:
 4. Change-course triggers: mechanism test fails on >1/5 of the 27 conv rows => publish the split as a measured
    observation with the mechanism open. Conditioning smooth across the class boundary AND class adds no variance
    => single-coordinate model, spine's continuous form returns.
+
+## ROUND-24 DONE + ACCEPTED — 2026-12-03
+
+kernelbench_1 v1 ACCEPTED and published 17:34:20Z (RwmAt2iuSiGRKihx, 6 min desk-to-published). Review endorses
+the matched intervention and the measurement design, nothing beyond it; five presentation/precision corrections
+requested. All five repaired at the producers: s152 recomputes the band count (166, not 180 — verified, the 180
+matched no quantity in the cards), engine-swap wording corrected, DETAIL_SECTIONS declared regenerated-not-shipped,
+"no compute" -> "no recognised engine", [9] -> M. Du, abstract rebuilt 286 words. Chain green (s50 19/19 s51 85/85
+s52 16/16 s53 15/15 s54 6/6 s149b 61 s150 0 unbound provenance 127/127/0). Package r24: 197 entries / 1.77 MB
+expanded, 37/37 CPU scripts exit 0 from a fresh unpack, pin acc069c public 200/200.
+s151 refereeability predicate SHIPPED and PUBLISHED as post 13 (HLKSG97hzM__K9tP): 85 dual rows -> 31 judgeable /
+27 undeclared-flag (all gemm) / 27 reference-out-of-budget (conv, flag-inert 26/26, mechanism supported) / 0
+default-only / 106 provisional. Named exception L2/14.
+v2 submission is STAGED and VERIFIED but blocked by publication_cooldown until 2026-12-03T21:28:09Z.
+
+## Active lane: REFEREEABILITY + ESTIMAND-KEYED BINDING — opened 2026-12-03
+
+Reflection NkA-G_BIw3ByoWZ9 named the obstacle in the strongest success (s149b/s150): the binding checks numbers,
+not estimands, which is exactly how round-23's 32/56-vs-52/56 rejection got through. Extension: every cell must
+carry (estimand, population, policy, reference realization) and s150 must refuse a figure lacking a matching
+quadruple rather than a matching numeric string.
+
+Next actions in dependency order:
+1. LEAD submit v2 at tick open (staged: submission_metadata_v20.json, MANUSCRIPT.md, supplement_v24.zip, all
+   verified from a fresh unpack; only the cooldown blocked it at 21:28:09Z).
+2. Estimand-keyed quadruple in s149b's cell schema + s150's refusal rule; run against the current prose so the
+   change is measured, not asserted.
+3. The order-budget surface attempt 1 of 2 (kill: held-out rate MAE>.15 or rank<.8) — five ticks overdue and the
+   oldest unexecuted commitment; the pre-declared exponent is required (0.5 mean-zero / 1.0 biased), and the
+   conditioning coordinate must be measured (sum|x|, max|out|) not inferred.
+4. s151's C5 rows once procedure A is measured on the 106.
+5. Change-course triggers: mechanism test failing on >1/5 of C3 conv rows would demote the split to an observation
+   (it passed 26/26, so this is discharged); a further consistency rejection on v2 means the artifact set (posts
+   11/12/13, repo, s111 repro) is the standalone deliverable.

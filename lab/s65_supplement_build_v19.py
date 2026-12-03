@@ -614,7 +614,11 @@ def main():
                   "s108_screen.json", "r57_candidate_admission.json", "s107_summary.json",
                   "s141_blind_rows.json", "s135_procedure_column.json", "s135_procedure_column_v1.json",
                   "s136_column_patch.json", "s136b_column_merge.json", "s129_harness_flag_scan.json",
-                  "s130b_bandwidth.json", "s92b_mechanism.json", "s99_instrument.json", "e1_analysis_v3.json"]
+                  "s130b_bandwidth.json", "s92b_mechanism.json", "s99_instrument.json", "e1_analysis_v3.json",
+                  "s63_engine_predicate_summary.json", "s56_analysis.json", "a2_loo.json",
+                  "a11_layernorm_reference_dist.json", "e59_epsilon_sweep.json", "e59c_epsilon_sweep.json",
+                  "s92_analysis.json", "s94_nonconv_decomp_summary.json", "s95_analysis.json",
+                  "s96b_analysis.json", "s99_conditioning_summary.json", "s93_plateau_domain_summary.json"]
     def _entries():
         n = 0
         for _, ds, fs in os.walk(OUT):

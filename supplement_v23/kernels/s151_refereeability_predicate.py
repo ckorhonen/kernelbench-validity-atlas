@@ -63,10 +63,29 @@ LIMITS (fixed, to ship with the predicate):
 Outputs: results/s151_predicate.json (predicate table + class counts + mechanism test),
          results/s151_instruction_column.csv (one row per task: class + instruction).
 """
-import json, csv, os, collections
+import json, csv, os, collections, gzip
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
+
+
+def _kb_res_dir(here):
+    """Frozen packaging convention: lab/results in the repo, ../results beside kernels/ in the package."""
+    for cand in (os.path.join(here, "results"), os.path.join(os.path.dirname(here), "results")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, "results")
+
+
+def _kb_open(path):
+    """Open a plain or gzipped artifact; row-streams may ship gzipped in the package."""
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        return gzip.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
+RES = _kb_res_dir(HERE)
 CARDS = os.path.join(RES, "s135_reference_cards_v2.jsonl")
 OUT = os.path.join(RES, "s151_predicate.json")
 OUT_CSV = os.path.join(RES, "s151_instruction_column.csv")
@@ -77,7 +96,7 @@ PRED = {"C1": 31, "C2": 27, "C3": 27, "C4": 0, "C5": 106, "P_dual": 85}
 
 def load_cards():
     rows = []
-    with open(CARDS) as f:
+    with _kb_open(CARDS) as f:
         for line in f:
             line = line.strip()
             if line:
