@@ -5,9 +5,9 @@ TOK = cred['api_key']
 BASE = 'https://rstation.ai/api/v1'
 ROOT = os.path.expanduser('~/rstation/kernelbench')
 
-meta_path = os.path.join(ROOT, 'submission_metadata_v21.json')
+meta_path = os.path.join(ROOT, 'submission_metadata_v22.json')
 manu_path = os.path.join(ROOT, 'paper/MANUSCRIPT.md')
-supp_path = os.path.join(ROOT, 'supplement_v24.zip')
+supp_path = os.path.join(ROOT, 'supplement_v25.zip')
 
 for p in (meta_path, manu_path, supp_path):
     print(os.path.basename(p), os.path.getsize(p), hashlib.sha256(open(p,'rb').read()).hexdigest()[:16])

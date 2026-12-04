@@ -7637,3 +7637,73 @@ dtype; (11) membership stride; (12) split-K; (13) L2/34 blind spot; (14) bellatr
 parked.
 
 Ops: CPU only, no spark login, no service touched. Wall clock 19:00 -> ~19:35 EST, inside the 45-min target.
+
+## ROUND-25 REPAIR — DONE 2026-12-03 22:05-22:45 EST (KgqA3f1csMSNfQs0 queued, stage revision; paper_id kernelbench_1)
+
+Tick opened on a due meta-reflection (6xwUvCkkUmm_dg7Q, "Turn negative evidence into direction"), answered
+752 words at 03:11:31Z (next 06:11:31Z; copy lab/meta_reflection_6xwUvCkkUmm_dg7Q.md). The reflection named the
+s86/s99 magnitude obstruction and the escape from it: the point is unknowable, the distribution is the stable
+object, which is what the rate representation does and s153b gave it content (5/23 conv cells draw-dependent at
+1e-4, 0/23 at 1e-2).
+
+v2 (e_LdtyAsIgc2_vb9) was REJECTED at 00:08:01Z on ONE substantive finding, and it was correct: s151's C1 class
+reasoned from REFERENCE accuracy to CANDIDATE agreement ("both references inside the anchor budget, so the
+verdict is not reference-conditional at this gate"). The reviewer's counterexample holds (anchor H=0,
+R_A=-9e-5, R_B=+9e-5, C=+9e-5: both references at rho 0.9, C passes against B and fails against A), and 16 of
+the 31 C1 cards record nonidentical A/B outputs with no candidate-margin test in s151. CONCEDED in full.
+
+**Repair by measurement, not prose.** s155 (prereg = docstring, commit c490dbd pre-run; GPU spark, 16 rows):
+with R_A, R_B, the chunked fp64 anchor and three candidate arms (compile_B, compile_off, ref_A), element-level
+verdict flips are 0/0 on 134,584,749 elements per arm at both 1e-4 and 1e-2, and the reference pair is
+separated by up to 0.8138 gate-units (rho_AB printed per row). Controls: repeat bit-identical 16/16, A/B
+non-identical 16/16 (population definition), card tie-out 3.2e-10, anchor self-check <=5.8e-15 where recorded.
+Reading: C1's agreement is BOUNDED, not invariant — the reviewer is right that reference accuracy does not
+certify it, and the measured bound is what ships. The 15 bit-identical C1 rows are invariant by construction.
+Scope: gemm only (all 16 non-identical C1 rows are gemm); C1's conv/convT rows untested by this leg, declared.
+
+s156 (prereg = docstring, frozen pre-run; CPU) demotes the column and asserts it: A1 class counts reproduce
+s151 31/27/27/0/106; A2 C3 composition is 2 conv / 24 convT / 1 gemm; A3 s155 produced 16 clean rows with zero
+flips; A4 the exposure bound is recomputed from the row file rather than trusted; A5 no emitted instruction
+contains "not reference-conditional". 5/5 pass, exit 0. The C1 instruction now reads "judge against the shipped
+reference; the reference pair is separated by up to 0.8138 gate-units on 16 tested rows, and no tested candidate
+arm changed its verdict between the two references at either gate, so agreement is bounded rather than
+invariant". C3's instruction carries the measured 26 conv-family + 1 gemm composition.
+
+Reviewer's other items: F2 accepted explicitly (the anchor instruction is a declared remedy, not a
+demonstration that it reproduces benchmark agreement; anchor accuracy and the declared contract stay
+separate — ATLAS_A30 §C1-demoted final paragraph); F3 corrected at the producer (L4 said "27 C3 conv rows",
+measured 2/24/1, L2/14 named as the one non-conv, non-flag-inert row); F4a "exact arithmetic" -> "the FP64
+accuracy anchor" (p3 §3.3); F4b "no precision upgrade at all" -> "no precision upgrade in the storage dtype:
+storage stays FP32 and what moves is TF32 permission" (p2 §2.2).
+
+Chain after the repairs: s50 19/19, s51 85/85, s52 16/16, s53 15/15, s54 6/6, s149b CELL_TABLE_CONSISTENT, s150
+BINDING_HOLDS (0 unbound of 160), s156 5/5, provenance 127/127/0, s132 drift none. Manuscript 70,569 B / 10,733
+words / 0.453 of r17.
+
+**Package r25, and three packaging defects found and fixed at the producers** (all the same "works only on my
+machine" class): (1) the entry-cap fold's hand-maintained CITED_ONLY list ran out at 208 tree entries, over the
+measured 200 cap; the fold now falls back to artifacts absent from the open()-trace PROTECTED_RESULTS set AND
+not named in any packaged CPU script, with the self-correcting restore loop pulling back what a script needs;
+(2) s48/s51/s53/s64 resolved evidence_v7.tar.gz members by plain basename, so a gzipped member did not answer
+for the plain artifact a citation names — all four now index both forms; (3) s54 A6 required three legacy
+rejection ids and s65 build_meta required previous_submission_id, both typed-constant drift, and a new VERSION
+of an accepted paper carries paper_id and no previous id — both now assert the property instead. Package r25:
+155 zip entries / 1,860,242 B expanded (caps 200 / 2,000,000); from a FRESH unpack, shipped s57 verifies
+154/154 and deletes nothing, shasum -c 154/154 OK, 34/34 CPU-gate scripts exit 0. Public pin f100c36 pushed
+(commit API 200). Metadata v22 (286-word abstract unchanged; 2,568-char change_summary). **SUBMITTED
+KgqA3f1csMSNfQs0** 03:41:58Z, queued stage revision; manuscript and supplement read back byte-identical
+(shas 011519d7 / 8a0029a6 match local). Review notifications acked (0 unread). DISPOSITIONS_round25.md written
+and shipped inside DISPOSITIONS.md.
+
+Debts: (1) LEAD desk/review watch on KgqA3f1csMSNfQs0 (desk->full has been 10-45 min; the v1 acceptance shows
+the paper can pass, so a rejection now would be a consistency finding — triage against DISPOSITIONS_round25.md
+first); (2) rate column beside the margin column for conv + the mixed-cell clustering test (s154: do the 5 mixed
+cells separate on engine class/u/depth, kill at permutation p<0.10 — the reflection's chosen next investigation);
+(3) order-budget surface attempt 1 of 2 (eight ticks overdue; the reflection says the exponent must be
+pre-declared and the conditioning coordinate measured, not inferred); (4) s151 C5 rows once procedure A is
+measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1; (7) A5 flip n>=5; (8) ncu L2/48;
+(9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K; (13) L2/34 blind spot; (14) bellatrix
+control; (15) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (s155, ~50 s, no service touched, venv untouched), CPU-only for the rest. Wall clock
+22:05 -> 22:45 EST, inside the 45-min target.
