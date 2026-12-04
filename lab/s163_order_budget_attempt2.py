@@ -245,8 +245,8 @@ def main():
     # attempt-1 estimand recomputed at matched u vs its own window median
     attempt1 = {}
     for name, d in per.items():
-        win = [r["c"] for r in d["rows"] if r["u"] > 10.0]
-        attempt1[name] = dict(K=d["K"], c_median_u_gt10=st.median(win) if win else None,
+        win = [r for r in d["rows"] if r["u"] > 10.0]
+        attempt1[name] = dict(K=d["K"], c_median_u_gt10=st.median([r["c"] for r in win]) if win else None,
                               n=len(win), u_min=min(r["u"] for r in win) if win else None,
                               u_max=max(r["u"] for r in win) if win else None,
                               c_at_matched_u={str(u): next((c["c_interp"] for c in cells
@@ -323,9 +323,12 @@ def main():
             loo.append(dict(holdout=hold, K=test[0]["K"], errors_log10=errs,
                             median_error=st.median(errs), preds=preds, meas=meas,
                             spearman=spearman(preds, meas)))
+        _ranks = [x["spearman"] for x in loo if x["spearman"] is not None]
         results[label] = dict(cols=cols, fixed_p=fixed_p, full=full, loo=loo,
                               loo_median_error=st.median([e for x in loo for e in x["errors_log10"]]) if loo else None,
-                              loo_rank=st.median([x["spearman"] for x in loo if x["spearman"] is not None]) if loo else None)
+                              loo_rank=st.median(_ranks) if _ranks else None,
+                              rank_undefined_note=("rank undefined: within a held-out tuple this model predicts a "
+                                                   "constant, so there is no ordering to score") if not _ranks else None)
 
     best = min((v["loo_median_error"], k) for k, v in results.items() if v["loo_median_error"] is not None)
     best_label, best_err = best[1], best[0]
