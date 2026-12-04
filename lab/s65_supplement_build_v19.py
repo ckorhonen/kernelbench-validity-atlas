@@ -59,7 +59,7 @@ BUILDER_ID = "s65_supplement_build_v19"
 PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
 REPO_BUILD = not PACKAGE_CONTEXT
 OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v23")
-META_FILE = "submit_metadata_v22.json"
+META_FILE = "submit_metadata_v23.json"
 BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
@@ -70,7 +70,7 @@ cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
 s141_class_key.py s141_analysis.py s143_guard_selftest.py s145_delivery_policies.py s145b_table.py s146_estimand_recompute.py
 s147_reference_intervention.py s148_label_audit.py s148b_audited_census.py s149b_cell_table.py s150_prose_binding.py s151_refereeability_predicate.py s152_band_eligibility.py
-s156_instruction_column.py
+s156_instruction_column.py s158_round26_repair.py
 
 """.split()
 
@@ -83,7 +83,7 @@ tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e
 r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
 s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py s144_b1_ladder.py
-s155_c1_candidate_margin.py
+s155_c1_candidate_margin.py s157_bench_orientation.py
 """.split()
 
 SHIP_LOOSE = ["s65_supplement_build_v19.py"]
@@ -168,6 +168,7 @@ s96_amplitude_mechanism.jsonl s96_analysis.json s96b_ratio_argmax.jsonl s96b_ana
 s99_conditioning_summary.json s99_instrument.json
 s105b_map_engine_class.jsonl s105_map_base_rate.json s105_map_base_rate.csv s114b_engine_relabel.json s105c_map_join.json s113_label_census.json
 s155_summary.json s155_c1_candidate_margin.jsonl s156_summary.json s156_instruction_column_v2.csv
+s155_summary_v2.json s157_bench_orientation.jsonl s157_summary.json s158_summary.json s158_instruction_column_v3.csv
 """.split()
 
 # r1_times.json lives at lab/ (not lab/results/) and r45_rider_adm.py requires it; the reviewer flagged
@@ -175,7 +176,7 @@ s155_summary.json s155_c1_candidate_margin.jsonl s156_summary.json s156_instruct
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v22.json": "submission_metadata_v22.json"}
+ROOT_FILES = {"submission_metadata_v23.json": "submission_metadata_v23.json"}
 
 # v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
 # shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.
@@ -193,12 +194,12 @@ SECTIONS = ["s1_introduction.md", "s2_reference_axis.md", "s3_atlas.md", "s3b_co
             "s8_reproduction.md", "s9_related.md"]
 # round-18: the atlas notes are repo-resident at the pinned commit; the split body no longer cites them
 # section-by-section, and the 2 MB expanded cap is the binding constraint.
-ATLAS = ["ATLAS_A9.md"]
+ATLAS = ["ATLAS_A9.md", "paper/ATLAS_A30.md", "paper/ATLAS_A32.md"]
 
 # outputs the packaged scripts rewrite when run from inside the package; regenerated rather than
 # byte-copied, and their shipped state is what MANIFEST.sha256 covers.
 PROTECTED_RESULTS = ["a9_analysis.json", "b4_direction_audit.json", "cf43.json", "cushion_screen.json", "e59c_epsilon_sweep.json", "f24_verify.json", "r1_times.json", "r42_analysis.json", "r45_rider_adm.json", "s129_harness_flag_scan.json", "s133_summary.json", "s134_summary.json", "s135_summary.json", "s136_analysis.json", "s137_analysis.json", "s137_summary.json", "s137b_repeat.jsonl", "s139_analysis.json", "s140_analysis.json", "s141_analysis.json", "s141_blind_rows.json", "s141_blind_profile.jsonl", "s141_class_key.json",
- "s105b_map_engine_class.jsonl", "s105_map_base_rate.json", "s114b_engine_relabel.json", "s135_reference_cards_v2.jsonl", "s141b_k1.json", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s146_estimand_recompute.json", "a10_crossing_neighborhood.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json", "submission_metadata_v17.json", "submission_metadata_v18.json"]
+ "s105b_map_engine_class.jsonl", "s105_map_base_rate.json", "s114b_engine_relabel.json", "s135_reference_cards_v2.jsonl", "s141b_k1.json", "s157_summary.json", "s157_bench_orientation.jsonl", "s155_summary.json", "s155_c1_candidate_margin.jsonl", "s50_prose_audit.json", "s51_prose_audit.json", "s52_prose_audit.json", "s53_intro_audit.json", "s54_metadata_audit.json", "s55_review_repair.json", "s146_estimand_recompute.json", "a10_crossing_neighborhood.json", "s59_f1_input_draw.json", "s60_pool_diversity.json", "s61_round17_verify.json", "s62_resolution.json", "s6_dispatcher_audit.json", "s95_analysis.json", "s96b_analysis.json", "s99_conditioning_summary.json", "s99_instrument.json", "submission_metadata_v16.json", "submission_metadata_v17.json", "submission_metadata_v18.json"]
 
 REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s48_provenance.json", "results/s50_prose_audit.json",
@@ -213,7 +214,8 @@ REGENERATED = {"paper/PROVENANCE.md", "paper/MANUSCRIPT.md",
                "results/s133_summary.json", "results/s134_summary.json", "results/s136_analysis.json",
                "results/s137_analysis.json", "results/s139_analysis.json",
                "results/s141_analysis.json", "results/s141_class_key.json", "results/s141_blind_rows.json",
-               "results/s141b_k1.json"}
+               "results/s141b_k1.json", "results/s155_summary_v2.json", "results/s158_summary.json",
+               "results/s158_instruction_column_v3.csv", "results/s157_summary.json"}
 
 errors = []
 
@@ -355,7 +357,7 @@ def main():
         if not os.path.exists(sp):
             errors.append(f"missing atlas entry {name}")
             continue
-        emitted[f"atlas/{name}"] = sp
+        emitted[f"atlas/{os.path.basename(name)}"] = sp
 
     shipped = {}
     for rel, sp in list(emitted.items()):
@@ -980,7 +982,7 @@ def build_dispositions():
     +4.13%, which the S56 rerun corrected). Reading the files is the fix.
     """
     parts = []
-    for name in ("DISPOSITIONS_round25.md", "DISPOSITIONS_round18.md", "DISPOSITIONS_round16.md",
+    for name in ("DISPOSITIONS_round26.md", "DISPOSITIONS_round25.md", "DISPOSITIONS_round18.md", "DISPOSITIONS_round16.md",
                  "DISPOSITIONS_round15.md", "DISPOSITIONS_round6.md", "supplement_v6/DISPOSITIONS.md"):
         p = os.path.join(ROOT, name)
         if not os.path.exists(p):

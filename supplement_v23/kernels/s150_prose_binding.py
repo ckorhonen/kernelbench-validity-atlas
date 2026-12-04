@@ -58,7 +58,17 @@ for rel in ("paper/MANUSCRIPT.md", "paper/DETAIL_SECTIONS.md"):
         if os.path.exists(p2):
             DOCS.append((rel, open(p2).read()))
 
-cells = json.load(open(os.path.join(RES, "s149b_cell_table.json")))["cells"]
+def _kb_open(path):
+    """Plain or gzipped artifact: row-streams and tables ship gzipped in the package."""
+    import gzip
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        return gzip.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
+cells = json.load(_kb_open(os.path.join(RES, "s149b_cell_table.json")))["cells"]
 
 # Values that are legitimately "NN/56" but are NOT estimand cells: denominators and pass counts.
 EXCEPTION_VALUES = {
