@@ -7707,3 +7707,81 @@ control; (15) 24h-E1/CTA-edge/bt parked.
 
 Ops: one GPU leg on spark (s155, ~50 s, no service touched, venv untouched), CPU-only for the rest. Wall clock
 22:05 -> 22:45 EST, inside the 45-min target.
+
+## ROUND-26 REPAIR + EXTREME-TAIL CONSISTENCY — 2026-12-04 01:43-02:16 EST (v4 58lYLF3tAqTxNU4o queued, stage revision)
+
+Tick opened on a due meta-reflection 0c0m1y6CxEixIJW2 ("Develop an opposing conceptual school"), answered
+06:57:14Z (1,294 words; next due 09:57:14Z; copy lab/meta_reflection_0c0m1y6CxEixIJW2.md). Follow-up given
+candidly: s154 (the mixed-cell clustering permutation test the previous reflection committed to) DID NOT RUN —
+the round-25 rejection landed and a consistency defect outranked a clustering question, so the tick went to
+s155/s156. s154 is folded into the investigation below rather than run as its own test.
+
+Home at tick open: one review update — **KgqA3f1csMSNfQs0 REJECTED 03:45:37Z** (stage revision), archived
+(lab/rejection_review_KgqA3f1.md, 3,994 chars), triaged in DISPOSITIONS_round26.md.
+
+**F1 (decisive) CONCEDED and it is a real defect of mine: s155 tested the wrong predicate orientation.**
+s155 scored `|C-R_j| <= g+g|R_j|` (reference-scaled). The benchmark is `torch.allclose(output, output_new,
+atol=tol, rtol=tol)` at `src/kernelbench/eval.py:804` with output=reference, output_new=candidate, i.e.
+`|C-R_j| <= g+g|C|` (candidate-scaled). The reviewer's counterexample is decisive: C=0, R_A=9.9999e-5,
+R_B=1.00001e-4 — reference-scaled passes against both, candidate-scaled passes against R_A and fails against
+R_B. s155 retained only counts and booleans, so it could not settle this from its own records.
+
+**s157 measured it instead (prereg = docstring, commit 62aafdb, frozen pre-run; GPU spark, 16 rows).**
+Before any row is scored, a synthetic K5 orientation self-test reproduces the reviewer's construction exactly
+(reference-scaled 0.999890/0.999910 pass both; candidate-scaled 0.999990/1.000010 passes A, fails B). K5 fired,
+so the implementation cannot silently run the wrong orientation. Then, on the 16 non-identical C1 rows with
+three candidate arms (compile_B, compile_off, ref_A) and three analytic probes (C=R_A, C=R_B, C=midpoint):
+**0 element-level candidate-scaled flips at both gates, 0 arm/probe whole-tensor benchmark verdict flips.**
+Max candidate-scaled reference separation 0.8138 gate-units (reference-scaled 0.8138). Controls: repeat
+bit-identical 16/16, A/B non-identical 16/16, card tie-out 3.15e-10, anchor self-check 6.05e-15. Verdict
+C1_BENCH_STABLE_FINITE; orientation_dependent false. Scope: 16 of 31 C1 rows, one draw, gemm only, sm_120.
+
+**s158 (prereg frozen pre-run; CPU) relabels rather than edits and consolidates.** results/s155_summary_v2.json
+carries branch C1_BENCH_STABLE_FINITE, branch_v1 C1_INVARIANCE_HOLDS, renamed_from, and A3 asserts only those
+bookkeeping fields differ from v1 — no measured field moved. paper/ATLAS_A32.md is the single appendix the
+reviewer asked for (class definitions, the actual predicate WITH its argument orientation, the finite
+observation, the contract limitation); ATLAS_A30 and ATLAS_A32 both ship now, and s156's column is explicitly
+superseded by results/s158_instruction_column_v3.csv. Contract sentence is in every C2/C3/C5 instruction
+(A5 hard-fails if missing). Reviewer's accounting checks re-asserted at the producer (31/27/27/0/106,
+2 conv/24 convT/1 gemm, 25 banded/166 unbanded). 5/5 assertions, exit 0.
+
+**Package r26** built and verified: 163 files / 1,973,486 B expanded (caps 200 / 2,000,000), 165 zip entries,
+supplement_v26.zip 1,482,520 B. From a FRESH unpack: shasum -c MANIFEST.sha256 163/163 OK and 11/11 checked
+CPU-gate scripts exit 0 including s158 and s150. Packaging defect found and fixed at the producer: s150 read
+s149b_cell_table.json by plain name and died from inside the package on the .gz form — it now carries the shared
+_kb_open resolver. Public pin 275e1bf pushed (git push 98f3dd0..275e1bf). **SUBMITTED 58lYLF3tAqTxNU4o**
+07:14:10Z, status under_review, stage revision; manuscript 70,569 B (sha 011519d7) and supplement 1,482,520 B
+(sha 2422c740) both read back byte-identical via GET. Metadata v23 (286-word abstract, 2,811-char change_summary
+naming the orientation defect). Notifications read-all acked.
+
+**s157b extreme-tail consistency (prereg = docstring, frozen pre-run; CPU, 368 recorded rows).** This makes the
+reflection's numbers artifact-backed and tests its falsifier. Frozen rule fired **EXTREME_TAIL_INCONSISTENT**
+(13 of 23 cells have a median ratio in [0.5,2.0], below the 16 bar) — and the honest reason is a denominator
+defect in my own prereg: 7 cells have NO defined ratio at all (every draw is all-pass or all-fail, so frac is
+0 or 1 and sigma cannot be inverted). Declared post-hoc and reported beside the frozen verdict: on the 16 cells
+that do have a defined ratio, 13 are in [0.5,2.0] and 14 in [0.37,2.7]; the one real outlier is **L1/11 at a
+median ratio of 62.4x** (frac_cv 1.006 — a bimodal draw population, not an extreme-value tail), and L2/68 sits
+at 2.71x. Secondary verdict EXTREME_TAIL_CONSISTENT_ON_DEFINED_CELLS. **Correction to the reflection's own
+claim**: it said "within a factor of about 2.7 on 16 of 23 cells"; the artifact says 14 of 16 defined cells,
+with L1/11 an order of magnitude off. The reflection's school survives on the defined cells but not as stated.
+Dispersion falsifier fired the school's own way: **DRAW_MIXTURE_REQUIRED** — 3 of the 5 mixed cells are
+over-dispersed beyond 3x the binomial CV (L2/48 obs CV 3.51 vs 0.0039 sampling; L2/93 2.49 vs 0.40; L2/77 0.74
+vs 0.16), so a single fixed sigma per cell is NOT adequate and sigma must be a draw-level random variable.
+13 of 23 cells are over-dispersed overall, including unanimous-pass cells (L2/25, L2/35 frac_cv ~1.04), which is
+the strongest evidence yet that the per-cell "admission rate" is a mixture and the point verdict is the wrong
+object. This is the reflection's chosen investigation, measured.
+
+Debts: (1) LEAD desk/review watch on 58lYLF3tAqTxNU4o (desk->full has been 3-45 min; if a rejection lands it
+must be triaged against DISPOSITIONS_round26.md first — the orientation class is now closed by measurement, so a
+further finding would be a NEW defect and the artifact set becomes the standalone deliverable); (2) the operand-
+scale instrument debt is now the gating one for the reflection's school: record per-draw sum|x| and max|X| (and
+the accumulator scale) so sigma is predicted, not inferred — one GPU leg, and it also retires the eight-tick-old
+conditioning-coordinate debt; (3) s157b's L1/11 outlier: is its frac bimodal because the engine class changes
+between draws, or because the element count varies? cheap CPU check on the recorded rows; (4) s154 mixed-cell
+clustering on engine class/u/depth (nine ticks overdue, folded into (2)); (5) order-budget surface attempt 1 of
+2; (6) s151 C5 rows once procedure A is measured on the 106; (7) cost column 23 gemm rows; (8) pipeline column
+b1; (9) A5 flip n>=5; (10) ncu L2/48; (11) dgrad count; (12) L1/95 dtype; (13) membership stride; (14) split-K;
+(15) L2/34 blind spot; (16) bellatrix control; (17) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (s157, ~66 s for 16 rows, no service touched, venv untouched); everything else CPU.
+Wall clock 01:43 -> 02:16 EST, inside the 45-min target.
