@@ -1,0 +1,105 @@
+{
+ "script": "lab/s160b_dissociation.py",
+ "declared": "POST-HOC, written after s160 ran",
+ "source": "/Users/ckorhonen/rstation/kernelbench/lab/results/s160_operand_scale.jsonl",
+ "n_ok_rows": 116,
+ "n_cells": 8,
+ "d1_verdict": "DISSOCIATION_CONFIRMED",
+ "d1_cells_defined": 8,
+ "d1_cells_frac_gt_sigma": 8,
+ "d2_verdict": "PER_CELL_CONSTANT_MIXED",
+ "d2_stable_cells": 5,
+ "d2_const_span_across_cells": 73.9196118995707,
+ "d3_family": {
+  "elementwise": {
+   "n": 1,
+   "median_const": 2.1726310883030556e-05
+  },
+  "conv_transpose": {
+   "n": 3,
+   "median_const": 0.00027680364583408917
+  },
+  "conv": {
+   "n": 2,
+   "median_const": 4.6166183310334304e-05
+  },
+  "gemm": {
+   "n": 2,
+   "median_const": 9.926954340397624e-05
+  }
+ },
+ "d4_cancellation": [
+  {
+   "key": "1/11",
+   "op_class": "elementwise",
+   "rmsC": 64.08929591674494,
+   "op_rms": 0.5774321213811449,
+   "cancel_ratio": 110.99018143197753,
+   "const_over_u": 0.04449548468844658
+  },
+  {
+   "key": "2/100",
+   "op_class": "conv_transpose",
+   "rmsC": 0.04161497495809708,
+   "op_rms": 0.5773510912480837,
+   "cancel_ratio": 0.07207914835345036,
+   "const_over_u": 0.5668938666682146
+  },
+  {
+   "key": "2/25",
+   "op_class": "conv",
+   "rmsC": 0.5708029543393528,
+   "op_rms": 0.5773584313540912,
+   "cancel_ratio": 0.9886457412609986,
+   "const_over_u": 0.13375258150564073
+  },
+  {
+   "key": "2/48",
+   "op_class": "conv",
+   "rmsC": 0.500407551997052,
+   "op_rms": 0.5773431312036243,
+   "cancel_ratio": 0.8667420203888461,
+   "const_over_u": 0.055344105333488575
+  },
+  {
+   "key": "2/77",
+   "op_class": "conv_transpose",
+   "rmsC": 0.25961506699211423,
+   "op_rms": 0.5773438313583394,
+   "cancel_ratio": 0.44967150057065247,
+   "const_over_u": 0.3885046069526458
+  },
+  {
+   "key": "2/93",
+   "op_class": "conv_transpose",
+   "rmsC": 2.635260657157835e-05,
+   "op_rms": 0.5773545787283061,
+   "cancel_ratio": 4.564371279365824e-05,
+   "const_over_u": 3.2890889594532613
+  },
+  {
+   "key": "2/95",
+   "op_class": "gemm",
+   "rmsC": 0.31040626116567116,
+   "op_rms": 0.5773455384197677,
+   "cancel_ratio": 0.5376438207442865,
+   "const_over_u": 0.19444610723231998
+  },
+  {
+   "key": "2/98",
+   "op_class": "gemm",
+   "rmsC": 0.31401531234952734,
+   "op_rms": 0.5773455384197677,
+   "cancel_ratio": 0.5438949319830334,
+   "const_over_u": 0.2121619425503667
+  }
+ ],
+ "non_claims": [
+  "one seed family",
+  "sm_120",
+  "rev 423217d",
+  "harness-default reference, not the producer procedure",
+  "fp64 anchor is a chunked approximation",
+  "8 cells, so D3 is descriptive only"
+ ]
+}

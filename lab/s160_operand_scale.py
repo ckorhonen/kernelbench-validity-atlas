@@ -263,7 +263,7 @@ def main():
                           rho_obs_median=st.median([d["rho_obs"] for d in v["draws"]]),
                           rho_pred_median=st.median([d["rho_pred"] for d in v["draws"] if d["rho_pred"]]),
                           rms_out_median=st.median([d["rms_out"] for d in v["draws"]]),
-                          max_out_median=st.median([d["max_out"] for d in v["draws"]]))
+                          max_out_median=st.median([d["max_out"] for d in v["draws"]])))
 
     med = [c["ratio_median"] for c in cells if c["ratio_median"]]
     span = (max(med) / min(med)) if len(med) > 1 and min(med) > 0 else None
@@ -299,7 +299,7 @@ def main():
     for c in cells:
         print(f"{c['key']:>7} {c['op_class'][:14]:<14} n={c['n_draws']:>2} ratio_med={c['ratio_median']:.4f} "
               f"cv={c['ratio_cv']} rate={c['recorded_rate']:.3f} fobs={c['frac_obs_mean']:.3e} "
-              fpred=fpred_med, fratio={c['frac_ratio']}")
+              f"fpred={c['frac_pred_median']} fratio={c['frac_ratio']}")
 
 
 if __name__ == "__main__":

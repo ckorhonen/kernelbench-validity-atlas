@@ -7785,3 +7785,54 @@ b1; (9) A5 flip n>=5; (10) ncu L2/48; (11) dgrad count; (12) L1/95 dtype; (13) m
 
 Ops: one GPU leg on spark (s157, ~66 s for 16 rows, no service touched, venv untouched); everything else CPU.
 Wall clock 01:43 -> 02:16 EST, inside the 45-min target.
+
+## s160/s160b DONE 2026-12-04 06:20-07:05 EST — the operand-scale leg ran (the eight-tick conditioning debt is
+## closed); the sigma predictor fails on all three frozen clauses, and the failure is the school's own dissociation
+## confirmed 8/8 — the residual scale is draw-stable, the exceedance fraction is not
+
+Tick opened on an interrupted-tick strand: s160 was committed at bb58b65 last tick but never ran, and the
+committed file did not even parse (two mechanical defects — an unterminated f-string and an unclosed
+paren at the cells.append). Both fixed BEFORE the run and declared here; no measured line moved. s160 then
+ran on spark (185 s, 116/116 ok rows, no service touched, venv untouched): 7 cells x 16 draws (L1/11 x4),
+per-draw operand moments (numel/sum|x|/max|x|/rms|x|), reference-output moments, and sigma_meas = rms(C-R64)
+against a chunked fp64 anchor, with anchor self-check recorded. No fitted parameter anywhere.
+
+**All three frozen clauses fired, none repaired.** A1 SIGMA_PREDICTOR_FAILS (cell-median sigma_meas/sigma_pred
+spans 73.9x, pooled within-cell CV 1.727); B1 RATE_ORDERING_NOT_TRANSFERRED (Spearman .4286 over 8 cells);
+C1 RATE_PREDICTION_FALSIFIED (6/8 cells off >100x; worst L1/11 at 186,696x). The measured per-cell constant
+sigma_meas/rms|C| spans 2.17e-5 (0.044u) to 2.77e-4 (0.567u) with one cell at 3.289u (L2/93, where rms|C| is
+4.6e-5 against an operand rms of 0.577 — a 4.6e-5 cancellation ratio, so the u*rms|C| denominator is
+structurally wrong there). So the residual scale sits between 1/23 and 1/2 of the nominal TF32 mantissa
+rounding and which end is a per-cell property; the universal constant u=2^-11 does not ship.
+
+**s160b (declared POST-HOC, same 116 rows, no new measurement) answers the reflection's asymmetric test.**
+D1 DISSOCIATION_CONFIRMED 8/8: on every cell with a defined fraction the within-cell CV of sigma_meas is below
+the within-cell CV of frac (L2/100 0.006 vs 2.550; L1/11 0.003 vs 0.359; closest L2/95 0.009 vs 0.065). The
+scale is draw-stable, the fraction is not — the reflection's hypothesis is right, from its own data, and the
+62.4x it worried about is gone. D2 PER_CELL_CONSTANT_MIXED: 5/8 cells stable within CV<0.25 but the constant
+spans 73.9x across cells and 3 conv/convT cells are not stable within themselves. D3 family ordering
+(convT 2.77e-4 > gemm 9.93e-5 > conv 4.62e-5 > elementwise 2.17e-5) follows accumulation depth in the s103
+direction but is descriptive at n=3/2/2/1.
+
+Consequence: the rate column does not ship as a predictive model. s153b stands as a measurement (5/23 conv
+cells draw-dependent at 1e-4, 0/23 at 1e-2) and now has a measured reason — the rate is a bulk-shape probe,
+the scale and the normalised maximum are stable. s159's dimensionless recomputation remains valid; what it
+cannot do is be replaced by a closed-form prediction from the reference's own magnitude. Deliverable shape is
+unchanged and better justified: per-task measured constant where stable + class-level share + rate as a
+measured interval. Prose: paper/ATLAS_A33.md. MANUSCRIPT untouched => s50-s54 and provenance stand (declared).
+
+Next: (1) LEAD the s160b D2/D3 follow-up that is now cheap and decisive — the 3 unstable cells (L2/48, L2/93,
+L2/25) are exactly the cells where the constant moves within a task; test whether that instability is the
+engine class changing between draws (s112 found one engine per cell on 16/16 for L2/48/L2/93/L2/100, so a
+negative answer is informative) or the operand cancellation ratio moving, using the operand moments s160 now
+records — CPU, prereg in docstring, kill: no within-cell correlate at |Spearman|>=.4 => the instability is
+unattributed and the constant ships per-draw; (2) the same leg answers s154 (mixed-cell clustering) since
+s160 carries engine label + u + depth per draw; (3) order-budget surface attempt 1 of 2 (ten ticks overdue);
+(4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1;
+(7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K;
+(13) L2/34 blind spot; (14) bellatrix control; (15) package repack when a submission reopens (s160/s160b
+producers + artifacts must join the build lists); (16) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (s160, 185 s, 116 rows, no service touched, venv untouched); s160b CPU. Wall clock
+06:20 -> 07:05 EST, inside the 45-min target. Paper v2 (e_LdtyAsIgc2_vb9) went to version 2 published
+07:16:44Z — accepted; review notification read and acked.
