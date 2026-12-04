@@ -206,7 +206,8 @@ Two arms of the intervention are reported separately because they answer differe
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
 who wants to argue that the benchmark's reference is stable has to explain both numbers, and the engine-class
-number is the harder one because it involves no precision upgrade at all. The attribution is to the
+number is the harder one because it involves no precision upgrade in the storage dtype: the storage stays
+FP32 and what moves is TF32 permission, so arithmetic and dispatch move together. The attribution is to the
 intervention and its observed transitions, not to "engine class alone" as an isolated causal factor: 19
 Winograd and 2 SIMT rows are flag-inert, and 18 rows move tensor-op → Winograd without changing the delivered
 arm (§3.1).
@@ -459,8 +460,8 @@ shape, so they flip together.
 
 The baseline-arm row is the headline (§2.3): 56/56 under the default reference, 21/56 under tf32-off,
 4/56 under the anchor. The benchmark's own reference implementation passes its own check on every row when
-it is its own reference, on 21 rows when its arithmetic class is removed, and on 4 rows against exact
-arithmetic. Independently, the reference fails the fp64 anchor on 52/56 rows at the gate
+it is its own reference, on 21 rows when its arithmetic class is removed, and on 4 rows against the FP64
+accuracy anchor. Independently, the reference fails the fp64 anchor on 52/56 rows at the gate
 (`results/f24_verify.json`), which is the same fact stated from the other side.
 
 ## 3.4 The input-draw rate

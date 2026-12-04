@@ -68,7 +68,8 @@ Two arms of the intervention are reported separately because they answer differe
 The decomposition matters: 11/56 of the delivered-arm movement is attributable to the observed engine-class
 transition under the `cudnn.allow_tf32` intervention, and the remaining 10/56 requires the anchor. A reader
 who wants to argue that the benchmark's reference is stable has to explain both numbers, and the engine-class
-number is the harder one because it involves no precision upgrade at all. The attribution is to the
+number is the harder one because it involves no precision upgrade in the storage dtype: the storage stays
+FP32 and what moves is TF32 permission, so arithmetic and dispatch move together. The attribution is to the
 intervention and its observed transitions, not to "engine class alone" as an isolated causal factor: 19
 Winograd and 2 SIMT rows are flag-inert, and 18 rows move tensor-op → Winograd without changing the delivered
 arm (§3.1).

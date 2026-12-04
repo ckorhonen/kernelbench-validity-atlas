@@ -73,8 +73,8 @@ shape, so they flip together.
 
 The baseline-arm row is the headline (§2.3): 56/56 under the default reference, 21/56 under tf32-off,
 4/56 under the anchor. The benchmark's own reference implementation passes its own check on every row when
-it is its own reference, on 21 rows when its arithmetic class is removed, and on 4 rows against exact
-arithmetic. Independently, the reference fails the fp64 anchor on 52/56 rows at the gate
+it is its own reference, on 21 rows when its arithmetic class is removed, and on 4 rows against the FP64
+accuracy anchor. Independently, the reference fails the fp64 anchor on 52/56 rows at the gate
 (`results/f24_verify.json`), which is the same fact stated from the other side.
 
 ## 3.4 The input-draw rate

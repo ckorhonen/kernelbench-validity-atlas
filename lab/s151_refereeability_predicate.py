@@ -19,8 +19,13 @@ Populations:
 
 Classes (decision classes, mutually exclusive, assigned on P_dual at the 1e-4 gate):
   C1 REF_JUDGEABLE_SHIPPED : neither procedure exceeds. Instruction: judge the candidate
-      against the shipped reference (the reference is inside the budget under both
-      procedures, so the verdict is not reference-conditional at this gate).
+      against the shipped reference. (POST-HOC CLARIFICATION, declared: the frozen prereg's
+      rationale read "the reference is inside the budget under both procedures, so the verdict
+      is not reference-conditional at this gate". That implication is FALSE in general and was
+      withdrawn after the round-25 review: reference accuracy is a reference-side diagnostic and
+      does not certify candidate agreement — see the counterexample and the candidate-margin
+      measurement in lab/s155_c1_candidate_margin.py / results/s155_summary.json. The class
+      definition above is unchanged; only the rationale and the instruction text are.)
   C2 UNDECLARED_FLAG       : producer procedure (B) exceeds, environment default (A) does
       not. Instruction: judge against an accuracy anchor, because the exceedance exists
       only under a flag the harness never declares.

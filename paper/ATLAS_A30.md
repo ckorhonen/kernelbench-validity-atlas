@@ -17,7 +17,7 @@ does not depend on predicate orientation.
 
 | class | n | op classes | instruction |
 |---|---|---|---|
-| C1 REF_JUDGEABLE_SHIPPED | 31 | convT 7, gemm 18, conv 6 | judge against the shipped reference |
+| C1 REF_JUDGEABLE_SHIPPED | 31 | convT 7, gemm 18, conv 6 | judge against the shipped reference; agreement is bounded, not invariant (see "C1, demoted" below) |
 | C2 UNDECLARED_FLAG | 27 | gemm 27 | judge against an accuracy anchor: exceedance exists only under an undeclared flag |
 | C3 REF_OUT_OF_BUDGET | 27 | convT 24, conv 2, gemm 1 | judge against an accuracy anchor: shipped reference is out of budget under both procedures |
 | C4 DEFAULT_ONLY | 0 | — | (expected empty; the producer procedure adds TF32 permission, it does not remove it) |
@@ -27,6 +27,38 @@ Prereg counts were C1 31 / C2 27 / C3 27 / C4 0 / C5 106 / P_dual 85 and the run
 exactly (`prereg_drift: {}`). The reference-side gate-failure count on the same 85 tasks is 27 under
 the environment default and 54 under the producer-chosen procedure — a factor of two from a flag the
 harness never declares (0 grep hits at rev 423217d).
+
+## C1, demoted after the round-25 review (measured, not argued)
+
+The v2 revision was rejected for one substantive reason: s151's C1 rationale reasoned from REFERENCE accuracy
+to CANDIDATE agreement ("both procedures' references are inside the anchor budget, so the verdict is not
+reference-conditional at this gate"). That implication is false. With anchor $H=0$, $R_A=-9\times10^{-5}$,
+$R_B=+9\times10^{-5}$ and $C=+9\times10^{-5}$, both references sit at $\rho=0.9$ (C1 by construction) while
+$C$ passes against $R_B$ and fails against $R_A$, since $|C-R_A|=1.8\times10^{-4}$ exceeds the candidate-scaled
+budget $10^{-4}+10^{-4}|C|$. Sixteen of the 31 C1 cards record nonidentical A/B reference outputs, and s151
+contained no candidate-margin test on them.
+
+That gap is now measured rather than conceded (`lab/s155_c1_candidate_margin.py`, prereg in its docstring,
+frozen pre-run; `results/s155_summary.json`, `results/s155_c1_candidate_margin.jsonl`). On the 16
+non-identical C1 rows at the s110 draw, with R_A, R_B, the chunked fp64 anchor and three candidate arms
+(compile_B, compile_off, ref_A):
+
+- **Zero element-level verdict flips** on 134,584,749 elements per arm: no tested candidate passes against one
+  reference and fails against the other at either 1e-4 or 1e-2 (flip counts 0/0 for all three arms).
+- **The reference pair is separated by up to 0.8138 gate-units** ($\rho_{AB}=\max_x|R_A-R_B|/(g+g|R_B|)$), so a
+  candidate whose own margin to the shipped reference sits inside that band can flip. The measured bound is
+  printed per row, not asserted.
+- Controls: K1 repeat bit-identical 16/16, K4 A/B non-identical 16/16 (the population definition), K3 tie-out
+  to the cards 3.2e-10, anchor self-check <=5.8e-15 where recorded.
+- The 15 bit-identical C1 rows are invariant by construction ($\rho_{AB}=0$).
+
+So C1's instruction ships as a descriptive summary: judge against the shipped reference, with the reference
+pair's measured separation stated as the bound, and **no invariance claim**. The reviewer's second point is
+also accepted: instructing the other classes to use an accuracy anchor changes the evaluation contract, and
+the diagnostic counts do not validate that policy — the anchor instruction is a declared remedy for an
+out-of-budget or undeclared-flag reference, not a demonstration that it reproduces benchmark agreement.
+The C3 limitation is corrected to its measured composition: 26 conv/conv_transpose rows and one gemm row
+(L2/14), which is what the flag-inertness test covers (`results/s156_summary.json`, assertion A2).
 
 ## Mechanism test — supported, with its scope stated
 
@@ -65,6 +97,7 @@ L1 106/191 cards have no procedure-A measurement; class provisional.
 L2 the chunked fp64 anchor is an approximation (self-check rel 0.0 where recorded; whole-model
 fallback declared per card).
 L3 sm_120, repo rev 423217d, one draw per task for the card population.
-L4 the 27 C3 rows rest on one effective realization; `cudnn.allow_tf32` does move conv (s139).
+L4 the 26 conv/conv_transpose C3 rows rest on one effective realization; the 27th C3 row is gemm (L2/14);
+   `cudnn.allow_tf32` does move conv (s139).
 L5 "unrefereeable" means the shipped reference is out of the benchmark's own budget; the anchor
 remedy is the instruction, not a claim that no correct verdict exists.
