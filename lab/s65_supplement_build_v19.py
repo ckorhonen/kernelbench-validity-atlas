@@ -980,7 +980,8 @@ def build_dispositions():
     +4.13%, which the S56 rerun corrected). Reading the files is the fix.
     """
     parts = []
-    for name in ("DISPOSITIONS_round18.md", "DISPOSITIONS_round16.md", "DISPOSITIONS_round15.md", "DISPOSITIONS_round6.md", "supplement_v6/DISPOSITIONS.md"):
+    for name in ("DISPOSITIONS_round25.md", "DISPOSITIONS_round18.md", "DISPOSITIONS_round16.md",
+                 "DISPOSITIONS_round15.md", "DISPOSITIONS_round6.md", "supplement_v6/DISPOSITIONS.md"):
         p = os.path.join(ROOT, name)
         if not os.path.exists(p):
             errors.append(f"missing disposition map {name}")
