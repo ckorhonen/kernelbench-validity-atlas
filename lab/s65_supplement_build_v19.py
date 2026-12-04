@@ -59,7 +59,7 @@ BUILDER_ID = "s65_supplement_build_v19"
 PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
 REPO_BUILD = not PACKAGE_CONTEXT
 OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v23")
-META_FILE = "submit_metadata_r23c.json"
+META_FILE = "submit_metadata_v22.json"
 BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
@@ -70,6 +70,7 @@ cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b
 s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_diversity.py s61_round17_verify.py s62_resolution.py s64_split_manuscript.py
 s141_class_key.py s141_analysis.py s143_guard_selftest.py s145_delivery_policies.py s145b_table.py s146_estimand_recompute.py
 s147_reference_intervention.py s148_label_audit.py s148b_audited_census.py s149b_cell_table.py s150_prose_binding.py s151_refereeability_predicate.py s152_band_eligibility.py
+s156_instruction_column.py
 
 """.split()
 
@@ -82,6 +83,7 @@ tuple_test.py tuple_surface.py s57_supplement_build_v9.py e59b_ratio_record.py e
 r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py s141_blind_profile.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
 s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py s144_b1_ladder.py
+s155_c1_candidate_margin.py
 """.split()
 
 SHIP_LOOSE = ["s65_supplement_build_v19.py"]
@@ -165,6 +167,7 @@ s94_analysis.json s94_nonconv_decomp.jsonl s94_nonconv_decomp_summary.json s95_a
 s96_amplitude_mechanism.jsonl s96_analysis.json s96b_ratio_argmax.jsonl s96b_analysis.json s99_analysis.json s99_conditioning.jsonl
 s99_conditioning_summary.json s99_instrument.json
 s105b_map_engine_class.jsonl s105_map_base_rate.json s105_map_base_rate.csv s114b_engine_relabel.json s105c_map_join.json s113_label_census.json
+s155_summary.json s155_c1_candidate_margin.jsonl s156_summary.json s156_instruction_column_v2.csv
 """.split()
 
 # r1_times.json lives at lab/ (not lab/results/) and r45_rider_adm.py requires it; the reviewer flagged
@@ -172,7 +175,7 @@ s105b_map_engine_class.jsonl s105_map_base_rate.json s105_map_base_rate.csv s114
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v20.json": "submission_metadata_v20.json"}
+ROOT_FILES = {"submission_metadata_v22.json": "submission_metadata_v22.json"}
 
 # v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
 # shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.
@@ -627,11 +630,31 @@ def main():
     # dirs count as zip entries on this platform (measured 422 too_many_files above 200), so fold
     # cited-only results until the tree is inside the cap with a little headroom.
     while _entries() > 193:
+        # round-25 repair: the frozen CITED_ONLY list is hand-maintained and ran out at 208 entries,
+        # which is over the measured 200 cap. Fall back to any loose result that no packaged script
+        # opens by name (PROTECTED_RESULTS is the trace-recorded set); the self-correcting restore
+        # loop below pulls back anything a script turns out to need, so this is safe by construction.
         cand = [fn for fn in CITED_ONLY if os.path.exists(os.path.join(OUT, "results", fn))]
+        if not cand:
+            # Conservative fallback: fold only artifacts that are BOTH absent from PROTECTED_RESULTS
+            # (the open() trace) and not named literally in any packaged CPU script. Source-text
+            # matching is weaker than a trace, so intersecting the two is the safe direction.
+            src = ""
+            for _n in CPU_RUNNABLE:
+                _p = os.path.join(OUT, "kernels", _n)
+                if os.path.exists(_p):
+                    src += open(_p).read()
+            cand = [fn for fn in sorted(os.listdir(os.path.join(OUT, "results")))
+                    if fn != "evidence_v7.tar.gz"
+                    and (fn[:-3] if fn.endswith(".gz") else fn) not in PROTECTED_RESULTS
+                    and (fn[:-3] if fn.endswith(".gz") else fn) not in src
+                    and not any(fn.startswith(pfx) for pfx in
+                                ("b2_", "e1_triad", "a7b_", "b1_", "a8_", "a9_", "calibration"))]
         if not cand:
             break
         fn = cand[0]
-        CITED_ONLY.remove(fn)
+        if fn in CITED_ONLY:
+            CITED_ONLY.remove(fn)
         tar_path = os.path.join(OUT, "results", "evidence_v7.tar.gz")
         payload = {}
         if os.path.exists(tar_path):
@@ -1006,7 +1029,10 @@ def build_meta(pin, base=None):
         "built": __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d"),
         "repository": "https://github.com/ckorhonen/kernelbench-validity-atlas",
         "repository_commit": pin,
-        "previous_submission_id": meta["previous_submission_id"],
+        # round-25 repair: a new VERSION of an accepted paper carries paper_id and no
+        # previous_submission_id (the API lesson from the v2 submission); do not KeyError on it.
+        "previous_submission_id": meta.get("previous_submission_id"),
+        "paper_id": meta.get("paper_id"),
         "paper_sections": ["p1", "p2", "p3", "p4", "p5", "p6"],
         "audits": {"s50": counts("s50_prose_audit.json"), "s51": counts("s51_prose_audit.json"),
                    "s52": counts("s52_prose_audit.json"), "s53": counts("s53_intro_audit.json"),

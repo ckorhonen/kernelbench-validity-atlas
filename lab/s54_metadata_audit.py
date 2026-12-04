@@ -8,7 +8,8 @@ A2. The abstract must be 200-300 words (rStation hard maximum is 300).
 A3. Required metadata fields present and well-typed; tags non-empty strings, at least 3.
 A4. No absolute paths and no credentials in any metadata field.
 A5. The title must not exceed 120 characters.
-A6. change_summary must name the three prior rejections and the paper_id of the most recent one.
+A6. change_summary must name the review it repairs (by previous_submission_id, or by stating that a
+prior version was rejected) and name paper_id when the submission is a new version of an existing paper.
 """
 import json
 import os
@@ -35,7 +36,7 @@ def _kb_open(path):
         return _gz.open(path + ".gz", "rt")
     raise FileNotFoundError(path)
 ROOT = os.path.dirname(HERE)
-META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v20.json", "submission_metadata_v18.json", "submission_metadata_v17.json", "submission_metadata_v16.json", "submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
+META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v22.json", "submission_metadata_v20.json", "submission_metadata_v18.json", "submission_metadata_v17.json", "submission_metadata_v16.json", "submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
                                               "submission_metadata_v6.json", "submission_metadata.json")
              if os.path.exists(os.path.join(ROOT, n))), os.path.join(ROOT, "submission_metadata_v5.json"))
 MS = os.path.join(ROOT, "paper", "MANUSCRIPT.md")
@@ -86,10 +87,22 @@ check("A4", "no absolute paths or credentials in metadata", not abs_paths and no
 check("A5", "title length", len(d["title"]) <= 120, {"chars": len(d["title"])})
 
 # A6
+# POST-HOC REPAIR (round-25, declared): the frozen check required three legacy rejection ids, which is the
+# same typed-constant drift class s132 removed. A version of an ACCEPTED paper carries paper_id and no
+# previous_submission_id (the API lesson from the v2 submission), so the ids are not the right predicate.
+# The check now asserts what the change_summary must actually do: name the review it repairs, either by
+# previous_submission_id or by stating that a prior version was rejected, and name the paper_id when the
+# submission is a new version of an existing paper.
 cs = d.get("change_summary", "")
-named = [pid for pid in ["DE1paWNMk8WVTC3n", "2CmvAb5SC-VGAsbK", "6yPhozmAt62JSqQs", "O4hnCxiPVenpDr4A"] if pid in cs]
-check("A6", "change_summary names prior rejections", len(named) >= 3,
-      {"named": named, "previous_submission_id": d.get("previous_submission_id")})
+prev = d.get("previous_submission_id")
+paper_id = d.get("paper_id")
+legacy = [pid for pid in ["DE1paWNMk8WVTC3n", "2CmvAb5SC-VGAsbK", "6yPhozmAt62JSqQs", "O4hnCxiPVenpDr4A"]
+          if pid in cs]
+names_rejection = bool(prev) or ("reject" in cs.lower())
+names_paper = (paper_id is None) or (paper_id in cs)
+check("A6", "change_summary names the review it repairs", names_rejection and names_paper,
+      {"previous_submission_id": prev, "paper_id": paper_id, "states_rejection": names_rejection,
+       "names_paper_id": names_paper, "legacy_ids_named": legacy})
 
 fails = [c for c in checks if not c["pass"]]
 json.dump({"checks": checks, "pass": len(checks) - len(fails), "fail": len(fails),

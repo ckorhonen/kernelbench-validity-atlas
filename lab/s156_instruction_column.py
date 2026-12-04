@@ -63,18 +63,24 @@ INSTR = {
 errors = []
 
 
+def _kb_open(path):
+    """Plain or gzipped artifact (row-streams ship gzipped in the package)."""
+    import gzip
+    if os.path.exists(path):
+        return open(path)
+    if os.path.exists(path + ".gz"):
+        return gzip.open(path + ".gz", "rt")
+    raise FileNotFoundError(path)
+
+
 def load(n):
-    p = os.path.join(RES, n)
-    if os.path.exists(p + ".gz") and not os.path.exists(p):
-        import gzip
-        return json.load(gzip.open(p + ".gz", "rt"))
-    return json.load(open(p))
+    return json.load(_kb_open(os.path.join(RES, n)))
 
 
 def main():
     pred = load("s151_predicate.json")
     s155 = load("s155_summary.json")
-    cards = [json.loads(l) for l in open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
+    cards = [json.loads(l) for l in _kb_open(os.path.join(RES, "s135_reference_cards_v2.jsonl"))]
 
     counts = collections.Counter(r["class"] for r in pred["rows"])
     c3_ops = collections.Counter(r["op_class"] for r in pred["rows"] if r["class"] == "C3")
@@ -109,7 +115,7 @@ def main():
     # recompute max rho_AB from the row file rather than trusting the summary field
     max_ab = 0.0
     ab_rows = []
-    with open(os.path.join(RES, "s155_c1_candidate_margin.jsonl")) as f:
+    with _kb_open(os.path.join(RES, "s155_c1_candidate_margin.jsonl")) as f:
         for line in f:
             r = json.loads(line)
             if not r.get("ok"):

@@ -217,6 +217,24 @@ ck("B11", within == 5 and 2.2 <= c6.get("measured_over_R3", 0) <= 2.5,
 
 d1 = load("e1_triad.json")
 d2 = load("e1_triad_day2.json")
+# round-25 repair: packaged layout may carry these two cited artifacts only inside evidence_v7.tar.gz.
+if not d1 or not d2:
+    import io as _io, tarfile as _tf, gzip as _gz
+    _evp = os.path.join(_res_dir(HERE), "evidence_v7.tar.gz")
+    if os.path.exists(_evp):
+        with _tf.open(_evp, "r:gz") as _t:
+            for _m in _t.getmembers():
+                _b = os.path.basename(_m.name)
+                for _want, _set in (("e1_triad.json", "d1"), ("e1_triad_day2.json", "d2")):
+                    if _b in (_want, _want + ".gz"):
+                        _data = _t.extractfile(_m).read()
+                        if _b.endswith(".gz"):
+                            _data = _gz.decompress(_data)
+                        _obj = json.loads(_data.decode())
+                        if _set == "d1":
+                            d1 = _obj
+                        else:
+                            d2 = _obj
 
 
 def sat(rows):

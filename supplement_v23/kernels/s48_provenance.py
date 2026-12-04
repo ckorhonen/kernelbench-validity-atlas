@@ -42,7 +42,12 @@ def _tar_index():
             with tarfile.open(EVIDENCE_TAR, "r:gz") as tf:
                 for m in tf.getmembers():
                     if m.isfile():
-                        _tar_cache[os.path.basename(m.name)] = tf.extractfile(m).read()
+                        _b = os.path.basename(m.name)
+                        _data = tf.extractfile(m).read()
+                        _tar_cache[_b] = _data
+                        # a gzipped member answers for the plain name too (round-25 repair)
+                        if _b.endswith(".gz"):
+                            _tar_cache[_b[:-3]] = _data
     return _tar_cache
 
 

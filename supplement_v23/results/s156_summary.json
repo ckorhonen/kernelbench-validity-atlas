@@ -1,0 +1,70 @@
+{
+ "script": "lab/s156_instruction_column.py",
+ "prereg": "docstring, frozen before run",
+ "checks": [
+  {
+   "id": "A1",
+   "ok": true,
+   "got": {
+    "C3": 27,
+    "C1": 31,
+    "C2": 27,
+    "C5": 106
+   },
+   "expected": {
+    "C1": 31,
+    "C2": 27,
+    "C3": 27,
+    "C4": 0,
+    "C5": 106
+   }
+  },
+  {
+   "id": "A2",
+   "ok": true,
+   "got": {
+    "conv_transpose": 24,
+    "conv": 2,
+    "gemm": 1
+   },
+   "expected": {
+    "conv": 2,
+    "conv_transpose": 24,
+    "gemm": 1
+   }
+  },
+  {
+   "id": "A3",
+   "ok": true,
+   "tested": 16,
+   "element_flips": 0,
+   "verdict_flip_rows": []
+  },
+  {
+   "id": "A4",
+   "ok": true,
+   "n_rows": 16,
+   "max_rho_AB": 0.8138362231628317,
+   "summary_max": null,
+   "note": "summary field is null because the frozen rule fired HOLDS; recomputed here"
+  },
+  {
+   "id": "A5",
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "n_rows": 191,
+ "c3_gemm_rows": [
+  [
+   2,
+   14
+  ]
+ ],
+ "max_rho_AB": 0.8138362231628317,
+ "s155_tested": 16,
+ "s155_element_flips": 0,
+ "instruction_C1": "judge against the shipped reference; the reference pair is separated by up to 0.8138 gate-units on 16 tested rows (max over rows), and no tested candidate arm changed its verdict between the two references at either gate, so agreement is bounded rather than invariant",
+ "instruction_C3": "judge against an accuracy anchor: the shipped reference is out of budget under both procedures (26 conv-family rows, 1 gemm row)",
+ "note": "C1 is demoted to a descriptive summary: reference accuracy is a reference diagnostic, and the candidate-margin test bounds \u2014 but does not certify \u2014 verdict invariance."
+}

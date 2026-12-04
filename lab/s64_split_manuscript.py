@@ -153,7 +153,12 @@ if os.path.exists(_evp):
     with _tf.open(_evp, "r:gz") as _t:
         for _m in _t.getmembers():
             if _m.isfile():
-                _ev[os.path.basename(_m.name)] = True
+                _b = os.path.basename(_m.name)
+                _ev[_b] = True
+                # round-25 repair: members may themselves be gzipped, and a citation names the plain
+                # artifact. Index both forms so availability is a property of the member, not its suffix.
+                if _b.endswith(".gz"):
+                    _ev[_b[:-3]] = True
 missing = sorted(c for c in cited
                  if not (os.path.exists(os.path.join(RES, c))
                          or os.path.exists(os.path.join(RES, c + ".gz"))

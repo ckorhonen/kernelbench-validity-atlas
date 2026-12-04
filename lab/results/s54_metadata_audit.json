@@ -46,15 +46,14 @@
   },
   {
    "id": "A6",
-   "name": "change_summary names prior rejections",
+   "name": "change_summary names the review it repairs",
    "pass": true,
    "detail": {
-    "named": [
-     "DE1paWNMk8WVTC3n",
-     "2CmvAb5SC-VGAsbK",
-     "6yPhozmAt62JSqQs"
-    ],
-    "previous_submission_id": "RwmAt2iuSiGRKihx"
+    "previous_submission_id": null,
+    "paper_id": "kernelbench_1",
+    "states_rejection": true,
+    "names_paper_id": true,
+    "legacy_ids_named": []
    }
   }
  ],

@@ -373,7 +373,21 @@ elif os.path.exists(b2c + ".gz"):
     import gzip as _gz
     n_rows = sum(1 for _ in _gz.open(b2c + ".gz", "rt"))
 else:
+    # round-25 repair: the packaged layout may carry this row-stream only inside evidence_v7.tar.gz
+    # (its member may itself be gzipped). Resolve from the archive before declaring it absent.
     n_rows = None
+    _evp = os.path.join(RES, "evidence_v7.tar.gz")
+    if os.path.exists(_evp):
+        import io as _io, tarfile as _tf, gzip as _gz
+        with _tf.open(_evp, "r:gz") as _t:
+            for _m in _t.getmembers():
+                _b = os.path.basename(_m.name)
+                if _b in ("b2_failure_corpus.jsonl", "b2_failure_corpus.jsonl.gz"):
+                    _data = _t.extractfile(_m).read()
+                    if _b.endswith(".gz"):
+                        _data = _gz.decompress(_data)
+                    n_rows = sum(1 for _ in _io.BytesIO(_data))
+                    break
 ck("C27", n_rows == 180, n_rows)
 
 a7b = load("a7b_precision_policy.json")

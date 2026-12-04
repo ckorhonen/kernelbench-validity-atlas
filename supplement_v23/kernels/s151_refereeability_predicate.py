@@ -19,8 +19,13 @@ Populations:
 
 Classes (decision classes, mutually exclusive, assigned on P_dual at the 1e-4 gate):
   C1 REF_JUDGEABLE_SHIPPED : neither procedure exceeds. Instruction: judge the candidate
-      against the shipped reference (the reference is inside the budget under both
-      procedures, so the verdict is not reference-conditional at this gate).
+      against the shipped reference. (POST-HOC CLARIFICATION, declared: the frozen prereg's
+      rationale read "the reference is inside the budget under both procedures, so the verdict
+      is not reference-conditional at this gate". That implication is FALSE in general and was
+      withdrawn after the round-25 review: reference accuracy is a reference-side diagnostic and
+      does not certify candidate agreement — see the counterexample and the candidate-margin
+      measurement in lab/s155_c1_candidate_margin.py / results/s155_summary.json. The class
+      definition above is unchanged; only the rationale and the instruction text are.)
   C2 UNDECLARED_FLAG       : producer procedure (B) exceeds, environment default (A) does
       not. Instruction: judge against an accuracy anchor, because the exceedance exists
       only under a flag the harness never declares.
@@ -55,8 +60,9 @@ LIMITS (fixed, to ship with the predicate):
   L2 the chunked fp64 anchor is an approximation (self-check rel 0.0 where recorded, but a
      whole-model fallback exists and is declared per card).
   L3 scope is sm_120, repo rev 423217d, one draw per task for the card population.
-  L4 the 27 C3 conv rows rest on one effective realization; the class is not a claim that
-     no flag exists that moves conv (s139 shows cudnn.allow_tf32 does move it).
+  L4 the 26 C3 conv/conv_transpose rows rest on one effective realization (the 27th C3 row is
+     gemm, L2/14, and is out of budget for a reason other than the flag); the class is not a claim
+     that no flag exists that moves conv (s139 shows cudnn.allow_tf32 does move it).
   L5 'unrefereeable' here means the shipped reference is out of the benchmark's own budget;
      the anchor remedy is the instruction, not a claim that no correct verdict exists.
 
@@ -230,7 +236,8 @@ def main():
             "L1 106/191 cards have no procedure-A measurement; class provisional",
             "L2 chunked fp64 anchor is an approximation; whole-model fallback declared per card",
             "L3 sm_120, rev 423217d, one draw per task for the card population",
-            "L4 the 27 C3 conv rows rest on one effective realization; cudnn.allow_tf32 does move conv (s139)",
+            "L4 the 26 C3 conv/conv_transpose rows rest on one effective realization (the 27th C3 row is "
+            "gemm, L2/14, out of budget for a reason other than the flag); cudnn.allow_tf32 does move conv (s139)",
             "L5 'unrefereeable' = the shipped reference is out of the benchmark's own budget; the anchor remedy is the instruction",
         ],
     }
