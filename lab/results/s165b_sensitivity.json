@@ -1,0 +1,133 @@
+{
+ "script": "lab/s165b_sensitivity.py",
+ "declared": "POST-HOC; s165's frozen rule recomputed with the structurally-invalid denominator cell excluded; both numbers reported",
+ "excluded_cells": [
+  "2/93"
+ ],
+ "exclusion_criterion": "rms|C|/rms|X| < 1e-3 (measured, recorded in s160)",
+ "cancel_ratios": {
+  "2/48": 0.9168249723717463,
+  "2/98": 0.5591288436590593,
+  "2/95": 0.5371135115879863,
+  "2/77": 0.42685518911980164,
+  "2/100": 0.07256639024486237,
+  "2/25": 1.010752040697589,
+  "2/93": 8.490899436240875e-05,
+  "1/11": 111.22815044238158
+ },
+ "n_cells_kept": 7,
+ "families": {
+  "conv": {
+   "n_cells": 2,
+   "n_span": 13.346394692789385,
+   "slope": 0.23124972690638004,
+   "r2": 1.0,
+   "implied_ratio": 1.820707198876591,
+   "spread": 1.82070719887659,
+   "gaussian_ratio": 1.0782848726804546
+  },
+  "conv_transpose": {
+   "n_cells": 2,
+   "n_span": 424175.0,
+   "slope": 0.084952771641621,
+   "r2": 1.0,
+   "implied_ratio": 3.006599293735924,
+   "spread": 3.0065992937359245,
+   "gaussian_ratio": 1.6430099891341206
+  },
+  "elementwise": {
+   "n_cells": 1,
+   "n_span": 1.0,
+   "slope": null,
+   "r2": null,
+   "implied_ratio": null,
+   "spread": null,
+   "gaussian_ratio": null
+  },
+  "gemm": {
+   "n_cells": 2,
+   "n_span": 8192.0,
+   "slope": 0.10711652687111582,
+   "r2": 1.0,
+   "implied_ratio": 2.6253592444205296,
+   "spread": 2.6253592444205296,
+   "gaussian_ratio": 1.51657508881031
+  }
+ },
+ "eligible": [
+  "conv",
+  "conv_transpose",
+  "gemm"
+ ],
+ "verdict": "MIXED",
+ "s165_verdict": "MIXED",
+ "ms_cv_median_kept": 0.09529460569564413,
+ "ms_cv_max_kept": 0.23456884139188885,
+ "ms_cv_by_cell": {
+  "2/25": 0.18455238593444187,
+  "2/48": 0.23456884139188885,
+  "2/77": 0.11716559200045337,
+  "2/100": 0.04829108277587294,
+  "1/11": 0.03465146647151699,
+  "2/98": 0.09529460569564413,
+  "2/95": 0.0475726245389774
+ },
+ "cells_kept": [
+  {
+   "key": "2/25",
+   "family": "conv",
+   "N": 8258048,
+   "ms_median": 6.717235380635021,
+   "ms_cv": 0.18455238593444187,
+   "cancel": 1.010752040697589
+  },
+  {
+   "key": "2/48",
+   "family": "conv",
+   "N": 110215168,
+   "ms_median": 12.230118814070714,
+   "ms_cv": 0.23456884139188885,
+   "cancel": 0.9168249723717463
+  },
+  {
+   "key": "2/77",
+   "family": "conv_transpose",
+   "N": 2048,
+   "ms_median": 2.9012464048850157,
+   "ms_cv": 0.11716559200045337,
+   "cancel": 0.42685518911980164
+  },
+  {
+   "key": "2/100",
+   "family": "conv_transpose",
+   "N": 868710400,
+   "ms_median": 8.722885391881178,
+   "ms_cv": 0.04829108277587294,
+   "cancel": 0.07256639024486237
+  },
+  {
+   "key": "1/11",
+   "family": "elementwise",
+   "N": 805306368,
+   "ms_median": 6.350416892636187,
+   "ms_cv": 0.03465146647151699,
+   "cancel": 111.22815044238158
+  },
+  {
+   "key": "2/98",
+   "family": "gemm",
+   "N": 1024,
+   "ms_median": 3.344973120165166,
+   "ms_cv": 0.09529460569564413,
+   "cancel": 0.5591288436590593
+  },
+  {
+   "key": "2/95",
+   "family": "gemm",
+   "N": 8388608,
+   "ms_median": 8.7817561033638,
+   "ms_cv": 0.0475726245389774,
+   "cancel": 0.5371135115879863
+  }
+ ]
+}

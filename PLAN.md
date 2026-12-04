@@ -1775,3 +1775,23 @@ ATLAS_A33/A34/A35, ship s142_protected_results.json); (3) per-draw engine labels
 (4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1;
 (7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K;
 (13) L2/34 blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
+
+## ACTIVE LANE: per-task tuple + within-family N sweep — opened 2026-12-04 21:22Z (strategic plan xC5kWF9PQKlEx1uX)
+
+The strategic reflection's plan is submitted and Step 1+2 executed in the same tick (s165/s165b: MIXED). The
+cross-cell scaling law is OPEN: within-family max/sigma rises faster than sqrt(2 ln N) in every family
+(1.82/2.63/3.01x vs 1.08/1.52/1.64x) and family separates cells N does not, so neither EXCHANGEABLE nor
+PATCH_STRUCTURED fires and the tuple ships as a measured per-task table.
+
+Next: (1) LEAD the within-family N sweep at fixed shape — one conv and one gemm kernel, batch varied over
+>=5 levels, max/sigma and sigma recorded per level, prereg with the same S1/S2 bars but N now separated from
+depth; this is the only design that answers the branch (one GPU leg); (2) package repack when a submission
+reopens (register s157b-s165b + ATLAS_A33-A37, ship s142_protected_results.json); (3) per-draw engine labels
+for the 5 unlabelled cells; (4) s151 C5 rows; (5) cost column 23 gemm rows; (6) pipeline column b1; (7) A5
+flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K; (13) L2/34
+blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
+
+Standing rules from the reflection, binding on this lane: every rate claim ships its numerator; anchor
+contamination is a scope condition (L2/100 anchor-limited, self-check 3.07e-4 vs sigma ~1e-5); a reproduction
+counts only with one independently measured input; name the user or mark it documentation; no second object
+re-scoping without a fired falsifier.

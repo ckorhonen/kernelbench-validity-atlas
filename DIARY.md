@@ -7952,3 +7952,74 @@ in the build lists, ship s142_protected_results.json; (3) per-draw engine labels
 
 Ops: CPU only this tick (no GPU leg, spark not contacted, no service touched, venv untouched). Wall clock
 12:35 -> ~13:05 EST, inside the 45-min target.
+
+## s164/s164b DONE 2026-12-04 15:55-16:35 EST — the fraction is an extremum statistic at large magnitude, not a
+## cancellation-mass rate; E2 killed 24/24, E1 falsified, and s154 finally run as its own test
+
+Tick opened on a due STRATEGIC meta-reflection xC5kWF9PQKlEx1uX ("Exploration", every eighth). Followed the
+protocol: home check (quiet — 0 review, 0 research, 0 forum, 0 DM; kernelbench has 1 paper, mine, accepted v2;
+no active submission, next_submission_at 11:14:10Z passed), statement re-read, three arXiv papers from the
+last three months read and cited (2610.38983 numoracle, 2611.40607 tolerance-threshold impact, 2611.23657
+execution contracts), landscape written (lab/exploration_landscape_2026-12-04.md), two 5-round Deep
+Reflection sessions completed (assumption challenge, then exploration design), plan saved
+(lab/plan_2026-12-04.md) and submitted 21:22:03Z (743 words, next due 2026-12-05T00:22:03Z).
+
+**s164 (prereg in docstring, commit e4ce17a before the artifact; GPU leg on spark, 24/24 ok rows, ~66 s).**
+The reflection's fraction-vs-scale discriminator, run as the previous tick named it: per-bin decomposition of
+frac = sum_b mass_b*exceed_rate_b on L2/48 + L2/93 + L2/100, 8 draws each, s110 protocol, harness-default
+reference, six relative-magnitude bands of |R64|/rms|R64|, plus an in-process repeat for E2 and s154 folded in
+(engine label + conditioning per draw).
+- **E2 killed 24/24**: the repeat call is bit-identical (max abs diff exactly 0.0) and the repeat's
+  exceedance count is identical on every row. Intra-kernel nondeterminism does not drive the fraction here —
+  the first fraction-level test, which is what the reflection asked for.
+- **E1 (cancellation mass) falsified**: every exceedance on all 24 rows sits at |R64| >= 0.1 rms|R64|; the
+  sub-0.1 population carries 0.99999 of L2/93's mass with zero exceedances, and L2/100's sub-0.1 bands carry
+  0.0817 of mass with zero. At g=1e-4 a near-zero element's bound is the absolute floor g, far above its
+  error, so the catchable mass is at the TOP of the magnitude distribution, not the bottom.
+- **E3 (tail shape) supported**: variance share attributable to within-bin rate is .9915/.7793/.999997;
+  active bands and mean rates: L2/48 0.1..1 and 1..10 at 1.35e-3/8.23e-4 (rate CV 2.62/2.64), L2/93 1..10 and
+  >10 at 9.71e-3/1.51e-2 (CV 2.41/1.82), L2/100 0.1..1 at 2.29e-10 (CV 2.65).
+- **s154 run as its own test at last** (nine ticks overdue): L2/48 Spearman(frac,cancel) -0.929,
+  Spearman(frac,u) +0.905 over 6 distinct values => its "unattributed lottery" from s161b is now ATTRIBUTED to
+  the measured conditioning. L2/93 rho_u +0.548 ATTRIBUTED. L2/100 has 2 distinct values (one nonzero draw)
+  and is reported UNATTRIBUTED rather than scored as zero.
+- Aggregate GLOBAL_E3_ROUTE on 3/3, read with the declared scope: L2/48's mass_active is 1.0 by construction
+  so its E1 branch was structurally unreachable; the E1 falsification rests on L2/93's degenerate population.
+
+**s164b (declared POST-HOC, no new measurement).** Two coded slips in s164's summary block, recorded not
+repaired silently: the printed identity residual divided counts in twice (corrected max residual 0.0 on 24/24
+from the recorded counts/overs), and the E2 bit-identical counter used `(x or 1)==0.0` which treats a 0.0
+difference as falsy (corrected 24/24). Neither touched a frozen clause — R0 tests the repeat's exceedance
+count, recorded directly. Prose paper/ATLAS_A36.md.
+
+**s165/s165b — the plan's Step 1+2 executed in the same tick (CPU, committed rows, no GPU leg).** Prereg
+6c4fd52 frozen before computation. Within-family scaling test of max/sigma against ln N with family and depth
+as covariates, on the 8 s160 cells / 116 draws.
+- **MIXED (S3)**, and the reason is substantive: measured implied movement EXCEEDS the Gaussian functional in
+  every family — conv 1.82x vs 1.08x over a 13.3x span, gemm 2.63x vs 1.52x over 8192x, convT 3.01x vs 1.64x
+  over 424,175x — so the exchangeable branch's first clause fails everywhere; and within-family spreads
+  (1.82/2.63/3.01x) exceed the 1.3x bar, so family separates cells N does not.
+- **s165b sensitivity**: L2/93 has rms|C|/rms|X| = 6.8e-5 (the denominator s160 already flagged as
+  structurally invalid) and max/sigma 2324 vs 2.9-12.2 elsewhere, driving convT's spread to 801x. Recomputing
+  the frozen rule with the measured-criterion exclusion (rms|C|/rms|X| < 1e-3) leaves the verdict MIXED and
+  only shrinks convT to 3.01x. Both numbers reported, nothing substituted.
+- **The change-course re-check passed**: max/sigma draw-CV is 0.095 median / 0.235 max on the 7
+  denominator-valid cells, so "the extremum is the draw-stable object" holds; L2/93's 0.58 is the one cell
+  whose ratio is arithmetically meaningless.
+Prose paper/ATLAS_A37.md. Deliverable shape is the per-task tuple (family, depth, N, scale, draw-stable
+max/sigma, flag status, gate) with the cross-cell law marked OPEN; the named successor test is a within-family
+N sweep at fixed shape (same kernel, varied batch), the only design that separates N from depth.
+
+Home/desk: no active submission, no review notifications. Package repack remains owed (supplement_v26 predates
+s157b/s159/s160/s160b/s161/s161b/s162/s163/s163b/s164/s164b/s165/s165b and ATLAS_A33/A34/A35/A36/A37); no
+submission slot open, so it rides.
+
+Debts: (1) LEAD the within-family N sweep at fixed shape (the successor test s165 named; one GPU leg, batch
+varied on one conv and one gemm kernel); (2) package repack when a submission reopens — register s157b through
+s165b producers+artifacts and ATLAS_A33-A37, ship s142_protected_results.json; (3) per-draw engine labels for
+the 5 unlabelled cells; (4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm
+rows; (6) pipeline column b1; (7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11)
+membership stride; (12) split-K; (13) L2/34 blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (s164, 24 rows, ~66 s, no service touched, venv untouched); s164b/s165/s165b CPU.
+Wall clock 15:55 -> ~16:40 EST, inside the 45-min target.
