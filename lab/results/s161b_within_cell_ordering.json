@@ -1,0 +1,231 @@
+{
+ "script": "lab/s161b_within_cell_ordering.py",
+ "declared": "POST-HOC, written after s161 ran",
+ "p2_v1_coded_slip": "v1 of this script included the reference-output CVs in max_input_side_cv, which the prereg text excluded (it says input-side); the condition was corrected to match the frozen text and the v1 reading is retained below",
+ "p2_v1_max_including_output": 0.06510971794637872,
+ "source": "/Users/ckorhonen/rstation/kernelbench/lab/results/s160_operand_scale.jsonl",
+ "n_ok_rows": 116,
+ "n_cells": 8,
+ "p1_verdict": "WITHIN_CELL_ORDERING_SUPPORTED",
+ "p1_n_strong": 5,
+ "p1_n_positive": 7,
+ "p1_n_scored": 8,
+ "p1_per_cell": {
+  "1/11": -0.7999999999999998,
+  "2/100": 0.19415318161185885,
+  "2/25": 0.9323529411764706,
+  "2/48": 0.739448675351728,
+  "2/77": 0.5733490632902161,
+  "2/93": 0.583383351196948,
+  "2/95": 0.7911764705882353,
+  "2/98": 0.36407282184728257
+ },
+ "p2_verdict": "UNATTRIBUTED_LOTTERY",
+ "p2_target": "2/48",
+ "p2_detail": [
+  {
+   "key": "2/48",
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "op_class": "conv",
+   "n_draws": 16,
+   "unstable": true,
+   "p1_spearman_sigma_frac": 0.739448675351728,
+   "sigma_cv": 0.368147390549862,
+   "frac_cv": 3.512019241881374,
+   "cancel_cv": 0.022100070757403997,
+   "input_side_cv": {
+    "op_sum_abs": 9.849229271582131e-05,
+    "op_max_abs": 5.1484540645888774e-08,
+    "op_rms": 8.79824369581078e-05,
+    "ref_out_rms": 0.022098924252669416,
+    "ref_out_max": 0.06510971794637872
+   },
+   "max_input_side_cv": 9.849229271582131e-05,
+   "max_output_side_cv": 0.06510971794637872,
+   "p3_mechanism": "LOTTERY_LINKED",
+   "p3_spearman_sigma_cancel": -0.38235294117647056
+  }
+ ],
+ "p3_mechanism_split": {
+  "2/25": "LOTTERY_LINKED",
+  "2/48": "LOTTERY_LINKED",
+  "2/93": "CANCELLATION_LINKED"
+ },
+ "cells": [
+  {
+   "key": "1/11",
+   "name": "11_4D_tensor_matrix_multiplication.py",
+   "op_class": "elementwise",
+   "n_draws": 4,
+   "unstable": false,
+   "p1_spearman_sigma_frac": -0.7999999999999998,
+   "sigma_cv": 0.0028844660821197177,
+   "frac_cv": 0.35901589202534706,
+   "cancel_cv": 0.0011690443026093206,
+   "input_side_cv": {
+    "op_sum_abs": 2.0550413637500833e-05,
+    "op_max_abs": 0.0,
+    "op_rms": 1.4992826294476084e-05,
+    "ref_out_rms": 0.0016171831698321302,
+    "ref_out_max": 0.0035564039922969973
+   },
+   "max_input_side_cv": 2.0550413637500833e-05,
+   "max_output_side_cv": 0.0035564039922969973
+  },
+  {
+   "key": "2/100",
+   "name": "100_ConvTranspose3d_Clamp_Min_Divide.py",
+   "op_class": "conv_transpose",
+   "n_draws": 16,
+   "unstable": false,
+   "p1_spearman_sigma_frac": 0.19415318161185885,
+   "sigma_cv": 0.005992662973851124,
+   "frac_cv": 2.549509756796392,
+   "cancel_cv": 0.021318208900301772,
+   "input_side_cv": {
+    "op_sum_abs": 4.132413178924969e-05,
+    "op_max_abs": 1.4427988199454607e-08,
+    "op_rms": 3.653828434454984e-05,
+    "ref_out_rms": 0.021317966764347412,
+    "ref_out_max": 0.05469693853270611
+   },
+   "max_input_side_cv": 4.132413178924969e-05,
+   "max_output_side_cv": 0.05469693853270611
+  },
+  {
+   "key": "2/25",
+   "name": "25_Conv2d_Min_Tanh_Tanh.py",
+   "op_class": "conv",
+   "n_draws": 16,
+   "unstable": true,
+   "p1_spearman_sigma_frac": 0.9323529411764706,
+   "sigma_cv": 0.21328851999859183,
+   "frac_cv": 1.039050270017765,
+   "cancel_cv": 0.058124655489147414,
+   "input_side_cv": {
+    "op_sum_abs": 4.7586730761631465e-05,
+    "op_max_abs": 0.0,
+    "op_rms": 3.9234793231425996e-05,
+    "ref_out_rms": 0.05810797583202828,
+    "ref_out_max": 0.011451378179987029
+   },
+   "max_input_side_cv": 4.7586730761631465e-05,
+   "max_output_side_cv": 0.05810797583202828,
+   "p3_mechanism": "LOTTERY_LINKED",
+   "p3_spearman_sigma_cancel": -0.7323529411764705
+  },
+  {
+   "key": "2/48",
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "op_class": "conv",
+   "n_draws": 16,
+   "unstable": true,
+   "p1_spearman_sigma_frac": 0.739448675351728,
+   "sigma_cv": 0.368147390549862,
+   "frac_cv": 3.512019241881374,
+   "cancel_cv": 0.022100070757403997,
+   "input_side_cv": {
+    "op_sum_abs": 9.849229271582131e-05,
+    "op_max_abs": 5.1484540645888774e-08,
+    "op_rms": 8.79824369581078e-05,
+    "ref_out_rms": 0.022098924252669416,
+    "ref_out_max": 0.06510971794637872
+   },
+   "max_input_side_cv": 9.849229271582131e-05,
+   "max_output_side_cv": 0.06510971794637872,
+   "p3_mechanism": "LOTTERY_LINKED",
+   "p3_spearman_sigma_cancel": -0.38235294117647056
+  },
+  {
+   "key": "2/77",
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "op_class": "conv_transpose",
+   "n_draws": 16,
+   "unstable": false,
+   "p1_spearman_sigma_frac": 0.5733490632902161,
+   "sigma_cv": 0.06157669137275809,
+   "frac_cv": 0.7360083143899232,
+   "cancel_cv": 0.03557769565758447,
+   "input_side_cv": {
+    "op_sum_abs": 0.00012877219646251667,
+    "op_max_abs": 6.27797150229818e-08,
+    "op_rms": 0.00010688426532512795,
+    "ref_out_rms": 0.03557330293087042,
+    "ref_out_max": 0.07986527086393241
+   },
+   "max_input_side_cv": 0.00012877219646251667,
+   "max_output_side_cv": 0.07986527086393241
+  },
+  {
+   "key": "2/93",
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "op_class": "conv_transpose",
+   "n_draws": 16,
+   "unstable": true,
+   "p1_spearman_sigma_frac": 0.583383351196948,
+   "sigma_cv": 0.6568977119303466,
+   "frac_cv": 2.4888487140926525,
+   "cancel_cv": 0.7089282326996551,
+   "input_side_cv": {
+    "op_sum_abs": 7.727941573493783e-05,
+    "op_max_abs": 5.107861133117801e-08,
+    "op_rms": 6.7112947395201e-05,
+    "ref_out_rms": 0.7089551594578621,
+    "ref_out_max": 0.26736277675591424
+   },
+   "max_input_side_cv": 7.727941573493783e-05,
+   "max_output_side_cv": 0.7089551594578621,
+   "p3_mechanism": "CANCELLATION_LINKED",
+   "p3_spearman_sigma_cancel": 0.8941176470588236
+  },
+  {
+   "key": "2/95",
+   "name": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+   "op_class": "gemm",
+   "n_draws": 16,
+   "unstable": false,
+   "p1_spearman_sigma_frac": 0.7911764705882353,
+   "sigma_cv": 0.009036675939828808,
+   "frac_cv": 0.06498824568755449,
+   "cancel_cv": 0.011513291747882525,
+   "input_side_cv": {
+    "op_sum_abs": 0.0001546977598203021,
+    "op_max_abs": 1.2372229846319568e-07,
+    "op_rms": 0.00012865802430514478,
+    "ref_out_rms": 0.011527194261615189,
+    "ref_out_max": 0.00029981506985818357
+   },
+   "max_input_side_cv": 0.0001546977598203021,
+   "max_output_side_cv": 0.011527194261615189
+  },
+  {
+   "key": "2/98",
+   "name": "98_Matmul_AvgPool_GELU_Scale_Max.py",
+   "op_class": "gemm",
+   "n_draws": 16,
+   "unstable": false,
+   "p1_spearman_sigma_frac": 0.36407282184728257,
+   "sigma_cv": 0.14826726823246275,
+   "frac_cv": 3.872983346207417,
+   "cancel_cv": 0.1172326249913088,
+   "input_side_cv": {
+    "op_sum_abs": 0.0001546977598203021,
+    "op_max_abs": 1.2372229846319568e-07,
+    "op_rms": 0.00012865802430514478,
+    "ref_out_rms": 0.11726571920882514,
+    "ref_out_max": 0.13212954631570803
+   },
+   "max_input_side_cv": 0.0001546977598203021,
+   "max_output_side_cv": 0.13212954631570803
+  }
+ ],
+ "non_claims": [
+  "one seed family",
+  "sm_120",
+  "rev 423217d",
+  "16 draws per cell (4 for L1/11)",
+  "harness-default reference, chunked fp64 anchor",
+  "P1 is an ordering screen on 8 cells, not a fitted model",
+  "P2 says 'no measured covariate in these records', not 'no cause'"
+ ]
+}

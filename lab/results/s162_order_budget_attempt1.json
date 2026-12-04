@@ -1,0 +1,194 @@
+{
+ "script": "lab/s162_order_budget_attempt1.py",
+ "prereg": "docstring, frozen before computation",
+ "coded_slips": [
+  "v1 residual comprehension divided by the exponent `p` instead of the prediction `p_`, printing max resid 2.9182 log10; fixed before use, LOO numbers unaffected because that path was coded correctly in v1"
+ ],
+ "attempt": "1 of 2",
+ "estimand": "c = rho_vs_ref/u_1e-4 for P64z on u>10, per tuple",
+ "u_bar": 10.0,
+ "mae_bar": 0.15,
+ "rank_bar": 0.8,
+ "p_main": 1.0,
+ "p_alt": 0.5,
+ "tuples": [
+  {
+   "tuple": "T2",
+   "K": 192,
+   "file": "s102_tree_perm_t2.jsonl",
+   "n": 5,
+   "c_median": 0.0012071515585196564,
+   "c_min": 0.0010625699349206342,
+   "c_max": 0.0016632930956111726,
+   "u_min": 11.510864448547363,
+   "u_max": 1473.3906494140624,
+   "x_maxabs_median": null
+  },
+  {
+   "tuple": "T1",
+   "K": 576,
+   "file": "s101b_tree_perm_zeropad.jsonl",
+   "n": 4,
+   "c_median": 0.003111475980017735,
+   "c_min": 0.002564225299390411,
+   "c_max": 0.004111584578797318,
+   "u_min": 10.62160120010376,
+   "u_max": 679.7824768066406,
+   "x_maxabs_median": null
+  },
+  {
+   "tuple": "U1",
+   "K": 576,
+   "file": "s103_order_depth.jsonl",
+   "n": 4,
+   "c_median": 0.002718315259062835,
+   "c_min": 0.002587183533648028,
+   "c_max": 0.002892790973828748,
+   "u_min": 24.03003635406494,
+   "u_max": 1537.9223266601562,
+   "x_maxabs_median": 109.23213572394728
+  },
+  {
+   "tuple": "U2",
+   "K": 1728,
+   "file": "s103b_order_depth_u2.jsonl",
+   "n": 4,
+   "c_median": 0.008493504778432758,
+   "c_min": 0.006353460257005341,
+   "c_max": 0.009534724699223385,
+   "u_min": 11.55302333831787,
+   "u_max": 739.3934936523436,
+   "x_maxabs_median": 52.510199495279146
+  }
+ ],
+ "k576_pooling": {
+  "c_median": 0.002914895619540285,
+  "spread": 1.1446339675444583,
+  "note": "pooled by assumption; a >1.5x disagreement would itself be a finding"
+ },
+ "levels": [
+  {
+   "K": 192,
+   "c": 0.0012071515585196564
+  },
+  {
+   "K": 576,
+   "c": 0.002914895619540285
+  },
+  {
+   "K": 1728,
+   "c": 0.008493504778432758
+  }
+ ],
+ "fits": {
+  "p1.0_biased": {
+   "p": 1.0,
+   "alpha": 5.3876755058562585e-06,
+   "predicted": [
+    {
+     "K": 192,
+     "c_pred": 0.0010344336971244016
+    },
+    {
+     "K": 576,
+     "c_pred": 0.0031033010913732047
+    },
+    {
+     "K": 1728,
+     "c_pred": 0.009309903274119615
+    }
+   ],
+   "residuals_log10": [
+    0.06705913999043485,
+    0.027200906573756813,
+    0.039858233416676256
+   ],
+   "max_residual_log10": 0.06705913999043485,
+   "spearman": 0.9999999999999998
+  },
+  "p0.5_meanzero": {
+   "p": 0.5,
+   "alpha": 0.00012930421214055044,
+   "predicted": [
+    {
+     "K": 192,
+     "c_pred": 0.0017916917204807824
+    },
+    {
+     "K": 576,
+     "c_pred": 0.0031033010913732104
+    },
+    {
+     "K": 1728,
+     "c_pred": 0.005375075161442348
+    }
+   ],
+   "residuals_log10": [
+    0.1715014873693972,
+    0.02720090657375763,
+    0.19870239394315417
+   ],
+   "max_residual_log10": 0.19870239394315417,
+   "spearman": 0.9999999999999998
+  }
+ },
+ "loo": [
+  {
+   "branch": "p1.0_biased",
+   "K_held": 192,
+   "c_meas": 0.0012071515585196564,
+   "c_pred": 0.0009575756400487347,
+   "abs_log10_err": 0.10058870998565171
+  },
+  {
+   "branch": "p1.0_biased",
+   "K_held": 576,
+   "c_meas": 0.002914895619540285,
+   "c_pred": 0.0032020224125666606,
+   "abs_log10_err": 0.04080135986063546
+  },
+  {
+   "branch": "p1.0_biased",
+   "K_held": 1728,
+   "c_meas": 0.008493504778432758,
+   "c_pred": 0.009747074501169798,
+   "abs_log10_err": 0.05978735012501468
+  },
+  {
+   "branch": "p0.5_meanzero",
+   "K_held": 192,
+   "c_meas": 0.0012071515585196564,
+   "c_pred": 0.0021828004290590803,
+   "abs_log10_err": 0.2572522310540954
+  },
+  {
+   "branch": "p0.5_meanzero",
+   "K_held": 576,
+   "c_meas": 0.002914895619540285,
+   "c_pred": 0.0032020224125666663,
+   "abs_log10_err": 0.04080135986063617
+  },
+  {
+   "branch": "p0.5_meanzero",
+   "K_held": 1728,
+   "c_meas": 0.008493504778432758,
+   "c_pred": 0.004275957151100491,
+   "abs_log10_err": 0.2980535909147314
+  }
+ ],
+ "loo_median_abs_log10_err": 0.05978735012501468,
+ "rank_spearman": 0.9999999999999998,
+ "kill_mae_fired": false,
+ "kill_rank_fired": false,
+ "kill_fired": false,
+ "verdict": "BUDGET_LAW_SURVIVES",
+ "non_claims": [
+  "three K levels",
+  "one seed family",
+  "sm_120",
+  "rev 423217d",
+  "c measured only on P4z/P16z/P64z declared trees",
+  "x_maxabs recorded only for U1/U2, so K is not separated from operand scale here",
+  "LOO over three levels with one free parameter is thin; declared as thin"
+ ]
+}

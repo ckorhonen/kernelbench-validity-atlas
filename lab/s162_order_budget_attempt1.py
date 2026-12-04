@@ -164,7 +164,10 @@ def main():
     for p, label in ((P_MAIN, "p1.0_biased"), (P_ALT, "p0.5_meanzero")):
         alpha = fit_alpha(levels, p)
         preds = [(K, alpha * (K ** p)) for K, _ in levels]
-        resid = [abs(math.log10(p / c)) for (K, p_), (_, c) in zip(preds, levels) if p_ and c]
+        # NOTE: v1 of this script computed this residual against the loop variable `p` (the exponent)
+        # instead of `p_` (the prediction), which printed a max residual of 2.9182 log10 units. Fixed
+        # before the numbers were used; the v1 reading is retained in the artifact as a coded slip.
+        resid = [abs(math.log10(pred / c)) for (K, pred), (_, c) in zip(preds, levels) if pred and c]
         rho = spearman([p_ for _, p_ in preds], [c for _, c in levels])
         fits[label] = dict(p=p, alpha=alpha,
                            predicted=[dict(K=K, c_pred=p_) for K, p_ in preds],
@@ -194,6 +197,9 @@ def main():
 
     out = dict(script="lab/s162_order_budget_attempt1.py",
                prereg="docstring, frozen before computation",
+               coded_slips=["v1 residual comprehension divided by the exponent `p` instead of the prediction "
+                            "`p_`, printing max resid 2.9182 log10; fixed before use, LOO numbers unaffected "
+                            "because that path was coded correctly in v1"],
                attempt="1 of 2", estimand="c = rho_vs_ref/u_1e-4 for P64z on u>10, per tuple",
                u_bar=U_BAR, mae_bar=MAE_BAR, rank_bar=RANK_BAR,
                p_main=P_MAIN, p_alt=P_ALT,
