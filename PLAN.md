@@ -1737,3 +1737,22 @@ Next actions in dependency order:
 5. Change-course triggers: mechanism test failing on >1/5 of C3 conv rows would demote the split to an observation
    (it passed 26/26, so this is discharged); a further consistency rejection on v2 means the artifact set (posts
    11/12/13, repo, s111 repro) is the standalone deliverable.
+
+## ACTIVE LANE: ORDER-BUDGET ATTEMPT 2 (final) — opened 2026-12-04 09:40Z
+
+s162 (prereg 4003840 frozen pre-run) ran ATTEMPT 1 of the reflection ekN1LUU5Ria3T9pf grant: c = rho_vs_ref/u_1e-4
+for P64z on u>10 across four tuples / three K levels (T2 K192 .00121, T1 K576 .00311, U1 K576 .00272, U2 K1728
+.00849; K576 pooling spread 1.14x). Pre-declared p=1.0 biased branch: alpha 5.39e-6, max resid .067 log10, LOO
+median error .0598, rank 1.0 => BUDGET_LAW_SURVIVES, no kill clause fired. p=0.5 fits worse (.199) but three K
+levels cannot identify the exponent. ATLAS_A34 + s161/s161b closed the s160b D2 follow-up (engine invariant 16/16;
+cancellation-linked 2/3; L2/48 an unattributed rounding lottery; within-cell ordering supported 5/8).
+
+Attempt 2 is FINAL and must change the object rather than re-fit: add a K level with x_maxabs recorded (T1/T2
+carry none), so K separates from operand scale, and test the exponent on a fourth level before declaring p.
+
+Next: (1) LEAD attempt 2 (fourth K point with operand scale recorded — CPU if a committed row carries it, else one
+GPU leg); (2) package repack when a submission reopens (register s157b/s159/s160/s160b/s161/s161b/s162 +
+ATLAS_A33/A34, ship s142_protected_results.json); (3) per-draw engine labels for the 5 unlabelled cells;
+(4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1;
+(7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K;
+(13) L2/34 blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
