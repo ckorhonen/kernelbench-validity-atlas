@@ -143,10 +143,12 @@ def run_row(level, pid, op_class, card_rho_B):
             rec["K4_A_B_identical"] = bool((ra - rb).abs().max() == 0.0)
             anchor = kb_draw.fp64_anchor(m, ins, chunk=16)
             info = kb_draw.LAST_ANCHOR_INFO
+            sc = info.get("self_check")
             rec["anchor"] = dict(path=info.get("path"),
-                                 self_rel=(info.get("self_check") or {}).get("rel"),
+                                 self_rel=(sc.get("rel") if isinstance(sc, dict) else None),
+                                 note=(None if isinstance(sc, dict) else sc),
                                  shape=info.get("shape"))
-            rec["K2_anchor_self_rel"] = (info.get("self_check") or {}).get("rel")
+            rec["K2_anchor_self_rel"] = (sc.get("rel") if isinstance(sc, dict) else None)
             rec["ref_dev"] = {f"{g:g}": rho_ew(rb, anchor, g) for g in GATES}
             rec["K3_tieout"] = {}
             for g in GATES:
@@ -217,6 +219,10 @@ def main():
         targets.append((k[0], k[1], r["op_class"],
                         card["deviation"]["gate_1e-4"]["B"]["rho_ew"]))
     targets.sort()
+    if len(sys.argv) > 1:
+        want = {tuple(int(x) for x in a.split("/")) for a in sys.argv[1:]}
+        targets = [t for t in targets if (t[0], t[1]) in want]
+        print(f"s155 subset run: {sorted(want)}")
     print(f"s155 population: {len(targets)} rows (C1 non-identical A/B)")
     print("op_class census:", collections.Counter(t[2] for t in targets))
 
@@ -227,7 +233,8 @@ def main():
         rows.append(rec)
         print(f"    ok={rec.get('ok')} wall={rec.get('wall_s')}s "
               f"exposure={rec.get('Q3_exposure', {}).get('0.0001', {}).get('rho')}", flush=True)
-        with open(os.path.join(OUT, "s155_c1_candidate_margin.jsonl"), "w") as f:
+        fn = "s155_c1_candidate_margin.jsonl" if len(sys.argv) == 1 else "s155_c1_candidate_margin_rerun.jsonl"
+        with open(os.path.join(OUT, fn), "w") as f:
             for x in rows:
                 f.write(json.dumps(x) + "\n")
 
@@ -282,7 +289,8 @@ def main():
             "the chunked fp64 anchor is an approximation; whole-model fallback declared per row",
         ],
     )
-    with open(os.path.join(OUT, "s155_summary.json"), "w") as f:
+    sn = "s155_summary.json" if len(sys.argv) == 1 else "s155_summary_rerun.json"
+    with open(os.path.join(OUT, sn), "w") as f:
         json.dump(summary, f, indent=1)
     print(json.dumps({k: summary[k] for k in
                       ("population", "ok", "branch", "verdict_flip_rows", "exposure_rows",

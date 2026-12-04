@@ -1,0 +1,49 @@
+{
+ "script": "lab/s155_c1_candidate_margin.py",
+ "prereg": "docstring, frozen before run",
+ "population": 16,
+ "ok": 13,
+ "op_class_census": {
+  "gemm": 16
+ },
+ "branch": "C1_INVARIANCE_HOLDS",
+ "verdict_flip_rows": [],
+ "exposure_rows": [],
+ "max_exposure": null,
+ "arm_flip_totals": {
+  "compile_B": {
+   "n": 101030317,
+   "flip_B_to_A": 0,
+   "flip_A_to_B": 0,
+   "frac": 0.0
+  },
+  "compile_off": {
+   "n": 101030317,
+   "flip_B_to_A": 0,
+   "flip_A_to_B": 0,
+   "frac": 0.0
+  },
+  "ref_A": {
+   "n": 101030317,
+   "flip_B_to_A": 0,
+   "flip_A_to_B": 0,
+   "frac": 0.0
+  }
+ },
+ "K1": {
+  "bit_identical": 13,
+  "n": 13
+ },
+ "K4": {
+  "nonidentical": 13,
+  "n": 13
+ },
+ "K3_tieout_max_rel": 3.1503498593816527e-10,
+ "arm_errors": {},
+ "limits": [
+  "16 of 31 C1 rows tested; the 15 bit-identical C1 rows have rho_AB == 0 by construction",
+  "one draw (s110 seed 0)",
+  "all 16 tested rows are gemm; C1's conv/convT rows are untested by this leg",
+  "the chunked fp64 anchor is an approximation; whole-model fallback declared per row"
+ ]
+}
