@@ -1,0 +1,590 @@
+{
+ "prereg": "s153_admission_rate_audit (this docstring, frozen pre-run)",
+ "families": {
+  "s95": 33,
+  "s96": 33,
+  "s99": 25,
+  "s100": 80
+ },
+ "n_cells": 15,
+ "cells": [
+  {
+   "family": "s95_K",
+   "level": 1024,
+   "n": 9,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.299145
+   ],
+   "margin": [
+    0.451971,
+    0.626949
+   ],
+   "prox": 0.626949,
+   "verdict": "pass"
+  },
+  {
+   "family": "s95_K",
+   "level": 2048,
+   "n": 8,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.324408
+   ],
+   "margin": [
+    0.570228,
+    0.783896
+   ],
+   "prox": 0.783896,
+   "verdict": "pass"
+  },
+  {
+   "family": "s95_K",
+   "level": 4096,
+   "n": 8,
+   "k": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.675592,
+    1.0
+   ],
+   "margin": [
+    1.125308,
+    1.353134
+   ],
+   "prox": 1.353134,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s95_K",
+   "level": 8192,
+   "n": 8,
+   "k": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.675592,
+    1.0
+   ],
+   "margin": [
+    1.857849,
+    2.850012
+   ],
+   "prox": 2.850012,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s96_K4096",
+   "level": "K4096",
+   "n": 33,
+   "k": 33,
+   "rate": 1.0,
+   "wilson": [
+    0.89573,
+    1.0
+   ],
+   "margin": [
+    1.045523,
+    1.473652
+   ],
+   "prox": 1.473652,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s99_kappa",
+   "level": 1.0,
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "wilson": [
+    0.565518,
+    1.0
+   ],
+   "margin": [
+    1.18391,
+    1.484237
+   ],
+   "prox": 1.484237,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s99_kappa",
+   "level": 10.0,
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "wilson": [
+    0.565518,
+    1.0
+   ],
+   "margin": [
+    1.072062,
+    1.457828
+   ],
+   "prox": 1.457828,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s99_kappa",
+   "level": 100.0,
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "wilson": [
+    0.565518,
+    1.0
+   ],
+   "margin": [
+    1.117204,
+    1.961153
+   ],
+   "prox": 1.961153,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s99_kappa",
+   "level": 1000.0,
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "wilson": [
+    0.565518,
+    1.0
+   ],
+   "margin": [
+    1.019852,
+    1.332098
+   ],
+   "prox": 1.332098,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s99_kappa",
+   "level": 10000.0,
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "wilson": [
+    0.565518,
+    1.0
+   ],
+   "margin": [
+    1.131791,
+    1.298724
+   ],
+   "prox": 1.298724,
+   "verdict": "exceed"
+  },
+  {
+   "family": "s100_depth",
+   "level": 16384,
+   "n": 16,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.193608
+   ],
+   "margin": [
+    0.036966,
+    0.046215
+   ],
+   "prox": 0.046215,
+   "verdict": "pass"
+  },
+  {
+   "family": "s100_depth",
+   "level": 32768,
+   "n": 16,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.193608
+   ],
+   "margin": [
+    0.009921,
+    0.01697
+   ],
+   "prox": 0.01697,
+   "verdict": "pass"
+  },
+  {
+   "family": "s100_depth",
+   "level": 4096,
+   "n": 16,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.193608
+   ],
+   "margin": [
+    0.050032,
+    0.062382
+   ],
+   "prox": 0.062382,
+   "verdict": "pass"
+  },
+  {
+   "family": "s100_depth",
+   "level": 5461,
+   "n": 16,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.193608
+   ],
+   "margin": [
+    0.047582,
+    0.062382
+   ],
+   "prox": 0.062382,
+   "verdict": "pass"
+  },
+  {
+   "family": "s100_depth",
+   "level": 8192,
+   "n": 16,
+   "k": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.193608
+   ],
+   "margin": [
+    0.046119,
+    0.058543
+   ],
+   "prox": 0.058543,
+   "verdict": "pass"
+  }
+ ],
+ "T1_same_verdict_pairs": 49,
+ "T1_wilson_disjoint": 0,
+ "T2_separated_pairs": 22,
+ "T2_pairs": [
+  {
+   "a": "s95_K:1024",
+   "b": "s100_depth:16384",
+   "verdict": "pass",
+   "sep": 13.5659,
+   "margin_a": [
+    0.451971,
+    0.626949
+   ],
+   "margin_b": [
+    0.036966,
+    0.046215
+   ]
+  },
+  {
+   "a": "s95_K:1024",
+   "b": "s100_depth:32768",
+   "verdict": "pass",
+   "sep": 36.9445,
+   "margin_a": [
+    0.451971,
+    0.626949
+   ],
+   "margin_b": [
+    0.009921,
+    0.01697
+   ]
+  },
+  {
+   "a": "s95_K:1024",
+   "b": "s100_depth:4096",
+   "verdict": "pass",
+   "sep": 10.0502,
+   "margin_a": [
+    0.451971,
+    0.626949
+   ],
+   "margin_b": [
+    0.050032,
+    0.062382
+   ]
+  },
+  {
+   "a": "s95_K:1024",
+   "b": "s100_depth:5461",
+   "verdict": "pass",
+   "sep": 10.0502,
+   "margin_a": [
+    0.451971,
+    0.626949
+   ],
+   "margin_b": [
+    0.047582,
+    0.062382
+   ]
+  },
+  {
+   "a": "s95_K:1024",
+   "b": "s100_depth:8192",
+   "verdict": "pass",
+   "sep": 10.7092,
+   "margin_a": [
+    0.451971,
+    0.626949
+   ],
+   "margin_b": [
+    0.046119,
+    0.058543
+   ]
+  },
+  {
+   "a": "s95_K:2048",
+   "b": "s100_depth:16384",
+   "verdict": "pass",
+   "sep": 16.9619,
+   "margin_a": [
+    0.570228,
+    0.783896
+   ],
+   "margin_b": [
+    0.036966,
+    0.046215
+   ]
+  },
+  {
+   "a": "s95_K:2048",
+   "b": "s100_depth:32768",
+   "verdict": "pass",
+   "sep": 46.193,
+   "margin_a": [
+    0.570228,
+    0.783896
+   ],
+   "margin_b": [
+    0.009921,
+    0.01697
+   ]
+  },
+  {
+   "a": "s95_K:2048",
+   "b": "s100_depth:4096",
+   "verdict": "pass",
+   "sep": 12.5661,
+   "margin_a": [
+    0.570228,
+    0.783896
+   ],
+   "margin_b": [
+    0.050032,
+    0.062382
+   ]
+  },
+  {
+   "a": "s95_K:2048",
+   "b": "s100_depth:5461",
+   "verdict": "pass",
+   "sep": 12.5661,
+   "margin_a": [
+    0.570228,
+    0.783896
+   ],
+   "margin_b": [
+    0.047582,
+    0.062382
+   ]
+  },
+  {
+   "a": "s95_K:2048",
+   "b": "s100_depth:8192",
+   "verdict": "pass",
+   "sep": 13.3901,
+   "margin_a": [
+    0.570228,
+    0.783896
+   ],
+   "margin_b": [
+    0.046119,
+    0.058543
+   ]
+  },
+  {
+   "a": "s95_K:4096",
+   "b": "s95_K:8192",
+   "verdict": "exceed",
+   "sep": 2.1062,
+   "margin_a": [
+    1.125308,
+    1.353134
+   ],
+   "margin_b": [
+    1.857849,
+    2.850012
+   ]
+  },
+  {
+   "a": "s95_K:8192",
+   "b": "s96_K4096:K4096",
+   "verdict": "exceed",
+   "sep": 1.934,
+   "margin_a": [
+    1.857849,
+    2.850012
+   ],
+   "margin_b": [
+    1.045523,
+    1.473652
+   ]
+  },
+  {
+   "a": "s95_K:8192",
+   "b": "s99_kappa:1.0",
+   "verdict": "exceed",
+   "sep": 1.9202,
+   "margin_a": [
+    1.857849,
+    2.850012
+   ],
+   "margin_b": [
+    1.18391,
+    1.484237
+   ]
+  },
+  {
+   "a": "s95_K:8192",
+   "b": "s99_kappa:10.0",
+   "verdict": "exceed",
+   "sep": 1.955,
+   "margin_a": [
+    1.857849,
+    2.850012
+   ],
+   "margin_b": [
+    1.072062,
+    1.457828
+   ]
+  },
+  {
+   "a": "s95_K:8192",
+   "b": "s99_kappa:1000.0",
+   "verdict": "exceed",
+   "sep": 2.1395,
+   "margin_a": [
+    1.857849,
+    2.850012
+   ],
+   "margin_b": [
+    1.019852,
+    1.332098
+   ]
+  },
+  {
+   "a": "s95_K:8192",
+   "b": "s99_kappa:10000.0",
+   "verdict": "exceed",
+   "sep": 2.1945,
+   "margin_a": [
+    1.857849,
+    2.850012
+   ],
+   "margin_b": [
+    1.131791,
+    1.298724
+   ]
+  },
+  {
+   "a": "s100_depth:16384",
+   "b": "s100_depth:32768",
+   "verdict": "pass",
+   "sep": 2.7233,
+   "margin_a": [
+    0.036966,
+    0.046215
+   ],
+   "margin_b": [
+    0.009921,
+    0.01697
+   ]
+  },
+  {
+   "a": "s100_depth:16384",
+   "b": "s100_depth:4096",
+   "verdict": "pass",
+   "sep": 1.3498,
+   "margin_a": [
+    0.036966,
+    0.046215
+   ],
+   "margin_b": [
+    0.050032,
+    0.062382
+   ]
+  },
+  {
+   "a": "s100_depth:16384",
+   "b": "s100_depth:5461",
+   "verdict": "pass",
+   "sep": 1.3498,
+   "margin_a": [
+    0.036966,
+    0.046215
+   ],
+   "margin_b": [
+    0.047582,
+    0.062382
+   ]
+  },
+  {
+   "a": "s100_depth:32768",
+   "b": "s100_depth:4096",
+   "verdict": "pass",
+   "sep": 3.676,
+   "margin_a": [
+    0.009921,
+    0.01697
+   ],
+   "margin_b": [
+    0.050032,
+    0.062382
+   ]
+  },
+  {
+   "a": "s100_depth:32768",
+   "b": "s100_depth:5461",
+   "verdict": "pass",
+   "sep": 3.676,
+   "margin_a": [
+    0.009921,
+    0.01697
+   ],
+   "margin_b": [
+    0.047582,
+    0.062382
+   ]
+  },
+  {
+   "a": "s100_depth:32768",
+   "b": "s100_depth:8192",
+   "verdict": "pass",
+   "sep": 3.4498,
+   "margin_a": [
+    0.009921,
+    0.01697
+   ],
+   "margin_b": [
+    0.046119,
+    0.058543
+   ]
+  }
+ ],
+ "T3_mixed_cells": [],
+ "T3_exposed_passes": [],
+ "verdict": "RATE_REPRESENTATION_SUPPORTED",
+ "kill_fired": false,
+ "non_claims": [
+  "one recorded ensemble per cell",
+  "draws not independent of harness seed convention",
+  "rate over draws is not a rate over seeds",
+  "matmul/conv families only"
+ ]
+}
