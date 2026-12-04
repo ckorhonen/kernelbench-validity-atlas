@@ -1756,3 +1756,22 @@ ATLAS_A33/A34, ship s142_protected_results.json); (3) per-draw engine labels for
 (4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1;
 (7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K;
 (13) L2/34 blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
+
+## ORDER-BUDGET ATTEMPT 2 — DONE 2026-12-04 13:0xZ (s163/s163b; grant spent, column ships with an exponent bracket)
+
+Object changed as required (attempt 1's u>10 filter replaced by per-tuple log-log interpolation at a matched-u
+grid, 16 cells / 4 tuples / 3 K). Frozen: K1 U_DEPENDENCE_WEAK (q -.093/-.116/-.025/-.099, bar |q|>=.10 on 3
+of 4 not met; my prereg's ~3x confound estimate was wrong, measured 1.33x median), K2 K_SURVIVES_MATCHED_U
+FIRED (ratio 6.08/6.05/6.02/5.98, 1.6% spread over 20x u), K3 no u-gain over K (M0 .0757 best, M1 .2980),
+K4 LAW_SURVIVES_FINAL (.0757 < .15). Post-hoc s163b: implied exponent 0.818 stable per u point, but the
+[0.5,1.0] bracket is not separated => point estimate, not identified exponent; p=1.0 over-states the span 52%;
+attempt-1 pooled ratio over-stated by 1.17x. Instrument debt declared: x_maxabs is the output max (tracks
+maxabs_out to 3 s.f.), so K vs operand scale still rests on s103's u-conditional U1-vs-T1 argument.
+
+Next: (1) LEAD the reflection xOK-t6ffd3tEiVqI discriminator — per-bin decomposition of frac (mass x
+exceed_rate) on L2/48 + L2/93 + L2/100, 8 draws, pre-declared E1/E3/E2 routing bars, s154 clustering folded in
+(one GPU leg); (2) package repack when a submission reopens (register s157b-s163b producers/artifacts +
+ATLAS_A33/A34/A35, ship s142_protected_results.json); (3) per-draw engine labels for 5 unlabelled cells;
+(4) s151 C5 rows once procedure A is measured on the 106; (5) cost column 23 gemm rows; (6) pipeline column b1;
+(7) A5 flip n>=5; (8) ncu L2/48; (9) dgrad count; (10) L1/95 dtype; (11) membership stride; (12) split-K;
+(13) L2/34 blind spot; (14) bellatrix control; (15) 24h-E1/CTA-edge/bt parked.
