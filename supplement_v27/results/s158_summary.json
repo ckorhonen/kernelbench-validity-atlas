@@ -1,0 +1,91 @@
+{
+ "script": "lab/s158_round26_repair.py",
+ "prereg": "docstring, frozen before run (CPU only, no new measurement)",
+ "checks": [
+  {
+   "id": "A1",
+   "ok": true,
+   "s157_ok": 16,
+   "selftest": {
+    "fired": true,
+    "reference_scaled": {
+     "A": 0.9998900119986901,
+     "B": 0.99991000799929
+    },
+    "candidate_scaled": {
+     "A": 0.9999899999999999,
+     "B": 1.0000099999999998
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "ok": true,
+   "branch": "C1_BENCH_STABLE_FINITE"
+  },
+  {
+   "id": "A3",
+   "ok": true,
+   "changed_fields": [
+    "branch",
+    "branch_v1",
+    "note",
+    "renamed_from"
+   ]
+  },
+  {
+   "id": "A4",
+   "ok": true,
+   "counts": {
+    "C3": 27,
+    "C1": 31,
+    "C2": 27,
+    "C5": 106
+   },
+   "c3": {
+    "conv_transpose": 24,
+    "conv": 2,
+    "gemm": 1
+   }
+  },
+  {
+   "id": "A5",
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "branch_v1": "C1_INVARIANCE_HOLDS",
+ "branch_v2": "C1_BENCH_STABLE_FINITE",
+ "s157": {
+  "ok": 16,
+  "branch": "C1_BENCH_STABLE_FINITE",
+  "orientation_dependent": false,
+  "elements_flipped_cs_total": 0,
+  "max_cs_exposure_strict": 0.8137699956128565
+ },
+ "max_rs_exposure_strict": 0.8138362231628317,
+ "reference_scaled_element_flips_compile_B": 0,
+ "arms": [
+  "compile_B",
+  "compile_off",
+  "ref_A"
+ ],
+ "gates": [
+  "0.0001",
+  "0.01"
+ ],
+ "superseded": [
+  "results/s156_instruction_column_v2.csv",
+  "paper/ATLAS_A30.md C1 paragraphs"
+ ],
+ "emitted": [
+  "results/s158_instruction_column_v3.csv",
+  "results/s155_summary_v2.json",
+  "paper/ATLAS_A32.md"
+ ],
+ "appendix_numbers_source": [
+  "results/s151_predicate.json",
+  "results/s157_summary.json",
+  "results/s157_bench_orientation.jsonl"
+ ]
+}

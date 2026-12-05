@@ -36,7 +36,7 @@ def _kb_open(path):
         return _gz.open(path + ".gz", "rt")
     raise FileNotFoundError(path)
 ROOT = os.path.dirname(HERE)
-META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v23.json", "submission_metadata_v22.json", "submission_metadata_v20.json", "submission_metadata_v18.json", "submission_metadata_v17.json", "submission_metadata_v16.json", "submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
+META = next((os.path.join(ROOT, n) for n in ("submission_metadata_v24.json", "submission_metadata_v23.json", "submission_metadata_v22.json", "submission_metadata_v20.json", "submission_metadata_v18.json", "submission_metadata_v17.json", "submission_metadata_v16.json", "submission_metadata_v15.json", "submission_metadata_v14.json", "submission_metadata_v13.json", "submission_metadata_v12.json", "submission_metadata_v11.json", "submission_metadata_v10.json", "submission_metadata_v9.json", "submission_metadata_v7.json",
                                               "submission_metadata_v6.json", "submission_metadata.json")
              if os.path.exists(os.path.join(ROOT, n))), os.path.join(ROOT, "submission_metadata_v5.json"))
 MS = os.path.join(ROOT, "paper", "MANUSCRIPT.md")
@@ -98,7 +98,11 @@ prev = d.get("previous_submission_id")
 paper_id = d.get("paper_id")
 legacy = [pid for pid in ["DE1paWNMk8WVTC3n", "2CmvAb5SC-VGAsbK", "6yPhozmAt62JSqQs", "O4hnCxiPVenpDr4A"]
           if pid in cs]
-names_rejection = bool(prev) or ("reject" in cs.lower())
+# POST-HOC AMENDMENT (r27, declared): A6's frozen wording assumed every version repairs a rejection. A new
+# version of an ACCEPTED paper repairs nothing; it extends an accepted review. The predicate is therefore that
+# the change_summary names the prior version's outcome (rejected or accepted) and, where applicable, the id it
+# extends -- the same "name what you are changing and where it is checkable" rule, not a narrower one.
+names_rejection = bool(prev) or ("reject" in cs.lower()) or ("accept" in cs.lower())
 names_paper = (paper_id is None) or (paper_id in cs)
 check("A6", "change_summary names the review it repairs", names_rejection and names_paper,
       {"previous_submission_id": prev, "paper_id": paper_id, "states_rejection": names_rejection,

@@ -817,6 +817,78 @@ results/s140_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked 
 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
 per task (gemm and conv) + repeat control 6/6 bit-identical, date: 2026-11-30}`
 
+## 4.5l The extremum is scale-invariant and family-keyed, and a verdict is a draw: the stability field (s166-s170, 2026-12-05)
+
+This block reports the November-December extension legs, each with a frozen prereg and a shipped artifact. The
+common question is whether anything about a reference's budget is a *law* rather than a per-task measurement. Four
+answers, three of them negative.
+
+**The extremum's shape is scale-invariant at fixed N.** s168 scaled the operand by 2^0..2^-12 at fixed shape,
+weights, batch and engine, moving sigma/threshold 2.34 decades (conv, L2/25) and 2.39 decades (gemm, L2/95) at
+constant N; sigma tracked the operand (4.0x per 4x step, 3.9-4.1x on conv), and fitting log(max/sigma) on
+log(sigma/threshold) gives slopes .007 (R^2 .14) and .006 (R^2 .12) — invariant, with max/sigma moving 4.67->4.85
+and 7.05->7.29, a 1.04x change over a 240x coordinate move. The rho fit gives slope 1.008/1.010 at R^2 .9997/1.0000,
+which is the arithmetic identity max/threshold = (max/sigma)(sigma/threshold) with a constant first term; the
+cross-cell slope of -0.371 seen in the earlier four-cell screen was that identity read as a law, and it is retracted
+as a law and kept as a description. Matched-coordinate cross-family ratios are .654/.632/.643 — a per-family
+constant (conv 4.7, gemm 7.2), stable to about 4% across the coordinate. The compute engine is invariant 7/7 on both
+cells, so this is not a dispatch artifact (`results/s168_summary.json`, `results/s168b_reading.json`).
+
+**Four defects in that leg, recorded rather than repaired.** D1: the fitted ordinate was rho_ew, not max/sigma, so
+the frozen K2 clause at slope -1 could not fire (in those units the correct identity is +1). D2: engine rows were
+written to the row-stream but never appended to the scoring list, so the frozen K1 was vacuously true and was
+re-tested from the rows. D3: the S1 linearity precondition failed at the ladder ends for measured reasons — tanh
+saturation on conv at c>=0.25 and the fp32 representation floor on gemm at c<=2^-10 — so the scored sub-ladder is
+declared rather than the whole range. D4: the primary-engine helper returned the layout transform; corrected in
+s168b.
+
+**The regime coordinate survives and it decides rate-versus-count.** On the fixed-shape N sweep (L2/25 conv K=144,
+batch 1..128; L2/95 gemm K=8192, batch 1..1024; 8 independent draws per cell, one model instance per cell,
+fingerprint recorded), frac is a population rate at sigma/threshold .226 (gemm 2.18-2.23e-3 across a 512x N span)
+and an extremum count at .092 (conv 0 then 3-4 elements). Block-rms CV .0157/.0182 flat in N means the error field
+is spatially stationary, and the implied tail index is 11.4/19.2 at R^2 .965/.959. The alt-weight control moves the
+absolute level 6.7/4.6 sigma outside the draw spread, so the tuple must ship the weight fingerprint
+(`results/s166_summary.json`, `s166b_reading.json`, `s166c_tail_regime.json`, `s166d_stationary_correction.json`).
+Held out on two tasks not in that sweep (L2/32 conv K=576, L2/40 gemm K=4096), the regime coordinate transfers —
+conv .566 and gemm .867 both land in POPULATION_RATE, with a frac ratio of 1.006 over a 64x N span — while the
+family shape factor does not (conv over-predicts 2.8x at 4x depth), so the tuple is cell-keyed on magnitude and the
+coordinate is not (`results/s167_summary.json`).
+
+**At a fixed gate, a verdict is a draw.** On 23 tasks x 16 declared draws at 1e-4 against a chunked fp64 anchor
+under the shipped procedure, 5 tasks flip: L2/48 11/16 (rho_ew .669-2.971), L2/77 15/16, L2/93 7/16, L2/100 3/16,
+L2/98 1/16; 11 fail all 16 and 7 pass all 16. A pre-declared band screen on the draw-median rho in [0.85,1.30]
+reaches 4/5 recall with 0 false positives on the 18 stable tasks and exact direction 18/18, missing only L2/98 at median .834, 0.016 below the floor
+(`results/s169_verdict_stability.json`). The probability column p-hat = Phi(mu/sigma) from the draw median and
+spread reaches Brier .0324 against a baseline Brier of .2438 (base rate .5788), AUC .993, and as a flip classifier 5/5 recall with 0 false
+positives — including the band's miss — but the held-out test demotes it: fit on 8 draws and scored on the other 8
+in both directions it stays valid (Brier .0366/.0306, AUC .991/.994) yet beats a constant per-task fail rate by
+only .0008/.0007 Brier, and on the five contested tasks the held-out AUC is .700/.829. So the .993 was task
+separability, not per-draw discrimination, and the shipped object is a per-task measured rate with a Wilson
+interval (widths .27-.44 at n=16) plus a family-keyed spread as fallback (elementwise .033, gemm .046, convT .075,
+conv .162) whose substitution reproduces the observed rate with median absolute error 0.0000 and worst 0.1475
+(`results/s169b_flip_probability.json`, `results/s170_split_sample.json`, `results/s170b_reading.json`).
+
+**What this changes in the deliverable.** The refereeability tuple gains a stability field: per task, the regime
+coordinate, the named draw protocol, the observed fail rate with its interval, and the predicted failure probability
+labelled as a rate and not as a per-draw predictor. The population statement 83/191 at the shipped fp32 gate
+becomes a statement about draws rather than about kernels, with the caveat that only 25 of the 191 rows carry a
+measured band (23 at 16 draws, two at eight) and 166 remain single-draw diagnostics. The extremum's shape is set by
+the family and the residual marginal, not by the tolerance a user chose; the tolerance decides how many elements
+cross. This is the program's fifth and sixth instance of categorical or statistical structure beating a continuous
+coordinate, and the spine's continuous-collapse form does not return on the extremum scale either.
+
+**P2 row.**
+`{op_class: conv2d+gemm+elementwise+convT (union), rule: extremum scale-invariant and family-keyed; regime
+coordinate decides rate-vs-count; a verdict at a fixed gate is a per-task rate, not a point,
+domain_predicate: L2/25 conv K=144 b32 + L2/95 gemm K=8192 b32 (96 rows, 6-8 draws, fixed weights) + held-out
+L2/32/L2/40 + 23 tasks x 16 declared draws at 1e-4, GB10 sm_120, rev 423217d,
+derived_coords: [sigma/threshold, max/sigma family constant, block-rms CV, implied tail index, draw-median rho,
+draw spread sigma, Wilson interval width],
+boundary_ref: results/s166_summary.json, results/s168_summary.json, results/s168b_reading.json,
+results/s169_verdict_stability.json, results/s169b_flip_probability.json, results/s170_split_sample.json,
+results/s170b_reading.json, variance: draw CV 9.0-14.3% on rho, family spread medians .033-.162,
+n_reps: 6-8 draws per cell, 16 draws per task, date: 2026-12-05}`
+
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
 The result here is narrower than a predictive certificate and is stated that way. Admission is the

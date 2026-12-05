@@ -799,7 +799,7 @@ p4t = _read(os.path.join(PAPER, "split", "p4_limits.md"))
 ck("C62", "## 4.5k" in s4t and "results/s129_harness_flag_scan.json" in s4t
    and "results/s130_m3_timing.jsonl" in s4t and "results/s130_cost_column.json" in s4t
    and "The procedure itself is undeclared" in s2t and "27 -> 54" in s2t
-   and "**The procedure is undeclared.**" in p4t and "Seven limitations" in p4t
+   and "**The procedure is undeclared.**" in p4t and "Nine limitations" in p4t
    and "§4.5k" in p4t,
    {"s4k": "## 4.5k" in s4t, "s2": "The procedure itself is undeclared" in s2t,
     "p4": "**The procedure is undeclared.**" in p4t})
@@ -1248,6 +1248,79 @@ ck("C85", "not recoverable" not in p4t
    and "compute capability 12.1" in p4t and "sm_120" in p4t,
    {"recoverable": "not recoverable" in p4t,
     "cap": "compute capability 12.1" in p4t})
+
+# ---- C86-C89 (s166-s170, 2026-12-05): extremum invariance, regime coordinate, verdict-as-draw, held-out rate ----
+s166 = load("s166_summary.json") or {}
+s167 = load("s167_summary.json") or {}
+s168 = load("s168_summary.json") or {}
+s168b = load("s168b_reading.json") or {}
+s169 = load("s169_verdict_stability.json") or {}
+s169b = load("s169b_flip_probability.json") or {}
+s170 = load("s170_split_sample.json") or {}
+s170b = load("s170b_reading.json") or {}
+
+_c168 = {(c.get("pid"), c.get("op")): c for c in (s168.get("cells") or [])}
+_conv = _c168.get((25, "conv")) or {}
+_gemm = _c168.get((95, "gemm")) or {}
+_fam = {c.get("pid"): ((c.get("A3_A4") or {}).get("linear_sub_ladder") or {}).get("shape_factor_at_mid")
+        for c in (s168b.get("cells") or [])}
+ck("C86", s168.get("n_rows") == 92 and s168.get("n_ok") == 92
+   and (_conv.get("R1_matches"), _conv.get("R1_scored")) == (7, 7)
+   and (_gemm.get("R1_matches"), _gemm.get("R1_scored")) == (7, 7)
+   and abs(_conv.get("G", {}).get("slope", 0) - 1.0680056797716757) < 1e-9
+   and abs(_gemm.get("G", {}).get("slope", 0) - 1.015494001622954) < 1e-9
+   and _conv.get("G", {}).get("span_decades", 0) > 2.7 and _gemm.get("G", {}).get("span_decades", 0) > 3.0
+   and abs((_fam.get(25) or 0) - 4.755806193217948) < 1e-6
+   and abs((_fam.get(95) or 0) - 7.168193859346093) < 1e-6
+   and abs((_fam.get(95) / _fam.get(25)) - 1.5071) < 0.01
+   and "4.67->4.85" in s4t and "7.05->7.29" in s4t and "240x" in s4t and "per-family" in s4t and "conv 4.7, gemm 7.2" in s4t,
+   {"rows": (s168.get("n_rows"), s168.get("n_ok")), "slopes": (_conv.get("G", {}).get("slope"), _gemm.get("G", {}).get("slope")),
+    "family": _fam})
+
+ck("C87", s166.get("aggregate") == "GLOBAL_MIXED" and s166.get("n_rows") == 98 and s166.get("n_ok") == 96
+   and s167.get("n_rows") == 90 and s167.get("n_ok") == 90
+   and "P3_PARTIAL" in str(s167.get("verdict")) and "P1_PARTIAL" in str(s167.get("verdict"))
+   and "sigma/threshold" in s4t and ".226" in s4t and ".092" in s4t
+   and "512x N span" in s4t and "1.006" in s4t
+   and "results/s166_summary.json" in s4t and "results/s167_summary.json" in s4t,
+   {"s166": (s166.get("aggregate"), s166.get("n_rows"), s166.get("n_ok")),
+    "s167": (s167.get("n_rows"), s167.get("n_ok")), "s167_verdict": s167.get("verdict")})
+
+ck("C88", s169.get("verdict") == "BAND_RULE_SUPPORTED" and s169.get("ndraw") == 16 and s169.get("n_tasks") == 23
+   and (s169.get("scores") or {}).get("n_measured_unstable") == 5
+   and (s169.get("scores") or {}).get("n_measured_stable") == 18
+   and (s169.get("scores") or {}).get("P1_recall_hits") == 4
+   and (s169.get("scores") or {}).get("P2_false_positives") == 0
+   and (s169.get("scores") or {}).get("P3_direction_correct") == 18
+   and abs((s169b.get("brier") or 0) - 0.0324) < 0.0002
+   and abs((s169b.get("brier_baseline") or 0) - 0.2438) < 0.0002
+   and abs((s169b.get("base_rate") or 0) - 0.5788) < 0.0002
+   and abs((s169b.get("auc") or 0) - 0.993) < 0.002
+   and "5 tasks flip" in s4t and "11 of" in s4t and "0.016 below the floor" in s4t
+   and "results/s169_verdict_stability.json" in s4t,
+   {"verdict": s169.get("verdict"), "scores": s169.get("scores"), "brier": s169b.get("brier"),
+    "base": s169b.get("base_rate"), "auc": s169b.get("auc")})
+
+_v170 = s170.get("verdicts") or {}
+_b2 = (s170b.get("B2_summary") or {})
+_b1 = (s170b.get("B1_draw_spread_by_class") or {})
+_b3 = (s170b.get("B3_contested") or [])
+ck("C89", _v170.get("K1_label") == "COLUMN_HELD_OUT_VALID" and _v170.get("K2_label") == "RATE_ONLY"
+   and _v170.get("K3_label") == "SPREAD_FAMILY_KEYED" and _v170.get("K4_label") == "HARD_SUBSET_DEGRADES"
+   and _v170.get("K2_PER_DRAW_INFORMATION") is False and _v170.get("K4_HARD_SUBSET_DISCRIMINATES") is False
+   and all(abs(d - e) < 1e-6 for d, e in zip(_v170.get("delta_brier_vs_rate") or [], [0.0008001800455620239, 0.0006965220885556157]))
+   and abs(_b2.get("median_abs_err", 9) - 0.0) < 1e-6
+   and abs(_b2.get("max_abs_err", 0) - 0.14750091251902875) < 1e-9
+   and abs((_b1.get("conv") or {}).get("median", 0) - 0.16201177115638157) < 1e-6
+   and abs((_b1.get("elementwise") or {}).get("median", 0) - 0.03284545406803182) < 1e-6
+   and len(_b3) == 5
+   and all(0.0 < w <= 0.5 for w in [(t.get("width") or 0) for t in _b3])
+   and ".700/.829" in s4t and ".0008/.0007" in s4t and "Wilson" in s4t
+   and ".033" in s4t and ".162" in s4t and "results/s170_split_sample.json" in s4t
+   and ".700/.829" in p3t and "Wilson interval" in p3t
+   and "Nine limitations" in p4t and "A stability field is a measured rate" in p4t,
+   {"v170": _v170, "b2": _b2, "b1": {k: (v or {}).get("median") for k, v in _b1.items()},
+    "contested": [(t.get("task"), t.get("width")) for t in _b3]})
 
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",

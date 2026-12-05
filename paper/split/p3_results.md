@@ -196,3 +196,34 @@ coordinate (waves, bytes/thread, arithmetic intensity) to collapse the boundary.
 compresses as a rank ordering and $	ext{frac\_over}$ does not compress at all without the engine class,
 while the class itself is categorical and only 0.6042-predictable from declared features. So the atlas is a
 calibration table for magnitude plus a measured per-shape cost for admission, not a band-global rule.
+
+## 3.9 A verdict is a draw: the stability field
+
+The population counts in §3.5 are one draw per task, and a draw is not a property of a kernel. On 23 tasks x 16
+declared draws at 1e-4, against a chunked fp64 anchor under the shipped procedure, 5 tasks flip: L2/48 fails 11 of
+16 (rho_ew .669-2.971), L2/77 15 of 16, L2/93 7 of 16, L2/100 3 of 16 and L2/98 1 of 16, while 11 fail on all 16
+draws and 7 pass on all 16 (`results/s169_verdict_stability.json`, prereg frozen before any number). A pre-declared
+screen on the draw-median rho in [0.85, 1.30] reaches 4/5 recall with 0 false positives on the 18 stable tasks and
+exact direction 18/18, missing only L2/98 at median .834, 0.016 below the floor.
+
+A two-parameter probability column, p-hat = Phi(mu/sigma) from the draw median and draw spread, is calibrated
+in-sample at Brier .0324 against a baseline Brier of .2438 (base rate .5788, AUC .993, calibration bins on the diagonal) and recovers the
+band's miss as a flip classifier at 5/5 recall with 0 false positives. The held-out test is what survives: fit on 8
+draws and scored on the other 8 in both directions the column stays valid (Brier .0366/.0306, AUC .991/.994) but
+beats a constant per-task fail rate by only .0008/.0007 Brier and its held-out AUC on the five contested tasks is
+.700/.829. The .993 was how cleanly tasks separate into pass-all and fail-all, not per-draw discrimination, so the
+column ships as a per-task measured rate with a Wilson interval (widths .27-.44 at n=16) and not as a predictor
+(`results/s169b_flip_probability.json`, `results/s170_split_sample.json`, `results/s170b_reading.json`).
+
+Two supporting measurements bound what a reader may infer from the rate. A fixed-shape N sweep (L2/25 conv K=144,
+batch 1..128; L2/95 gemm K=8192, batch 1..1024; 8 independent draws per cell, one model instance per cell with its
+weight fingerprint recorded) shows frac is a population rate at sigma/threshold .226 (gemm 2.18-2.23e-3 across a
+512x N span) and an extremum count at .092 (conv 0 then 3-4 elements), so sigma/threshold is the regime coordinate
+and it is measurable before a verdict is read. Block-rms CV .0157/.0182 flat in N means the error field is spatially
+stationary rather than patch-structured (`results/s166_summary.json`, `s166b_reading.json`, `s166c_tail_regime.json`,
+`s166d_stationary_correction.json`). Scaling the operand by 2^-0..2^-12 at fixed shape, weights, batch and engine
+moves sigma/threshold 2.34-2.39 decades and leaves max/sigma invariant (4.67->4.85 conv, 7.05->7.29 gemm, 1.04x over
+a 240x coordinate move; fitted slopes .007/.006), with matched-coordinate cross-family ratios .654/.632/.643 — a
+per-family constant of 4.7 conv and 7.2 gemm, stable to about 4%, and the compute engine invariant 7/7
+(`results/s168_summary.json`, `results/s168b_reading.json`). So the extremum's shape is set by the family and the
+residual marginal, not by the tolerance a user chose; the tolerance decides how many elements cross.

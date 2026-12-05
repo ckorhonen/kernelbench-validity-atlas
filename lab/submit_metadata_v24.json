@@ -1,0 +1,19 @@
+{
+ "problem_name": "kernelbench",
+ "statement_version": 1,
+ "title": "The Reference Is an Independent Variable: A Benchmark Verdict Is Reference-Conditional",
+ "abstract": "A benchmark verdict is read as a property of a candidate kernel. It is not: on a DGX Spark (GB10, sm_120) the same candidates on the same inputs change their selection state when only the reference realization changes. Holding shapes, inputs and candidate outputs fixed, the anchor swap changes the selection state on 52/56 convolution rows under a fixed fastest-admitted policy and on 35/56 for a pure engine-class swap, with pool membership changing on 52/56 and 35/56 rows and 341 and 145 arm verdicts flipping, while the baseline arm passes its own check on 56/56, 21/56 and 4/56 rows. At the shipped fp32 gate at 1e-4 the reference's own deviation exceeds the gate on 83 of 191 tasks against 2 of 191 at the reduced-precision gate at 1e-2, and 27 of those fail only because one undeclared flag was on, so the count belongs to a declared procedure rather than to the benchmark.\n\nA verdict at a fixed gate is also a draw: across 16 declared draws of one implementation 5 of 23 tasks flip while 11 fail on all 16 and 7 pass on all 16, and a pre-declared screen on the draw-median ratio reaches 4/5 recall with 0 false positives. A probability column reaches Brier .0324 against a baseline Brier of .2438 and AUC .993 in sample, but the held-out test demotes it, beating a constant per-task rate by only .0008/.0007 Brier with held-out AUC .700/.829 on five contested tasks. The shipped object is a per-task rate with a Wilson interval.\n\nScaling the operand over 240x of sigma/threshold at fixed shape, weights, batch and engine leaves the extremum ratio invariant, so its shape is set by the family and the residual marginal, not by the tolerance chosen; the tolerance decides how many elements cross.",
+ "tags": [
+  "admissibility",
+  "benchmark evaluation",
+  "engine class",
+  "engine dispatch",
+  "guard band",
+  "input-draw rate",
+  "reference realization",
+  "reference-conditioned correctness",
+  "tolerance budget"
+ ],
+ "change_summary": "Version 5 of kernelbench_1. Version 4 (58lYLF3tAqTxNU4o) was ACCEPTED on the controlled measurement of reference-conditional verdicts; this version adds the December measurement legs to the artifact set and the body without changing the accepted contribution. (1) s166-s170: the extremum ratio is scale-invariant at fixed N and family-keyed (s168: max/sigma 4.67->4.85 conv, 7.05->7.29 gemm, 1.04x over 240x of sigma/threshold; matched-coordinate cross-family ratios .654/.632/.643), the regime coordinate sigma/threshold decides rate-versus-count, and a verdict at a fixed gate is a draw (s169: 5 of 23 tasks flip across 16 declared draws; band screen 4/5 recall, 0 false positives; s170: the probability column is RATE_ONLY held out, beating a constant rate by only .0008/.0007 Brier, with HARD_SUBSET_DEGRADES at AUC .700/.829). (2) Prose: new detail section 4.5l, new body section 3.9, two new limitations (nine total), and the abstract rebuilt to 300 words. (3) Chain regenerated in one pass: s50 19/19, s51 89/89 (C86-C89 recompute the new numbers from s166-s170), s52 16/16, s53 15/15, s54 6/6, provenance 139/139/0. (4) Package r27 registers the s157b-s170b producers and artifacts plus ATLAS_A33-A42 and ships s142_protected_results.json.",
+ "paper_id": "kernelbench_1"
+}

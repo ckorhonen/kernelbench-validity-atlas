@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
- "n_checks": 85,
- "n_pass": 85,
+ "n_checks": 89,
+ "n_pass": 89,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 127,
-    "found": 127,
+    "cited": 139,
+    "found": 139,
     "missing": []
    }
   },
@@ -1206,6 +1206,132 @@
    "detail": {
     "recoverable": false,
     "cap": true
+   }
+  },
+  {
+   "id": "C86",
+   "ok": true,
+   "detail": {
+    "rows": [
+     92,
+     92
+    ],
+    "slopes": [
+     1.0680056797716757,
+     1.015494001622954
+    ],
+    "family": {
+     "25": 4.755806193217948,
+     "95": 7.168193859346093,
+     "32": null
+    }
+   }
+  },
+  {
+   "id": "C87",
+   "ok": true,
+   "detail": {
+    "s166": [
+     "GLOBAL_MIXED",
+     98,
+     96
+    ],
+    "s167": [
+     90,
+     90
+    ],
+    "s167_verdict": {
+     "P1": "P1_PARTIAL",
+     "P2": "P2_PARTIAL",
+     "P2_band_hits": [
+      2,
+      4
+     ],
+     "P3": "P3_PARTIAL",
+     "P4_controls": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "C88",
+   "ok": true,
+   "detail": {
+    "verdict": "BAND_RULE_SUPPORTED",
+    "scores": {
+     "P1_recall_hits": 4,
+     "P1_required": 4,
+     "P1": true,
+     "P2_false_positives": 0,
+     "P2": true,
+     "P3_direction_correct": 18,
+     "P3_required": 18,
+     "P3": true,
+     "n_measured_unstable": 5,
+     "n_measured_stable": 18
+    },
+    "brier": 0.03237108907275477,
+    "base": 0.5788043478260869,
+    "auc": 0.9933515068908072
+   }
+  },
+  {
+   "id": "C89",
+   "ok": true,
+   "detail": {
+    "v170": {
+     "K1_COLUMN_HELD_OUT_VALID": true,
+     "K2_PER_DRAW_INFORMATION": false,
+     "delta_brier_vs_rate": [
+      0.0008001800455620448,
+      0.000696522088555588
+     ],
+     "K3_SPREAD_FAMILY_KEYED": true,
+     "loo_delta": [
+      0.01805000877623391,
+      0.025794664145008184
+     ],
+     "K4_HARD_SUBSET_DISCRIMINATES": false,
+     "K1_label": "COLUMN_HELD_OUT_VALID",
+     "K2_label": "RATE_ONLY",
+     "K3_label": "SPREAD_FAMILY_KEYED",
+     "K4_label": "HARD_SUBSET_DEGRADES"
+    },
+    "b2": {
+     "median_abs_err": 3.029299033840971e-11,
+     "max_abs_err": 0.14750091251902875,
+     "n": 23
+    },
+    "b1": {
+     "elementwise": 0.03284545406803181,
+     "gemm": 0.046103807719243314,
+     "conv_transpose": 0.07461905362205687,
+     "conv": 0.16201177115638157
+    },
+    "contested": [
+     [
+      "2/48",
+      0.41431633081304886
+     ],
+     [
+      "2/77",
+      0.2721736263719674
+     ],
+     [
+      "2/93",
+      0.4372344105803796
+     ],
+     [
+      "2/98",
+      0.27217362637196746
+     ],
+     [
+      "2/100",
+      0.3641788109487147
+     ]
+    ]
    }
   }
  ]

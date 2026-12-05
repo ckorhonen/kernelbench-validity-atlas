@@ -89,7 +89,7 @@
   "n_cells": 4,
   "slope_logms_vs_logsigthr": -0.37102138352845815,
   "intercept": 1.3356572764074548,
-  "r2": 0.6591132954550418,
+  "r2": 0.6591132954550419,
   "spearman": -0.8,
   "per_family": {
    "conv": [

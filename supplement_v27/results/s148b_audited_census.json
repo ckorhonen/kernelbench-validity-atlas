@@ -1,0 +1,37 @@
+{
+ "prereg": "s148 docstring (s148b declared post-hoc, no new measurement)",
+ "n": 191,
+ "audited_census": {
+  "TF32_TENSOROP": 116,
+  "OTHER_NONCOMPUTE": 33,
+  "FP32_SIMT": 27,
+  "UNKNOWN": 15
+ },
+ "exceedances_by_class": {
+  "TF32_TENSOROP": 82,
+  "OTHER_NONCOMPUTE": 1
+ },
+ "n_strict_over": 83,
+ "tf32_rows": 116,
+ "tf32_over": 82,
+ "tf32_over_fraction": 0.7068965517241379,
+ "class_rule_accuracy": 0.8167539267015707,
+ "s141_completed_census": {
+  "TF32_TENSOROP": 112,
+  "FP32_SIMT": 16,
+  "OTHER": 36,
+  "NO_COMPUTE": 15,
+  "FP64": 11,
+  "CUTLASS": 1
+ },
+ "s141_quoted": {
+  "tf32_rows": 112,
+  "over": 81,
+  "within": 31,
+  "accuracy": 0.8272251308900523
+ },
+ "non_tf32_exceeders": [
+  "L2/34"
+ ],
+ "fp64_rows_after_audit": []
+}

@@ -1,0 +1,63 @@
+{
+ "checks": [
+  {
+   "id": "A1",
+   "name": "abstract numbers present in audited manuscript",
+   "pass": true,
+   "detail": {
+    "n_numbers": 29,
+    "absent": []
+   }
+  },
+  {
+   "id": "A2",
+   "name": "abstract word count within 200-300",
+   "pass": true,
+   "detail": {
+    "words": 296
+   }
+  },
+  {
+   "id": "A3",
+   "name": "required fields present and typed",
+   "pass": true,
+   "detail": {
+    "missing": [],
+    "typed": true,
+    "n_tags": 9
+   }
+  },
+  {
+   "id": "A4",
+   "name": "no absolute paths or credentials in metadata",
+   "pass": true,
+   "detail": {
+    "abs_paths": [],
+    "credential_like": []
+   }
+  },
+  {
+   "id": "A5",
+   "name": "title length",
+   "pass": true,
+   "detail": {
+    "chars": 86
+   }
+  },
+  {
+   "id": "A6",
+   "name": "change_summary names the review it repairs",
+   "pass": true,
+   "detail": {
+    "previous_submission_id": null,
+    "paper_id": "kernelbench_1",
+    "states_rejection": true,
+    "names_paper_id": true,
+    "legacy_ids_named": []
+   }
+  }
+ ],
+ "pass": 6,
+ "fail": 0,
+ "total": 6
+}

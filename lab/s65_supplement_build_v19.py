@@ -58,8 +58,8 @@ def _git_worktree(path):
 BUILDER_ID = "s65_supplement_build_v19"
 PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
 REPO_BUILD = not PACKAGE_CONTEXT
-OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v23")
-META_FILE = "submit_metadata_v23.json"
+OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v27")
+META_FILE = "submit_metadata_v24.json"
 BUDGET = 2_000_000
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
@@ -71,6 +71,11 @@ s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_dive
 s141_class_key.py s141_analysis.py s143_guard_selftest.py s145_delivery_policies.py s145b_table.py s146_estimand_recompute.py
 s147_reference_intervention.py s148_label_audit.py s148b_audited_census.py s149b_cell_table.py s150_prose_binding.py s151_refereeability_predicate.py s152_band_eligibility.py
 s156_instruction_column.py s158_round26_repair.py
+s159_dimensionless_tail.py s160b_dissociation.py s161_instability_attribution.py s161b_within_cell_ordering.py
+s162_order_budget_attempt1.py s163_order_budget_attempt2.py s163b_attempt2_reading.py s164b_analysis.py
+s165_scaling.py s165b_sensitivity.py s166b_reading.py s166c_tail_regime.py s166d_stationary_correction.py
+s167b_analysis.py s167c_reading.py s168b_reading.py s169b_flip_probability.py s170_split_sample.py s170b_reading.py
+s157b_extreme_tail.py
 
 """.split()
 
@@ -84,6 +89,8 @@ r1_conv_gated.py r41_gate_stability.py s63_engine_predicate.py s52_manuscript.py
 s133_procedure_decomp.py s134_procedure_decomp.py s135_cards_v2.py s136_benchmark_share.py s137_flag_probe.py
 s137b_repeat.py s138_margin_rule.py s139_conv_grid.py s140_guard_band.py s141b_k1.py s144_b1_ladder.py
 s155_c1_candidate_margin.py s157_bench_orientation.py
+s160_operand_scale.py s164_frac_bins.py s166_fixed_shape_sweep.py s167_heldout.py s168_scaled_sweep.py
+s169_verdict_stability.py
 """.split()
 
 SHIP_LOOSE = ["s65_supplement_build_v19.py"]
@@ -138,7 +145,13 @@ r39_text_support.json a8_compress_v2.json a8_analysis.json a8b_analysis.json a9_
 a9_analysis.json s48_provenance.json s50_prose_audit.json s51_prose_audit.json s52_prose_audit.json
 s53_intro_audit.json s54_metadata_audit.json s55_review_repair.json s56_heldout_contract.json
 s145_delivery_policies.json s145_delivery_summary.json s145b_authoritative_table.json s146_estimand_recompute.json
-s147_reference_intervention.json s148_label_audit.json s148_relabel.jsonl s148b_audited_census.json s149b_cell_table.json s150_prose_binding.json s151_predicate.json s152_band_eligibility.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
+s147_reference_intervention.json s148_label_audit.json
+s157_summary.json s157b_extreme_tail.json s159_dimensionless_tail.json s160_summary.json s160b_dissociation.json
+s161_instability_attribution.json s161b_within_cell_ordering.json s162_order_budget_attempt1.json
+s163_order_budget_attempt2.json s163b_attempt2_reading.json s164b_analysis.json s165_scaling.json
+s165b_sensitivity.json s166_summary.json s166b_reading.json s166c_tail_regime.json s166d_stationary_correction.json
+s167_summary.json s167c_reading.json s168_summary.json s168b_reading.json s169_verdict_stability.json
+s169b_flip_probability.json s170_split_sample.json s170b_reading.json s148_relabel.jsonl s148b_audited_census.json s149b_cell_table.json s150_prose_binding.json s151_predicate.json s152_band_eligibility.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
 s56_analysis.json r57_candidate_admission.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
 a6f_geom_repl_convmech.json e1_analysis_v3.json e3_gridgeom.json m3_curve.json r42_gridfix.jsonl
 s46_e2_recount.json w4_v1.json s48_prose_audit.json b1_gatezero_v2.json
@@ -176,7 +189,7 @@ s155_summary_v2.json s157_bench_orientation.jsonl s157_summary.json s158_summary
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v23.json": "submission_metadata_v23.json"}
+ROOT_FILES = {"submission_metadata_v24.json": "submission_metadata_v24.json"}
 
 # v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
 # shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.
@@ -194,7 +207,7 @@ SECTIONS = ["s1_introduction.md", "s2_reference_axis.md", "s3_atlas.md", "s3b_co
             "s8_reproduction.md", "s9_related.md"]
 # round-18: the atlas notes are repo-resident at the pinned commit; the split body no longer cites them
 # section-by-section, and the 2 MB expanded cap is the binding constraint.
-ATLAS = ["ATLAS_A9.md", "paper/ATLAS_A30.md", "paper/ATLAS_A32.md"]
+ATLAS = ["ATLAS_A9.md", "paper/ATLAS_A30.md", "paper/ATLAS_A32.md"] + [f"paper/ATLAS_A{n}.md" for n in range(33, 43)]
 
 # outputs the packaged scripts rewrite when run from inside the package; regenerated rather than
 # byte-copied, and their shipped state is what MANIFEST.sha256 covers.

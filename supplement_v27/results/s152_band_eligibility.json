@@ -1,0 +1,33 @@
+{
+ "script": "lab/s152_band_eligibility.py",
+ "prereg": "this docstring, frozen before execution",
+ "input": "results/s135_reference_cards_v2.jsonl",
+ "n_cards": 191,
+ "R1_band_present": 25,
+ "R1_n_draws_histogram": {
+  "16": 23,
+  "8": 2
+ },
+ "R2_band_absent": 166,
+ "R3_verdict_kind": {
+  "label": 20,
+  "diagnostic": 166,
+  "rate": 5
+ },
+ "R4_rate_status": {
+  "measured_rate": 19,
+  "unmeasured_rate": 172
+ },
+ "R5_eligible_band": 25,
+ "R6_candidates": {
+  "band_absent_166": 166,
+  "verdict_kind_diagnostic_166": 166,
+  "rate_unmeasured_172": 172
+ },
+ "predeclared": {
+  "R1": 25,
+  "R2": 166
+ },
+ "drift": {},
+ "conclusion": "BAND_ABSENT_IS_166: the sentence's quantity is rows without a draw band, which is 166, not 180. The 180 figure does not correspond to any quantity computed here (diagnostic-kind is 166, unmeasured-rate is 172), so it is a stale figure and must be replaced."
+}

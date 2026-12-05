@@ -1,0 +1,96 @@
+{
+ "script": "lab/s163b_attempt2_reading.py",
+ "source": "results/s163_order_budget_attempt2.json",
+ "declared_post_hoc": true,
+ "new_measurement": false,
+ "matched_u_k_ratios": {
+  "ratios": [
+   6.0822516604872074,
+   6.052160858672464,
+   6.016278837407496,
+   5.984423540521101
+  ],
+  "spread": 1.016347125049506,
+  "median": 6.03421984803998,
+  "implied_exponent": [
+   0.8216615565552253,
+   0.8194043492719959,
+   0.8166980077439581,
+   0.8142818150919006
+  ],
+  "implied_exponent_median": 0.8180511785079769
+ },
+ "within_window_u_modifier": {
+  "T1": {
+   "u_lo": 20.0,
+   "u_hi": 400.0,
+   "c_lo": 0.003717607353686055,
+   "c_hi": 0.0026239720081662247,
+   "decline": 1.416786208891048
+  },
+  "T2": {
+   "u_lo": 20.0,
+   "u_hi": 400.0,
+   "c_lo": 0.0015529229882646131,
+   "c_hi": 0.0011737054598309029,
+   "decline": 1.3230942867798745
+  },
+  "U1": {
+   "u_lo": 20.0,
+   "u_hi": 400.0,
+   "c_lo": 0.002885541076147026,
+   "c_hi": 0.0026775368676691617,
+   "decline": 1.0776849092124492
+  },
+  "U2": {
+   "u_lo": 20.0,
+   "u_hi": 400.0,
+   "c_lo": 0.009445268423981199,
+   "c_hi": 0.007023950583450199,
+   "decline": 1.3447230745381522
+  }
+ },
+ "same_k_cross_tuple": {
+  "20.0": {
+   "T1": 0.003717607353686055,
+   "U1": 0.002885541076147026,
+   "ratio": 1.28835710723968
+  },
+  "50.0": {
+   "T1": 0.003341833189578388,
+   "U1": 0.0028202599776381994,
+   "ratio": 1.1849379901412405
+  },
+  "150.0": {
+   "T1": 0.0029410172457646606,
+   "U1": 0.00274393337893922,
+   "ratio": 1.0718253104605737
+  },
+  "400.0": {
+   "T1": 0.0026239720081662247,
+   "U1": 0.0026775368676691617,
+   "ratio": 0.9799947256937059
+  }
+ },
+ "attempt1_ratio_vs_matched": {
+  "attempt1_pooled_ratio": 7.0359887443200915,
+  "matched_u_ratio_median": 6.03421984803998,
+  "overstatement_factor": 1.166014650030609
+ },
+ "per_u_loglog_slope_on_K": {
+  "20.0": 0.8216615565552254,
+  "50.0": 0.8194043492719959,
+  "150.0": 0.8166980077439581,
+  "400.0": 0.8142818150919007
+ },
+ "prereg_overestimate": "s163's prose predicted a ~3x within-tuple c decline and therefore a large u-window confound. Measured decline over the u 20..400 window is 1.42/1.32/1.08/1.34 (median 1.33x), and the attempt-1 pooled ratio is only 1.17x above the matched-u ratio, so the confound is real in direction (4/4 negative q) but subdominant in magnitude.",
+ "ship_statement": "c(K) scales with K^0.82 (implied from the matched-u ratio 6.03, spread 1.016 across four u points); the pre-declared p=1.0 remains the admissible branch because the [0.5,1.0] bracket is not separated by four tuples, but the point estimate is 0.82 and a p=1.0 prediction over-states the K span by 52%. A u-modifier of ~1.33x over a 20x u range is measured and subdominant; the column ships c(K) with that modifier and the exponent bracket.",
+ "non_claims": [
+  "arithmetic on s163 rows only",
+  "four tuples",
+  "one seed family",
+  "sm_120",
+  "rev 423217d",
+  "the implied exponent is a point estimate inside an unseparated bracket, not an identified exponent"
+ ]
+}
