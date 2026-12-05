@@ -1,0 +1,1107 @@
+{
+ "script": "lab/s169_verdict_stability.py",
+ "prereg": "docstring, frozen before any number computed",
+ "source": "results/s110_band.jsonl",
+ "gate": 0.0001,
+ "band": [
+  0.85,
+  1.3
+ ],
+ "ndraw": 16,
+ "no_new_measurement": true,
+ "n_tasks": 23,
+ "n_excluded": 0,
+ "excluded": [],
+ "tasks": [
+  {
+   "task": "1/1",
+   "level": 1,
+   "problem_id": 1,
+   "op_class": "elementwise",
+   "name": "1_Square_matrix_multiplication_.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.550383511296028,
+   "rho_med": 0.5621114201973445,
+   "rho_max": 0.5832093668505068,
+   "rho_draw0": 0.5633361309601264,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 11062127.705244092,
+   "ref_max_abs": 1106.2127705244093,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/3",
+   "level": 1,
+   "problem_id": 3,
+   "op_class": "elementwise",
+   "name": "3_Batched_matrix_multiplication.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.652960973611043,
+   "rho_med": 0.6861044386095139,
+   "rho_max": 0.7309592601362155,
+   "rho_draw0": 0.6871297279797429,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 2970394.998338461,
+   "ref_max_abs": 297.0394998338461,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/8",
+   "level": 1,
+   "problem_id": 8,
+   "op_class": "gemm",
+   "name": "8_Matmul_with_irregular_shapes_.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.5462450521978185,
+   "rho_med": 0.569472526278068,
+   "rho_max": 0.5944531261918025,
+   "rho_draw0": 0.5843693654314694,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 8076502.091662691,
+   "ref_max_abs": 807.6502091662692,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/10",
+   "level": 1,
+   "problem_id": 10,
+   "op_class": "elementwise",
+   "name": "10_3D_tensor_matrix_multiplication.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.5039179238558862,
+   "rho_med": 0.533838495038294,
+   "rho_max": 0.5758192963375206,
+   "rho_draw0": 0.5115328749604259,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 5647402.550022102,
+   "ref_max_abs": 564.7402550022102,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/11",
+   "level": 1,
+   "problem_id": 11,
+   "op_class": "elementwise",
+   "name": "11_4D_tensor_matrix_multiplication.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.2586054766530097,
+   "rho_med": 1.341434706937734,
+   "rho_max": 1.436843154097751,
+   "rho_draw0": 1.3652466808625843,
+   "frac_min": 1.0753671328226726e-06,
+   "frac_med": 4.285946488380432e-06,
+   "frac_max": 2.7747203906377155e-05,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 866,
+   "n_over_max": 22345,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 860163.1758686069,
+   "ref_max_abs": 86.0163175868607,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/13",
+   "level": 1,
+   "problem_id": 13,
+   "op_class": "gemm",
+   "name": "13_Matmul_for_symmetric_matrices.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.5358801679760514,
+   "rho_med": 0.5508104815169603,
+   "rho_max": 0.5754429333574116,
+   "rho_draw0": 0.5418797615122362,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 10745240.984992968,
+   "ref_max_abs": 1074.5240984992968,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/17",
+   "level": 1,
+   "problem_id": 17,
+   "op_class": "gemm",
+   "name": "17_Matmul_with_transposed_B.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.73473075798198,
+   "rho_med": 0.754619054833992,
+   "rho_max": 0.7912302048781966,
+   "rho_draw0": 0.7597366712670152,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 21530993.699835476,
+   "ref_max_abs": 2153.0993699835476,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "1/81",
+   "level": 1,
+   "problem_id": 81,
+   "op_class": "conv_transpose",
+   "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.2253702931263075,
+   "rho_med": 1.3017049184564273,
+   "rho_max": 1.4701329818521522,
+   "rho_draw0": 1.300849452697532,
+   "frac_min": 1.6943179353719366e-06,
+   "frac_med": 2.8736017256166083e-06,
+   "frac_max": 1.1364445015378246e-05,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 352,
+   "n_over_max": 2361,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 3997.4767165497215,
+   "ref_max_abs": 0.39974767165497216,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/10",
+   "level": 2,
+   "problem_id": 10,
+   "op_class": "conv_transpose",
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.0731498286718113,
+   "rho_med": 1.3909577423859263,
+   "rho_max": 1.9920682953931286,
+   "rho_draw0": 1.322703152852366,
+   "frac_min": 0.015625,
+   "frac_med": 0.046875,
+   "frac_max": 0.0938720703125,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 128,
+   "n_over_max": 769,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 6395.311345146784,
+   "ref_max_abs": 0.6395311345146785,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/15",
+   "level": 2,
+   "problem_id": 15,
+   "op_class": "conv_transpose",
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.4996749154624505,
+   "rho_med": 1.6748007278979546,
+   "rho_max": 2.028219273350189,
+   "rho_draw0": 1.6732870363824872,
+   "frac_min": 5.763860950592902e-05,
+   "frac_med": 0.0001723602374044002,
+   "frac_max": 0.0005286687554352685,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 3631,
+   "n_over_max": 33304,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 5627.7694552315215,
+   "ref_max_abs": 0.5627769455231522,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/25",
+   "level": 2,
+   "problem_id": 25,
+   "op_class": "conv",
+   "name": "25_Conv2d_Min_Tanh_Tanh.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.246436321927643,
+   "rho_med": 1.725176616204569,
+   "rho_max": 2.201426849100151,
+   "rho_draw0": 1.7572122943236397,
+   "frac_min": 4.722665695331391e-06,
+   "frac_med": 0.0003960984484468969,
+   "frac_max": 0.0019313280814061628,
+   "n_over_by_class": {
+    "RATE": 13,
+    "EXTREMUM": 3,
+    "NONE": 0
+   },
+   "n_over_min": 39,
+   "n_over_max": 15949,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 7166.906296705333,
+   "ref_max_abs": 0.7166906296705333,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/26",
+   "level": 2,
+   "problem_id": 26,
+   "op_class": "conv_transpose",
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.5200039390420892,
+   "rho_med": 1.6293562306870015,
+   "rho_max": 1.8668949001060182,
+   "rho_draw0": 1.6617822488260856,
+   "frac_min": 1.492723822593689e-05,
+   "frac_med": 3.849901258945465e-05,
+   "frac_max": 7.437914609909058e-05,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 4007,
+   "n_over_max": 19966,
+   "engine_label": "OTHER",
+   "u_strict": 17710.9560888898,
+   "ref_max_abs": 1.7710956088889802,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/35",
+   "level": 2,
+   "problem_id": 35,
+   "op_class": "conv",
+   "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.6349084396460922,
+   "rho_med": 1.8795536219428577,
+   "rho_max": 2.3333554540318846,
+   "rho_draw0": 1.9283809228440052,
+   "frac_min": 5.8836106780675235e-05,
+   "frac_med": 0.0003913231597615898,
+   "frac_max": 0.002793561724458302,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 3826,
+   "n_over_max": 181660,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 6377.8443110640055,
+   "ref_max_abs": 0.6377844311064006,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/48",
+   "level": 2,
+   "problem_id": 48,
+   "op_class": "conv",
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "n_draws": 16,
+   "k_fail": 11,
+   "fail_rate": 0.6875,
+   "fail_rate_wilson": [
+    0.4440393186673406,
+    0.8583556494803894
+   ],
+   "minority_rate": 0.3125,
+   "measured_class": "UNSTABLE",
+   "rho_min": 0.6689972269609845,
+   "rho_med": 1.1338445150545033,
+   "rho_max": 2.9713616607173208,
+   "rho_draw0": 1.1002360489260508,
+   "frac_min": 0.0,
+   "frac_med": 6.804870995614686e-08,
+   "frac_max": 0.008723708518958116,
+   "n_over_by_class": {
+    "RATE": 6,
+    "EXTREMUM": 5,
+    "NONE": 5
+   },
+   "n_over_min": 0,
+   "n_over_max": 961485,
+   "engine_label": "OTHER",
+   "u_strict": 7460.7060666593425,
+   "ref_max_abs": 0.7460706066659343,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "UNSTABLE",
+   "predicted_direction": null,
+   "prediction_correct": true
+  },
+  {
+   "task": "2/53",
+   "level": 2,
+   "problem_id": 53,
+   "op_class": "gemm",
+   "name": "53_Gemm_Scaling_Hardtanh_GELU.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.377986088113659,
+   "rho_med": 1.5075620297958041,
+   "rho_max": 1.6957672743914756,
+   "rho_draw0": 1.377986088113659,
+   "frac_min": 0.00010204315185546875,
+   "frac_med": 0.00012049078941345215,
+   "frac_max": 0.00015676021575927734,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 1712,
+   "n_over_max": 2630,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 7959.736373908743,
+   "ref_max_abs": 0.7959736373908743,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/55",
+   "level": 2,
+   "problem_id": 55,
+   "op_class": "gemm",
+   "name": "55_Matmul_MaxPool_Sum_Scale.py",
+   "n_draws": 16,
+   "k_fail": 0,
+   "fail_rate": 0.0,
+   "fail_rate_wilson": [
+    0.0,
+    0.19361341827271994
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_PASS",
+   "rho_min": 0.7009056900119355,
+   "rho_med": 0.7472414381701797,
+   "rho_max": 0.7949537189126513,
+   "rho_draw0": 0.7263556976428817,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 0,
+    "NONE": 16
+   },
+   "n_over_min": 0,
+   "n_over_max": 0,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 15456297.67923581,
+   "ref_max_abs": 1545.629767923581,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/68",
+   "level": 2,
+   "problem_id": 68,
+   "op_class": "gemm",
+   "name": "68_Matmul_Min_Subtract.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.663243028461342,
+   "rho_med": 1.7949743499054789,
+   "rho_max": 2.058705981729446,
+   "rho_draw0": 1.862667844621947,
+   "frac_min": 0.0012254714965820312,
+   "frac_med": 0.0013127326965332031,
+   "frac_max": 0.0013756752014160156,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 2570,
+   "n_over_max": 2885,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 36116.908405827664,
+   "ref_max_abs": 3.6116908405827663,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/77",
+   "level": 2,
+   "problem_id": 77,
+   "op_class": "conv_transpose",
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "n_draws": 16,
+   "k_fail": 15,
+   "fail_rate": 0.9375,
+   "fail_rate_wilson": [
+    0.7167073163197013,
+    0.9888809426916687
+   ],
+   "minority_rate": 0.0625,
+   "measured_class": "UNSTABLE",
+   "rho_min": 0.9580273550689085,
+   "rho_med": 1.2176478008079865,
+   "rho_max": 1.6478873022179483,
+   "rho_draw0": 1.147008928260685,
+   "frac_min": 0.0,
+   "frac_med": 0.015625,
+   "frac_max": 0.05126953125,
+   "n_over_by_class": {
+    "RATE": 1,
+    "EXTREMUM": 14,
+    "NONE": 1
+   },
+   "n_over_min": 0,
+   "n_over_max": 105,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 7661.039047684037,
+   "ref_max_abs": 0.7661039047684037,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "UNSTABLE",
+   "predicted_direction": null,
+   "prediction_correct": true
+  },
+  {
+   "task": "2/81",
+   "level": 2,
+   "problem_id": 81,
+   "op_class": "gemm",
+   "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.4222065812604516,
+   "rho_med": 1.4835120267485522,
+   "rho_max": 1.6533556323242415,
+   "rho_draw0": 1.4735331203961504,
+   "frac_min": 0.00014281272888183594,
+   "frac_med": 0.00016838312149047852,
+   "frac_max": 0.00023674964904785156,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 1198,
+   "n_over_max": 1986,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 6845.7276265658,
+   "ref_max_abs": 0.6845727626565801,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/93",
+   "level": 2,
+   "problem_id": 93,
+   "op_class": "conv_transpose",
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "n_draws": 16,
+   "k_fail": 7,
+   "fail_rate": 0.4375,
+   "fail_rate_wilson": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "minority_rate": 0.4375,
+   "measured_class": "UNSTABLE",
+   "rho_min": 0.6081494012227558,
+   "rho_med": 0.9819087670756037,
+   "rho_max": 1.541681398755662,
+   "rho_draw0": 1.541681398755662,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 2.3113905325443787e-07,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 7,
+    "NONE": 9
+   },
+   "n_over_min": 0,
+   "n_over_max": 64,
+   "engine_label": "OTHER",
+   "u_strict": 819.1176063402567,
+   "ref_max_abs": 0.08191176063402567,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "UNSTABLE",
+   "predicted_direction": null,
+   "prediction_correct": true
+  },
+  {
+   "task": "2/95",
+   "level": 2,
+   "problem_id": 95,
+   "op_class": "gemm",
+   "name": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+   "n_draws": 16,
+   "k_fail": 16,
+   "fail_rate": 1.0,
+   "fail_rate_wilson": [
+    0.8063865817272802,
+    1.0
+   ],
+   "minority_rate": 0.0,
+   "measured_class": "STABLE_FAIL",
+   "rho_min": 1.8455899307149632,
+   "rho_med": 1.9797299069085845,
+   "rho_max": 2.2944077525422575,
+   "rho_draw0": 1.9859459325148932,
+   "frac_min": 0.002046823501586914,
+   "frac_med": 0.0023002028465270996,
+   "frac_max": 0.002641439437866211,
+   "n_over_by_class": {
+    "RATE": 16,
+    "EXTREMUM": 0,
+    "NONE": 0
+   },
+   "n_over_min": 17170,
+   "n_over_max": 22158,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 8411.266668981505,
+   "ref_max_abs": 0.8411266668981506,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "FAIL",
+   "prediction_correct": true
+  },
+  {
+   "task": "2/98",
+   "level": 2,
+   "problem_id": 98,
+   "op_class": "gemm",
+   "name": "98_Matmul_AvgPool_GELU_Scale_Max.py",
+   "n_draws": 16,
+   "k_fail": 1,
+   "fail_rate": 0.0625,
+   "fail_rate_wilson": [
+    0.01111905730833121,
+    0.2832926836802987
+   ],
+   "minority_rate": 0.0625,
+   "measured_class": "UNSTABLE",
+   "rho_min": 0.6518158797292782,
+   "rho_med": 0.8342446193128591,
+   "rho_max": 1.0215406442411565,
+   "rho_draw0": 0.8138242266857457,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 0.0009765625,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 1,
+    "NONE": 15
+   },
+   "n_over_min": 0,
+   "n_over_max": 1,
+   "engine_label": "TF32_TENSOROP",
+   "u_strict": 4162.218640183214,
+   "ref_max_abs": 0.41622186401832145,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "STABLE",
+   "predicted_direction": "PASS",
+   "prediction_correct": false
+  },
+  {
+   "task": "2/100",
+   "level": 2,
+   "problem_id": 100,
+   "op_class": "conv_transpose",
+   "name": "100_ConvTranspose3d_Clamp_Min_Divide.py",
+   "n_draws": 16,
+   "k_fail": 3,
+   "fail_rate": 0.1875,
+   "fail_rate_wilson": [
+    0.06591478773586765,
+    0.4300935986845823
+   ],
+   "minority_rate": 0.1875,
+   "measured_class": "UNSTABLE",
+   "rho_min": 0.9286193115527958,
+   "rho_med": 0.9687017105362294,
+   "rho_max": 1.1027616515634273,
+   "rho_draw0": 0.9444898440971159,
+   "frac_min": 0.0,
+   "frac_med": 0.0,
+   "frac_max": 5.755658042081688e-09,
+   "n_over_by_class": {
+    "RATE": 0,
+    "EXTREMUM": 3,
+    "NONE": 13
+   },
+   "n_over_min": 0,
+   "n_over_max": 5,
+   "engine_label": "OTHER",
+   "u_strict": 3092.0967191426585,
+   "ref_max_abs": 0.30920967191426585,
+   "draw_protocol": {
+    "id": "s110",
+    "seed": 0,
+    "order": "get_init_inputs -> get_inputs -> Model(*init) -> inputs.cuda()",
+    "provenance": [
+     "lab/s107_rekey_map.py:137-140",
+     "lab/s110_band.py:147-151",
+     "lab/s122d draw-protocol finding"
+    ]
+   },
+   "predicted": "UNSTABLE",
+   "predicted_direction": null,
+   "prediction_correct": true
+  }
+ ],
+ "scores": {
+  "P1_recall_hits": 4,
+  "P1_required": 4,
+  "P1": true,
+  "P2_false_positives": 0,
+  "P2": true,
+  "P3_direction_correct": 18,
+  "P3_required": 18,
+  "P3": true,
+  "n_measured_unstable": 5,
+  "n_measured_stable": 18
+ },
+ "verdict": "BAND_RULE_SUPPORTED",
+ "regime_conditional": {
+  "RATE": {
+   "n": 180,
+   "k_fail": 180,
+   "fail_rate": 1.0
+  },
+  "EXTREMUM": {
+   "n": 33,
+   "k_fail": 33,
+   "fail_rate": 1.0
+  },
+  "NONE": {
+   "n": 155,
+   "k_fail": 0,
+   "fail_rate": 0.0
+  }
+ },
+ "mixed_class_tasks": 2,
+ "D1": true
+}

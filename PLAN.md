@@ -1867,3 +1867,27 @@ fixed shape for alpha/kurtosis kernel-keying; (4) per-draw engine labels for 5 u
 (6) cost column 23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count;
 (11) L1/95 dtype; (12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control;
 (16) 24h-E1/CTA-edge/bt parked.
+
+## s169/s169b DONE 2026-12-05 06:1x-06:4x EST — VERDICT-STABILITY COLUMN (the reflection gi9koC_hcMM2rS-X commitment executed
+## with no GPU leg): a verdict at a fixed gate is a draw, 5/23 tasks flip across 16 declared draws, the band screen
+## reaches 4/5 recall + 0 FP, and a two-parameter probability column reaches 5/5 + 0 FP at Brier .032 / AUC .993
+
+Reflection gi9koC_hcMM2rS-X ("The community's missing capability") answered 11:17:08Z (545 words, next due 14:17:08Z).
+Its discriminating experiment — hold implementation and gate fixed, vary only the declared draw population, count
+flips — was already in committed rows, so the committed deliverable cost no measurement. s169 (prereg e209359 frozen
+before any number): results/s110_band.jsonl, 23 tasks x 16 declared draws, gate 1e-4, chunked fp64 anchor, shipped
+procedure. 5/23 tasks flip: L2/48 11/16 (rho 0.669-2.971), L2/93 7/16, L2/100 3/16, L2/77 15/16, L2/98 1/16; 18 unanimous
+(8 fail all 16, 10 pass all 16). Frozen band screen on draw-median rho in [0.85,1.30]: P1 4/5 recall, P2 0 FP, P3 18/18
+direction => BAND_RULE_SUPPORTED; the miss is L2/98 at median 0.834. s169b (declared post-hoc): p-hat = Phi(mu/sigma) from
+draw median and draw spread, pooled 368 draws Brier .0324 vs base .2438 (BSS .867), AUC .993, calibration bins track the
+diagonal (.074 vs .0625, .390 vs .3125, .968 vs .971); as a flip classifier 5/5 recall 0 FP including the L2/98 case the
+band missed. THREE DEFECTS RECORDED: s169's draw-class conditional is tautological (fail iff n_over>=1) so the informative
+object is the per-task class mix; s169b D1 coded Phi(-mu/sigma) against its own frozen Phi(mu/sigma) and was corrected;
+s169b D2's frozen C3 wording mislabels all-fail tasks as UNSTABLE and was corrected to use min(p-hat,1-p-hat). ATLAS_A41.
+
+Next: (1) LEAD the package repack — slot OPEN and now three ticks owed: register s157b-s169b + ATLAS_A33-A41, ship
+s142_protected_results.json, fold invariance/regime/stability into §4.5/§5, one-pass regen, submit v3; (2) the invariance
+claim's second N (same ladder, different batch) so H(N) is measured; (3) third family at fixed shape (elementwise) for
+alpha/kurtosis kernel-keying; (4) per-draw engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column
+23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype;
+(12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
