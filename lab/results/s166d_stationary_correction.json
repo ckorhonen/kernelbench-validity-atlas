@@ -1,0 +1,127 @@
+{
+ "script": "lab/s166d_stationary_correction.py",
+ "post_hoc": true,
+ "coded_slip": "s166 declared stationary CV = 1/sqrt(B); correct Gaussian value is 1/sqrt(2B)",
+ "declared_cv": 0.015625,
+ "corrected_gaussian_cv": 0.011048543456039804,
+ "cells": [
+  {
+   "pid": 25,
+   "q1_kurtosis": {
+    "per_batch": [
+     {
+      "batch": 1,
+      "bcv": 0.015228349339267373,
+      "implied_kappa": 4.799492585042167,
+      "ratio_to_gaussian": 1.378312842761426,
+      "ratio_to_declared": 0.9746143577131119
+     },
+     {
+      "batch": 2,
+      "bcv": 0.016161978272339797,
+      "implied_kappa": 5.2796571308127636,
+      "ratio_to_gaussian": 1.4628152875214224,
+      "ratio_to_declared": 1.034366609429747
+     },
+     {
+      "batch": 8,
+      "bcv": 0.016710168305428364,
+      "implied_kappa": 5.574899811053448,
+      "ratio_to_gaussian": 1.5124317854127254,
+      "ratio_to_declared": 1.0694507715474153
+     },
+     {
+      "batch": 32,
+      "bcv": 0.01574397229049315,
+      "implied_kappa": 5.061145718518842,
+      "ratio_to_gaussian": 1.4249817048858633,
+      "ratio_to_declared": 1.0076142265915615
+     },
+     {
+      "batch": 128,
+      "bcv": 0.015588772060569838,
+      "implied_kappa": 4.981472798415304,
+      "ratio_to_gaussian": 1.4109345836032414,
+      "ratio_to_declared": 0.9976814118764696
+     }
+    ],
+    "bcv_median": 0.01574397229049315,
+    "kappa_median": 5.061145718518842,
+    "kappa_min": 4.799492585042167,
+    "kappa_max": 5.574899811053448,
+    "ratio_to_corrected_gaussian": 1.4249817048858633,
+    "spearman_bcv_vs_batch": 0.1
+   },
+   "q2_verdict_impact": {
+    "verdicts_unaffected": true,
+    "reason": "s166's frozen clauses used max/sigma vs ln N and block CV only descriptively; no bar consumed the stationary constant, so GLOBAL_MIXED is unchanged. The mechanism sentence changes from 'spatially stationary' to 'spatially stationary with per-element kurtosis ~5 at block scale'."
+   }
+  },
+  {
+   "pid": 95,
+   "q1_kurtosis": {
+    "per_batch": [
+     {
+      "batch": 1,
+      "bcv": 0.015077799002844108,
+      "implied_kappa": 4.724738933066412,
+      "ratio_to_gaussian": 1.3646865817956908,
+      "ratio_to_declared": 0.9649791361820229
+     },
+     {
+      "batch": 2,
+      "bcv": 0.012084747393757232,
+      "implied_kappa": 3.3927377030499892,
+      "ratio_to_gaussian": 1.093786474374681,
+      "ratio_to_declared": 0.7734238332004628
+     },
+     {
+      "batch": 8,
+      "bcv": 0.019069113742020936,
+      "implied_kappa": 6.957731924478062,
+      "ratio_to_gaussian": 1.725939153689675,
+      "ratio_to_declared": 1.22042327948934
+     },
+     {
+      "batch": 32,
+      "bcv": 0.017985495764145334,
+      "implied_kappa": 6.299864500340159,
+      "ratio_to_gaussian": 1.627861250282124,
+      "ratio_to_declared": 1.1510717289053014
+     },
+     {
+      "batch": 128,
+      "bcv": 0.018242046084054796,
+      "implied_kappa": 6.452140467532249,
+      "ratio_to_gaussian": 1.6510815345603393,
+      "ratio_to_declared": 1.167490949379507
+     },
+     {
+      "batch": 512,
+      "bcv": 0.018233718267963044,
+      "implied_kappa": 6.44716360704736,
+      "ratio_to_gaussian": 1.6503277866907775,
+      "ratio_to_declared": 1.1669579691496348
+     },
+     {
+      "batch": 1024,
+      "bcv": 0.01854401682737447,
+      "implied_kappa": 6.634139096579236,
+      "ratio_to_gaussian": 1.6784128062814638,
+      "ratio_to_declared": 1.1868170769519661
+     }
+    ],
+    "bcv_median": 0.018233718267963044,
+    "kappa_median": 6.44716360704736,
+    "kappa_min": 3.3927377030499892,
+    "kappa_max": 6.957731924478062,
+    "ratio_to_corrected_gaussian": 1.6503277866907775,
+    "spearman_bcv_vs_batch": 0.5714285714285714
+   },
+   "q2_verdict_impact": {
+    "verdicts_unaffected": true,
+    "reason": "s166's frozen clauses used max/sigma vs ln N and block CV only descriptively; no bar consumed the stationary constant, so GLOBAL_MIXED is unchanged. The mechanism sentence changes from 'spatially stationary' to 'spatially stationary with per-element kurtosis ~5 at block scale'."
+   }
+  }
+ ]
+}

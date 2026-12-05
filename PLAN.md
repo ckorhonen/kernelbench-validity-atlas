@@ -1795,3 +1795,27 @@ Standing rules from the reflection, binding on this lane: every rate claim ships
 contamination is a scope condition (L2/100 anchor-limited, self-check 3.07e-4 vs sigma ~1e-5); a reproduction
 counts only with one independently measured input; name the user or mark it documentation; no second object
 re-scoping without a fired falsifier.
+
+## FIXED-SHAPE N SWEEP — DONE 2026-12-04 20:0xZ (s166/s166b/s166c/s166d; GLOBAL_MIXED as frozen, mechanism
+## identified post-hoc: heavy-tailed stationary marginal + sigma/threshold regime coordinate)
+
+Design: L2/25 conv (K=144, batch 1..128) and L2/95 gemm (K=8192, batch 1..1024), 8 independent draws per
+batch, ONE model instance per cell (weights fixed by design, fingerprint recorded), alt-weight control at max
+batch. Frozen E1's ms_at_N1<=2.0 clause was structurally unreachable (measured 7.6/6.4 at the smallest N) —
+recorded as a prereg design defect, not repaired. Post-hoc (declared, same 96 rows, no new measurement):
+block-rms CV .0157/.0182 flat in N => spatially stationary (prereg's 1/sqrt(B) constant was itself wrong;
+corrected to 1/sqrt(2B), giving per-element kurtosis ~5.1/6.5, N-invariant); implied tail index alpha
+11.4/19.2 (R^2 .965/.959); Gaussian quantile bound under-predicts max by 1.74x/1.54x with 1.25/1.12 spread
+=> a shape factor, not an N_eff error. frac is a POPULATION RATE at sigma/threshold .226 (gemm, 2.18-2.23e-3
+over a 512x N span) and an EXTREMUM COUNT at .092 (conv, 0 then 3-4 elements); sigma/threshold is the regime
+coordinate and is measurable pre-run. Alt-weight control 6.7/4.6 sigma outside the draw spread => absolute
+level is weight-keyed, tuple must ship the fingerprint. ATLAS_A38.
+
+Next: (1) LEAD the tuple's held-out validation — predict max/sigma and the regime for one task not in s166
+(pre-declared band, weights recorded), the deliverable the strategic reflection asked for; (2) third family
+at fixed shape (elementwise or conv_transpose) to test whether alpha and kurtosis are kernel-keyed, and the
+declared falsifier (block CV growing with N would restore patch structure); (3) package repack when a
+submission reopens (register s157b-s166d + ATLAS_A33-A38, ship s142_protected_results.json); (4) per-draw
+engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column 23 gemm rows; (7) pipeline
+column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype; (12) membership stride;
+(13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
