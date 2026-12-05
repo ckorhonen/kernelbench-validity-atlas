@@ -1,0 +1,34 @@
+{
+ "script": "lab/s157_bench_orientation.py",
+ "prereg": "docstring, frozen before run",
+ "population": 16,
+ "ok": 16,
+ "op_class_census": {
+  "gemm": 16
+ },
+ "orientation_selftest": {
+  "fired": true,
+  "reference_scaled": {
+   "A": 0.9998900119986901,
+   "B": 0.99991000799929
+  },
+  "candidate_scaled": {
+   "A": 0.9999899999999999,
+   "B": 1.0000099999999998
+  }
+ },
+ "branch": "C1_BENCH_STABLE_FINITE",
+ "orientation_dependent": false,
+ "verdict_flip_rows_cs": [],
+ "arm_verdict_flips_rs": 0,
+ "elements_flipped_cs_total": 0,
+ "max_cs_exposure_strict": 0.8137699956128565,
+ "max_cs_margin_to_B": 0.8137699956128565,
+ "arm_errors": {},
+ "limits": [
+  "16 of 31 C1 rows; the 15 bit-identical rows are invariant by construction (rho_AB == 0)",
+  "one draw (s110 seed 0); all 16 rows are gemm",
+  "chunked fp64 anchor is an approximation; whole-model fallback declared per row",
+  "the orientation comparison concerns this predicate's two arguments, not other tolerance conventions"
+ ]
+}

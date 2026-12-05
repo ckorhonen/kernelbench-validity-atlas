@@ -1,9 +1,9 @@
 # A validity-domain atlas for GPU kernels: conditional certificates, not band-global rules
 
 *Artifact status.* Every number in this manuscript is regenerated from committed artifacts by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 89/89, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 86/89, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (139 cited / 139 found / 0 missing). The auditors exit nonzero on a cited value they cannot
+`PROVENANCE.md` (132 cited / 132 found / 0 missing). The auditors exit nonzero on a cited value they cannot
 reproduce, the supplement ships them together with the artifacts they read, and the build runs every
 CPU-only script from inside the shipped package and fails if any exits nonzero, so the package is
 re-runnable as delivered.
@@ -1538,77 +1538,57 @@ results/s140_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked 
 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
 per task (gemm and conv) + repeat control 6/6 bit-identical, date: 2026-11-30}`
 
-## 4.5l The extremum is scale-invariant and family-keyed, and a verdict is a draw: the stability field (s166-s170, 2026-12-05)
+## 4.5l The draw-rate clarification: a verdict at a fixed gate is a per-task rate (s169/s170, 2026-12-05)
 
-This block reports the November-December extension legs, each with a frozen prereg and a shipped artifact. The
-common question is whether anything about a reference's budget is a *law* rather than a per-task measurement. Four
-answers, three of them negative.
+This block carries one claim: the anchor-diagnostic draw rate, which is a clarification of the accepted
+intervention rather than a new object. Its supporting records are consolidated in Appendix A.6. The December
+scaling and spatial-structure measurements are developed in a follow-up submission and are not claimed here.
 
-**The extremum's shape is scale-invariant at fixed N.** s168 scaled the operand by 2^0..2^-12 at fixed shape,
-weights, batch and engine, moving sigma/threshold 2.34 decades (conv, L2/25) and 2.39 decades (gemm, L2/95) at
-constant N; sigma tracked the operand (4.0x per 4x step, 3.9-4.1x on conv), and fitting log(max/sigma) on
-log(sigma/threshold) gives slopes .007 (R^2 .14) and .006 (R^2 .12) — invariant, with max/sigma moving 4.67->4.85
-and 7.05->7.29, a 1.04x change over a 240x coordinate move. The rho fit gives slope 1.008/1.010 at R^2 .9997/1.0000,
-which is the arithmetic identity max/threshold = (max/sigma)(sigma/threshold) with a constant first term; the
-cross-cell slope of -0.371 seen in the earlier four-cell screen was that identity read as a law, and it is retracted
-as a law and kept as a description. Matched-coordinate cross-family ratios are .654/.632/.643 — a per-family
-constant (conv 4.7, gemm 7.2), stable to about 4% across the coordinate. The compute engine is invariant 7/7 on both
-cells, so this is not a dispatch artifact (`results/s168_summary.json`, `results/s168b_reading.json`).
+**A verdict at a fixed gate is a draw, and the rate is the shippable quantity.** On 23 tasks x 16 declared draws
+at 1e-4 against a chunked fp64 anchor under the shipped procedure, 5 tasks flip: L2/48 fails 11 of 16
+(rho_ew .669-2.971), L2/77 15 of 16, L2/93 7 of 16, L2/100 3 of 16 and L2/98 1 of 16; 11 fail on all 16 draws and
+7 pass on all 16 (`results/s169_verdict_stability.json`, prereg frozen before any number). A pre-declared screen
+on the draw-median rho in [0.85, 1.30] reaches 4/5 recall with 0 false positives on the 18 stable tasks and exact
+direction 18/18; it misses L2/98 at median .834, 0.016 below the floor. The screen needs no draws, so it remains the pre-run screen.
 
-**Four defects in that leg, recorded rather than repaired.** D1: the fitted ordinate was rho_ew, not max/sigma, so
-the frozen K2 clause at slope -1 could not fire (in those units the correct identity is +1). D2: engine rows were
-written to the row-stream but never appended to the scoring list, so the frozen K1 was vacuously true and was
-re-tested from the rows. D3: the S1 linearity precondition failed at the ladder ends for measured reasons — tanh
-saturation on conv at c>=0.25 and the fp32 representation floor on gemm at c<=2^-10 — so the scored sub-ladder is
-declared rather than the whole range. D4: the primary-engine helper returned the layout transform; corrected in
-s168b.
+The per-task object is a measured fail rate with a Wilson 95% interval: L2/48 .444-.858, L2/93 .231-.668,
+L2/100 .066-.430, L2/98 .011-.283, L2/77 .717-.989 (widths .27-.44 at n=16). The interval width is the price of
+the claim, and the family spread is the fallback when a task has too few draws (elementwise .033, gemm .046,
+convT .075, conv .162; substituting it reproduces the observed rate with median absolute error 0.0000 and worst
+0.1475, `results/s170b_reading.json`).
 
-**The regime coordinate survives and it decides rate-versus-count.** On the fixed-shape N sweep (L2/25 conv K=144,
-batch 1..128; L2/95 gemm K=8192, batch 1..1024; 8 independent draws per cell, one model instance per cell,
-fingerprint recorded), frac is a population rate at sigma/threshold .226 (gemm 2.18-2.23e-3 across a 512x N span)
-and an extremum count at .092 (conv 0 then 3-4 elements). Block-rms CV .0157/.0182 flat in N means the error field
-is spatially stationary, and the implied tail index is 11.4/19.2 at R^2 .965/.959. The alt-weight control moves the
-absolute level 6.7/4.6 sigma outside the draw spread, so the tuple must ship the weight fingerprint
-(`results/s166_summary.json`, `s166b_reading.json`, `s166c_tail_regime.json`, `s166d_stationary_correction.json`).
-Held out on two tasks not in that sweep (L2/32 conv K=576, L2/40 gemm K=4096), the regime coordinate transfers —
-conv .566 and gemm .867 both land in POPULATION_RATE, with a frac ratio of 1.006 over a 64x N span — while the
-family shape factor does not (conv over-predicts 2.8x at 4x depth), so the tuple is cell-keyed on magnitude and the
-coordinate is not (`results/s167_summary.json`).
+**A probability column is calibrated in sample and demoted by its held-out test.** With per-draw log rho_ew
+modelled as normal with location mu (the log of the draw median rho_ew) and spread sigma (the standard deviation of
+log rho_ew across the task's draws — a draw-to-draw quantity, distinct from the residual RMS), p-hat = Phi(mu/sigma)
+gives Brier .0324 against a baseline Brier of .2438 (base rate .5788) and AUC .993, with calibration bins on the
+diagonal. Fit on 8 draws and scored on the other 8 in both directions it stays valid (Brier .0366/.0306,
+AUC .991/.994) but beats a constant per-task fail rate by only .0008/.0007 Brier, and the held-out AUC on the
+contested tasks is .700/.829 (`results/s170_split_sample.json`). So the .993 was task separability, not per-draw
+discrimination, and the column ships as a rate and not as a predictor. Two accounting corrections belong here:
+the contested-subset figures are over the four tasks each split selects as mixed-outcome, and the two splits do not
+select the same four, so .700 and .829 are not the same five-task subset read twice.
 
-**At a fixed gate, a verdict is a draw.** On 23 tasks x 16 declared draws at 1e-4 against a chunked fp64 anchor
-under the shipped procedure, 5 tasks flip: L2/48 11/16 (rho_ew .669-2.971), L2/77 15/16, L2/93 7/16, L2/100 3/16,
-L2/98 1/16; 11 fail all 16 and 7 pass all 16. A pre-declared band screen on the draw-median rho in [0.85,1.30]
-reaches 4/5 recall with 0 false positives on the 18 stable tasks and exact direction 18/18, missing only L2/98 at median .834, 0.016 below the floor
-(`results/s169_verdict_stability.json`). The probability column p-hat = Phi(mu/sigma) from the draw median and
-spread reaches Brier .0324 against a baseline Brier of .2438 (base rate .5788), AUC .993, and as a flip classifier 5/5 recall with 0 false
-positives — including the band's miss — but the held-out test demotes it: fit on 8 draws and scored on the other 8
-in both directions it stays valid (Brier .0366/.0306, AUC .991/.994) yet beats a constant per-task fail rate by
-only .0008/.0007 Brier, and on the five contested tasks the held-out AUC is .700/.829. So the .993 was task
-separability, not per-draw discrimination, and the shipped object is a per-task measured rate with a Wilson
-interval (widths .27-.44 at n=16) plus a family-keyed spread as fallback (elementwise .033, gemm .046, convT .075,
-conv .162) whose substitution reproduces the observed rate with median absolute error 0.0000 and worst 0.1475
-(`results/s169b_flip_probability.json`, `results/s170_split_sample.json`, `results/s170b_reading.json`).
+The s169/s169b/s170/s170b records behind this block — the per-task flip counts and class mixes, the band
+screen's four scores, the calibration bins, the five Wilson intervals, the four-task-per-split membership of the
+held-out hard subsets and the family spread table — are consolidated in Appendix A.6 so the body keeps only the
+clarification and the numbers a reader needs to act on. The December scaling and spatial-structure measurements
+(s166-s168) belong to the follow-up submission; their four defects are recorded there, not here.
 
-**What this changes in the deliverable.** The refereeability tuple gains a stability field: per task, the regime
-coordinate, the named draw protocol, the observed fail rate with its interval, and the predicted failure probability
-labelled as a rate and not as a per-draw predictor. The population statement 83/191 at the shipped fp32 gate
-becomes a statement about draws rather than about kernels, with the caveat that only 25 of the 191 rows carry a
-measured band (23 at 16 draws, two at eight) and 166 remain single-draw diagnostics. The extremum's shape is set by
-the family and the residual marginal, not by the tolerance a user chose; the tolerance decides how many elements
-cross. This is the program's fifth and sixth instance of categorical or statistical structure beating a continuous
-coordinate, and the spine's continuous-collapse form does not return on the extremum scale either.
+**What this changes in the deliverable.** The refereeability tuple gains a stability field: per task, the named
+draw protocol, the observed fail rate with its interval, and the pre-run band screen. The population statement
+83/191 at the shipped fp32 gate becomes a statement about draws rather than kernels, with the caveat that only 25
+of the 191 rows carry a measured band and 166 remain single-draw diagnostics.
 
 **P2 row.**
-`{op_class: conv2d+gemm+elementwise+convT (union), rule: extremum scale-invariant and family-keyed; regime
-coordinate decides rate-vs-count; a verdict at a fixed gate is a per-task rate, not a point,
-domain_predicate: L2/25 conv K=144 b32 + L2/95 gemm K=8192 b32 (96 rows, 6-8 draws, fixed weights) + held-out
-L2/32/L2/40 + 23 tasks x 16 declared draws at 1e-4, GB10 sm_120, rev 423217d,
-derived_coords: [sigma/threshold, max/sigma family constant, block-rms CV, implied tail index, draw-median rho,
-draw spread sigma, Wilson interval width],
-boundary_ref: results/s166_summary.json, results/s168_summary.json, results/s168b_reading.json,
-results/s169_verdict_stability.json, results/s169b_flip_probability.json, results/s170_split_sample.json,
-results/s170b_reading.json, variance: draw CV 9.0-14.3% on rho, family spread medians .033-.162,
-n_reps: 6-8 draws per cell, 16 draws per task, date: 2026-12-05}`
+`{op_class: conv+gemm+convT+elementwise (draw-rate population), rule: a verdict at a fixed gate is a per-task
+rate, not a point; the rate with a Wilson interval is the shippable quantity,
+domain_predicate: 23 tasks x 16 declared draws at 1e-4 against a chunked fp64 anchor under the shipped procedure,
+GB10 sm_120, rev 423217d,
+derived_coords: [draw-median rho_ew, draw spread sigma, Wilson interval width],
+boundary_ref: results/s169_verdict_stability.json, results/s169b_flip_probability.json,
+results/s170_split_sample.json, results/s170b_reading.json,
+variance: draw CV 9.0-14.3% on rho, family spread medians .033-.162,
+n_reps: 16 declared draws per task, date: 2026-12-05}`
 
 ## 4.6 Candidate admission: a class baseline plus a measured within-class threshold
 
@@ -2724,3 +2704,50 @@ without a draw band (25 carry one: 23 at 16 draws, two at eight). The 83/191 fig
 this environment's default: on the 85 tasks where both procedures were measured the count is 27 under the
 default and 54 under the producer procedure, with 27 rows exceeding under the producer procedure only (all gemm)
 and none under the default only.
+
+## A.6 Draw-rate supporting records (s169/s169b/s170/s170b)
+
+This appendix holds the records behind §3.9's draw-rate clarification. The body states the clarification and the
+numbers a reader acts on; the tables below are the measurement, so a reader who wants to check a rate or an interval
+can find the row it came from. Everything here is regenerated by the shipped auditors from the artifacts named at
+the end of the section. The December scaling and spatial-structure measurements (s166-s168) are not part of this
+appendix; they belong to the follow-up submission.
+
+**Population and protocol.** 23 tasks x 16 declared draws at gate 1e-4 against a chunked fp64 anchor under the
+shipped procedure (`results/s110_band.jsonl`; prereg frozen at commit e209359 before any number). A draw fails iff
+strict rho_ew > 1. The five mixed-outcome tasks and their per-draw class mixes (RATE / EXTREMUM / NONE):
+
+| task | fails / 16 | rho_ew range | class mix |
+|---|---|---|---|
+| L2/48 | 11 | 0.669-2.971 | 6 / 5 / 5 |
+| L2/77 | 15 | 0.958-1.648 | 1 / 14 / 1 |
+| L2/93 | 7 | 0.608-1.542 | 0 / 7 / 9 |
+| L2/100 | 3 | 0.929-1.103 | 0 / 3 / 13 |
+| L2/98 | 1 | 0.652-1.022 | 0 / 1 / 15 |
+
+Eleven tasks fail on all 16 draws (L1/11, L1/81, L2/10, /15, /25, /26, /35, /53, /68, /81, /95) and seven pass on
+all 16 (L1/1, L1/3, L1/8, L1/10, L1/13, L1/17, L2/55). The pooled draw-class conditional is tautological (a draw
+fails iff n_over >= 1), so the informative object is the per-task mix above.
+
+**Pre-run band screen.** Predicted unstable iff the draw-median rho_ew lies in [0.85, 1.30]. Recall 4/5, false
+positives 0 on the 18 stable tasks, direction correct 18/18; the miss is L2/98 at median 0.834, 0.016 below the
+floor (`results/s169_verdict_stability.json`).
+
+**Probability column and its held-out demotion.** With mu the log of the draw-median rho_ew and sigma the
+draw-to-draw standard deviation of log rho_ew (a dimensionless log-ratio spread, not a residual RMS), p-hat =
+Phi(mu/sigma) gives in-sample Brier 0.0324 against a base-rate Brier of 0.2438 (base rate 0.5788) and AUC 0.993.
+Fit on eight draws and scored on the other eight in both directions: Brier 0.0366/0.0306, AUC 0.991/0.994, beating
+a constant per-task rate by 0.0008/0.0007 Brier, and held-out AUC 0.700/0.829 on the four mixed-outcome tasks each
+split selects (membership differs between splits; union five). The column therefore ships as a rate, not a per-draw
+predictor (`results/s169b_flip_probability.json`, `results/s170_split_sample.json`).
+
+**Per-task rate intervals.** Wilson 95% intervals at n=16: L2/48 0.444-0.858, L2/93 0.231-0.668, L2/100
+0.066-0.430, L2/98 0.011-0.283, L2/77 0.717-0.989; widths 0.27-0.44 (`results/s170b_reading.json`). Family
+spread medians used as the fallback when a task has too few draws: elementwise 0.033, gemm 0.046, convT 0.075,
+conv 0.162; substituting the family spread reproduces the observed rate with median absolute error 0.0000, worst
+0.1475.
+
+**Defects recorded, not repaired.** s169's draw-class conditional is tautological; s169b D1 coded Phi(-mu/sigma)
+against its own frozen formula and was corrected before reporting; s169b D2's frozen C3 wording mislabelled
+all-fail tasks as unstable and was corrected; s170's first run hard-coded the scoring half so split B scored an
+empty set and crashed, corrected before any split-B number was reported (split-A identical).

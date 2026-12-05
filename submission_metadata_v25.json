@@ -1,0 +1,19 @@
+{
+ "problem_name": "kernelbench",
+ "statement_version": 1,
+ "title": "The Reference Is an Independent Variable: A Benchmark Verdict Is Reference-Conditional",
+ "abstract": "A benchmark verdict is read as a property of a candidate kernel. It is not: on a DGX Spark (GB10, sm_120) the same candidates on the same inputs change their selection state when only the reference realization changes. Holding shapes, inputs and candidate outputs fixed, the anchor swap changes the selection state on 52/56 convolution rows under a fixed fastest-admitted policy and on 35/56 for a pure engine-class swap, with pool membership changing on 52/56 and 35/56 rows and 341 and 145 arm verdicts flipping, while the baseline arm passes its own check on 56/56, 21/56 and 4/56 rows. At the shipped fp32 gate at 1e-4 the reference's own deviation exceeds the gate on 83 of 191 tasks against 2 of 191 at the reduced-precision gate at 1e-2, and 27 of those fail only because one undeclared flag was on, so the count belongs to a declared procedure rather than to the benchmark.\n\nA verdict at a fixed gate is also a draw: across 16 declared draws of one implementation 5 of 23 tasks flip while 11 fail on all 16 and 7 pass on all 16, and a pre-declared screen on the draw-median ratio reaches 4/5 recall with 0 false positives. A probability column p-hat = Phi(mu/sigma), with mu the log draw-median ratio and sigma the draw-to-draw standard deviation of its log, is calibrated in sample at Brier .0324 against a baseline of .2438 and AUC .993, but the held-out test demotes it: it beats a constant per-task rate by only .0008/.0007 Brier, with held-out AUC .700/.829 on the four mixed-outcome tasks each split selects. The shipped object is a per-task rate with a Wilson interval, and its supporting records are consolidated in Appendix A.6.",
+ "tags": [
+  "admissibility",
+  "benchmark evaluation",
+  "engine class",
+  "engine dispatch",
+  "guard band",
+  "input-draw rate",
+  "reference realization",
+  "reference-conditioned correctness",
+  "tolerance budget"
+ ],
+ "change_summary": "Version 6 of kernelbench_1. Version 5 (sXHf96H6DORESECy) was rejected at revision review: the accepted reference-conditional contribution was intact, but the December additions overreached. This version is a narrowing, not an expansion. It retains the anchor-diagnostic draw-rate clarification and its Wilson intervals in the body, consolidates the s169/s169b/s170/s170b supporting records in Appendix A.6, and removes the extremum scale-invariance, family-constant, regime-coordinate and spatial-stationarity claims, which become one follow-up submission. The abstract now advertises only the accepted contribution plus the draw-rate clarification. The review's arithmetic findings were reproduced from committed rows before any prose changed (s172), and the p-hat location/spread are defined in the body as a dimensionless log-ratio spread distinct from a residual RMS.",
+ "paper_id": "kernelbench_1"
+}

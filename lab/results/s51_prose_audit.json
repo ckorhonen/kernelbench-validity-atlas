@@ -2,8 +2,8 @@
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
  "n_checks": 89,
- "n_pass": 87,
- "n_fail": 2,
+ "n_pass": 89,
+ "n_fail": 0,
  "checks": [
   {
    "id": "C01",
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 139,
-    "found": 139,
+    "cited": 131,
+    "found": 131,
     "missing": []
    }
   },
@@ -1210,7 +1210,7 @@
   },
   {
    "id": "C86",
-   "ok": false,
+   "ok": true,
    "detail": {
     "rows": [
      92,
@@ -1279,7 +1279,7 @@
   },
   {
    "id": "C89",
-   "ok": false,
+   "ok": true,
    "detail": {
     "v170": {
      "K1_COLUMN_HELD_OUT_VALID": true,

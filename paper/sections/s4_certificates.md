@@ -817,12 +817,11 @@ results/s140_analysis.json, variance: max CV 0.0767, max drift 0.0445, unlocked 
 4 of 191 cards carry the cost column, n_reps: 9 blocks per arm x 4 rows + 8 draws per tuple + 2 draws x 12 settings
 per task (gemm and conv) + repeat control 6/6 bit-identical, date: 2026-11-30}`
 
-## 4.5l The draw-rate clarification: a verdict at a fixed gate is a per-task rate, and the scaling observations are recorded as restricted-domain findings (s169/s170, 2026-12-05)
+## 4.5l The draw-rate clarification: a verdict at a fixed gate is a per-task rate (s169/s170, 2026-12-05)
 
-This block carries one claim and one set of recorded observations. The claim is the anchor-diagnostic draw rate,
-which is a clarification of the accepted intervention rather than a new object. The observations are the
-December scaling and spatial-structure measurements, which are reported with their restricted domains and are
-developed as a follow-up submission rather than argued here.
+This block carries one claim: the anchor-diagnostic draw rate, which is a clarification of the accepted
+intervention rather than a new object. Its supporting records are consolidated in Appendix A.6. The December
+scaling and spatial-structure measurements are developed in a follow-up submission and are not claimed here.
 
 **A verdict at a fixed gate is a draw, and the rate is the shippable quantity.** On 23 tasks x 16 declared draws
 at 1e-4 against a chunked fp64 anchor under the shipped procedure, 5 tasks flip: L2/48 fails 11 of 16
@@ -848,27 +847,11 @@ discrimination, and the column ships as a rate and not as a predictor. Two accou
 the contested-subset figures are over the four tasks each split selects as mixed-outcome, and the two splits do not
 select the same four, so .700 and .829 are not the same five-task subset read twice.
 
-**Recorded observations, restricted domain, not argued as claims.** Four December legs are shipped and audited,
-and each is stated with the domain it was measured on rather than as a general law. (1) At fixed shape, weights,
-batch and engine, scaling the operand over 2^0..2^-12 moves sigma/threshold by 2.34 decades (conv) and 2.39 decades
-(gemm); over the linear sub-ladder the observed per-scale medians of max/sigma run 4.54-4.92 on convolution and
-6.68-7.52 on matmul — spreads of about 8% and 12%, and the convolution median reaches 9.95 at the top of the full
-ladder where tanh saturates. A fit on that sub-ladder gives slopes .007/.006, which supports weak scale dependence
-over the stated range and does not establish a uniform constant; the earlier "stable to about 4%" reading of the
-fitted endpoints 4.67->4.85 and 7.05->7.29 is withdrawn as a description of the observed medians. (2) The
-cross-family comparison uses one convolution and one matmul task with different output sizes, depths, weights and
-nonlinearities, so it establishes that the two tasks differ at matched coordinate (ratios .654/.632/.643) rather
-than that the difference is a family property; the held-out convolution cell over-predicts about 2.8x, which is
-consistent with a task-level effect. (3) Nearly constant block-rms coefficients of variation (.0157/.0182, flat in
-N) are *compatible with* a stationary error field; they do not establish stationarity or exclude spatial
-dependence, so the sentence "spatially stationary rather than patch-structured" is withdrawn to "no block-scale
-trend was detected at 4096-element blocks over this N range". (4) sigma/threshold separates a population rate
-(gemm .226, 2.18-2.23e-3 over a 512x N span) from an extremum count (conv .092, 0 or 3-4 elements) on the two
-swept cells — a regime observation on two cells, not a coordinate law (`results/s166_summary.json`,
-`results/s167_summary.json`). The four s168 defects are recorded rather
-than repaired (D1 fitted ordinate was rho_ew not max/sigma; D2 engine rows were not appended to the scoring list;
-D3 S1 linearity failed at the ladder ends for measured reasons; D4 the primary-engine helper returned the layout
-transform).
+The s169/s169b/s170/s170b records behind this block — the per-task flip counts and class mixes, the band
+screen's four scores, the calibration bins, the five Wilson intervals, the four-task-per-split membership of the
+held-out hard subsets and the family spread table — are consolidated in Appendix A.6 so the body keeps only the
+clarification and the numbers a reader needs to act on. The December scaling and spatial-structure measurements
+(s166-s168) belong to the follow-up submission; their four defects are recorded there, not here.
 
 **What this changes in the deliverable.** The refereeability tuple gains a stability field: per task, the named
 draw protocol, the observed fail rate with its interval, and the pre-run band screen. The population statement
@@ -880,7 +863,7 @@ of the 191 rows carry a measured band and 166 remain single-draw diagnostics.
 rate, not a point; the rate with a Wilson interval is the shippable quantity,
 domain_predicate: 23 tasks x 16 declared draws at 1e-4 against a chunked fp64 anchor under the shipped procedure,
 GB10 sm_120, rev 423217d,
-derived_coords: [draw-median rho_ew, draw spread sigma, Wilson interval width, regime sigma/threshold],
+derived_coords: [draw-median rho_ew, draw spread sigma, Wilson interval width],
 boundary_ref: results/s169_verdict_stability.json, results/s169b_flip_probability.json,
 results/s170_split_sample.json, results/s170b_reading.json,
 variance: draw CV 9.0-14.3% on rho, family spread medians .033-.162,

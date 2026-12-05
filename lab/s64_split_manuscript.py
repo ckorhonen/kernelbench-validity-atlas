@@ -105,7 +105,7 @@ consistency checks, not independent re-measurements (§4).
 lattices rather than samples from the benchmark's distribution, unlocked clocks (clock lock denied by
 permission). H100 folklore is re-derived here, not cited.
 
-*Where the detail sections live.* §4.5a-§4.5k, §5.5 and §9.5 are cited in the body and live in the
+*Where the detail sections live.* §4.5a-§4.5l, §5.5 and §9.5 are cited in the body and live in the
 supplementary detail file (`DETAIL_SECTIONS.md`), which is **regenerated, not shipped**: the 200-entry
 supplement cap forces it out of the package, and `kernels/s52_manuscript.py` rebuilds it from the shipped
 `paper/sections/` in one command. Every citation of a §4.5x or §5.5 number in the body names that file

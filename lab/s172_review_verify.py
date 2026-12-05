@@ -29,7 +29,17 @@ import os
 import statistics as st
 
 LAB = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(LAB, "results")
+
+
+def _kb_res_dir(here):
+    """Resolve the artifact directory: lab/results in the repo, ../results inside the package."""
+    for cand in (os.path.join(here, "results"), os.path.join(os.path.dirname(here), "results")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.join(here, "results")
+
+
+RES = _kb_res_dir(LAB)
 OUT = os.path.join(RES, "s172_review_verify.json")
 
 
@@ -65,7 +75,14 @@ def main():
                review="lab/rejection_review_sXHf96H6.md", no_new_measurement=True, checks={})
 
     # ---------- R1: fitted endpoints vs observed medians ----------
-    s168b = json.load(open(os.path.join(RES, "s168b_reading.json")))
+    def _load(name):
+        p = os.path.join(RES, name)
+        if os.path.exists(p):
+            return json.load(open(p))
+        import gzip
+        return json.load(gzip.open(p + ".gz", "rt"))
+
+    s168b = _load("s168b_reading.json")
     r1 = []
     for cell in s168b["cells"][:2]:
         pid = cell["pid"]
@@ -111,7 +128,7 @@ def main():
         else "R1_PARTIAL")
 
     # ---------- R2/R3: hard-subset membership and Brier recomputation ----------
-    s170 = json.load(open(os.path.join(RES, "s170_split_sample.json")))
+    s170 = _load("s170_split_sample.json")
     r23 = []
     for s in ("A", "B"):
         sp = s170["splits"][s]

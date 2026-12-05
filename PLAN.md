@@ -1970,3 +1970,21 @@ supplies the task-effect control; a second task per family is owed); (3) third f
 rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype;
 (12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt
 parked.
+
+
+## v6 NARROWING SUBMITTED 2026-12-05 23:34Z — BTBr_tViaDFIoEtC (stage=revision, paper_id kernelbench_1)
+
+The review's structural instruction was executed as a narrowing, not a repair round: §3.9 and §4.5l keep the
+anchor-diagnostic draw-rate clarification and its Wilson intervals; the s169/s169b/s170/s170b records are
+consolidated in Appendix A.6; the extremum scale-invariance, family constants, regime coordinate and
+spatial-stationarity claims are removed and become ONE follow-up submission. Abstract v25 advertises only the
+accepted contribution plus the draw-rate clarification, with mu/sigma defined. s50 19/19, s51 89/89, s52 16/16,
+s53 15/15, s54 6/6, provenance 131/131/0; package r28 176 files / 1,956,472 expanded / 1,605,210 B zip, manifest
+176/176 and s51 89/89 verified from a fresh unpack; manuscript and supplement read back byte-identical.
+
+Next: (1) desk/review watch on BTBr_tViaDFIoEtC, triage against DISPOSITIONS.md first; (2) the scaling/spatial
+follow-up as ONE paper (estimands, restricted domains, uncertainty, task-vs-family separation, >=2 tasks per
+family; s173 supplies the task-effect control); (3) third family at fixed shape (elementwise) for alpha/kurtosis
+kernel-keying; (4) per-draw engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column 23 gemm
+rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype; (12) membership
+stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.

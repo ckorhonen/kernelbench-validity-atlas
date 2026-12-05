@@ -206,7 +206,7 @@ draws and 7 pass on all 16 (`results/s169_verdict_stability.json`, prereg frozen
 screen on the draw-median rho in [0.85, 1.30] reaches 4/5 recall with 0 false positives on the 18 stable tasks and
 exact direction 18/18, missing L2/98 at median .834; it needs no draws, so it stays the pre-run screen.
 
-The per-task object is a measured fail rate with a Wilson 95% interval, widths .27-.44 at n=16: L2/48 .444-.858,
+The per-task object is a measured fail rate with a Wilson interval at 95%, widths .27-.44 at n=16: L2/48 .444-.858,
 L2/93 .231-.668, L2/100 .066-.430, L2/98 .011-.283, L2/77 .717-.989 (`results/s170b_reading.json`). A
 probability column p-hat = Phi(mu/sigma), with mu the log draw-median rho_ew and sigma the draw-to-draw standard
 deviation of log rho_ew (a different quantity from the residual RMS), is calibrated in sample at Brier .0324
@@ -216,10 +216,7 @@ its held-out AUC on the contested tasks is .700/.829 — over the four tasks eac
 which are not the same four in the two splits. The column therefore ships as a rate, not a per-draw predictor
 (`results/s170_split_sample.json`).
 
-Two further December observations are recorded with their restricted domains rather than argued as laws: at fixed
-shape, weights, batch and engine the observed per-scale medians of max/sigma run 4.54-4.92 on convolution and
-6.68-7.52 on matmul over the linear sub-ladder (about 8% and 12% spreads, with the convolution median reaching 9.95
-at the saturated top of the ladder), and nearly constant block-rms CVs are compatible with a stationary field
-without establishing it. The scaling and spatial-structure questions are developed in a follow-up submission; their records are
-`results/s166_summary.json` (98 rows, 96 ok), `results/s166b_reading.json`, `results/s167_summary.json` (90/90)
-and `results/s168_summary.json` (92/92).
+The December scaling and spatial-structure measurements are developed in a follow-up submission citing this paper,
+because they concern the magnitude of the reference's deviation rather than the reference-conditional verdict that is
+the contribution here. Their artifacts ship with this paper and are cited where used; no claim from them is made in
+this revision.

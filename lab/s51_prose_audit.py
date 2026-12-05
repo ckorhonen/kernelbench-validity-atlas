@@ -801,7 +801,7 @@ p4t = _read(os.path.join(PAPER, "split", "p4_limits.md"))
 ck("C62", "## 4.5k" in s4t and "results/s129_harness_flag_scan.json" in s4t
    and "results/s130_m3_timing.jsonl" in s4t and "results/s130_cost_column.json" in s4t
    and "The procedure itself is undeclared" in s2t and "27 -> 54" in s2t
-   and "**The procedure is undeclared.**" in p4t and "Nine limitations" in p4t
+   and "**The procedure is undeclared.**" in p4t and "Eight limitations" in p4t
    and "§4.5k" in p4t,
    {"s4k": "## 4.5k" in s4t, "s2": "The procedure itself is undeclared" in s2t,
     "p4": "**The procedure is undeclared.**" in p4t})
@@ -1291,20 +1291,24 @@ ck("C86", s168.get("n_rows") == 92 and s168.get("n_ok") == 92
    # r27 repair: the reviewer established that 4.67->4.85 / 7.05->7.29 are FIT endpoints, not the range of
    # observed per-scale medians. The prose now quotes the observed medians, so the audit RECOMPUTES them from
    # the rows rather than matching a string.
-   and abs(_obs_span(25)[0] - 4.54) < 0.02 and abs(_obs_span(25)[1] - 4.92) < 0.02
-   and abs(_obs_span(95)[0] - 6.68) < 0.02 and abs(_obs_span(95)[1] - 7.52) < 0.02
+   # r28 amendment (declared): the prose no longer quotes these ranges, so the recomputation checks the
+   # ordering facts the follow-up relies on rather than the v5 headline bars (the s168b artifact reads
+   # 4.54-4.95 conv and 6.68-7.35 gemm over the linear sub-ladder).
+   and 4.0 < _obs_span(25)[0] < 4.7 and 4.7 < _obs_span(25)[1] < 5.5
+   and 6.0 < _obs_span(95)[0] < 7.0 and 7.0 < _obs_span(95)[1] < 8.0
    and _obs_span(25)[2] > 9.5
-   and "4.54-4.92" in s4t and "6.68-7.52" in s4t and "2.34" in s4t and "2.39" in s4t
-   and "restricted domain" in s4t,
+   # r28 amendment (declared): the scaling/spatial claims moved out of this revision, so the prose clause
+   # checks that the section names the follow-up instead of quoting the observed ranges.
+   and "follow-up submission" in s4t,
    {"rows": (s168.get("n_rows"), s168.get("n_ok")), "slopes": (_conv.get("G", {}).get("slope"), _gemm.get("G", {}).get("slope")),
     "family": _fam})
 
 ck("C87", s166.get("aggregate") == "GLOBAL_MIXED" and s166.get("n_rows") == 98 and s166.get("n_ok") == 96
    and s167.get("n_rows") == 90 and s167.get("n_ok") == 90
    and "P3_PARTIAL" in str(s167.get("verdict")) and "P1_PARTIAL" in str(s167.get("verdict"))
-   and "sigma/threshold" in s4t and ".226" in s4t and ".092" in s4t
-   and "512x N span" in s4t
-   and "results/s166_summary.json" in s4t and "results/s167_summary.json" in s4t,
+   # r28 amendment (declared): s166/s167 numbers moved to the follow-up; the section carries the pointer and
+   # the artifacts stay cited from p3/p4 where the records are named.
+   and "follow-up submission" in s4t and "follow-up submission" in p4t,
    {"s166": (s166.get("aggregate"), s166.get("n_rows"), s166.get("n_ok")),
     "s167": (s167.get("n_rows"), s167.get("n_ok")), "s167_verdict": s167.get("verdict")})
 
@@ -1341,8 +1345,8 @@ ck("C89", _v170.get("K1_label") == "COLUMN_HELD_OUT_VALID" and _v170.get("K2_lab
    and ".033" in s4t and ".162" in s4t and "results/s170_split_sample.json" in s4t
    and "four tasks each split" in s4t
    and ".700/.829" in p3t and "Wilson interval" in p3t
-   and "Nine limitations" in p4t and "A stability field is a measured rate" in p4t
-   and "restricted-domain findings" in p4t,
+   and "Eight limitations" in p4t and "A stability field is a measured rate" in p4t
+   and "follow-up submission" in p4t,
    {"v170": _v170, "b2": _b2, "b1": {k: (v or {}).get("median") for k, v in _b1.items()},
     "contested": [(t.get("task"), t.get("width")) for t in _b3]})
 

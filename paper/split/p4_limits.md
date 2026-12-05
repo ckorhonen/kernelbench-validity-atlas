@@ -1,6 +1,6 @@
 # 4 — Limitations, and what a reader should not infer
 
-Nine limitations, each with the inference it blocks.
+Eight limitations, each with the inference it blocks.
 
 **One architecture.** Every number is GB10/sm_120, one fp64 build, torch 2.14.1+cu130, unlocked clocks
 (clock lock denied by permission). The device reports compute capability 12.1 while the build's SASS targets
@@ -94,13 +94,7 @@ selects, which differ between splits. A reader should read the column as a per-t
 per-draw predictor (`results/s169_verdict_stability.json`, `results/s169b_flip_probability.json`,
 `results/s170_split_sample.json`, `results/s170b_reading.json`).
 
-**The scaling and spatial observations are restricted-domain findings.** At fixed shape, weights, batch and engine,
-scaling the operand over 2^0..2^-12 moves sigma/threshold by 2.34-2.39 decades and leaves the per-scale medians of
-max/sigma within about 8% (convolution 4.54-4.92) and 12% (matmul 6.68-7.52) over the linear sub-ladder; the
-convolution median reaches 9.95 at the saturated top of the full ladder. That supports weak scale dependence over
-the stated range, not a uniform constant. The cross-family comparison rests on one convolution and one matmul task
-with different output sizes, depths, weights and nonlinearities, so it establishes that the two tasks differ at a
-matched coordinate rather than that the difference is a family property — the held-out convolution cell
-over-predicts about 2.8x. Nearly constant block-rms CVs are compatible with a stationary error field and do not
-establish it. These questions are developed in a follow-up submission; here they are recorded, not claimed
-(`results/s168_summary.json`, `results/s168b_reading.json`, `results/s167_summary.json`).
+**The December scaling and spatial-structure measurements are not claims of this paper.** They are developed in a
+follow-up submission citing this one, with defined estimands, restricted domains and the task-versus-family
+separation the review asked for; their artifacts ship here, and a reader who wants them should read that paper
+rather than this revision.
