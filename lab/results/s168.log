@@ -1,0 +1,55 @@
+cell 25 25_Conv2d_Min_Tanh_Tanh.py wsum 384.56
+USDT:2026-12-05 03:03:16 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:16 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 1 5s
+USDT:2026-12-05 03:03:21 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:21 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.25 10s
+USDT:2026-12-05 03:03:26 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:26 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.0625 15s
+USDT:2026-12-05 03:03:31 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:31 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.015625 20s
+USDT:2026-12-05 03:03:36 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:36 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.00390625 25s
+USDT:2026-12-05 03:03:41 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:41 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.000976562 30s
+USDT:2026-12-05 03:03:46 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:46 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 25 scale 0.000244141 35s
+cell 95 95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py wsum 377243
+USDT:2026-12-05 03:03:47 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:47 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 1 36s
+USDT:2026-12-05 03:03:47 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:47 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.25 37s
+USDT:2026-12-05 03:03:48 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:48 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.0625 38s
+USDT:2026-12-05 03:03:49 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:49 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.015625 38s
+USDT:2026-12-05 03:03:49 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:49 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.00390625 39s
+USDT:2026-12-05 03:03:50 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:50 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.000976562 40s
+USDT:2026-12-05 03:03:51 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:51 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 95 scale 0.000244141 40s
+cell 32 32_Conv2d_Scaling_Min.py wsum 1532.78
+USDT:2026-12-05 03:03:55 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:03:55 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 32 scale 1 45s
+USDT:2026-12-05 03:04:00 2203290:2203290 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 03:04:00 2203290:2203290 SyncActivityProfilerHandler.cpp:46] profiler_stop
+done 32 scale 0.5 50s
+cell 25 S1 4 / 6 K1 True G (1.068, 0.99, False, False, False) R1 7 / 7
+cell 95 S1 4 / 6 K1 True G (1.015, 1.0, False, False, False) R1 7 / 7
+cell 32 S1 0 / 1 K1 True G None R1 2 / 2
+VERDICT {"S1_SCALE_LEVER": "SCALE_LEVER_INVALID", "n_cells_scored": 2, "curves_at_mid": [0.02439921295320607, 0.04504641737336615], "family_divergence": 1.846224198286979, "K2_ARITHMETIC_IDENTITY": false, "K3_G_ABSENT_FIXED_N": false, "K4_FAMILY_KEYED": false, "K5_G_PRESENT": false, "R1": [{"pid": 25, "matches": 7, "scored": 7, "verdict": "REGIME_CAUSAL"}, {"pid": 95, "matches": 7, "scored": 7, "verdict": "REGIME_CAUSAL"}, {"pid": 32, "matches": 2, "scored": 2, "verdict": "REGIME_PARTIAL"}]}

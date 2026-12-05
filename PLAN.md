@@ -1839,9 +1839,31 @@ divergence => family-keyed; slope within 10% of -1 at fixed N => arithmetic iden
 coordinate => dispatch fact, scope to fixed-engine cells. Second leg: fifth cell at sigma/threshold ~.35
 (curves predict 4.6/4.9).
 
-Next: (1) LEAD s168 (above); (2) package repack — slot OPEN (next_submission_at passed): register s157b-s167c +
-ATLAS_A33-A39, ship s142_protected_results.json, fold the regime coordinate into §4.5/§5, one-pass regen; (3) third
-family at fixed shape for alpha/kurtosis kernel-keying; (4) per-draw engine labels for 5 unlabelled cells; (5) s151
-C5 rows; (6) cost column 23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count;
+## s168/s168b DONE 2026-12-05 03:0xZ — CONJECTURE REFUTED AT FIXED N: max/sigma is scale-invariant, so the extremum
+## shape factor is a per-family constant and the gate coordinate governs only rate-vs-extremum
+
+s168 (prereg d078ffe frozen pre-run; GPU spark, 96 fixed-weight rows + 12 engine passes, ~50 s) scaled the operand
+2^0..2^-12 at fixed shape/weights/batch/engine: sigma/threshold moved 2.34 dec (conv) / 2.39 dec (gemm) at constant N
+with sigma tracking the operand (4.0x/4.0x/4.0x/3.9x gemm, 3.3/3.9/3.5/4.1/4.0 conv). Fitting log(max/sigma) on
+log(sigma/threshold): conv slope .007 (R2 .14), gemm .006 (R2 .12) => INVARIANT; max/sigma 4.67->4.85 / 7.05->7.29 =
+1.04x over a 240x coordinate move. The rho_ew fit gives slope 1.008/1.010 at R2 .9997/1.0000 = the arithmetic identity
+max/threshold = (max/sigma)(sigma/threshold) with constant first term, which is why s167c's cross-cell -0.371 looked
+like a law. Matched-coordinate cross-family: conv 4.85/4.58/4.54 vs gemm 7.43/7.24/7.07, ratio .654/.632/.643 => a
+per-family constant (1.55x), stable across the coordinate. Compute engine invariant 7/7 both cells (conv sm80_xmma_fprop
+implicit_gemm tf32, gemm cutlass_80_tensorop_s1688gemm) => not a dispatch artifact. R1 interventional: 7/7 scales
+predicted rate-vs-extremum in each cell (weak at low rates since NONE counts as EXTREMUM match). FOUR defects recorded
+not repaired: D1 fitted y was rho_ew not max/sigma so the frozen K2 at slope -1 could not fire (correct identity in
+those units is +1); D2 engine rows never appended to the scoring list so K1 was vacuously true; D3 S1 linearity failed
+at ladder ends for measured reasons (conv tanh saturation at c>=.25, gemm fp32 representation floor at c<=2^-10);
+D4 primary_engine() returned the layout transform, corrected in s168b. ATLAS_A40. Spine: continuous-collapse fails on
+the extremum scale too — fifth instance of categorical structure beating continuous coordinates; the regime coordinate
+survives.
+
+Next: (1) LEAD the invariance claim's second N — same ladder on one conv and one gemm cell at a different batch, so
+"invariant in operand scale" separates from "invariant at this N" and H(N) becomes measured rather than asserted
+(one GPU leg); (2) package repack — slot OPEN (next_submission_at passed): register s157b-s168b + ATLAS_A33-A40, ship
+s142_protected_results.json, fold the invariance + regime result into §4.5/§5, one-pass regen; (3) third family at
+fixed shape for alpha/kurtosis kernel-keying; (4) per-draw engine labels for 5 unlabelled cells; (5) s151 C5 rows;
+(6) cost column 23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count;
 (11) L1/95 dtype; (12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control;
 (16) 24h-E1/CTA-edge/bt parked.
