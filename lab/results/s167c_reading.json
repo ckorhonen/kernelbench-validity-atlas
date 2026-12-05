@@ -1,0 +1,126 @@
+{
+ "script": "lab/s167c_reading.py",
+ "post_hoc": true,
+ "note": "no new measurement; scope defects recorded, cross-cell relation labelled hypothesis",
+ "D1_p1_gemm": {
+  "frozen_ratio": 7.034428793836183e-07,
+  "frozen_slope": 3.2062155551019593,
+  "frozen_r2": 0.5857336944232145,
+  "intent_fit_batches": [
+   2,
+   8,
+   32
+  ],
+  "intent_slope": 0.07586963260239295,
+  "intent_r2": 0.9838715768070553,
+  "intent_pred_ms": 6.507539003664732,
+  "intent_meas_ms": 6.165927847258206,
+  "intent_ratio": 0.9475053232544365,
+  "intent_in_band": true,
+  "excluded_batch1": {
+   "sigma": 7.216865275872656e-08,
+   "ms": 0.002084504908822577,
+   "sigma_ratio_to_b2": 0.0005522507349841511
+  }
+ },
+ "D2_p3_gemm": {
+  "frozen_observed": "OTHER",
+  "in_regime_batches": [
+   2,
+   8,
+   32,
+   128,
+   512
+  ],
+  "frac_in_regime": [
+   0.291534423828125,
+   0.294525146484375,
+   0.29459667205810547,
+   0.2938055992126465,
+   0.2935994267463684
+  ],
+  "frac_ratio_max_min": 1.0105038992986497,
+  "intent_observed": "POPULATION_RATE",
+  "predicted": "POPULATION_RATE"
+ },
+ "cross_cell": {
+  "cells": [
+   {
+    "src": "s166",
+    "pid": 25,
+    "op": "conv",
+    "n_batches": 5,
+    "ms_median": 8.928820815877275,
+    "sig_thr_median": 0.09164523016829962,
+    "log_ms": 2.1892843386752237,
+    "log_sth": -2.389830350040943
+   },
+   {
+    "src": "s166",
+    "pid": 95,
+    "op": "gemm",
+    "n_batches": 7,
+    "ms_median": 7.836270016036593,
+    "sig_thr_median": 0.22561763183347572,
+    "log_ms": 2.0587629578904285,
+    "log_sth": -1.4889136071219695
+   },
+   {
+    "src": "s167",
+    "pid": 32,
+    "op": "conv",
+    "n_batches": 5,
+    "ms_median": 3.26450144233751,
+    "sig_thr_median": 0.5656740615401828,
+    "log_ms": 1.1831070534693915,
+    "log_sth": -0.5697372296549469
+   },
+   {
+    "src": "s167",
+    "pid": 40,
+    "op": "gemm",
+    "n_batches": 6,
+    "ms_median": 5.02659041808654,
+    "sig_thr_median": 0.8673863462757768,
+    "log_ms": 1.6147419049809777,
+    "log_sth": -0.14227078868265328
+   }
+  ],
+  "n_cells": 4,
+  "slope_logms_vs_logsigthr": -0.37102138352845815,
+  "intercept": 1.3356572764074548,
+  "r2": 0.6591132954550418,
+  "spearman": -0.8,
+  "per_family": {
+   "conv": [
+    {
+     "src": "s166",
+     "pid": 25,
+     "sig_thr": 0.09164523016829962,
+     "ms": 8.928820815877275
+    },
+    {
+     "src": "s167",
+     "pid": 32,
+     "sig_thr": 0.5656740615401828,
+     "ms": 3.26450144233751
+    }
+   ],
+   "gemm": [
+    {
+     "src": "s166",
+     "pid": 95,
+     "sig_thr": 0.22561763183347572,
+     "ms": 7.836270016036593
+    },
+    {
+     "src": "s167",
+     "pid": 40,
+     "sig_thr": 0.8673863462757768,
+     "ms": 5.02659041808654
+    }
+   ]
+  },
+  "reading": "max/sigma falls monotonically as sigma/threshold rises, inside both families: conv .092->7.6 (s166) vs .566->2.9 (s167); gemm .226->6.35 (s166) vs .867->4.24 (s167). s166's family shape factor (1.74 conv / 1.54 gemm) was fitted at sigma/threshold .09-.23 and over-predicts the held-out cells by 2.8x/1.4x, in the direction this relation predicts. HYPOTHESIS: max/sigma is keyed on the regime coordinate, not the family; the tail-to-rms ratio shrinks as the absolute error scale approaches the gate."
+ }
+}
