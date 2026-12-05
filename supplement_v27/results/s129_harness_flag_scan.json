@@ -1,0 +1,23 @@
+{
+ "date": "2026-11-28T21:45:00Z",
+ "rev": "423217d",
+ "repo": "/home/ckorhonen/kernelbench/KernelBench",
+ "command": "grep -rn -E 'allow_tf32|set_float32_matmul_precision|matmul_precision' --include=*.py .",
+ "hits": 0,
+ "note": "The benchmark harness at the measured rev declares nothing about tf32. Its arithmetic is whatever the calling process sets, so a reported count is a property of a process state the benchmark does not declare.",
+ "process_defaults": {
+  "torch": "2.14.1+cu130",
+  "cudnn_tf32": true,
+  "matmul_tf32": false,
+  "f32_matmul_precision": "highest",
+  "measured_on": "spark ~/kernelbench/.venv/bin/python -c 'torch.backends...'",
+  "date": "2026-11-28T21:45:00Z"
+ },
+ "shipped_procedure": {
+  "cudnn_tf32": true,
+  "matmul_tf32": true,
+  "status": "producer_chosen_not_declared",
+  "provenance": ["lab/s107_prereg.md (Procedure B)", "lab/s107_rekey_map.py:145 run_ref(...,(True,True))", "lab/s110_band.py:160 run_ref(...,(True,True))"],
+  "consequence": "the shipped 83/191 strict-gate count is measured under matmul tf32 ON, which is NOT this environment's default (matmul tf32 OFF, precision 'highest'). Under the default the earlier count was 55/200."
+ }
+}

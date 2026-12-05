@@ -182,7 +182,9 @@ def ck(cid, ok, detail):
     checks.append({"id": cid, "ok": bool(ok), "detail": detail})
 
 def load(name):
-    for cand in (os.path.join(RES, name), os.path.join(RES, name + ".gz")):
+    _kdir = os.path.join(os.path.dirname(RES), "kernels")
+    for cand in (os.path.join(RES, name), os.path.join(RES, name + ".gz"),
+                 os.path.join(_kdir, name), os.path.join(_kdir, name + ".gz")):
         if os.path.exists(cand):
             if cand.endswith(".gz"):
                 with gzip.open(cand, "rt") as f:

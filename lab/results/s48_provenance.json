@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05T18:39:59Z",
+ "date": "2026-12-05T19:34:57Z",
  "n_cited": 139,
  "n_found": 139,
  "missing": [],
@@ -1175,9 +1175,9 @@
     "paper/sections/s4_certificates.md",
     "paper/sections/s7_threats.md"
    ],
-   "sha256": "596b32a3eb18738c1b1ee0b37ade6e1c00da2a931d9cfcb535c007a2fde12f42",
+   "sha256": "b726694ad87fdd12e13216b85d34ba3ba67b967449ebf14501b1a70a5d217b65",
    "bytes": 43497,
-   "mtime_utc": "2026-12-01T02:06:47Z",
+   "mtime_utc": "2026-12-05T19:34:06Z",
    "producers": [
     "lab/r45_rider_adm.py"
    ],
@@ -2245,7 +2245,7 @@
    ],
    "sha256": "556e681deb8f029051456c8a3f8f999b3e2c342f12946e1a1a45e0a5a03ede91",
    "bytes": 73919,
-   "mtime_utc": "2026-12-01T12:53:54Z",
+   "mtime_utc": "2026-12-05T19:34:06Z",
    "producers": [
     "lab/s145_delivery_policies.py"
    ],
@@ -2264,7 +2264,7 @@
    ],
    "sha256": "30453439e6e0d858e570888c157aacbd7c473d4689147bcfb6001cb3ba4557bb",
    "bytes": 2327,
-   "mtime_utc": "2026-12-01T12:53:25Z",
+   "mtime_utc": "2026-12-05T19:34:06Z",
    "producers": [
     "lab/s145b_table.py",
     "lab/s149_cell_table.py",
@@ -2466,7 +2466,7 @@
    ],
    "sha256": "72c0fb7ce1142acaee478ca4c2ef21f01051dbadcc9bc22939dc4c5690160ee2",
    "bytes": 18331,
-   "mtime_utc": "2026-12-05T18:37:46Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s163_order_budget_attempt2.py"
    ],
@@ -2539,7 +2539,7 @@
    ],
    "sha256": "9eb0d42ddef8948eefe61d4f25f50024522bcc4d78f12698119d62c9cea90b19",
    "bytes": 7394,
-   "mtime_utc": "2026-12-05T18:37:46Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s166b_reading.py"
    ],
@@ -2565,7 +2565,7 @@
    ],
    "sha256": "2e7c405882e938e202a2e031b483c0a477a138e8dac701ad37d0e48596068141",
    "bytes": 6886,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s166c_tail_regime.py"
    ],
@@ -2590,7 +2590,7 @@
    ],
    "sha256": "494342edc7f01cb679ff3dff32beaa40737c07ea6a188a94e97873cef0e095f3",
    "bytes": 4051,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s166d_stationary_correction.py"
    ],
@@ -2615,7 +2615,7 @@
    ],
    "sha256": "2daa37dd25d9d5e78ecc2919db7a864eb43ad6b13f1620004e26fa9db3c1b00e",
    "bytes": 6417,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s167_heldout.py",
     "lab/s167b_analysis.py",
@@ -2677,7 +2677,7 @@
    ],
    "sha256": "55e92670ae55340ece9c232b3f79b257847a026dd6ebb5fddd02ea46d940758d",
    "bytes": 16306,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s168b_reading.py"
    ],
@@ -2741,7 +2741,7 @@
    ],
    "sha256": "42fe7c8d5c49535c5dfbcb4a741be496084f23c338d264a5f43ebe91c3c8d9aa",
    "bytes": 18758,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s169b_flip_probability.py"
    ],
@@ -2781,7 +2781,7 @@
    ],
    "sha256": "81365fdeb371e6dd3d785c91f414720b4022d45f3154494ae9c1b313e841813b",
    "bytes": 16113,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s170_split_sample.py"
    ],
@@ -2805,7 +2805,7 @@
    ],
    "sha256": "8b01092ecf2c98f042ea9cb56d4fed0047f6075ea9557dcc6fb0d19ff8b77f29",
    "bytes": 9978,
-   "mtime_utc": "2026-12-05T18:37:47Z",
+   "mtime_utc": "2026-12-05T18:49:24Z",
    "producers": [
     "lab/s170b_reading.py"
    ],
@@ -2911,7 +2911,7 @@
    ],
    "sha256": "2fb3bc150a5e18615d45a6efde1b8425317f2f2cf84cb48229595ecb820b10db",
    "bytes": 7782,
-   "mtime_utc": "2026-12-05T18:35:25Z",
+   "mtime_utc": "2026-12-05T19:15:49Z",
    "producers": [
     "lab/s50_prose_audit.py"
    ],
@@ -2942,9 +2942,9 @@
     "paper/sections/s5_tolerance.md",
     "paper/sections/s8_reproduction.md"
    ],
-   "sha256": "6d78416d2124eff559555d57338618fdbdf525e45391efa5a702aa9f3dfa8621",
-   "bytes": 21800,
-   "mtime_utc": "2026-12-05T18:35:20Z",
+   "sha256": "442b1b0c9f1da864810ae329b585ec9ce89dec60a09bef75b315969eec7ec73d",
+   "bytes": 21799,
+   "mtime_utc": "2026-12-05T19:34:13Z",
    "producers": [
     "lab/s51_prose_audit.py"
    ],
@@ -2969,7 +2969,7 @@
    ],
    "sha256": "9fbcd0b3b68e5308b37c3844f1fa35dd6a046a13b9527bab7c82de86b2f02e6e",
    "bytes": 1764,
-   "mtime_utc": "2026-12-05T18:35:25Z",
+   "mtime_utc": "2026-12-05T19:34:13Z",
    "producers": [
     "lab/s53_intro_audit.py"
    ],

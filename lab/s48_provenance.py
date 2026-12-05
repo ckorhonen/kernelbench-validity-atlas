@@ -176,6 +176,9 @@ def main():
             alt = os.path.join(LAB, name)
             if os.path.exists(alt):
                 path = alt
+            elif os.path.exists(alt + ".gz"):
+                # r27: kernel-side inputs may ship gzipped beside the producers (r1_times.json).
+                path = alt + ".gz"
         if not os.path.exists(path) and os.path.exists(path + ".gz"):
             # row-streams that are cited but never loaded by an auditor may ship gzipped to stay inside
             # the packaging budget; the digest then refers to the compressed bytes and `uncompressed_bytes`

@@ -45,7 +45,13 @@ def _tar_bytes(name):
                         if m.isfile():
                             _tar_cache[os.path.basename(m.name)] = tf.extractfile(m).read()
                 break
-    return _tar_cache.get(name)
+    # r27: archive members may carry the .gz suffix; the caller asks for the logical name.
+    if name in _tar_cache:
+        return _tar_cache[name]
+    gz = _tar_cache.get(name + ".gz")
+    if gz is not None:
+        return gzip.decompress(gz)
+    return None
 
 
 def load(name, prefer_top=False):

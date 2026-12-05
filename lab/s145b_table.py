@@ -29,7 +29,9 @@ _gs = os.path.join(RES, "gate_stability.jsonl")
 if not os.path.exists(_gs) and os.path.exists(_gs + ".gz"):
     _gs = _gs + ".gz"
 rows = [json.loads(l) for l in (gzip.open(_gs, "rt") if _gs.endswith(".gz") else open(_gs))]
-times = json.load(open(os.path.join(HERE, "r1_times.json")))
+import gzip as _g
+_tp = os.path.join(HERE, "r1_times.json")
+times = json.load(_g.open(_tp + ".gz", "rt") if not os.path.exists(_tp) else open(_tp))
 
 ARMS = [k for k in times[next(iter(times))] if True]
 ARMS = sorted(set(ARMS))

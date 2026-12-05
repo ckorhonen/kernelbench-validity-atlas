@@ -30,7 +30,62 @@ import math
 import os
 import statistics as st
 
-LAB = os.path.dirname(os.path.abspath(__file__))
+
+# PACKAGE-PORTABLE ARTIFACT ACCESS (r27 repair; the v6 defect class re-entering through new producers):
+# inside the supplement the artifacts live in <package>/results and may ship gzipped or inside the
+# evidence archive, so a bare open() on lab/results dies from inside the zip. This resolver keeps the
+# script byte-identical in both layouts: reads go loose -> .gz -> evidence tar; writes go to the
+# resolved results directory, which is lab/results in the repo and <package>/results in the package.
+import builtins as _bi, gzip as _gzmod, io as _iomod, tarfile as _tfmod
+
+_RES_LOCAL = None
+for _cand in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "results"),
+              os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")):
+    if os.path.isdir(_cand):
+        _RES_LOCAL = _cand
+        break
+if _RES_LOCAL is None:
+    _RES_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+# ROOT OF THE ARTIFACT TREE: the directory that CONTAINS results/. In the repo that is lab/; in the
+# package that is the package root. Every OUT path derives from this, never from the script's own dir,
+# or a packaged run creates kernels/results/ and every later auditor resolves to the empty copy.
+_ROOT = os.path.dirname(_RES_LOCAL)
+LAB = _ROOT
+
+
+def _kb_resolve(path):
+    """Return (readable_text_stream_or_path, is_stream)."""
+    if os.path.exists(path):
+        return path, False
+    if os.path.exists(path + ".gz"):
+        return path + ".gz", False   # a PATH, not a stream; the caller gz-opens it
+    _tar = os.path.join(os.path.dirname(_RES_LOCAL), "results", "evidence_v7.tar.gz")
+    if os.path.exists(_tar):
+        with _tfmod.open(_tar, "r:gz") as _tf:
+            for _m in _tf.getmembers():
+                if _m.isfile() and os.path.basename(_m.name) in (os.path.basename(path),
+                                                                 os.path.basename(path) + ".gz"):
+                    _data = _tf.extractfile(_m).read()
+                    if _m.name.endswith(".gz"):
+                        _data = _gzmod.decompress(_data)
+                    return _iomod.StringIO(_data.decode("utf-8", "replace")), True
+    raise FileNotFoundError(path)
+
+
+def open(path, mode="r", *a, **kw):
+    if "w" in mode or "a" in mode:
+        d = os.path.dirname(os.path.abspath(path))
+        if d and not os.path.isdir(d):
+            os.makedirs(d, exist_ok=True)
+        return _bi.open(path, mode, *a, **kw)
+    got, is_stream = _kb_resolve(path)
+    if is_stream:
+        return got          # already an open text stream (archive member or decompressed)
+    if got.endswith(".gz"):
+        return _gzmod.open(got, "rt")
+    return _bi.open(got, mode, *a, **kw)
+
+
 SRC = os.path.join(LAB, "results", "s166_fixed_shape_sweep.jsonl")
 OUT = os.path.join(LAB, "results", "s166b_reading.json")
 STATIONARY_CV = 1.0 / math.sqrt(4096.0)

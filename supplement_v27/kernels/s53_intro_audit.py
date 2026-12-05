@@ -264,7 +264,7 @@ _ev = _evidence_members()
 missing = sorted(c for c in cited
                  if not (os.path.exists(os.path.join(RES, c))
                          or os.path.exists(os.path.join(RES, c + ".gz"))
-                         or c in _ev))
+                         or c in _ev or c + ".gz" in _ev))
 ck("B14", len(cited) > 0 and not missing, f"cited={len(cited)} missing={missing}")
 
 want = ["s1_introduction.md", "s2_reference_axis.md", "s3_atlas.md", "s3b_conv_anchor.md",

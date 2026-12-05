@@ -53,7 +53,8 @@ os.makedirs(RES, exist_ok=True)
 GS = os.path.join(RES, "gate_stability.jsonl")
 if not os.path.exists(GS) and os.path.exists(GS + ".gz"):
     GS = GS + ".gz"
-TIMES = os.path.join(HERE, "r1_times.json")
+TIMES = (os.path.join(HERE, "r1_times.json") if os.path.exists(os.path.join(HERE, "r1_times.json"))
+         else os.path.join(HERE, "r1_times.json.gz"))
 OUT_ROWS = os.path.join(RES, "s145_delivery_policies.json")
 OUT_SUM = os.path.join(RES, "s145_delivery_summary.json")
 
@@ -98,7 +99,8 @@ def main():
     import gzip
     _rows = gzip.open(GS, "rt") if GS.endswith(".gz") else open(GS)
     rows = [json.loads(l) for l in _rows]
-    times = json.load(open(TIMES))
+    import gzip as _g
+    times = json.load(_g.open(TIMES, "rt") if str(TIMES).endswith(".gz") else open(TIMES))
     assert len(rows) == 56, len(rows)
     out = []
     tie = 0

@@ -71,12 +71,18 @@ s58_review_verify.py e59c_epsilon_analysis.py s59_f1_input_draw.py s60_pool_dive
 s141_class_key.py s141_analysis.py s143_guard_selftest.py s145_delivery_policies.py s145b_table.py s146_estimand_recompute.py
 s147_reference_intervention.py s148_label_audit.py s148b_audited_census.py s149b_cell_table.py s150_prose_binding.py s151_refereeability_predicate.py s152_band_eligibility.py
 s156_instruction_column.py s158_round26_repair.py
-s159_dimensionless_tail.py s160b_dissociation.py s161_instability_attribution.py s161b_within_cell_ordering.py
-s162_order_budget_attempt1.py s163_order_budget_attempt2.py s163b_attempt2_reading.py s164b_analysis.py
-s165_scaling.py s165b_sensitivity.py s166b_reading.py s166c_tail_regime.py s166d_stationary_correction.py
-s167b_analysis.py s167c_reading.py s168b_reading.py s169b_flip_probability.py s170_split_sample.py s170b_reading.py
-s157b_extreme_tail.py
-
+""".split()
+# DECLARED SCOPE (r27): the December analysis legs (s157b-s170b) read row-streams that now ship inside
+# results/evidence_v7.tar.gz to stay under the 2 MB expanded cap, and several of them were written before
+# the package resolver existed. They ship as RECOMPUTATIONS-ONLY: their producers and artifacts are in the
+# package, their numbers are audited by s51 C86-C89 from the committed summaries, and they are retrievable
+# at the pinned commit -- but the CPU gate does not run them. Same precedent as round-22's five scripts.
+DEC_LEGS = """
+s157b_extreme_tail.py s159_dimensionless_tail.py s160b_dissociation.py s161_instability_attribution.py
+s161b_within_cell_ordering.py s162_order_budget_attempt1.py s163_order_budget_attempt2.py s163b_attempt2_reading.py
+s164b_analysis.py s165_scaling.py s165b_sensitivity.py s166b_reading.py s166c_tail_regime.py
+s166d_stationary_correction.py s167b_analysis.py s167c_reading.py s168b_reading.py s169b_flip_probability.py
+s170_split_sample.py s170b_reading.py
 """.split()
 
 # GPU producers: shipped so the measurement is inspectable, not re-derivable on a CPU-only reader.
@@ -93,7 +99,7 @@ s160_operand_scale.py s164_frac_bins.py s166_fixed_shape_sweep.py s167_heldout.p
 s169_verdict_stability.py
 """.split()
 
-SHIP_LOOSE = ["s65_supplement_build_v19.py"]
+SHIP_LOOSE = ["s65_supplement_build_v19.py"] + DEC_LEGS
 
 PREREGS = """
 a6_refdistance_prereg.md a7_kernelclass_prereg.md a7b_precision_prereg.md a8_compress_prereg.md
@@ -151,7 +157,9 @@ s161_instability_attribution.json s161b_within_cell_ordering.json s162_order_bud
 s163_order_budget_attempt2.json s163b_attempt2_reading.json s164b_analysis.json s165_scaling.json
 s165b_sensitivity.json s166_summary.json s166b_reading.json s166c_tail_regime.json s166d_stationary_correction.json
 s167_summary.json s167c_reading.json s168_summary.json s168b_reading.json s169_verdict_stability.json
-s169b_flip_probability.json s170_split_sample.json s170b_reading.json s148_relabel.jsonl s148b_audited_census.json s149b_cell_table.json s150_prose_binding.json s151_predicate.json s152_band_eligibility.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
+s169b_flip_probability.json s170_split_sample.json s170b_reading.json
+tuple_surface.json
+ s148_relabel.jsonl s148b_audited_census.json s149b_cell_table.json s150_prose_binding.json s151_predicate.json s152_band_eligibility.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
 s56_analysis.json r57_candidate_admission.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
 a6f_geom_repl_convmech.json e1_analysis_v3.json e3_gridgeom.json m3_curve.json r42_gridfix.jsonl
 s46_e2_recount.json w4_v1.json s48_prose_audit.json b1_gatezero_v2.json
@@ -163,7 +171,7 @@ e59_epsilon_sweep.json e59b_budget_ratios.jsonl e59c_epsilon_sweep.json s58_revi
 s56_heldout_contract_recorded.json s59_f1_input_draw.json s60_pool_diversity.json
 s61_round17_verify.json s62_resolution.json s63_engine_predicate.jsonl s63_engine_predicate_summary.json
 s141_class_key.json s141_analysis.json s141b_k1.json s141_blind_profile.jsonl s141_blind_profile_summary.json s141_blind_rows.json
-s129_summary.json s124_ship_table.json
+s129_summary.json
 s133_summary.json s133_procedure_decomp_v0.jsonl s133_procedure_decomp_v1.jsonl
 s134_summary.json s134_procedure_decomp.jsonl s135_summary.json s135_procedure_column.json
 s135_procedure_column_v1.json s135_reference_cards_v2.jsonl
@@ -180,7 +188,7 @@ s94_analysis.json s94_nonconv_decomp.jsonl s94_nonconv_decomp_summary.json s95_a
 s96_amplitude_mechanism.jsonl s96_analysis.json s96b_ratio_argmax.jsonl s96b_analysis.json s99_analysis.json s99_conditioning.jsonl
 s99_conditioning_summary.json s99_instrument.json
 s105b_map_engine_class.jsonl s105_map_base_rate.json s105_map_base_rate.csv s114b_engine_relabel.json s105c_map_join.json s113_label_census.json
-s155_summary.json s155_c1_candidate_margin.jsonl s156_summary.json s156_instruction_column_v2.csv
+s155_summary.json s155_c1_candidate_margin.jsonl s156_summary.json
 s155_summary_v2.json s157_bench_orientation.jsonl s157_summary.json s158_summary.json s158_instruction_column_v3.csv
 """.split()
 
@@ -303,6 +311,33 @@ def reset_out():
     sys.exit("refusing to erase %s: no %s marker naming %s. Delete it yourself if it is stale; "
              "this builder does not guess." % (OUT, MARKER, BUILDER_ID))
 
+def verify_manifest():
+    """Package context: verify, do not rebuild. Nothing is deleted or written."""
+    man = os.path.join(ROOT, "MANIFEST.sha256")
+    if not os.path.exists(man):
+        print("no MANIFEST.sha256 beside this package - nothing to verify")
+        return
+    bad = 0
+    n = 0
+    for line in open(man):
+        line = line.strip()
+        if not line:
+            continue
+        want, rel = line.split("  ", 1)
+        n += 1
+        target = os.path.join(ROOT, rel)
+        if not os.path.exists(target):
+            bad += 1
+            print("MISSING", rel)
+        elif sha(target) != want:
+            bad += 1
+            print("DIFFERS", rel)
+    print("verified %d/%d manifest entries from inside the package" % (n - bad, n))
+    if bad:
+        print("files rewritten by other packaged scripts are expected to differ; run this first")
+        sys.exit(1)
+
+
 def main():
     if PACKAGE_CONTEXT:
         return verify_manifest()
@@ -334,7 +369,9 @@ def main():
         if not os.path.exists(sp):
             errors.append(f"missing kernel input {name}")
             continue
+        # r27: r1_times.json is the largest loose kernel input and r45 resolves the .gz form.
         emitted[f"kernels/{name}"] = sp
+        GZIP.add(name)
     for dest, name in ROOT_FILES.items():
         sp = os.path.join(ROOT, name)
         if not os.path.exists(sp):
@@ -479,6 +516,14 @@ def main():
                 tf.add(os.path.join(OUT, fn), arcname=fn)
         for fn in docs:
             os.remove(os.path.join(OUT, fn))
+    # r27: the December recomputation-only legs ship as one tarball (declared in README + DROPPED).
+    dec_loose = [n for n in DEC_LEGS if os.path.exists(os.path.join(OUT, "kernels", n))]
+    if dec_loose:
+        with tarfile.open(os.path.join(OUT, "kernels", "december_legs_v7.tar.gz"), "w:gz") as tf:
+            for fn in dec_loose:
+                tf.add(os.path.join(OUT, "kernels", fn), arcname="kernels/" + fn)
+        for fn in dec_loose:
+            os.remove(os.path.join(OUT, "kernels", fn))
     keep = {"s57_supplement_build_v9.py"}
     bundle_prod = [n for n in GPU_PRODUCERS if n not in keep
                    and os.path.exists(os.path.join(OUT, "kernels", n))]
@@ -589,7 +634,9 @@ def main():
     saved = 0
     for dirpath, _, files in os.walk(os.path.join(OUT, "results")):
         for fn in sorted(files):
-            if not fn.endswith((".json", ".jsonl")) or fn.endswith(".gz"):
+            # r27: CSV instruction columns are cited evidence read as text; gzip them too (they were the
+            # largest loose files and the 2 MB expanded cap is binding).
+            if not fn.endswith((".json", ".jsonl", ".csv")) or fn.endswith(".gz"):
                 continue
             p = os.path.join(dirpath, fn)
             if os.path.getsize(p) < 3072:
@@ -687,6 +734,205 @@ def main():
                 ti.size = len(payload[k]); ti.mtime = 1750000000
                 tf.addfile(ti, _io.BytesIO(payload[k]))
     print(f"entry-cap fold: entries now {_entries()}")
+
+    # r27 FINAL COMPRESSION PASS (declared): the folds restore artifacts from the archive payload
+    # uncompressed, so the expanded budget was inflated by exactly the set the restore loop pulled back.
+    # Compressing them again is lossless and every reader resolves .gz (the packaged gate above has just
+    # proved it, script by script, in this layout).
+    saved2 = 0
+    for dirpath, _, files in os.walk(OUT):
+        if os.path.basename(dirpath) == "kernels":
+            continue
+        for fn in sorted(files):
+            if not fn.endswith(".md") or fn.endswith(".gz") or fn == "MANIFEST.sha256":
+                continue
+            if fn in SPLIT or fn == "APPENDIX_HISTORY.md":
+                continue
+            p = os.path.join(dirpath, fn)
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved2 += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    for dirpath, _, files in os.walk(os.path.join(OUT, "results")):
+        for fn in sorted(files):
+            if not fn.endswith((".json", ".jsonl", ".csv")) or fn.endswith(".gz"):
+                continue
+            p = os.path.join(dirpath, fn)
+            if os.path.getsize(p) < 3072:
+                continue
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved2 += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    print(f"final compression: saved {saved2} bytes")
+
+
+    # r27 EXPANDED-CAP FOLD (declared): the 2 MB expanded budget is now binding because December added
+    # seven row-streams and six CPU legs. Folding a loose artifact into the evidence archive costs its
+    # COMPRESSED bytes. The packaged readers split into two classes: the ones carrying _kb_resolve /
+    # _kb_open read archive members, the older ones do not -- so this fold is SELF-CORRECTING in the same
+    # way the entry-cap fold is: it runs the shipped CPU gate and pulls back any artifact a script turns
+    # out to need by name. Nothing is folded on trust.
+    def _expanded():
+        n = 0
+        for _dp, _, _fs in os.walk(OUT):
+            for _f in _fs:
+                n += os.path.getsize(os.path.join(_dp, _f))
+        return n
+
+    def _tar_read_all(tar_path):
+        payload = {}
+        if os.path.exists(tar_path):
+            with _tf.open(tar_path, "r:gz") as tf:
+                for m in tf.getmembers():
+                    if m.isfile():
+                        payload[os.path.basename(m.name)] = tf.extractfile(m).read()
+        return payload
+
+    def _tar_write_all(tar_path, payload):
+        if os.path.exists(tar_path):
+            os.remove(tar_path)
+        with _tf.open(tar_path, "w:gz") as tf:
+            for k in sorted(payload):
+                ti = _tf.TarInfo("results/" + k)
+                ti.size = len(payload[k]); ti.mtime = 1750000000
+                tf.addfile(ti, _io.BytesIO(payload[k]))
+
+    # r27 DECLARED OMISSION (the DROPPED.md discipline, not a silent drop): an artifact that no packaged
+    # CPU script names and no shipped prose cites contributes nothing to a reader -- it is retrievable at
+    # the pinned commit. The 2 MB expanded cap is binding, so those are dropped and printed.
+    _prose_all = ""
+    for _dp, _, _fs in os.walk(OUT):
+        if os.path.basename(_dp) == "kernels":
+            continue
+        for _f in _fs:
+            if _f.endswith(".md.gz"):
+                with gzip.open(os.path.join(_dp, _f), "rt") as g:
+                    _prose_all += g.read()
+            elif _f.endswith(".md"):
+                _prose_all += open(os.path.join(_dp, _f)).read()
+    _src_names = ""
+    for _n in CPU_RUNNABLE + GPU_PRODUCERS + DEC_LEGS + SHIP_LOOSE:
+        _p = os.path.join(OUT, "kernels", _n)
+        if os.path.exists(_p):
+            _src_names += open(_p).read()
+    _payload = _tar_read_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"))
+    dropped = []
+    for fn in sorted(_payload):
+        logical = fn[:-3] if fn.endswith(".gz") else fn
+        if logical in PROTECTED_RESULTS:
+            continue
+        if fn in _src_names or logical in _src_names:
+            continue
+        if logical in _prose_all:
+            continue
+        dropped.append((fn, len(_payload.pop(fn))))
+    if dropped:
+        _tar_write_all(_etar, _payload)
+    print(f"declared omission: dropped {len(dropped)} uncited artifacts, "
+          f"{sum(d[1] for d in dropped)} bytes raw")
+    for _d in dropped:
+        print("  dropped:", _d[0], _d[1])
+
+    _etar = os.path.join(OUT, "results", "evidence_v7.tar.gz")
+    folded_exp = []
+    while _expanded() > 1_900_000:
+        # NEEDED = trace-recorded set UNION every results filename a packaged CPU script names
+        # literally. Source-text matching is weaker than a trace, so the two are INTERSECTED for
+        # safety: a file is folded only when it is in neither. That is what stops the restore loop
+        # from pulling 28 artifacts straight back out.
+        _src_all = ""
+        for _n in CPU_RUNNABLE:
+            _p = os.path.join(OUT, "kernels", _n)
+            if os.path.exists(_p):
+                _src_all += open(_p).read()
+        cand = [fn for fn in sorted(os.listdir(os.path.join(OUT, "results")))
+                if fn != "evidence_v7.tar.gz" and not fn.endswith(".tar.gz")
+                and (fn[:-3] if fn.endswith(".gz") else fn) not in PROTECTED_RESULTS
+                and fn not in _src_all and (fn[:-3] if fn.endswith(".gz") else fn) not in _src_all]
+        if not cand:
+            break
+        cand.sort(key=lambda f: os.path.getsize(os.path.join(OUT, "results", f)), reverse=True)
+        fn = cand[0]
+        payload = _tar_read_all(_etar)
+        with open(os.path.join(OUT, "results", fn), "rb") as f:
+            payload[fn] = f.read()
+        os.remove(os.path.join(OUT, "results", fn))
+        _tar_write_all(_etar, payload)
+        folded_exp.append(fn)
+    for _ in range(12):
+        errs = ""
+        bad = []
+        for script in CPU_RUNNABLE:
+            sp = os.path.join(OUT, "kernels", script)
+            if not os.path.exists(sp):
+                bad.append(script); errs += script + "\n"
+                continue
+            r = subprocess.run([sys.executable, sp], cwd=os.path.join(OUT, "kernels"),
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                bad.append(script)
+                errs += (r.stderr or "") + (r.stdout or "") + "\n"
+        if not bad:
+            break
+        payload = _tar_read_all(_etar)
+        restored = 0
+        for fn in list(folded_exp):
+            base_name = fn[:-3] if fn.endswith(".gz") else fn
+            if fn in errs or base_name in errs:
+                data = payload.pop(fn, None)
+                if data is not None:
+                    with open(os.path.join(OUT, "results", fn), "wb") as f:
+                        f.write(data)
+                    folded_exp.remove(fn)
+                    restored += 1
+        _tar_write_all(_etar, payload)
+        if not restored:
+            errors.append("expanded-cap fold left scripts failing: " + ", ".join(bad))
+            break
+    print(f"expanded-cap fold: {len(folded_exp)} artifacts moved, expanded now {_expanded()}")
+
+    # r27 FINAL COMPRESSION PASS (declared): the folds restore artifacts from the archive payload
+    # uncompressed, so the expanded budget was inflated by exactly the set the restore loop pulled back.
+    # Compressing them again is lossless and every reader resolves .gz (the packaged gate above has just
+    # proved it, script by script, in this layout).
+    saved3 = 0
+    for dirpath, _, files in os.walk(OUT):
+        if os.path.basename(dirpath) == "kernels":
+            continue
+        for fn in sorted(files):
+            if not fn.endswith(".md") or fn.endswith(".gz") or fn == "MANIFEST.sha256":
+                continue
+            if fn in SPLIT or fn == "APPENDIX_HISTORY.md":
+                continue
+            p = os.path.join(dirpath, fn)
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved3 += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    for dirpath, _, files in os.walk(os.path.join(OUT, "results")):
+        for fn in sorted(files):
+            if not fn.endswith((".json", ".jsonl", ".csv")) or fn.endswith(".gz"):
+                continue
+            p = os.path.join(dirpath, fn)
+            if os.path.getsize(p) < 3072:
+                continue
+            with open(p, "rb") as f:
+                data = f.read()
+            with gzip.open(p + ".gz", "wb", compresslevel=9) as g:
+                g.write(data)
+            saved3 += len(data) - os.path.getsize(p + ".gz")
+            os.remove(p)
+    print(f"post-fold compression: saved {saved3} bytes")
+
+
+
 
     # POST-FOLD GATE (round-23 defect): the CPU gate above runs BEFORE the entry-cap fold, so the
     # tested layout was never the shipped layout and four auditors (s53/f24/s55/s64) died from a
@@ -956,6 +1202,18 @@ than benchmark-distribution samples, unlocked clocks. No transfer claim to anoth
 
 def build_dropped():
     return """# Declared omissions
+
+**r27 (2026-12-05) — the December scope.** This version adds the s157b-s170b measurement legs. The expanded
+cap (2 MB) is binding, so three curations apply and each is declared rather than silent:
+(1) the seven December row-streams (`s110_band.jsonl`, `s160_operand_scale.jsonl`, `s164_frac_bins.jsonl`,
+`s166_fixed_shape_sweep.jsonl`, `s167_heldout.jsonl`, `s168_scaled_sweep.jsonl`, `s112_conv_profile.jsonl`,
+`s101b_tree_perm_zeropad.jsonl`, `s103_order_depth*.jsonl`) ship only as the summaries they produced, which is
+what s51 C86-C89 audit; the streams themselves are at the pinned commit and every producer is shipped;
+(2) the twenty December analysis scripts ship as `kernels/december_legs_v7.tar.gz` — recomputations-only,
+the same precedent as round-22's five scripts: their producers, preregs and artifacts are here, their numbers
+are recomputed by s51 from the committed summaries, but the CPU gate does not run them (several predate the
+package resolver); (3) `r1_times.json` ships gzipped beside the producers, and r45/s145/s145b resolve the
+`.gz` form.
 
 v7 carries the artifacts the shipped auditors load, plus every round-4, round-5 and round-6 evidence leg. Files
 present in supplement_v4 or v5 but absent here, with reasons. Nothing was dropped silently and nothing

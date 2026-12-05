@@ -51,14 +51,17 @@ def _kb_open(path):
         return _gz.open(path + ".gz", "rt")
     raise FileNotFoundError(path)
 RIDER = os.path.join(_kb_res_dir(HERE), "gate_stability.jsonl")
-TIMES = os.path.join(HERE, "r1_times.json") if os.path.exists(os.path.join(HERE, "r1_times.json")) else os.path.join(os.path.dirname(HERE), "lab", "r1_times.json")
+TIMES = (os.path.join(HERE, "r1_times.json") if os.path.exists(os.path.join(HERE, "r1_times.json"))
+         else os.path.join(HERE, "r1_times.json.gz") if os.path.exists(os.path.join(HERE, "r1_times.json.gz"))
+         else os.path.join(os.path.dirname(HERE), "lab", "r1_times.json"))
 OUT = os.path.join(_kb_res_dir(HERE), "r45_rider_adm.json")
 REFS = ("def", "ieee", "64")
 
 
 def load():
     rows = [json.loads(l) for l in _kb_open(RIDER) if l.strip()]
-    times = json.load(open(TIMES))
+    import gzip as _g
+    times = json.load(_g.open(TIMES, "rt") if str(TIMES).endswith(".gz") else open(TIMES))
     assert len(rows) == 56, f"rider rows {len(rows)} != 56"
     return rows, times
 

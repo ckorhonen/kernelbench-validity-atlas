@@ -2,7 +2,7 @@
  "prereg": "s145 docstring, frozen pre-run",
  "inputs": {
   "gate_stability.jsonl": "/Users/ckorhonen/rstation/kernelbench/supplement_v27/results/gate_stability.jsonl.gz",
-  "r1_times.json": "/Users/ckorhonen/rstation/kernelbench/supplement_v27/kernels/r1_times.json"
+  "r1_times.json": "/Users/ckorhonen/rstation/kernelbench/supplement_v27/kernels/r1_times.json.gz"
  },
  "tie_out_restricted": "168/168 (56 rows x 3 references) reproduce the recorded gate arm and gate_t",
  "def_flags": {
