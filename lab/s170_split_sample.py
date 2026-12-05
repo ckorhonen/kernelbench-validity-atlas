@@ -30,6 +30,12 @@ Pre-declared bars (no post-hoc adjustment):
      decision is actually contested). A high pooled AUC with a low hard-subset AUC means the .993 came from
      separable tasks.
 
+D1 (recorded, not silently fixed): the first run of this script hard-coded the scoring half as draws 8..15, so
+split B (fit 8..15) scored an empty set and crashed. The prereg said split B reverses the halves; the code
+did not. Corrected before any split-B number was reported, and the correction is confined to the score-range
+selection. The split-A numbers from the crashing run and the fixed run are identical (checked: M_emp brier
+.036563950389220584 both).
+
 Scope conditions, stated in advance. (i) Held-out here means unseen draws of the SAME task, not unseen tasks:
 mu cannot be fit for a task with no draws, so task-level transfer is a different test (s167's regime
 coordinate) and is not claimed here. (ii) The draw population is s110's 16 seeds; a different protocol
@@ -75,12 +81,13 @@ def rho(r):
     return float(r["strict"]["rho_ew"])
 
 def fitsplit(keys, lo, hi, split):
-    """fit draws lo..hi-1, score lo+hi..15 style halves."""
+    """fit draws lo..hi-1, score the complementary half (D1 corrected: split B scores 0..7)."""
     out = []
     for k in keys:
         d = by_task[k]
         fitd = [d[i] for i in range(lo, hi) if i in d]
-        scored = [d[i] for i in range(hi, 16) if i in d]
+        score_lo, score_hi = (hi, 16) if split == "A" else (0, lo)
+        scored = [d[i] for i in range(score_lo, score_hi) if i in d]
         if not fitd or not scored:
             continue
         lr = [math.log(max(rho(r), 1e-12)) for r in fitd]

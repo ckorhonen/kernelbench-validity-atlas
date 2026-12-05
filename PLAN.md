@@ -1891,3 +1891,25 @@ claim's second N (same ladder, different batch) so H(N) is measured; (3) third f
 alpha/kurtosis kernel-keying; (4) per-draw engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column
 23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype;
 (12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
+
+
+## s170/s170b DONE 2026-12-05 09:5xZ — STABILITY COLUMN HELD OUT: the .993 was task separability, not per-draw
+## discrimination (K2 RATE_ONLY), the contested subset degrades (AUC .700/.829), and the surviving object is a
+## per-task rate with a Wilson interval plus a family-keyed spread
+
+Reflection yavIxl0cH9rBsksY ("Is the near-miss really close?") answered 14:45:19Z (next 17:45:19Z). s170 (prereg
+6230904 pre-run) split each s110 task's 16 declared draws, fit on 8 and scored on the other 8 in both directions.
+Column holds out (Brier .0366/.0306, AUC .991/.994) but beats a constant per-task rate by only .0008/.0007 Brier
+=> RATE_ONLY; held-out AUC on the five contested tasks .700/.829 => HARD_SUBSET_DEGRADES; leave-one-task-out
+family spread costs .018/.026 => SPREAD_FAMILY_KEYED (elementwise .033 / gemm .046 / convT .075 / conv .162).
+s170b adds Wilson intervals (.27-.44 wide at n=16) and the implied-rate reproduction (median abs err 0.0000,
+worst .1475 L2/100). D1 recorded: s170's first run hard-coded the scoring half so split B scored empty and
+crashed; corrected pre-reporting, split-A identical. ATLAS_A42.
+
+Next: (1) LEAD the package repack — slot OPEN, three ticks owed, now the oldest unexecuted commitment:
+register s157b-s170b + ATLAS_A33-A42, ship s142_protected_results.json, fold invariance/regime/stability into
+§4.5/§5, one-pass regen, submit v3; (2) the invariance claim's second N (same ladder, different batch) so H(N)
+is measured; (3) third family at fixed shape (elementwise) for alpha/kurtosis kernel-keying; (4) per-draw
+engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column 23 gemm rows; (7) pipeline column
+b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype; (12) membership stride; (13) split-K;
+(14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
