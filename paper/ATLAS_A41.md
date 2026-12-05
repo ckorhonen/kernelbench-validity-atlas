@@ -14,8 +14,9 @@ gate fixed, vary only the declared draw population, and count verdict flips. Tha
 the committed rows, so the column costs no measurement. Across 23 tasks and 16 declared draws of the same
 implementation against a chunked fp64 anchor at g=1e-4, **5 of 23 tasks flip**: L2/48 fails 11 of 16 draws
 (rho_ew 0.669–2.971), L2/93 fails 7 of 16 (0.608–1.542), L2/100 fails 3 of 16 (0.929–1.103), L2/77 fails 15
-of 16 (0.958–1.648), L2/98 fails 1 of 16 (0.652–1.022). The other 18 are unanimous — 8 fail on all 16 draws,
-10 pass on all 16. A verdict read off one draw on those five tasks is a coin weighted by the draw, and the
+of 16 (0.958–1.648), L2/98 fails 1 of 16 (0.652–1.022). The other 18 are unanimous — 11 fail on all 16 draws
+(L1/11, L1/81, L2/10, /15, /25, /26, /35, /53, /68, /81, /95) and 7 pass on all 16 (L1/1, L1/3, L1/8, L1/10, L1/13,
+L1/17, L2/55). A verdict read off one draw on those five tasks is a coin weighted by the draw, and the
 benchmark's own published counts inherit that.
 
 ## The screen, and what it gets wrong
