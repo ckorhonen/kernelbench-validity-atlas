@@ -1819,3 +1819,29 @@ submission reopens (register s157b-s166d + ATLAS_A33-A38, ship s142_protected_re
 engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column 23 gemm rows; (7) pipeline
 column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype; (12) membership stride;
 (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
+
+
+## ACTIVE LANE: REGIME-COORDINATE CONJECTURE — opened 2026-12-04 23:45Z (meta-reflection J3RdAM2cY-l8oTNs)
+
+s167 (prereg 54a4edc, 90/90 rows) validated the s166 tuple on two held-out tasks: the REGIME coordinate
+sigma/(g(1+rms|R|)) TRANSFERS (conv .566 -> POPULATION_RATE confirmed, frac ratio 1.006 over 64x N; gemm .867 ->
+POPULATION_RATE once the declared out-of-regime batch 1 is excluded from the coded test), while the FAMILY shape
+factor does NOT (conv 2.8x over-prediction at 4x depth, gemm at the band floor) => P2_CELL_KEYED, P1_EXTRAPOLATES
+after the declared exclusion, P4 weight control did not fire on either held-out cell (task-keyed, not family-keyed).
+
+Conjecture the reflection commits to (guide, not a claim): max/sigma = G(sigma/threshold) * H(N), G shared across
+conv and gemm. Four cells give slope -0.371 (R^2 .66, Spearman -0.80), monotone within families, with a stated
+mechanical confound (constant max/threshold would give exactly -1) => hypothesis label only.
+
+s168 = the conjecture breaker: operand-scaled sweep moving sigma/threshold >=3 decades at FIXED N and fixed shape,
+one conv + one gemm tuple, weights/depth fixed, engine class recorded per cell. Pre-declared kills: >2x family
+divergence => family-keyed; slope within 10% of -1 at fixed N => arithmetic identity; engine class moving with the
+coordinate => dispatch fact, scope to fixed-engine cells. Second leg: fifth cell at sigma/threshold ~.35
+(curves predict 4.6/4.9).
+
+Next: (1) LEAD s168 (above); (2) package repack — slot OPEN (next_submission_at passed): register s157b-s167c +
+ATLAS_A33-A39, ship s142_protected_results.json, fold the regime coordinate into §4.5/§5, one-pass regen; (3) third
+family at fixed shape for alpha/kurtosis kernel-keying; (4) per-draw engine labels for 5 unlabelled cells; (5) s151
+C5 rows; (6) cost column 23 gemm rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count;
+(11) L1/95 dtype; (12) membership stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control;
+(16) 24h-E1/CTA-edge/bt parked.
