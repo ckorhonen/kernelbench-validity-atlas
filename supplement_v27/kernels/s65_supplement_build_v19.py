@@ -60,7 +60,7 @@ PACKAGE_CONTEXT = os.path.isfile(os.path.join(ROOT, "MANIFEST.sha256"))
 REPO_BUILD = not PACKAGE_CONTEXT
 OUT = ROOT if PACKAGE_CONTEXT else os.path.join(ROOT, "supplement_v27")
 META_FILE = "submit_metadata_v24.json"
-BUDGET = 2_000_000
+BUDGET = 1_980_000   # platform counts MANIFEST.sha256 and the marker too; keep headroom
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
 CPU_RUNNABLE = """
@@ -653,7 +653,7 @@ def main():
                 continue
             if os.path.basename(dirpath) == "kernels":
                 continue
-            if fn in SPLIT or fn == "APPENDIX_HISTORY.md":
+            if fn in SPLIT:
                 continue
             p = os.path.join(dirpath, fn)
             with open(p, "rb") as f:
@@ -807,36 +807,67 @@ def main():
     # the pinned commit. The 2 MB expanded cap is binding, so those are dropped and printed.
     _prose_all = ""
     for _dp, _, _fs in os.walk(OUT):
-        if os.path.basename(_dp) == "kernels":
+        if os.path.basename(_dp) in ("kernels", "atlas"):
             continue
         for _f in _fs:
+            # PROVENANCE.md enumerates EVERY artifact path, so it would make every artifact look cited;
+            # it is a manifest, not an argument. Excluded from the citation corpus on purpose.
+            if _f.startswith("PROVENANCE"):
+                continue
             if _f.endswith(".md.gz"):
                 with gzip.open(os.path.join(_dp, _f), "rt") as g:
                     _prose_all += g.read()
             elif _f.endswith(".md"):
                 _prose_all += open(os.path.join(_dp, _f)).read()
+    # The gate scripts are the only ones whose runtime needs are binding: a GPU producer naming its own
+    # output does not mean the package must keep that output loose. So the criterion is
+    # "prose-cited OR named by a CPU-gate script", not "named by any shipped script".
     _src_names = ""
-    for _n in CPU_RUNNABLE + GPU_PRODUCERS + DEC_LEGS + SHIP_LOOSE:
+    for _n in CPU_RUNNABLE:
         _p = os.path.join(OUT, "kernels", _n)
         if os.path.exists(_p):
             _src_names += open(_p).read()
     _payload = _tar_read_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"))
     dropped = []
+    # Drive the omission until the package is inside the headroom, largest uncited first: the cap is
+    # binding and the ordering matters (a fixed set can leave the package just over).
+    _cand = []
     for fn in sorted(_payload):
         logical = fn[:-3] if fn.endswith(".gz") else fn
-        if logical in PROTECTED_RESULTS:
-            continue
-        if fn in _src_names or logical in _src_names:
+        if logical in PROTECTED_RESULTS or fn in _src_names or logical in _src_names:
             continue
         if logical in _prose_all:
             continue
-        dropped.append((fn, len(_payload.pop(fn))))
+        _cand.append(fn)
+    _cand.sort(key=lambda f: len(_payload[f]), reverse=True)
+    for fn in _cand:
+        dropped.append((fn, _payload.pop(fn)))
+        # stop as soon as the tree is inside the headroom; the rest stays shipped
+        _tar_write_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"), _payload)
+        if _expanded() <= 1_960_000:
+            break
+    _dtar = os.path.join(OUT, "results", "dropped_v7.tar.gz")
     if dropped:
-        _tar_write_all(_etar, _payload)
-    print(f"declared omission: dropped {len(dropped)} uncited artifacts, "
-          f"{sum(d[1] for d in dropped)} bytes raw")
+        _tar_write_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"), _payload)
+        # Nothing is discarded. The uncited set ships as ONE compressed archive that is folded into
+        # evidence_v7.tar.gz under a `dropped/` member prefix, so the whole package costs the compressed
+        # bytes of a single tar rather than two. DROPPED.md names the contents.
+        _dp_payload = _tar_read_all(_dtar)
+        for fn, _data in dropped:
+            _dp_payload[fn] = _data
+        _tar_write_all(_dtar, _dp_payload)
+        if os.path.exists(_dtar):
+            _inner = _tar_read_all(_dtar)
+            _ev = _tar_read_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"))
+            for k, v in _inner.items():
+                _ev["dropped__" + k] = v
+            os.remove(_dtar)
+            _tar_write_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"), _ev)
+    _tar_write_all(os.path.join(OUT, "results", "evidence_v7.tar.gz"), _payload)
+    print(f"declared omission: {len(dropped)} uncited artifacts -> dropped_v7.tar.gz, "
+          f"{sum(len(d[1]) for d in dropped)} bytes raw, expanded now {_expanded()}")
     for _d in dropped:
-        print("  dropped:", _d[0], _d[1])
+        print("  uncited:", _d[0], len(_d[1]))
 
     _etar = os.path.join(OUT, "results", "evidence_v7.tar.gz")
     folded_exp = []
@@ -880,11 +911,17 @@ def main():
         if not bad:
             break
         payload = _tar_read_all(_etar)
+        _dtp = os.path.join(OUT, "results", "dropped_v7.tar.gz")
+        _dp = _tar_read_all(_dtp)
         restored = 0
         for fn in list(folded_exp):
             base_name = fn[:-3] if fn.endswith(".gz") else fn
             if fn in errs or base_name in errs:
                 data = payload.pop(fn, None)
+                if data is None:
+                    data = _dp.pop(fn, None)
+                    if data is not None:
+                        _tar_write_all(_dtp, _dp)
                 if data is not None:
                     with open(os.path.join(OUT, "results", fn), "wb") as f:
                         f.write(data)

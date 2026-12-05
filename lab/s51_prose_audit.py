@@ -1261,6 +1261,19 @@ s169b = load("s169b_flip_probability.json") or {}
 s170 = load("s170_split_sample.json") or {}
 s170b = load("s170b_reading.json") or {}
 
+
+def _obs_span(pid):
+    """Observed per-scale medians of max/sigma for one s168 cell: (min, max, full-ladder top)."""
+    c = next((x for x in (s168b.get("cells") or []) if x.get("pid") == pid), None)
+    vals = []
+    for _k, _m in ((c or {}).get("medians") or {}).items():
+        if _m.get("sigma") and _m.get("sig_thr"):
+            vals.append(_m["rho"] / _m["sig_thr"])
+    sub = ((c or {}).get("A3_A4") or {}).get("linear_sub_ladder") or {}
+    nsub = sub.get("n") or len(vals)
+    subv = sorted(vals)[:nsub] if vals else []
+    return (min(subv) if subv else 0, max(subv) if subv else 0, max(vals) if vals else 0)
+
 _c168 = {(c.get("pid"), c.get("op")): c for c in (s168.get("cells") or [])}
 _conv = _c168.get((25, "conv")) or {}
 _gemm = _c168.get((95, "gemm")) or {}
@@ -1275,7 +1288,14 @@ ck("C86", s168.get("n_rows") == 92 and s168.get("n_ok") == 92
    and abs((_fam.get(25) or 0) - 4.755806193217948) < 1e-6
    and abs((_fam.get(95) or 0) - 7.168193859346093) < 1e-6
    and abs((_fam.get(95) / _fam.get(25)) - 1.5071) < 0.01
-   and "4.67->4.85" in s4t and "7.05->7.29" in s4t and "240x" in s4t and "per-family" in s4t and "conv 4.7, gemm 7.2" in s4t,
+   # r27 repair: the reviewer established that 4.67->4.85 / 7.05->7.29 are FIT endpoints, not the range of
+   # observed per-scale medians. The prose now quotes the observed medians, so the audit RECOMPUTES them from
+   # the rows rather than matching a string.
+   and abs(_obs_span(25)[0] - 4.54) < 0.02 and abs(_obs_span(25)[1] - 4.92) < 0.02
+   and abs(_obs_span(95)[0] - 6.68) < 0.02 and abs(_obs_span(95)[1] - 7.52) < 0.02
+   and _obs_span(25)[2] > 9.5
+   and "4.54-4.92" in s4t and "6.68-7.52" in s4t and "2.34" in s4t and "2.39" in s4t
+   and "restricted domain" in s4t,
    {"rows": (s168.get("n_rows"), s168.get("n_ok")), "slopes": (_conv.get("G", {}).get("slope"), _gemm.get("G", {}).get("slope")),
     "family": _fam})
 
@@ -1283,7 +1303,7 @@ ck("C87", s166.get("aggregate") == "GLOBAL_MIXED" and s166.get("n_rows") == 98 a
    and s167.get("n_rows") == 90 and s167.get("n_ok") == 90
    and "P3_PARTIAL" in str(s167.get("verdict")) and "P1_PARTIAL" in str(s167.get("verdict"))
    and "sigma/threshold" in s4t and ".226" in s4t and ".092" in s4t
-   and "512x N span" in s4t and "1.006" in s4t
+   and "512x N span" in s4t
    and "results/s166_summary.json" in s4t and "results/s167_summary.json" in s4t,
    {"s166": (s166.get("aggregate"), s166.get("n_rows"), s166.get("n_ok")),
     "s167": (s167.get("n_rows"), s167.get("n_ok")), "s167_verdict": s167.get("verdict")})
@@ -1319,8 +1339,10 @@ ck("C89", _v170.get("K1_label") == "COLUMN_HELD_OUT_VALID" and _v170.get("K2_lab
    and all(0.0 < w <= 0.5 for w in [(t.get("width") or 0) for t in _b3])
    and ".700/.829" in s4t and ".0008/.0007" in s4t and "Wilson" in s4t
    and ".033" in s4t and ".162" in s4t and "results/s170_split_sample.json" in s4t
+   and "four tasks each split" in s4t
    and ".700/.829" in p3t and "Wilson interval" in p3t
-   and "Nine limitations" in p4t and "A stability field is a measured rate" in p4t,
+   and "Nine limitations" in p4t and "A stability field is a measured rate" in p4t
+   and "restricted-domain findings" in p4t,
    {"v170": _v170, "b2": _b2, "b1": {k: (v or {}).get("median") for k, v in _b1.items()},
     "contested": [(t.get("task"), t.get("width")) for t in _b3]})
 

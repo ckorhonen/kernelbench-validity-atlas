@@ -101,3 +101,10 @@ median time, 2/1/1 are exact ties, none is higher).
 Admission is **not execution-free**. The strongest honest statement is a class-level baseline at 96.4286%
 with a measured within-class threshold (AUC 0.7548 on the hand-ieee stratum, 0 of 20 positives admitted at
 0.5), not a certificate that predicts a verdict without running anything.
+
+The draw-rate clarification is the one extension this revision carries, and it is scoped as such: a verdict at the
+fixed gate is a per-task rate rather than a point, and the rate with its interval is the shippable quantity (§3.9).
+The December scaling and spatial-structure measurements are recorded in §3.9 and the limitations with their
+restricted domains; they are developed as a separate follow-up submission citing this one, because they concern
+the magnitude of the reference's deviation rather than the reference-conditional verdict that is this paper's
+contribution.

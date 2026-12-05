@@ -1,0 +1,175 @@
+{
+ "script": "lab/s172_review_verify.py",
+ "prereg": "docstring, frozen before computation",
+ "review": "lab/rejection_review_sXHf96H6.md",
+ "no_new_measurement": true,
+ "checks": {
+  "R1": {
+   "rows": [
+    {
+     "pid": 25,
+     "op": "conv",
+     "observed_medians": {
+      "0.000244140625": 4.85360188498419,
+      "0.0009765625": 4.575611216925456,
+      "0.00390625": 4.543824669500697,
+      "0.015625": 4.9071419115266455,
+      "0.0625": 4.919873243677943,
+      "0.25": 5.051967057524703,
+      "1": 9.945210323732763
+     },
+     "full_ladder_max": 9.945210323732763,
+     "full_ladder_min": 4.543824669500697,
+     "linear_subladder_min": 4.543824669500697,
+     "linear_subladder_max": 4.919873243677943,
+     "linear_spread": 1.0827603619262378,
+     "fitted_endpoints": [
+      4.665644741704709,
+      4.850374569055776
+     ],
+     "fitted_endpoint_span": 0.18472982735106758,
+     "fitted_slope": 0.007002462958657748
+    },
+    {
+     "pid": 95,
+     "op": "gemm",
+     "observed_medians": {
+      "0.000244140625": 7.425004550053428,
+      "0.0009765625": 7.156509694199379,
+      "0.00390625": 7.24195900805284,
+      "0.015625": 7.066458806990603,
+      "0.0625": 6.9997766011095965,
+      "0.25": 6.94437754367262,
+      "1": 7.607915423075809
+     },
+     "full_ladder_max": 7.607915423075809,
+     "full_ladder_min": 6.94437754367262,
+     "linear_subladder_min": 6.9997766011095965,
+     "linear_subladder_max": 7.425004550053428,
+     "linear_spread": 1.0607487885936853,
+     "fitted_endpoints": [
+      7.366359613128839,
+      6.991383223679756
+     ],
+     "fitted_endpoint_span": -0.37497638944908296,
+     "fitted_slope": -0.009421739031474896
+    }
+   ],
+   "reviewer_conv_range": [
+    4.54,
+    4.92
+   ],
+   "measured_conv_range": [
+    4.543824669500697,
+    4.919873243677943
+   ],
+   "reviewer_gemm_range": [
+    6.94,
+    7.61
+   ],
+   "measured_gemm_range": [
+    6.94437754367262,
+    7.607915423075809
+   ],
+   "reviewer_conv_scale1": 9.95,
+   "measured_conv_scale1": 9.945210323732763,
+   "conv_spread_pct": 8.276036192623781,
+   "gemm_spread_pct": 9.555037513877295,
+   "fitted_endpoint_values": {
+    "conv": [
+     4.665644741704709,
+     4.850374569055776
+    ],
+    "gemm": [
+     7.366359613128839,
+     6.991383223679756
+    ]
+   },
+   "verdict": "R1_CONFIRMED"
+  },
+  "R2R3": {
+   "splits": [
+    {
+     "split": "A",
+     "n_hard_tasks": 4,
+     "hard_tasks": [
+      "2/100",
+      "2/48",
+      "2/93",
+      "2/98"
+     ],
+     "hard_auc_stored": 0.7,
+     "hard_n": 32,
+     "hard_n_pos": 12,
+     "hard_n_neg": 20,
+     "union_hard": [
+      "2/100",
+      "2/48",
+      "2/77",
+      "2/93",
+      "2/98"
+     ],
+     "brier_recomputed": 0.03656395038922056,
+     "brier_rate_baseline": 0.03736413043478261,
+     "delta_brier": 0.0008001800455620448
+    },
+    {
+     "split": "B",
+     "n_hard_tasks": 4,
+     "hard_tasks": [
+      "2/100",
+      "2/48",
+      "2/77",
+      "2/93"
+     ],
+     "hard_auc_stored": 0.8294117647058824,
+     "hard_n": 32,
+     "hard_n_pos": 17,
+     "hard_n_neg": 15,
+     "union_hard": [
+      "2/100",
+      "2/48",
+      "2/77",
+      "2/93",
+      "2/98"
+     ],
+     "brier_recomputed": 0.030553477911444412,
+     "brier_rate_baseline": 0.03125,
+     "delta_brier": 0.000696522088555588
+    }
+   ],
+   "membership_distinct": true,
+   "n_hard_per_split": [
+    4,
+    4
+   ],
+   "union_size": 5,
+   "reviewer_brier": [
+    0.036564,
+    0.030553
+   ],
+   "measured_brier": [
+    0.03656395038922056,
+    0.030553477911444412
+   ],
+   "reviewer_delta": [
+    0.0008,
+    0.000697
+   ],
+   "measured_delta": [
+    0.0008001800455620448,
+    0.000696522088555588
+   ],
+   "verdict": "R2_R3_CONFIRMED"
+  },
+  "R4": {
+   "definition": "mu = median over draws of ln(rho_ew); sigma = stdev over draws of ln(rho_ew); p_hat = Phi(mu/sigma) is a per-draw failure probability under a log-normal draw model",
+   "example_task": "1/1",
+   "mu": -0.5811772196424034,
+   "sigma": 0.018425199048946076,
+   "sigma_is_residual_rms": false,
+   "note": "sigma here is a LOG-RATIO spread across draws; s168's sigma_meas is the residual RMS of the output error field. They are different quantities with different units (dimensionless vs output units) and the prose must not let one stand for the other.",
+   "verdict": "R4_PROSE_DEFECT"
+  }
+ }
+}

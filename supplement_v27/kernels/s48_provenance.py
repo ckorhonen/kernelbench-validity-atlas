@@ -92,8 +92,12 @@ def cited_artifacts():
     targets = []
     for fn in ("MANUSCRIPT.md", "APPENDIX_HISTORY.md"):
         p = os.path.join(PAPER, fn)
+        # r27: the package ships these gzipped inside the 2 MB budget; a plain-only existence test made
+        # the packaged provenance count disagree with the repo's (127 vs 139) for the same prose.
         if os.path.exists(p):
             targets.append(p)
+        elif os.path.exists(p + ".gz"):
+            targets.append(p + ".gz")
     secdir = os.path.join(PAPER, "sections")
     if os.path.isdir(secdir):
         for fn in sorted(os.listdir(secdir)):

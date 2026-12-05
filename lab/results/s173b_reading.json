@@ -1,0 +1,379 @@
+{
+ "script": "lab/s173b_reading.py",
+ "post_hoc": true,
+ "no_new_measurement": true,
+ "defects": [
+  "D1 compute_engine exclusion regex ate the conv engine via 'nhwc'/'nchw' inside its own tile descriptor; K1 read NONE/OTHER in every cell (fourth occurrence of this defect class)",
+  "D2 frozen S1 bar coded over the full ladder although the linear domain was declared in s168b; the two failing pairs are the same declared ends (conv tanh saturation, gemm representation floor), so the frozen SCALE_LEVER_INVALID is a domain-coding defect, not a measurement"
+ ],
+ "cells": [
+  {
+   "pid": 25,
+   "op": "conv",
+   "batch": 8,
+   "N": 516128.0,
+   "engines": [
+    {
+     "scale": 0.000244140625,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 0.0009765625,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 0.00390625,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 0.015625,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 0.0625,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 0.25,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    },
+    {
+     "scale": 1.0,
+     "engine": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+    }
+   ],
+   "engine_names": [
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn"
+   ],
+   "engine_classes": [
+    "TF32_TENSOROP"
+   ],
+   "engine_constant": true,
+   "S1_pairs": [
+    {
+     "c_hi": 1.0,
+     "c_lo": 0.25,
+     "ratio": 1.0000054048107085,
+     "in_band": false
+    },
+    {
+     "c_hi": 0.25,
+     "c_lo": 0.0625,
+     "ratio": 3.329105150557421,
+     "in_band": false
+    },
+    {
+     "c_hi": 0.0625,
+     "c_lo": 0.015625,
+     "ratio": 3.883651578156127,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.015625,
+     "c_lo": 0.00390625,
+     "ratio": 3.5402843303687495,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.00390625,
+     "c_lo": 0.0009765625,
+     "ratio": 4.132929163806914,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.0009765625,
+     "c_lo": 0.000244140625,
+     "ratio": 4.019707424621427,
+     "in_band": true
+    }
+   ],
+   "S1_in_band": 4,
+   "S1_n": 6,
+   "valid_domain": [
+    0.000244140625,
+    0.0625
+   ],
+   "valid_domain_n": 5,
+   "S1_domain_holds": true,
+   "S1_failing": [
+    {
+     "c_hi": 1.0,
+     "ratio": 1.0000054048107085
+    },
+    {
+     "c_hi": 0.25,
+     "ratio": 3.329105150557421
+    }
+   ],
+   "domain_ms_min": 4.255880202769026,
+   "domain_ms_max": 4.845725368756963,
+   "domain_spread": 1.1385953405371143,
+   "matched": [
+    {
+     "scale": 1.0,
+     "ms_b8": 9.550997792409794,
+     "ms_b32": 9.945210323732763,
+     "r": 0.9603615691885128
+    },
+    {
+     "scale": 0.25,
+     "ms_b8": 4.936697907198845,
+     "ms_b32": 5.051967057524703,
+     "r": 0.9771833131504353
+    },
+    {
+     "scale": 0.0625,
+     "ms_b8": 4.845725368756963,
+     "ms_b32": 4.919873243677943,
+     "r": 0.9849289054314031
+    },
+    {
+     "scale": 0.015625,
+     "ms_b8": 4.742092609956439,
+     "ms_b32": 4.9071419115266455,
+     "r": 0.9663654924707774
+    },
+    {
+     "scale": 0.00390625,
+     "ms_b8": 4.255880202769026,
+     "ms_b32": 4.543824669500697,
+     "r": 0.9366294943851096
+    },
+    {
+     "scale": 0.0009765625,
+     "ms_b8": 4.360492689732457,
+     "ms_b32": 4.575611216925456,
+     "r": 0.9529858379581589
+    },
+    {
+     "scale": 0.000244140625,
+     "ms_b8": 4.660284842580381,
+     "ms_b32": 4.85360188498419,
+     "r": 0.9601703957216016
+    }
+   ],
+   "r_median": 0.9603615691885128,
+   "r_min": 0.9366294943851096,
+   "r_max": 0.9849289054314031,
+   "full_ladder_max_ms": 9.550997792409794,
+   "full_ladder_max_scale": 1.0
+  },
+  {
+   "pid": 95,
+   "op": "gemm",
+   "batch": 8,
+   "N": 65536.0,
+   "engines": [
+    {
+     "scale": 0.000244140625,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 0.0009765625,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 0.00390625,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 0.015625,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 0.0625,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 0.25,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    },
+    {
+     "scale": 1.0,
+     "engine": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+    }
+   ],
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_256x64_16x4_tn_align4::Params)"
+   ],
+   "engine_classes": [
+    "TF32_TENSOROP"
+   ],
+   "engine_constant": true,
+   "S1_pairs": [
+    {
+     "c_hi": 1.0,
+     "c_lo": 0.25,
+     "ratio": 3.97569973669843,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.25,
+     "c_lo": 0.0625,
+     "ratio": 4.001368885628534,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.0625,
+     "c_lo": 0.015625,
+     "ratio": 3.9966627430623287,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.015625,
+     "c_lo": 0.00390625,
+     "ratio": 3.9352559948612154,
+     "in_band": true
+    },
+    {
+     "c_hi": 0.00390625,
+     "c_lo": 0.0009765625,
+     "ratio": 3.282229985539148,
+     "in_band": false
+    },
+    {
+     "c_hi": 0.0009765625,
+     "c_lo": 0.000244140625,
+     "ratio": 1.5860541403267006,
+     "in_band": false
+    }
+   ],
+   "S1_in_band": 4,
+   "S1_n": 6,
+   "valid_domain": [
+    0.00390625,
+    1.0
+   ],
+   "valid_domain_n": 5,
+   "S1_domain_holds": true,
+   "S1_failing": [
+    {
+     "c_hi": 0.00390625,
+     "ratio": 3.282229985539148
+    },
+    {
+     "c_hi": 0.0009765625,
+     "ratio": 1.5860541403267006
+    }
+   ],
+   "domain_ms_min": 6.812847364578624,
+   "domain_ms_max": 7.213622502702902,
+   "domain_spread": 1.058826378557663,
+   "matched": [
+    {
+     "scale": 1.0,
+     "ms_b8": 7.213622502702902,
+     "ms_b32": 7.607915423075809,
+     "r": 0.9481733302164527
+    },
+    {
+     "scale": 0.25,
+     "ms_b8": 6.905302784571358,
+     "ms_b32": 6.94437754367262,
+     "r": 0.9943731804822644
+    },
+    {
+     "scale": 0.0625,
+     "ms_b8": 6.837574860770978,
+     "ms_b32": 6.9997766011095965,
+     "r": 0.9768275832813141
+    },
+    {
+     "scale": 0.015625,
+     "ms_b8": 6.812847364578624,
+     "ms_b32": 7.066458806990603,
+     "r": 0.9641105326813636
+    },
+    {
+     "scale": 0.00390625,
+     "ms_b8": 7.009321129492157,
+     "ms_b32": 7.24195900805284,
+     "r": 0.96787638837751
+    },
+    {
+     "scale": 0.0009765625,
+     "ms_b8": 6.857181296185901,
+     "ms_b32": 7.156509694199379,
+     "r": 0.9581739687635589
+    },
+    {
+     "scale": 0.000244140625,
+     "ms_b8": 7.128011570696788,
+     "ms_b32": 7.425004550053428,
+     "r": 0.9600009700526712
+    }
+   ],
+   "r_median": 0.9641105326813636,
+   "r_min": 0.9481733302164527,
+   "r_max": 0.9943731804822644,
+   "full_ladder_max_ms": 7.213622502702902,
+   "full_ladder_max_scale": 1.0
+  }
+ ],
+ "verdict": {
+  "K1_ENGINE_CONSTANT_RELABELLED": true,
+  "engine_classes": {
+   "conv": [
+    "TF32_TENSOROP"
+   ],
+   "gemm": [
+    "TF32_TENSOROP"
+   ]
+  },
+  "S1_DOMAIN": "SCALE_LEVER_VALID_ON_MEASURED_DOMAIN",
+  "S1_domains": {
+   "conv": [
+    0.000244140625,
+    0.0625
+   ],
+   "gemm": [
+    0.00390625,
+    1.0
+   ]
+  },
+  "S1_failing_pairs": {
+   "conv": [
+    {
+     "c_hi": 1.0,
+     "ratio": 1.0000054048107085
+    },
+    {
+     "c_hi": 0.25,
+     "ratio": 3.329105150557421
+    }
+   ],
+   "gemm": [
+    {
+     "c_hi": 0.00390625,
+     "ratio": 3.282229985539148
+    },
+    {
+     "c_hi": 0.0009765625,
+     "ratio": 1.5860541403267006
+    }
+   ]
+  },
+  "K2_N_INVARIANT": true,
+  "K2_H_N": {
+   "conv": 0.9603615691885128,
+   "gemm": 0.9641105326813636,
+   "range": [
+    0.9366294943851096,
+    0.9943731804822644
+   ]
+  },
+  "K3_OBSERVED_SPREAD": {
+   "conv_b8": 1.1385953405371143,
+   "gemm_b8": 1.058826378557663,
+   "conv_b32_s168b_linear": 1.0827603619262378,
+   "gemm_b32_s168b_full": 1.095550375138773
+  },
+  "K3_SPREAD_REPLICATES": true,
+  "K3_headline": "the observed scale-wise median spread is 5.9-13.9%% across the two cells at this N and 8.3-9.6%% at the first N, so 'constant' is a 5-14%% band, not 4%%",
+  "K4_SATURATION": {
+   "conv_full_ladder_max": 9.550997792409794,
+   "gemm_full_ladder_max": 7.213622502702902
+  },
+  "scope": "two tasks, batch is the only moved variable, one arch, one weight draw per task; N-invariance is measured over a 4x batch change, so it separates task effects from an N effect but does NOT establish a family-level constant (needs >=2 tasks per family)"
+ }
+}

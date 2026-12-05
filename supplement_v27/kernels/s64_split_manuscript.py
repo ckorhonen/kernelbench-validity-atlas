@@ -138,10 +138,17 @@ for name in ORDER:
     parts.append(txt + "\n\n---\n\n")
 
 APPX = os.path.join(ROOT, "paper", "APPENDIX_HISTORY.md")
+if not os.path.exists(APPX) and os.path.exists(APPX + ".gz"):
+    APPX = APPX + ".gz"   # r27: the appendix ships gzipped inside the 2 MB budget
 if not os.path.exists(APPX):
     errors.append("missing appendix paper/APPENDIX_HISTORY.md")
 else:
-    parts.append((open(APPX).read() if os.path.exists(APPX) else (_from_archive(APPX) or "")).strip() + "\n")
+    if os.path.exists(APPX):
+        import gzip as _gz
+        _ap = _gz.open(APPX, "rt").read() if str(APPX).endswith(".gz") else open(APPX).read()
+    else:
+        _ap = _from_archive(APPX) or ""
+    parts.append((_ap).strip() + "\n")
 
 body = "".join(parts)
 

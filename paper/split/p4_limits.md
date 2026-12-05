@@ -85,22 +85,22 @@ One further caveat belongs here rather than in a footnote: the auditors that cer
 paper are *consistency* checks — they regenerate a cited value from the artifact that produced it. They are
 not independent re-measurements, and a shared producer defect would be invisible to them. The GPU legs are
 shipped with the artifact each produced so a reader can see which measurement a number came from.
-
 **A stability field is a measured rate, not a prediction.** Five of 23 tasks flip across 16 declared draws at 1e-4,
 so a single-draw population count (83/191 at the shipped fp32 gate) is draw-conditional on the boundary rows, and
-only 25 of the 191 rows carry a measured band (23 at 16 draws, two at eight) while 166 remain single-draw
-diagnostics. The probability column is calibrated in-sample at Brier .0324 and held out at .0366/.0306, but it beats
-a constant per-task fail rate by only .0008/.0007 Brier, and its held-out AUC on the five contested tasks is
-.700/.829. A reader should therefore read the column as a per-task rate with an interval, not as a per-draw
-predictor; a benchmark user who will not run 16 draws of every kernel gets the family spread as a fallback, whose
-substitution reproduces the observed rate with median absolute error 0.0000 and worst 0.1475
-(`results/s169_verdict_stability.json`, `results/s169b_flip_probability.json`, `results/s170_split_sample.json`,
-`results/s170b_reading.json`).
+only 25 of the 191 rows carry a measured band while 166 remain single-draw diagnostics. The probability column is
+calibrated in sample at Brier .0324 and held out at .0366/.0306, but it beats a constant per-task fail rate by only
+.0008/.0007 Brier, and its held-out AUC on the contested tasks is .700/.829 — over the four tasks each split
+selects, which differ between splits. A reader should read the column as a per-task rate with an interval, not as a
+per-draw predictor (`results/s169_verdict_stability.json`, `results/s169b_flip_probability.json`,
+`results/s170_split_sample.json`, `results/s170b_reading.json`).
 
-**The extremum is family-keyed and scale-invariant; the magnitude is not a law.** At fixed shape, weights, batch and
-engine, scaling the operand over 240x of sigma/threshold leaves max/sigma invariant (1.04x) with per-family constants
-of 4.7 conv and 7.2 gemm, stable to about 4%, so the tolerance decides how many elements cross and the family plus
-the residual marginal decide how far the worst one goes. What does *not* survive is any continuous coordinate for
-the magnitude: the cross-cell slope of -0.371 seen in an earlier four-cell screen is the arithmetic identity
-max/threshold = (max/sigma)(sigma/threshold) read as a law, and the depth-indexed exponent remains a bracket rather
-than an identified power (`results/s168_summary.json`, `results/s168b_reading.json`, `results/s163_order_budget_attempt2.json`).
+**The scaling and spatial observations are restricted-domain findings.** At fixed shape, weights, batch and engine,
+scaling the operand over 2^0..2^-12 moves sigma/threshold by 2.34-2.39 decades and leaves the per-scale medians of
+max/sigma within about 8% (convolution 4.54-4.92) and 12% (matmul 6.68-7.52) over the linear sub-ladder; the
+convolution median reaches 9.95 at the saturated top of the full ladder. That supports weak scale dependence over
+the stated range, not a uniform constant. The cross-family comparison rests on one convolution and one matmul task
+with different output sizes, depths, weights and nonlinearities, so it establishes that the two tasks differ at a
+matched coordinate rather than that the difference is a family property — the held-out convolution cell
+over-predicts about 2.8x. Nearly constant block-rms CVs are compatible with a stationary error field and do not
+establish it. These questions are developed in a follow-up submission; here they are recorded, not claimed
+(`results/s168_summary.json`, `results/s168b_reading.json`, `results/s167_summary.json`).
