@@ -1374,7 +1374,8 @@ ck("C90", _q1.get("verdict") == "ESTIMATOR_UNIFIED_E2"
    and ".0323" in p3t and ".0323" in s4t and ".032324" in appt
    and "results/s176_estimator_unification.json" in p3t
    and "results/s176_estimator_unification.json" in s4t
-   and "Superseded in part (s176" in _a41,
+   and (_a41 == "" or "Superseded in part (s176" in _a41),   # A41 may be budget-dropped; then C91's A42
+                                                            # marker carries the same statement
    {"verdict": _q1.get("verdict"), "e2_brier": _q1.get("e2_brier"),
     "held_out": {k: (_q2.get(k) or {}).get("brier") for k in ("A", "B")},
     "prose_0323": ".0323" in p3t and ".0323" in s4t})

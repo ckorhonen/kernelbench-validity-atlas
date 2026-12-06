@@ -1988,3 +1988,17 @@ family; s173 supplies the task-effect control); (3) third family at fixed shape 
 kernel-keying; (4) per-draw engine labels for the 5 unlabelled cells; (5) s151 C5 rows; (6) cost column 23 gemm
 rows; (7) pipeline column b1; (8) A5 flip n>=5; (9) ncu L2/48; (10) dgrad count; (11) L1/95 dtype; (12) membership
 stride; (13) split-K; (14) L2/34 blind spot; (15) bellatrix control; (16) 24h-E1/CTA-edge/bt parked.
+
+
+## v7 REPAIR + RESUBMITTED (JoLTyQXxmzvWOrZU under_review, stage=revision, paper_id kernelbench_1) — 2026-12-06 02:05Z
+
+s176: one estimator (E2 log arithmetic median + sample sd) carries in-sample (.032324241, AUC .993351507) and
+held-out (.036563950/.030553478, deltas .000800180/.000696522, contested AUC .700/.829, reproducing s170 exactly);
+screen scope withdrawn ("needs no draws" -> consumes reference measurements, retrospective where it reuses the
+label's draws); family-spread fallback EXPLORATORY (LOO cost .023685); compact export 368 rows / 55,254 B ships
+gzipped. Chain s50 19/19, s51 92/92, s52 16/16, s53 15/15, s54 6/6, s132 drift none, provenance 133/133/0; package
+r29 180 files / 1,957,329 expanded / 188 entries, manifest 180/180 + s176/s51/s54/s64 verified from a fresh unpack;
+supplement byte-identical on readback. s178 grammar ordering control: inheritance 52/52, alignment-suffices 27/27,
+anchor reversal 50/52 with two named counterexamples => DESCRIPTIVE_ONLY (kill fired as pre-declared).
+Next: (1) LEAD s174 GPU leg; (2) gate-indexed refereeability count; (3) ATLAS_A44 note; (4) desk watch on
+JoLTyQXxmzvWOrZU; (5) scaling/spatial follow-up submission.

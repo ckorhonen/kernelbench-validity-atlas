@@ -130,7 +130,10 @@ for name in ORDER:
         if alt is None:
             errors.append(f"missing part {name}")
             continue
-        parts.append(alt.strip() + "\n")
+        # r29 repair: the archive branch must emit the same separator as the loose branch, otherwise the
+        # body assembled inside the package is 35 bytes shorter than the shipped one and the gate's
+        # byte-identity check fails on a packaging artifact rather than on a prose change.
+        parts.append(alt.strip() + "\n\n---\n\n")
         continue
     txt = open(p).read().strip() if os.path.exists(p) else (_from_archive(p) or "").strip()
     if len(txt) < 500:

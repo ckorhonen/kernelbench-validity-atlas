@@ -1,0 +1,38 @@
+{
+ "prereg": "s178 docstring frozen before computation",
+ "Q1": {
+  "n": 52,
+  "compile_pass_default": 52,
+  "compile_fail_default": 0,
+  "tf32off_fail_default": 51,
+  "tf32off_pass_default": 1,
+  "verdict": "INHERITANCE_ORDERING_HOLDS"
+ },
+ "Q2": {
+  "n_nonidentical": 27,
+  "nonidentical_pass": 27,
+  "nonidentical_fail": 0,
+  "violations": [],
+  "verdict": "ALIGNMENT_SUFFICES"
+ },
+ "Q3": {
+  "compile_fail_anchor": 52,
+  "compile_pass_anchor": 0,
+  "tf32off_pass_anchor": 50,
+  "tf32off_fail_anchor": 2,
+  "violations": [
+   "tf32off 2/11",
+   "tf32off 2/14"
+  ],
+  "verdict": "ANCHOR_REVERSAL_BROKEN"
+ },
+ "Q4": {
+  "n": 5,
+  "compile_pass_default": 0,
+  "compile_fail_default": 0,
+  "compile_fail_anchor": 0,
+  "compile_pass_anchor": 0,
+  "verdict": "NOT_APPLICABLE_SCHEMA"
+ },
+ "VERDICT": "DESCRIPTIVE_ONLY"
+}

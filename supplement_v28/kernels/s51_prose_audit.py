@@ -1350,6 +1350,53 @@ ck("C89", _v170.get("K1_label") == "COLUMN_HELD_OUT_VALID" and _v170.get("K2_lab
    {"v170": _v170, "b2": _b2, "b1": {k: (v or {}).get("median") for k, v in _b1.items()},
     "contested": [(t.get("task"), t.get("width")) for t in _b3]})
 
+# ---- C90-C92 (s176, 2026-12-06): one estimator, the screen's real input, the shipped export ----
+s176 = load("s176_estimator_unification.json") or {}
+appt = _read(os.path.join(PAPER, "APPENDIX_HISTORY.md"))
+_a41 = _read(os.path.join(PAPER, "ATLAS_A41.md"))
+_a42 = _read(os.path.join(PAPER, "ATLAS_A42.md"))
+_q1 = s176.get("Q1") or {}
+_q2 = s176.get("Q2") or {}
+_q3 = s176.get("Q3") or {}
+_q4 = s176.get("Q4") or {}
+_q5 = s176.get("Q5") or {}
+ck("C90", _q1.get("verdict") == "ESTIMATOR_UNIFIED_E2"
+   and _q1.get("reproduces_s169b_brier") is True and _q1.get("reproduces_s169b_auc") is True
+   and abs(_q1.get("e2_brier", 0) - 0.032324241097993325) < 1e-12
+   and abs(_q1.get("e2_auc", 0) - 0.9933515068908072) < 1e-12
+   and _q2.get("reproduces_s170_brier") is True
+   and abs((_q2.get("A") or {}).get("brier", 0) - 0.036563950389220584) < 1e-12
+   and abs((_q2.get("B") or {}).get("brier", 0) - 0.030553477911444384) < 1e-12
+   and abs((_q2.get("A") or {}).get("delta_vs_rate", 0) - 0.0008001800455620239) < 1e-12
+   and abs((_q2.get("B") or {}).get("delta_vs_rate", 0) - 0.0006965220885556157) < 1e-12
+   and "Phi(mu/sigma)" in (_q1.get("model_string_corrected") or "")
+   and "Phi(-mu/sigma)" in (_q1.get("s169b_model_string_as_recorded") or "")
+   and ".0323" in p3t and ".0323" in s4t and ".032324" in appt
+   and "results/s176_estimator_unification.json" in p3t
+   and "results/s176_estimator_unification.json" in s4t
+   and (_a41 == "" or "Superseded in part (s176" in _a41),   # A41 may be budget-dropped; then C91's A42
+                                                            # marker carries the same statement
+   {"verdict": _q1.get("verdict"), "e2_brier": _q1.get("e2_brier"),
+    "held_out": {k: (_q2.get(k) or {}).get("brier") for k in ("A", "B")},
+    "prose_0323": ".0323" in p3t and ".0323" in s4t})
+ck("C91", _q3.get("verdict") == "SCREEN_CONSUMES_REFERENCE_DRAWS"
+   and _q3.get("tasks") == 23 and _q3.get("all_same_draws") is True
+   and "retrospective classification" in p3t and "retrospective classification" in s4t
+   and "retrospective classification" in appt
+   and "needs no draws" not in p3t and "needs no draws" not in s4t
+   and "needs no draws at all" not in p6t and "needs no draws at all" not in _a42,
+   {"q3": _q3.get("verdict"), "tasks": _q3.get("tasks"),
+    "p3_scope": "retrospective classification" in p3t,
+    "stale_claim_gone": "needs no draws" not in p3t and "needs no draws" not in s4t})
+ck("C92", _q5.get("rows") == 368 and _q5.get("bytes") == 55254
+   and _q4.get("label", "").startswith("EXPLORATORY")
+   and abs(_q4.get("cost_vs_e2", 0) - 0.023685111245683656) < 1e-12
+   and "s176_s110_draw_export.csv" in p6t and "s176_s110_draw_export.csv" in appt
+   and "EXPLORATORY" in appt
+   and "every CPU-only script" not in p6t,
+   {"rows": _q5.get("rows"), "bytes": _q5.get("bytes"), "loo_cost": _q4.get("cost_vs_e2"),
+    "p6_export": "s176_s110_draw_export.csv" in p6t})
+
 n_pass = sum(1 for c in checks if c["ok"])
 out = {"prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
        "date": "2026-11-19", "n_checks": len(checks), "n_pass": n_pass,

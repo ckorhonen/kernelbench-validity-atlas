@@ -69,6 +69,7 @@ BUDGET = 1_980_000   # platform counts MANIFEST.sha256 and the marker too; keep 
 
 # CPU-only scripts: run from inside the package at build, must exit 0. This is the whole F5b repair.
 CPU_RUNNABLE = """
+s176_estimator_unification.py
 s48_provenance.py s50_prose_audit.py s51_prose_audit.py s52_prose_audit.py s53_intro_audit.py
 s54_metadata_audit.py r57_candidate_admission.py f24_verify.py r45_rider_adm.py r42_analysis.py cf43.py
 cushion_screen.py s6_dispatcher_audit.py s55_review_repair.py a8_analysis.py a8b_analysis.py a9_analysis.py
@@ -104,7 +105,9 @@ s160_operand_scale.py s164_frac_bins.py s166_fixed_shape_sweep.py s167_heldout.p
 s169_verdict_stability.py
 """.split()
 
-SHIP_LOOSE = ["s65_supplement_build_v19.py"] + DEC_LEGS
+# r29: s65 (the v19 builder, 81 KB) no longer ships -- the expanded cap is binding and s143_guard_selftest
+# skips a builder that is absent (declared in README/DROPPED). s57 remains the shipped guard witness.
+SHIP_LOOSE = [] + DEC_LEGS
 
 PREREGS = """
 a6_refdistance_prereg.md a7_kernelclass_prereg.md a7b_precision_prereg.md a8_compress_prereg.md
@@ -115,7 +118,7 @@ r41_gate_stability_prereg.md s133_prereg.md s134_prereg.md s136_prereg.md s138_m
 # artifacts the shipped auditors load by name plus every round-4/5 evidence leg. Heavy row-streams are
 # gzipped: no auditor needs them whole, and s48_provenance reads them through gzip and reports the
 # uncompressed structure, so they stay verifiable.
-GZIP = {"b2_failure_corpus.jsonl", "b4_guard_v1.jsonl", "r1_conv_gated.jsonl", "gate_stability.jsonl", "m3_curve.json",
+GZIP = {"b2_failure_corpus.jsonl", "s110_band.jsonl", "s176_s110_draw_export.csv", "b4_guard_v1.jsonl", "r1_conv_gated.jsonl", "gate_stability.jsonl", "m3_curve.json",
         "e2_splitk_v2.json", "e1b_order_v2.json", "e2_v3_err.json", "e2b_floor.json",
         "b2_direction_audit.json", "e1_triad_day2.json", "e1_triad.json", "m3_r42.jsonl",
         "w4_heldout.json.jsonl", "a8_compress.json", "a8_compress_v2.json", "r42_gridfix.jsonl", "m3_r42.json",
@@ -164,6 +167,7 @@ s165b_sensitivity.json s166_summary.json s166b_reading.json s166c_tail_regime.js
 s167_summary.json s167c_reading.json s168_summary.json s168b_reading.json s169_verdict_stability.json
 s169b_flip_probability.json s170_split_sample.json s170b_reading.json
 s172_review_verify.json
+s176_estimator_unification.json s176_s110_draw_export.csv s110_band.jsonl
 tuple_surface.json
  s148_relabel.jsonl s148b_audited_census.json s149b_cell_table.json s150_prose_binding.json s151_predicate.json s152_band_eligibility.json s144_b1_ladder_summary.json s144_b1_ladder.jsonl s107_summary.json s66_foreign_warm_summary.json s72_fresh_process_summary.json s72b_analysis.json
 s56_analysis.json r57_candidate_admission.json a10_crossing_neighborhood.json a11_layernorm_reference_dist.json a6_refdistance.json a6b_ksweep.json a6c_conv_tf32pair.json a6e_geometry_algo.json
@@ -203,7 +207,7 @@ s155_summary_v2.json s157_bench_orientation.jsonl s157_summary.json s158_summary
 EXTRA_KERNEL_INPUTS = ["r1_times.json"]
 # the paper's submission metadata: s54 audits the abstract against the manuscript, so it must be inside
 # the package or s54 cannot run there (v5 shipped only the supplement's own metadata and s54 died on it).
-ROOT_FILES = {"submission_metadata_v25.json": "submission_metadata_v25.json"}
+ROOT_FILES = {"submission_metadata_v26.json": "submission_metadata_v26.json"}
 
 # v7: DETAIL_SECTIONS.md is NOT shipped (regenerable in one command by kernels/s52_manuscript.py from the
 # shipped paper/sections/*.md); the 2 MB expanded cap is the binding constraint. Declared in README.md.

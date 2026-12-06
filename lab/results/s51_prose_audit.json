@@ -1,8 +1,8 @@
 {
  "prereg": "docstring of lab/s51_prose_audit.py, frozen before run",
  "date": "2026-11-19",
- "n_checks": 89,
- "n_pass": 89,
+ "n_checks": 92,
+ "n_pass": 92,
  "n_fail": 0,
  "checks": [
   {
@@ -241,8 +241,8 @@
    "id": "C24",
    "ok": true,
    "detail": {
-    "cited": 131,
-    "found": 131,
+    "cited": 133,
+    "found": 133,
     "missing": []
    }
   },
@@ -1332,6 +1332,39 @@
       0.3641788109487147
      ]
     ]
+   }
+  },
+  {
+   "id": "C90",
+   "ok": true,
+   "detail": {
+    "verdict": "ESTIMATOR_UNIFIED_E2",
+    "e2_brier": 0.032324241097993325,
+    "held_out": {
+     "A": 0.036563950389220584,
+     "B": 0.030553477911444384
+    },
+    "prose_0323": true
+   }
+  },
+  {
+   "id": "C91",
+   "ok": true,
+   "detail": {
+    "q3": "SCREEN_CONSUMES_REFERENCE_DRAWS",
+    "tasks": 23,
+    "p3_scope": true,
+    "stale_claim_gone": true
+   }
+  },
+  {
+   "id": "C92",
+   "ok": true,
+   "detail": {
+    "rows": 368,
+    "bytes": 55254,
+    "loo_cost": 0.023685111245683656,
+    "p6_export": true
    }
   }
  ]

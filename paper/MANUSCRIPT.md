@@ -7,9 +7,9 @@ experiments, the retraction ledger and the repair history now ship as Appendix A
 than as body prose.
 
 *Artifact status.* Every number in this manuscript is regenerated from a committed artifact by shipped
-auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 89/89, `s52_prose_audit.py` 16/16,
+auditors (`s50_prose_audit.py` 19/19, `s51_prose_audit.py` 92/92, `s52_prose_audit.py` 16/16,
 `s53_intro_audit.py` 15/15, `s54_metadata_audit.py` 6/6) and mapped to its file and field in
-`PROVENANCE.md` (132 cited / 132 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
+`PROVENANCE.md` (133 cited / 133 found / 0 missing). The auditors exit nonzero on a cited value they cannot reproduce. They are
 consistency checks, not independent re-measurements (§4).
 
 *Scope.* One architecture (GB10/sm_120), one fp64 build, one torch version (2.14.1+cu130), designed
@@ -597,14 +597,22 @@ declared draws at 1e-4, against a chunked fp64 anchor under the shipped procedur
 16 (rho_ew .669-2.971), L2/77 15 of 16, L2/93 7 of 16, L2/100 3 of 16 and L2/98 1 of 16, while 11 fail on all 16
 draws and 7 pass on all 16 (`results/s169_verdict_stability.json`, prereg frozen before any number). A pre-declared
 screen on the draw-median rho in [0.85, 1.30] reaches 4/5 recall with 0 false positives on the 18 stable tasks and
-exact direction 18/18, missing L2/98 at median .834; it needs no draws, so it stays the pre-run screen.
+exact direction 18/18, missing L2/98 at median .834. The screen's input is the reference's own measured rho over
+the declared draws, so it consumes no candidate draws and can be applied before any candidate is run — but where
+those are the same draws that define the label, as in s169, its 4/5 recall is a retrospective classification rather
+than a prospective screen (`results/s176_estimator_unification.json`, Q3; the review of the previous revision is
+what made this distinction explicit).
 
 The per-task object is a measured fail rate with a Wilson interval at 95%, widths .27-.44 at n=16: L2/48 .444-.858,
 L2/93 .231-.668, L2/100 .066-.430, L2/98 .011-.283, L2/77 .717-.989 (`results/s170b_reading.json`). A
-probability column p-hat = Phi(mu/sigma), with mu the log draw-median rho_ew and sigma the draw-to-draw standard
-deviation of log rho_ew (a different quantity from the residual RMS), is calibrated in sample at Brier .0324
-against a baseline Brier of .2438 and AUC .993. Fit on 8 draws and scored on the other 8 in both directions it
-stays valid (Brier .0366/.0306, AUC .991/.994) but beats a constant per-task rate by only .0008/.0007 Brier, and
+probability column p-hat = Phi(mu/sigma), with mu the log of the arithmetic draw-median rho_ew and sigma the
+sample standard deviation of log rho_ew across the task's draws (a dimensionless draw-to-draw spread, not a residual
+RMS), is calibrated in sample at Brier .0323 against a baseline Brier of .2438 and AUC .993. One estimator is used
+for every number in this section: the in-sample score, the held-out split and the intervals are recomputed under
+that definition in `results/s176_estimator_unification.json`, which also records that the earlier artifact's model
+field carried both a median-for-mean slip and the pre-correction sign. Fit on 8 draws and scored on the other 8 in both directions it
+stays valid (Brier .0366/.0306, AUC .991/.994; reproduced exactly under the same estimator) but beats a constant
+per-task rate by only .0008/.0007 Brier, and
 its held-out AUC on the contested tasks is .700/.829 — over the four tasks each split selects as mixed-outcome,
 which are not the same four in the two splits. The column therefore ships as a rate, not a per-draw predictor
 (`results/s170_split_sample.json`).
@@ -810,8 +818,12 @@ Reach?* 2026. https://arxiv.org/abs/2609.21058.
 The submission ships the artifact set, the producers, the preregistrations and the auditors. Every number in
 this manuscript is regenerated from a committed artifact by a shipped auditor, and the mapping from claim to
 file and field is in `PROVENANCE.md`. The auditors exit nonzero on a cited value they cannot reproduce, and
-the package build runs every CPU-only script from inside the unpacked package and fails if any exits
-nonzero, so the package is re-runnable as delivered rather than merely delivered.
+the package build runs every CPU script that ships in unpacked form from inside the unpacked package and fails if
+any exits nonzero, so the package is re-runnable as delivered rather than merely delivered. That claim is scoped to
+what actually ships: the December analysis producers travel as a tarball of recomputations and are audited from
+their summaries rather than re-run, and the draw-rate legs run against the compact 368-row export
+(`results/s176_s110_draw_export.csv`) because the full band stream exceeds the expanded-size budget. `DROPPED.md`
+names the curation.
 
 Two honest caveats about that machinery. The auditors are consistency checks, not independent
 re-measurements (§4): they prove that a number matches the artifact it came from, not that the measurement
@@ -873,7 +885,7 @@ layout. That test compared NCHW with itself; the real channels_last cell flips t
 ## A.3 Audit and provenance counts
 
 <!-- BEGIN GENERATED:audit-counts (lab/s132_audit_counts.py) -->
-- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 85/85, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
+- `s50_prose_audit.py` 19/19, `s51_prose_audit.py` 92/92, `s52_prose_audit.py` 16/16, `s53_intro_audit.py` 15/15,
   `s54_metadata_audit.py` 6/6 — these are consistency checks that recompute cited values from committed
   artifacts, not independent regenerations. They catch transcription and drift; they cannot validate a
   measurement. The counts on this line are generated by `lab/s132_audit_counts.py` from those six audit
@@ -955,13 +967,24 @@ Eleven tasks fail on all 16 draws (L1/11, L1/81, L2/10, /15, /25, /26, /35, /53,
 all 16 (L1/1, L1/3, L1/8, L1/10, L1/13, L1/17, L2/55). The pooled draw-class conditional is tautological (a draw
 fails iff n_over >= 1), so the informative object is the per-task mix above.
 
-**Pre-run band screen.** Predicted unstable iff the draw-median rho_ew lies in [0.85, 1.30]. Recall 4/5, false
-positives 0 on the 18 stable tasks, direction correct 18/18; the miss is L2/98 at median 0.834, 0.016 below the
-floor (`results/s169_verdict_stability.json`).
+**Band screen, and what its input actually is.** Predicted unstable iff the draw-median rho_ew lies in
+[0.85, 1.30]. Recall 4/5, false positives 0 on the 18 stable tasks, direction correct 18/18; the miss is L2/98 at
+median 0.834, 0.016 below the floor (`results/s169_verdict_stability.json`). The statistic is the median of the
+reference's own measured strict rho_ew over the declared draws (23/23 tasks use the same draws that define the label,
+`results/s176_estimator_unification.json` Q3). It therefore consumes no candidate draws — so it can precede candidate
+evaluation — but it does consume reference measurements, and in this population it is a retrospective classification
+rather than a prospective screen. A prospective use needs a prior reference measurement for the task (the s129
+reference cards supply one draw); the "needs no draws" wording of the earlier revision is withdrawn.
 
-**Probability column and its held-out demotion.** With mu the log of the draw-median rho_ew and sigma the
-draw-to-draw standard deviation of log rho_ew (a dimensionless log-ratio spread, not a residual RMS), p-hat =
-Phi(mu/sigma) gives in-sample Brier 0.0324 against a base-rate Brier of 0.2438 (base rate 0.5788) and AUC 0.993.
+**Probability column and its held-out demotion.** One estimator is used for every number here: mu is the log of
+the arithmetic draw-median rho_ew and sigma is the sample standard deviation of log rho_ew across the task's draws
+(a dimensionless log-ratio spread, not a residual RMS), p-hat = Phi(mu/sigma). Under that definition the in-sample
+Brier is 0.032324 against a base-rate Brier of 0.243789 (base rate 0.578789) and AUC 0.993352
+(`results/s176_estimator_unification.json`, Q1). The earlier artifact's model field read
+"N(ln median, sd(ln rho)); p_hat = Phi(-mu/sigma)" while its code computed mean-of-logs and population sd — both a
+median-for-mean slip and the pre-correction sign — and its stored Brier 0.032371 belongs to that mean-log estimator;
+it is superseded here, not deleted. Held-out split A/B under the shipped estimator reproduces s170 exactly
+(Brier 0.036563950/0.030553478, deltas 0.000800180/0.000696522, contested AUC 0.700/0.829, Q2).
 Fit on eight draws and scored on the other eight in both directions: Brier 0.0366/0.0306, AUC 0.991/0.994, beating
 a constant per-task rate by 0.0008/0.0007 Brier, and held-out AUC 0.700/0.829 on the four mixed-outcome tasks each
 split selects (membership differs between splits; union five). The column therefore ships as a rate, not a per-draw
@@ -969,9 +992,15 @@ predictor (`results/s169b_flip_probability.json`, `results/s170_split_sample.jso
 
 **Per-task rate intervals.** Wilson 95% intervals at n=16: L2/48 0.444-0.858, L2/93 0.231-0.668, L2/100
 0.066-0.430, L2/98 0.011-0.283, L2/77 0.717-0.989; widths 0.27-0.44 (`results/s170b_reading.json`). Family
-spread medians used as the fallback when a task has too few draws: elementwise 0.033, gemm 0.046, convT 0.075,
-conv 0.162; substituting the family spread reproduces the observed rate with median absolute error 0.0000, worst
-0.1475.
+spread medians are the fallback when a task has too few draws — elementwise 0.033, gemm 0.046, convT 0.075,
+conv 0.162 — and substituting them reproduces the observed rate with median absolute error 0.0000, worst 0.1475.
+That fallback is EXPLORATORY, not a claim: the family spreads rest on 3-9 tasks each and the leave-one-task-out
+model costs 0.0237 Brier against the per-task estimator (`results/s176_estimator_unification.json`, Q4).
+
+**Shipped export.** The compact draw export ships as `results/s176_s110_draw_export.csv` (368 rows, 55,254 B:
+level, task id, name, draw, seed, status, procedure label, strict rho/frac/maxabs/total and the benchmark-gate rho),
+so the draw-rate scripts run from inside the package; the full `results/s110_band.jsonl` (299,959 B) stays at the
+pinned commit because it exceeds the expanded-size budget.
 
 **Defects recorded, not repaired.** s169's draw-class conditional is tautological; s169b D1 coded Phi(-mu/sigma)
 against its own frozen formula and was corrected before reporting; s169b D2's frozen C3 wording mislabelled

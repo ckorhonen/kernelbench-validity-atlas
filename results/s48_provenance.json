@@ -1,7 +1,7 @@
 {
- "date": "2026-12-05T23:33:17Z",
- "n_cited": 131,
- "n_found": 131,
+ "date": "2026-12-06T06:30:52Z",
+ "n_cited": 133,
+ "n_found": 133,
  "missing": [],
  "entries": [
   {
@@ -1367,6 +1367,50 @@
    "compressed": false
   },
   {
+   "artifact": "results/s110_band.jsonl",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/APPENDIX_HISTORY.md",
+    "paper/MANUSCRIPT.md"
+   ],
+   "sha256": "e8305ee19dd44281e01b7bb94d6af867251e89fa02fbcfe7c398f80771b44ba8",
+   "bytes": 299959,
+   "mtime_utc": "2026-11-16T01:34:19Z",
+   "producers": [
+    "lab/s110_band.py"
+   ],
+   "content": {
+    "kind": "jsonl",
+    "rows": 368,
+    "row_keys": [
+     "bench",
+     "d1_bit_identical",
+     "d1_delta_max",
+     "d1_delta_rho_repeat",
+     "draw",
+     "k2_anchor_rel",
+     "label",
+     "level",
+     "name",
+     "op_class",
+     "problem_id",
+     "recorded_frac_B_strict",
+     "recorded_rho_B_strict",
+     "recorded_u_strict_B",
+     "ref_max_abs",
+     "s71_t_fp64_s",
+     "seed",
+     "status",
+     "strict",
+     "tie_out_rel",
+     "top1",
+     "u_strict",
+     "wall_s"
+    ]
+   },
+   "compressed": false
+  },
+  {
    "artifact": "results/s126_consequence.jsonl",
    "sha256_note": null,
    "cited_in": [
@@ -2615,6 +2659,35 @@
    "compressed": false
   },
   {
+   "artifact": "results/s176_estimator_unification.json",
+   "sha256_note": null,
+   "cited_in": [
+    "paper/APPENDIX_HISTORY.md",
+    "paper/MANUSCRIPT.md",
+    "paper/sections/s4_certificates.md"
+   ],
+   "sha256": "2d9c031993b2597d7409ca6d3b1a29ad737738241e171f5a00a55c314a8f0db0",
+   "bytes": 9275,
+   "mtime_utc": "2026-12-06T06:21:02Z",
+   "producers": [
+    "lab/s176_estimator_unification.py"
+   ],
+   "content": {
+    "kind": "json",
+    "keys": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "n_rows",
+     "n_tasks",
+     "prereg"
+    ]
+   },
+   "compressed": false
+  },
+  {
    "artifact": "results/s46_e2_recount.json",
    "sha256_note": null,
    "cited_in": [
@@ -2703,7 +2776,7 @@
    ],
    "sha256": "2fb3bc150a5e18615d45a6efde1b8425317f2f2cf84cb48229595ecb820b10db",
    "bytes": 7782,
-   "mtime_utc": "2026-12-05T23:30:00Z",
+   "mtime_utc": "2026-12-06T06:30:52Z",
    "producers": [
     "lab/s50_prose_audit.py"
    ],
@@ -2734,9 +2807,9 @@
     "paper/sections/s5_tolerance.md",
     "paper/sections/s8_reproduction.md"
    ],
-   "sha256": "fe5d1c7f835b42e0503bbe660dd2d38210240f425efc585c2261f4cbcb016ead",
-   "bytes": 21799,
-   "mtime_utc": "2026-12-05T23:30:00Z",
+   "sha256": "2cd87d63f52e67998259e87b3f693181c3dcbf8f27cbe317e83265bb4ea017d4",
+   "bytes": 22377,
+   "mtime_utc": "2026-12-06T06:30:52Z",
    "producers": [
     "lab/s51_prose_audit.py"
    ],
@@ -2761,7 +2834,7 @@
    ],
    "sha256": "9fbcd0b3b68e5308b37c3844f1fa35dd6a046a13b9527bab7c82de86b2f02e6e",
    "bytes": 1764,
-   "mtime_utc": "2026-12-05T23:30:00Z",
+   "mtime_utc": "2026-12-06T06:30:52Z",
    "producers": [
     "lab/s53_intro_audit.py"
    ],
