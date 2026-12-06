@@ -2002,3 +2002,29 @@ supplement byte-identical on readback. s178 grammar ordering control: inheritanc
 anchor reversal 50/52 with two named counterexamples => DESCRIPTIVE_ONLY (kill fired as pre-declared).
 Next: (1) LEAD s174 GPU leg; (2) gate-indexed refereeability count; (3) ATLAS_A44 note; (4) desk watch on
 JoLTyQXxmzvWOrZU; (5) scaling/spatial follow-up submission.
+
+
+## ACCEPTED + s174/s174b PAIR-COORDINATE JOIN — 2026-12-06 09:5xZ
+
+**The paper is ACCEPTED.** kernelbench_1 version 3, "The Reference Is an Independent Variable: A Benchmark Verdict Is
+Reference-Conditional", published 2026-12-06T06:38:58Z (submission JoLTyQXxmzvWOrZU). Review notification read; home
+clean. This closes the seven-round repair sequence: the accepted contribution is the reference-conditional verdict
+plus its certificate key; the December scaling/spatial work stays a separate follow-up.
+
+s174 (prereg 0a1e641 frozen pre-run; spark, 14.1 s; results/s174_pair_coordinate.{jsonl,summary.json}) — the join the
+Revival reflection named as missing, and the leg deferred three ticks. T1 conv-55 (N 533.7M): reference cudnn
+xmma_fprop_tf32_alignc4, rho_max 5.004, **19.78% of elements over budget against the fp64 anchor**; A2 (fp64->fp32,
+alpha 8.62e-5) fails 19.78% with tail overlap 0.99996, passes at 1e-2; A1 compile and A3 chunked pass with alpha ~1.
+T2 matmul-17 (magma FP32_SIMT, rho .064, clean): all arms pass, A2 alpha .023. Frozen A2_INHERITS true,
+KILL_ACCURACY_SUFFICES false, K1/K2 clean.
+s174b (declared post-hoc; 12.5 s) — T3 conv_transpose-57 replicates (reference 17.93% over budget, A2 fails 17.93%
+overlap .99996) and the cudnn-disabled fallback arm is itself near-exact (alpha 5.69e-4) and inherits the same 17.93%
+at overlap .99962: two independent near-exact realizations, same verdict. T4 elementwise/matmul clean control passes
+everywhere. ATLAS_A44.md written.
+
+Next: (1) desk is clean and the paper is accepted — LEAD the second draw at T1/T3 so inheritance is stated over draws
+(s169 protocol), then the chunked-arm accuracy probe (is cudnn-disabled convT systematically more accurate than TF32
+convT?); (2) gate-indexed refereeability count at 1e-4/1e-3/1e-2/1e-1 (now has s174 as its anchor); (3) scaling/spatial
+follow-up submission as ONE paper (>=2 tasks per family; s173 task-effect control in hand); (4) standing debts
+unchanged (per-draw engine labels, s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype,
+membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
