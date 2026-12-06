@@ -157,8 +157,10 @@ def main():
                     "torch": torch.__version__, "cuda": torch.version.cuda,
                     "cudnn": torch.backends.cudnn.version(),
                     "device": torch.cuda.get_device_name(0),
-                    "sm": "%d.%d" % torch.cuda.get_device_properties(0).major,
-                    "sm_minor": torch.cuda.get_device_properties(0).minor})
+                    # AMENDMENT A1 (mechanical, declared): the two-spec format string was given one argument,
+                    # which killed all 40 leg-A cells at the environment record. Values unchanged.
+                    "sm": "%d.%d" % (torch.cuda.get_device_properties(0).major,
+                                     torch.cuda.get_device_properties(0).minor)})
         for _ in range(warm):
             run(model, inputs, torch.float32)
         a0 = run(model, inputs, torch.float32)
