@@ -2042,3 +2042,10 @@ membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
 ## and the engine-class conjecture is REFUTED in its strong form (K2 fired: separation 0.347 < spread 0.885).
 ## ATLAS_A46. Next: (1) LEAD alignment-controlled count (fixed dispatch) as the discriminating test;
 ## (2) reseed replication on T1/T3; (3) scaling/spatial follow-up as ONE paper; (4) standing debts unchanged.
+
+## s181/s182 DONE 2026-12-06 20:4xZ — alignment-controlled count: ALIGNMENT_INERT + WORKSPACE_INERT by
+## manipulation (pointer mod16 0/4/8/12 verified, rho bit-identical 10/10, engines unchanged), and the s180 flip is
+## per-task, not protocol-keyed (s71 replay reproduces CTRL 54's proxy bit-exactly but gives fp32-scale values on
+## 4/4 FLIP rows). ATLAS_A47. Next: (1) LEAD benchmark-mode/driver discriminator on the same 10 tasks; (2) 53-row
+## cross-process repeat so 27/53 carries a band; (3) reseed replication T1/T3; (4) scaling/spatial follow-up as ONE
+## paper; (5) standing list unchanged.
