@@ -36,6 +36,12 @@ track the diagonal (mean p̂ 0.074 vs observed 0.0625; 0.390 vs 0.3125; 0.968 vs
 using the predicted minority rate it recovers **5/5 unstable with 0 false positives**, including L2/98 at
 p̂ = 0.074 — the case the band screen missed.
 
+**Superseded in part (s176, 2026-12-06).** The 0.0324 above belongs to the mean-of-logs/population-sd estimator the
+artifact coded; the prose's advertised estimator is the log of the arithmetic draw median with a sample sd, whose
+in-sample Brier is 0.032324 with the same AUC (0.993352) and the same flip classification — the 5/5 / 0 FP result is
+estimator-invariant. The shipped text quotes 0.0323 from `results/s176_estimator_unification.json`; this note keeps
+the original number visible rather than rewriting the record.
+
 What this changes in the deliverable: the refereeability tuple gains a stability field. For each task the
 atlas ships the regime, the draw protocol named, the observed flip rate with its Wilson interval, and the
 predicted per-draw failure probability with its expected flips in a 16-draw protocol. The operational

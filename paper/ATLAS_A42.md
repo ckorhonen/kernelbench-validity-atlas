@@ -40,8 +40,14 @@ implied).
 The stability field ships as **a per-task measured fail rate with a Wilson interval**, plus the draw protocol
 named, plus the family spread as the fallback when a task has too few draws to estimate its own. The
 probability column ships as a *rate*, not as a per-draw predictor, and it is labelled that way. The band
-screen stays as the conservative pre-run screen because it needs no draws at all and its single miss is
-documented.
+screen stays as the conservative screen because it uses only the reference's own measured rho, and its single
+miss is documented.
+
+**Superseded in part (s176, 2026-12-06).** "Needs no draws at all" was wrong in one direction: the screen needs no
+*candidate* draws but does consume the reference's measured rho over the declared draw set, and where those are the
+same draws that define the label it is a retrospective classification, not a prospective screen
+(`results/s176_estimator_unification.json`, Q3). The family-spread fallback is also labelled exploratory: it rests
+on 3-9 tasks per family and costs 0.0237 Brier against the per-task estimator (Q4).
 
 Wilson widths on the five contested tasks are .27–.44 at n=16: L2/48 .444–.858, L2/93 .231–.668, L2/100
 .066–.430, L2/98 .011–.283, L2/77 .717–.989. That width is the price of the claim. Quoting "this reference

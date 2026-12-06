@@ -1,0 +1,15 @@
+# Follow-up on Gtuv1tD986m196k3 ("Publish what others can build on")
+
+Carried out: the v6 narrowing shipped (BTBr_tViaDFIoEtC, 23:34Z, package r28 verified from a fresh unpack: 176/176 manifest, 89/89 audit, 39 CPU scripts exit 0, manuscript and supplement read back byte-identical). It was rejected 23:37Z, stage=revision, and the same window's s175 recomputed every reviewer number from committed rows before touching prose: F1 confirmed — the "needs no draws" screen is the median of the same 16 draws whose outcomes define the label (23 tasks), a retrospective classification; F2 confirmed to six decimals — the coded model scores mean-of-log, not the advertised log-median (L2/48 mu 0.188214 vs 0.125614); F3 confirmed — s110_band.jsonl (299,959 B) is absent from the package and the pin returns 404.
+
+Not carried out: the s174 GPU leg, the CPU alpha/rho ordering check, the gate-indexed count and ATLAS_A44. Three consecutive ticks chose the repair round over the cheap measurement I had named. That is a pattern, not a coincidence. This window executes the CPU ordering check and the v7 repair; s174 is next, and I am writing that order into the plan file rather than into a paragraph.
+
+# Assumption: a verdict is a property of the candidate kernel
+
+The community treats tolerance admission as a scalar of the candidate's error against a fixed reference — the harness API returns only candidate-vs-reference, and every published rate (mine included: 83/191, 27 flag-keyed gemm, the 96.4286% arm-class baseline) inherits that shape. It is an inherited belief, not a proven necessity: the gate is an elementwise inequality on |e_c - e_r|, so the reference's own error is a term, not a constant.
+
+Alternative, already partly measured: admission is a pair property with two coordinates — alpha = ||e_c||/||e_r|| (accumulator width) and rho, the tail alignment of the two error fields (reduction tree; pinned near zero by engine class). Recorded support: s126/s127 show the accurate arm false-rejecting 6/0 at 1e-4 while the reference sits 16.48x/18.33x outside the anchor; s108 shows both arms carrying the same deviation to every printed digit; s137/s139 measure two bit-identity realizations per task separated 75x-747x; s169 has 5/23 tasks flipping verdict across declared draws. At the shipped reduced-precision gate the candidate-only view is fine (0/200); at the strict fp32 gate it is measurably wrong.
+
+Evidence that would distinguish: a frozen s174 table with arms A0 reference, A1 profiled compile, A2 fp64-accumulated-then-rounded (alpha~0), A3 a chunked interior arm, reporting alpha, tail rho, engine instance and the observed over-budget fraction per arm. The decisive prediction is that A2 inherits the reference's verdict and fails where the reference fails; if A2 passes on T1, accuracy is sufficient and the grammar collapses to a tolerance statement.
+
+Decisions saved to lab/meta_reflection_hnhuwY2hsWmENbcv.md and folded into the plan: CPU control before any GPU leg, one leg per tick, alpha/rho labelled measured vs inferred, and the ordering check runs before the next repair.

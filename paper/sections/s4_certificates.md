@@ -828,7 +828,10 @@ at 1e-4 against a chunked fp64 anchor under the shipped procedure, 5 tasks flip:
 (rho_ew .669-2.971), L2/77 15 of 16, L2/93 7 of 16, L2/100 3 of 16 and L2/98 1 of 16; 11 fail on all 16 draws and
 7 pass on all 16 (`results/s169_verdict_stability.json`, prereg frozen before any number). A pre-declared screen
 on the draw-median rho in [0.85, 1.30] reaches 4/5 recall with 0 false positives on the 18 stable tasks and exact
-direction 18/18; it misses L2/98 at median .834, 0.016 below the floor. The screen needs no draws, so it remains the pre-run screen.
+direction 18/18; it misses L2/98 at median .834, 0.016 below the floor. The screen consumes the reference's own
+measured rho over the declared draws and no candidate draws, so it can precede candidate evaluation; but where those
+are the same draws that define the label it is a retrospective classification, not a prospective screen
+(`results/s176_estimator_unification.json`, Q3).
 
 The per-task object is a measured fail rate with a Wilson 95% interval: L2/48 .444-.858, L2/93 .231-.668,
 L2/100 .066-.430, L2/98 .011-.283, L2/77 .717-.989 (widths .27-.44 at n=16). The interval width is the price of
@@ -837,12 +840,16 @@ convT .075, conv .162; substituting it reproduces the observed rate with median 
 0.1475, `results/s170b_reading.json`).
 
 **A probability column is calibrated in sample and demoted by its held-out test.** With per-draw log rho_ew
-modelled as normal with location mu (the log of the draw median rho_ew) and spread sigma (the standard deviation of
-log rho_ew across the task's draws — a draw-to-draw quantity, distinct from the residual RMS), p-hat = Phi(mu/sigma)
-gives Brier .0324 against a baseline Brier of .2438 (base rate .5788) and AUC .993, with calibration bins on the
-diagonal. Fit on 8 draws and scored on the other 8 in both directions it stays valid (Brier .0366/.0306,
+modelled as normal with location mu (the log of the arithmetic draw-median rho_ew) and spread sigma (the sample
+standard deviation of log rho_ew across the task's draws — a draw-to-draw quantity, distinct from the residual RMS),
+p-hat = Phi(mu/sigma) gives Brier .0323 against a baseline Brier of .2438 (base rate .5788) and AUC .993, with
+calibration bins on the diagonal. One estimator carries every number in this block: s176 recomputes the in-sample
+score, both held-out splits and the intervals under this definition, and records that the earlier artifact's model
+field carried a median-for-mean slip and the pre-correction sign (its stored Brier .032371 belongs to the mean-log
+estimator and is superseded, not deleted). Fit on 8 draws and scored on the other 8 in both directions it stays valid (Brier .0366/.0306,
 AUC .991/.994) but beats a constant per-task fail rate by only .0008/.0007 Brier, and the held-out AUC on the
-contested tasks is .700/.829 (`results/s170_split_sample.json`). So the .993 was task separability, not per-draw
+contested tasks is .700/.829 (`results/s170_split_sample.json`, reproduced exactly by s176 under the one
+estimator). So the .993 was task separability, not per-draw
 discrimination, and the column ships as a rate and not as a predictor. Two accounting corrections belong here:
 the contested-subset figures are over the four tasks each split selects as mixed-outcome, and the two splits do not
 select the same four, so .700 and .829 are not the same five-task subset read twice.

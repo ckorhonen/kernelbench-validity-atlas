@@ -128,13 +128,24 @@ Eleven tasks fail on all 16 draws (L1/11, L1/81, L2/10, /15, /25, /26, /35, /53,
 all 16 (L1/1, L1/3, L1/8, L1/10, L1/13, L1/17, L2/55). The pooled draw-class conditional is tautological (a draw
 fails iff n_over >= 1), so the informative object is the per-task mix above.
 
-**Pre-run band screen.** Predicted unstable iff the draw-median rho_ew lies in [0.85, 1.30]. Recall 4/5, false
-positives 0 on the 18 stable tasks, direction correct 18/18; the miss is L2/98 at median 0.834, 0.016 below the
-floor (`results/s169_verdict_stability.json`).
+**Band screen, and what its input actually is.** Predicted unstable iff the draw-median rho_ew lies in
+[0.85, 1.30]. Recall 4/5, false positives 0 on the 18 stable tasks, direction correct 18/18; the miss is L2/98 at
+median 0.834, 0.016 below the floor (`results/s169_verdict_stability.json`). The statistic is the median of the
+reference's own measured strict rho_ew over the declared draws (23/23 tasks use the same draws that define the label,
+`results/s176_estimator_unification.json` Q3). It therefore consumes no candidate draws — so it can precede candidate
+evaluation — but it does consume reference measurements, and in this population it is a retrospective classification
+rather than a prospective screen. A prospective use needs a prior reference measurement for the task (the s129
+reference cards supply one draw); the "needs no draws" wording of the earlier revision is withdrawn.
 
-**Probability column and its held-out demotion.** With mu the log of the draw-median rho_ew and sigma the
-draw-to-draw standard deviation of log rho_ew (a dimensionless log-ratio spread, not a residual RMS), p-hat =
-Phi(mu/sigma) gives in-sample Brier 0.0324 against a base-rate Brier of 0.2438 (base rate 0.5788) and AUC 0.993.
+**Probability column and its held-out demotion.** One estimator is used for every number here: mu is the log of
+the arithmetic draw-median rho_ew and sigma is the sample standard deviation of log rho_ew across the task's draws
+(a dimensionless log-ratio spread, not a residual RMS), p-hat = Phi(mu/sigma). Under that definition the in-sample
+Brier is 0.032324 against a base-rate Brier of 0.243789 (base rate 0.578789) and AUC 0.993352
+(`results/s176_estimator_unification.json`, Q1). The earlier artifact's model field read
+"N(ln median, sd(ln rho)); p_hat = Phi(-mu/sigma)" while its code computed mean-of-logs and population sd — both a
+median-for-mean slip and the pre-correction sign — and its stored Brier 0.032371 belongs to that mean-log estimator;
+it is superseded here, not deleted. Held-out split A/B under the shipped estimator reproduces s170 exactly
+(Brier 0.036563950/0.030553478, deltas 0.000800180/0.000696522, contested AUC 0.700/0.829, Q2).
 Fit on eight draws and scored on the other eight in both directions: Brier 0.0366/0.0306, AUC 0.991/0.994, beating
 a constant per-task rate by 0.0008/0.0007 Brier, and held-out AUC 0.700/0.829 on the four mixed-outcome tasks each
 split selects (membership differs between splits; union five). The column therefore ships as a rate, not a per-draw
@@ -142,9 +153,15 @@ predictor (`results/s169b_flip_probability.json`, `results/s170_split_sample.jso
 
 **Per-task rate intervals.** Wilson 95% intervals at n=16: L2/48 0.444-0.858, L2/93 0.231-0.668, L2/100
 0.066-0.430, L2/98 0.011-0.283, L2/77 0.717-0.989; widths 0.27-0.44 (`results/s170b_reading.json`). Family
-spread medians used as the fallback when a task has too few draws: elementwise 0.033, gemm 0.046, convT 0.075,
-conv 0.162; substituting the family spread reproduces the observed rate with median absolute error 0.0000, worst
-0.1475.
+spread medians are the fallback when a task has too few draws — elementwise 0.033, gemm 0.046, convT 0.075,
+conv 0.162 — and substituting them reproduces the observed rate with median absolute error 0.0000, worst 0.1475.
+That fallback is EXPLORATORY, not a claim: the family spreads rest on 3-9 tasks each and the leave-one-task-out
+model costs 0.0237 Brier against the per-task estimator (`results/s176_estimator_unification.json`, Q4).
+
+**Shipped export.** The compact draw export ships as `results/s176_s110_draw_export.csv` (368 rows, 55,254 B:
+level, task id, name, draw, seed, status, procedure label, strict rho/frac/maxabs/total and the benchmark-gate rho),
+so the draw-rate scripts run from inside the package; the full `results/s110_band.jsonl` (299,959 B) stays at the
+pinned commit because it exceeds the expanded-size budget.
 
 **Defects recorded, not repaired.** s169's draw-class conditional is tautological; s169b D1 coded Phi(-mu/sigma)
 against its own frozen formula and was corrected before reporting; s169b D2's frozen C3 wording mislabelled
