@@ -120,7 +120,8 @@ def chunked_convt(m, ins, groups=4):
     parts = []
     for g in range(groups):
         sl = slice(g * cin // groups, (g + 1) * cin // groups)
-        parts.append(F.conv_transpose2d(x[:, sl].contiguous(), w[:, sl].contiguous(), None,
+        # ConvTranspose2d weight is (in_channels, out_channels/groups, kH, kW): slice dim0.
+        parts.append(F.conv_transpose2d(x[:, sl].contiguous(), w[sl].contiguous(), None,
                                         conv.stride, conv.padding, conv.output_padding,
                                         conv.groups, conv.dilation))
     out = parts[0]
@@ -215,11 +216,12 @@ def main():
                                                              (eng4 if arm == "A4" else [a3_note]))
                     row["arms"][arm] = mm
                     del c_64
+                row["ref_exceeds_1e-4"] = bool(row["arms"]["A0"]["1e-4"]["n_ref_over"] > 0)
                 fh.write(json.dumps(row) + "\n")
                 fh.flush()
                 summary["rows"].append(row)
                 r4 = row["arms"]["A0"]["1e-4"]
-                print(tag, seed, "ref", r4["verdict"], round(r4["frac_over"], 5), "rho", round(r4["rho_max"], 3),
+                print(tag, seed, "ref rho", round(r4["rho_max"], 3), "ref_over", round(r4["n_ref_over"] / n_total, 5),
                       "| A2", row["arms"]["A2"]["1e-4"]["verdict"], round(row["arms"]["A2"]["1e-4"]["frac_over"], 5),
                       "alpha", None if row["arms"]["A2"]["alpha"] is None else round(row["arms"]["A2"]["alpha"], 6),
                       "ov", row["arms"]["A2"]["1e-4"]["tail_overlap"],
@@ -231,11 +233,11 @@ def main():
     kills = {}
     for tag in ("T1", "T3"):
         rows = [r for r in summary["rows"] if r["task"] == tag]
-        ex = [r for r in rows if r["arms"]["A0"]["1e-4"]["verdict"] == "fail"]
+        ex = [r for r in rows if r["ref_exceeds_1e-4"]]
         inh = [r for r in ex if r["arms"]["A2"]["1e-4"]["verdict"] == "fail"
                and (r["arms"]["A2"]["1e-4"]["tail_overlap"] or 0) >= 0.9]
         kills[tag] = {"n_draws": len(rows), "n_ref_exceed": len(ex), "n_inherit": len(inh),
-                      "ref_frac_med": (sorted(r["arms"]["A0"]["1e-4"]["frac_over"] for r in rows)[len(rows) // 2]),
+                      "ref_frac_med": (sorted(r["arms"]["A0"]["1e-4"]["n_ref_over"] / r["n_total"] for r in rows)[len(rows) // 2]),
                       "ref_rho_range": [min(r["arms"]["A0"]["1e-4"]["rho_max"] for r in rows),
                                         max(r["arms"]["A0"]["1e-4"]["rho_max"] for r in rows)],
                       "a2_alpha_med": (sorted(r["arms"]["A2"]["alpha"] for r in rows)[len(rows) // 2]),
