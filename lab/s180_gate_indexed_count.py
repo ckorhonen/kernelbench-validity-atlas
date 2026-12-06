@@ -42,6 +42,11 @@ Frozen scoring (written before any number):
   C5 engine invariance: every reference engine label recorded per row; a row whose engine differs from its
      s105b label is recorded (engine drift across torch versions is a known defect class).
 
+AMENDMENT A1 (mechanical, after 8 completed rows, declared not repaired): the first version materialised
+full-length float64 copies of the output and its anchor, which OOM-killed the process on the 2.1e9-element
+conv_transpose rows. The metric computation is now chunked over the flattened field; the quantities, gates,
+thresholds and scoring are unchanged. Resume skips rows already written.
+
 Controls: K1r reference repeated twice must be bit-identical; K2a anchor vs itself bit-identical; both
 recorded per row. Any task that raises is recorded with status=error and excluded from counts (declared,
 not silently dropped).
@@ -133,10 +138,19 @@ def main():
     for line in open(ENG):
         d = json.loads(line)
         s105b[str(d["problem_id"])] = d.get("engine_class")
-    summary = {"prereg_sha": prereg_sha, "population_n": len(pop), "gates": GATES, "rows": [], "wall_s": None}
-    with open(OUT, "w") as fh:
+    done = {}
+    if os.path.exists(OUT):
+        for line in open(OUT):
+            d0 = json.loads(line)
+            if d0.get("status") == "ok":
+                done[d0["problem_id"]] = d0
+    summary = {"prereg_sha": prereg_sha, "population_n": len(pop), "gates": GATES,
+               "resumed_rows": len(done), "rows": list(done.values()), "wall_s": None}
+    with open(OUT, "a") as fh:
         for i, r in enumerate(pop):
             pid = int(r["problem_id"])
+            if pid in done:
+                continue
             path = find_task(pid)
             rec = {"i": i, "problem_id": pid, "name": r["name"], "op_class": r["op_class"],
                    "s105c_engine": r["engine_class"], "s105b_engine": s105b.get(str(pid)),
@@ -158,19 +172,25 @@ def main():
                 x64 = run(model, inputs, torch.float64)
                 torch.backends.cudnn.allow_tf32 = True
                 torch.backends.cuda.matmul.allow_tf32 = False
-                a64 = a0.double().reshape(-1)
-                x64f = x64.double().reshape(-1)
-                d = (a64 - x64f).abs()
-                gates = {}
-                for g in GATES:
-                    thr = g * (1.0 + a64.abs())
-                    over = d > thr
-                    n_over = int(over.sum())
-                    gates["%g" % g] = {"n_over": n_over, "frac": n_over / a64.numel(),
-                                       "rho_max": float((d / thr).max())}
+                a64 = a0.reshape(-1)
+                x64f = x64.reshape(-1)
+                n = int(a64.numel())
+                acc = {("%g" % g): {"n_over": 0, "rho_max": 0.0} for g in GATES}
+                CH = 1 << 22
+                for s0 in range(0, n, CH):
+                    e0 = min(n, s0 + CH)
+                    a = a64[s0:e0].double()
+                    x = x64f[s0:e0].double()
+                    dd = (a - x).abs()
+                    for g in GATES:
+                        thr = g * (1.0 + a.abs())
+                        acc["%g" % g]["n_over"] += int((dd > thr).sum())
+                        acc["%g" % g]["rho_max"] = max(acc["%g" % g]["rho_max"], float((dd / thr).max()))
+                    del a, x, dd, thr
+                gates = {k: {"n_over": v["n_over"], "frac": v["n_over"] / n, "rho_max": v["rho_max"]} for k, v in acc.items()}
                 eng = engine_names(lambda: run(model, inputs, torch.float32))
                 rec.update({
-                    "status": "ok", "n_total": int(a64.numel()),
+                    "status": "ok", "n_total": n,
                     "k1_repeat_bit_identical": bool(torch.equal(a0, a0_rep)),
                     "k2_anchor_self_bit_identical": bool(torch.equal(x64, x64)),
                     "engine_names": eng, "engine_class_s180": classify(eng[0]) if eng and not eng[0].startswith("PROFILER") else "UNKNOWN",
@@ -183,7 +203,7 @@ def main():
                   (rec.get("gates") or {}).get("0.0001", {}).get("n_over"),
                   (rec.get("gates") or {}).get("0.001", {}).get("n_over"),
                   (rec.get("gates") or {}).get("0.01", {}).get("n_over"), flush=True)
-            del model, inputs, a0, a0_rep, x64, a64, x64f, d
+            del model, inputs, a0, a0_rep, x64, a64, x64f
             torch.cuda.empty_cache()
     ok = [r for r in summary["rows"] if r.get("status") == "ok"]
     counts = {}
