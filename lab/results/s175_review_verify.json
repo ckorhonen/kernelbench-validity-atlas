@@ -1,0 +1,516 @@
+{
+ "prereg": "s175 docstring frozen before computation",
+ "n_rows": 368,
+ "n_tasks": 23,
+ "R1": {
+  "tasks": [
+   {
+    "problem_id": 1,
+    "name": "1_Square_matrix_multiplication_.py",
+    "n_draws": 16,
+    "median_rho": 0.562111,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 3,
+    "name": "3_Batched_matrix_multiplication.py",
+    "n_draws": 16,
+    "median_rho": 0.686104,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 8,
+    "name": "8_Matmul_with_irregular_shapes_.py",
+    "n_draws": 16,
+    "median_rho": 0.569473,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 10,
+    "name": "10_3D_tensor_matrix_multiplication.py",
+    "n_draws": 16,
+    "median_rho": 0.533838,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 10,
+    "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean",
+    "n_draws": 16,
+    "median_rho": 1.390958,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 11,
+    "name": "11_4D_tensor_matrix_multiplication.py",
+    "n_draws": 16,
+    "median_rho": 1.341435,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 13,
+    "name": "13_Matmul_for_symmetric_matrices.py",
+    "n_draws": 16,
+    "median_rho": 0.55081,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 15,
+    "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+    "n_draws": 16,
+    "median_rho": 1.674801,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 17,
+    "name": "17_Matmul_with_transposed_B.py",
+    "n_draws": 16,
+    "median_rho": 0.754619,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 25,
+    "name": "25_Conv2d_Min_Tanh_Tanh.py",
+    "n_draws": 16,
+    "median_rho": 1.725177,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 26,
+    "name": "26_ConvTranspose3d_Add_HardSwish.py",
+    "n_draws": 16,
+    "median_rho": 1.629356,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 35,
+    "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mis",
+    "n_draws": 16,
+    "median_rho": 1.879554,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 48,
+    "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.",
+    "n_draws": 16,
+    "median_rho": 1.133845,
+    "fail_draws": 11,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 53,
+    "name": "53_Gemm_Scaling_Hardtanh_GELU.py",
+    "n_draws": 16,
+    "median_rho": 1.507562,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 55,
+    "name": "55_Matmul_MaxPool_Sum_Scale.py",
+    "n_draws": 16,
+    "median_rho": 0.747241,
+    "fail_draws": 0,
+    "label": "PASS",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 68,
+    "name": "68_Matmul_Min_Subtract.py",
+    "n_draws": 16,
+    "median_rho": 1.794974,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 77,
+    "name": "77_ConvTranspose3d_Scale_BatchNorm_Globa",
+    "n_draws": 16,
+    "median_rho": 1.217648,
+    "fail_draws": 15,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 81,
+    "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+    "n_draws": 16,
+    "median_rho": 1.483512,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 81,
+    "name": "81_conv_transposed_2D_asymmetric_input_s",
+    "n_draws": 16,
+    "median_rho": 1.301705,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 93,
+    "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply",
+    "n_draws": 16,
+    "median_rho": 0.981909,
+    "fail_draws": 7,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 95,
+    "name": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.p",
+    "n_draws": 16,
+    "median_rho": 1.97973,
+    "fail_draws": 16,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 98,
+    "name": "98_Matmul_AvgPool_GELU_Scale_Max.py",
+    "n_draws": 16,
+    "median_rho": 0.834245,
+    "fail_draws": 1,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   },
+   {
+    "problem_id": 100,
+    "name": "100_ConvTranspose3d_Clamp_Min_Divide.py",
+    "n_draws": 16,
+    "median_rho": 0.968702,
+    "fail_draws": 3,
+    "label": "FAIL",
+    "screen_inputs": "median over the same draws the label counts"
+   }
+  ],
+  "verdict": "SCREEN_USES_DRAWS",
+  "note": "the s169 predictor is the median of the 16 measured rho_ew values for the same task whose 16 outcomes define the stability label; it is a retrospective classification, not a pre-run screen unless a prior reference measurement exists."
+ },
+ "R2": {
+  "per_task": [
+   {
+    "problem_id": 1,
+    "mu_e1_meanlog": -0.576342,
+    "mu_e2_logmedian": -0.576055,
+    "median_rho": 0.562111,
+    "sd_e1_pop": 0.015109,
+    "sd_e2_sample": 0.015604,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 3,
+    "mu_e1_meanlog": -0.380218,
+    "mu_e2_logmedian": -0.376725,
+    "median_rho": 0.686104,
+    "sd_e1_pop": 0.030012,
+    "sd_e2_sample": 0.030996,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 8,
+    "mu_e1_meanlog": -0.559217,
+    "mu_e2_logmedian": -0.563045,
+    "median_rho": 0.569473,
+    "sd_e1_pop": 0.024519,
+    "sd_e2_sample": 0.025323,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 10,
+    "mu_e1_meanlog": -0.626727,
+    "mu_e2_logmedian": -0.627662,
+    "median_rho": 0.533838,
+    "sd_e1_pop": 0.033593,
+    "sd_e2_sample": 0.034694,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 10,
+    "mu_e1_meanlog": 0.364334,
+    "mu_e2_logmedian": 0.329993,
+    "median_rho": 1.390958,
+    "sd_e1_pop": 0.191615,
+    "sd_e2_sample": 0.197899,
+    "p_e1": 0.971374,
+    "p_e2": 0.95229,
+    "p_e1_artifact_sign": 0.028626,
+    "label": 1
+   },
+   {
+    "problem_id": 11,
+    "mu_e1_meanlog": 0.296565,
+    "mu_e2_logmedian": 0.29374,
+    "median_rho": 1.341435,
+    "sd_e1_pop": 0.035376,
+    "sd_e2_sample": 0.036536,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 13,
+    "mu_e1_meanlog": -0.594043,
+    "mu_e2_logmedian": -0.596364,
+    "median_rho": 0.55081,
+    "sd_e1_pop": 0.021538,
+    "sd_e2_sample": 0.022244,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 15,
+    "mu_e1_meanlog": 0.515157,
+    "mu_e2_logmedian": 0.515694,
+    "median_rho": 1.674801,
+    "sd_e1_pop": 0.07225,
+    "sd_e2_sample": 0.074619,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 17,
+    "mu_e1_meanlog": -0.277932,
+    "mu_e2_logmedian": -0.281542,
+    "median_rho": 0.754619,
+    "sd_e1_pop": 0.018177,
+    "sd_e2_sample": 0.018773,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 25,
+    "mu_e1_meanlog": 0.527148,
+    "mu_e2_logmedian": 0.545329,
+    "median_rho": 1.725177,
+    "sd_e1_pop": 0.156867,
+    "sd_e2_sample": 0.162012,
+    "p_e1": 0.999611,
+    "p_e2": 0.999619,
+    "p_e1_artifact_sign": 0.000389,
+    "label": 1
+   },
+   {
+    "problem_id": 26,
+    "mu_e1_meanlog": 0.497702,
+    "mu_e2_logmedian": 0.488185,
+    "median_rho": 1.629356,
+    "sd_e1_pop": 0.059524,
+    "sd_e2_sample": 0.061477,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 35,
+    "mu_e1_meanlog": 0.640465,
+    "mu_e2_logmedian": 0.631034,
+    "median_rho": 1.879554,
+    "sd_e1_pop": 0.094048,
+    "sd_e2_sample": 0.097133,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 48,
+    "mu_e1_meanlog": 0.188214,
+    "mu_e2_logmedian": 0.125614,
+    "median_rho": 1.133845,
+    "sd_e1_pop": 0.388976,
+    "sd_e2_sample": 0.401733,
+    "p_e1": 0.68576,
+    "p_e2": 0.622738,
+    "p_e1_artifact_sign": 0.31424,
+    "label": 1
+   },
+   {
+    "problem_id": 53,
+    "mu_e1_meanlog": 0.412467,
+    "mu_e2_logmedian": 0.410494,
+    "median_rho": 1.507562,
+    "sd_e1_pop": 0.048413,
+    "sd_e2_sample": 0.050001,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 55,
+    "mu_e1_meanlog": -0.288644,
+    "mu_e2_logmedian": -0.291367,
+    "median_rho": 0.747241,
+    "sd_e1_pop": 0.036971,
+    "sd_e2_sample": 0.038184,
+    "p_e1": 0.0,
+    "p_e2": 0.0,
+    "p_e1_artifact_sign": 1.0,
+    "label": 0
+   },
+   {
+    "problem_id": 68,
+    "mu_e1_meanlog": 0.591131,
+    "mu_e2_logmedian": 0.584991,
+    "median_rho": 1.794974,
+    "sd_e1_pop": 0.063168,
+    "sd_e2_sample": 0.06524,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 77,
+    "mu_e1_meanlog": 0.207459,
+    "mu_e2_logmedian": 0.196921,
+    "median_rho": 1.217648,
+    "sd_e1_pop": 0.140041,
+    "sd_e2_sample": 0.144633,
+    "p_e1": 0.930752,
+    "p_e2": 0.913325,
+    "p_e1_artifact_sign": 0.069248,
+    "label": 1
+   },
+   {
+    "problem_id": 81,
+    "mu_e1_meanlog": 0.408447,
+    "mu_e2_logmedian": 0.394412,
+    "median_rho": 1.483512,
+    "sd_e1_pop": 0.04464,
+    "sd_e2_sample": 0.046104,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 81,
+    "mu_e1_meanlog": 0.274088,
+    "mu_e2_logmedian": 0.263675,
+    "median_rho": 1.301705,
+    "sd_e1_pop": 0.049972,
+    "sd_e2_sample": 0.051611,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 93,
+    "mu_e1_meanlog": -0.003745,
+    "mu_e2_logmedian": -0.018257,
+    "median_rho": 0.981909,
+    "sd_e1_pop": 0.243428,
+    "sd_e2_sample": 0.251411,
+    "p_e1": 0.493862,
+    "p_e2": 0.471055,
+    "p_e1_artifact_sign": 0.506138,
+    "label": 1
+   },
+   {
+    "problem_id": 95,
+    "mu_e1_meanlog": 0.693318,
+    "mu_e2_logmedian": 0.68296,
+    "median_rho": 1.97973,
+    "sd_e1_pop": 0.057115,
+    "sd_e2_sample": 0.058988,
+    "p_e1": 1.0,
+    "p_e2": 1.0,
+    "p_e1_artifact_sign": 0.0,
+    "label": 1
+   },
+   {
+    "problem_id": 98,
+    "mu_e1_meanlog": -0.198644,
+    "mu_e2_logmedian": -0.181229,
+    "median_rho": 0.834245,
+    "sd_e1_pop": 0.137519,
+    "sd_e2_sample": 0.142029,
+    "p_e1": 0.074301,
+    "p_e2": 0.100978,
+    "p_e1_artifact_sign": 0.925699,
+    "label": 1
+   },
+   {
+    "problem_id": 100,
+    "mu_e1_meanlog": -0.025107,
+    "mu_e2_logmedian": -0.031799,
+    "median_rho": 0.968702,
+    "sd_e1_pop": 0.044639,
+    "sd_e2_sample": 0.046103,
+    "p_e1": 0.286909,
+    "p_e2": 0.245184,
+    "p_e1_artifact_sign": 0.713091,
+    "label": 1
+   }
+  ],
+  "in_sample_brier_e1": 0.075041478,
+  "in_sample_brier_e2": 0.078690717,
+  "per_draw_brier_e1": 0.032371089,
+  "per_draw_brier_e2": 0.032324241,
+  "per_draw_n": 368,
+  "auc_e1": 1.0,
+  "auc_e2": 1.0,
+  "verdict": "ESTIMATOR_MISMATCH_CONFIRMED"
+ },
+ "R3": {
+  "compact_rows": 368,
+  "compact_bytes": 52444,
+  "full_bytes": 299959,
+  "pin_observed": {
+   "raw_s110": 404,
+   "commit_api": 422,
+   "head": "1f0200ee57e7"
+  }
+ }
+}
