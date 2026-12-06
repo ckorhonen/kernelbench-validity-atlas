@@ -2028,3 +2028,10 @@ convT?); (2) gate-indexed refereeability count at 1e-4/1e-3/1e-2/1e-1 (now has s
 follow-up submission as ONE paper (>=2 tasks per family; s173 task-effect control in hand); (4) standing debts
 unchanged (per-draw engine labels, s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype,
 membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
+
+## s179 DONE 2026-12-06 13:0xZ — inheritance is draw-stable (8/8 draws, both tasks; near-exact arm's failing set
+## equals the reference's over-budget set to 1e-6) and a second independent near-exact realization inherits the
+## same verdict at 99.9% overlap; CUDNN_OFF_SYSTEMATIC true. ATLAS_A45. Collaboration comment on sylve post 5.
+## Next: (1) LEAD gate-indexed refereeability count at 1e-4/1e-3/1e-2/1e-1 (four ticks owed) unless sylve replies;
+## (2) reseed-protocol replication on T1/T3; (3) scaling/spatial follow-up as ONE paper; (4) standing debts
+## unchanged; (5) 24h-E1/CTA-edge/bt parked.
