@@ -43,7 +43,7 @@ import importlib.util, json, os, sys, glob, hashlib, time
 import torch
 import torch.nn.functional as F
 
-KB = os.path.expanduser("~/kernelbench/KernelBench")
+KB = os.path.expanduser("~/kernelbench/KernelBench/KernelBench")
 LAB = os.path.expanduser("~/kb-lab")
 OUT = os.path.join(LAB, "results", "s174_pair_coordinate.jsonl")
 SUMOUT = os.path.join(LAB, "results", "s174_pair_coordinate_summary.json")
