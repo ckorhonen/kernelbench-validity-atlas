@@ -1,0 +1,161 @@
+USDT:2026-12-06 11:25:53 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:25:53 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+0 54 ok TF32_TENSOROP 45000671 0 0
+USDT:2026-12-06 11:25:58 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:25:59 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+1 55 ok TF32_TENSOROP 105565185 0 0
+USDT:2026-12-06 11:26:02 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:02 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+2 56 ok OTHER 21925365 0 0
+USDT:2026-12-06 11:26:07 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:07 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+3 57 ok FP32_SIMT 96643449 0 0
+USDT:2026-12-06 11:26:07 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:07 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+4 58 ok TF32_TENSOROP 2383800 0 0
+USDT:2026-12-06 11:26:09 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:09 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+5 60 ok TF32_TENSOROP 32767587 0 0
+USDT:2026-12-06 11:26:10 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:10 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+6 61 ok TF32_TENSOROP 14180449 0 0
+USDT:2026-12-06 11:26:12 1493020:1493020 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:26:12 1493020:1493020 SyncActivityProfilerHandler.cpp:46] profiler_stop
+7 62 ok TF32_TENSOROP 25309861 0 0
+[W1206 11:26:24.396655013 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 17114857472 bytes (free: 8738975744, total: 130663006208).
+USDT:2026-12-06 11:34:21 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:22 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+8 63 ok FP32_SIMT 370483510 0 0
+USDT:2026-12-06 11:34:26 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:26 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+9 64 ok TF32_TENSOROP 95655567 0 0
+USDT:2026-12-06 11:34:28 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:28 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+10 65 ok FP32_SIMT 22862677 0 0
+USDT:2026-12-06 11:34:29 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:29 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+11 66 ok TF32_TENSOROP 16084538 0 0
+USDT:2026-12-06 11:34:31 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:31 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+12 67 ok TF32_TENSOROP 100793676 0 0
+USDT:2026-12-06 11:34:38 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:38 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+13 68 ok TF32_TENSOROP 14979720 0 0
+USDT:2026-12-06 11:34:41 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:41 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+14 69 ok FP32_SIMT 23959769 0 0
+USDT:2026-12-06 11:34:45 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:45 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+15 70 ok TF32_TENSOROP 52288229 0 0
+USDT:2026-12-06 11:34:46 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:46 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+16 71 ok FP32_SIMT 17604383 0 0
+USDT:2026-12-06 11:34:47 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:47 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+17 73 ok TF32_TENSOROP 1499616 0 0
+USDT:2026-12-06 11:34:49 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:49 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+18 74 ok FP32_SIMT 17664490 0 0
+USDT:2026-12-06 11:34:50 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:50 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+19 79 ok TF32_TENSOROP 8100384 0 0
+USDT:2026-12-06 11:34:51 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:51 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+20 80 ok TF32_TENSOROP 24785727 0 0
+USDT:2026-12-06 11:34:52 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:52 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+21 81 ok TF32_TENSOROP 828 0 0
+USDT:2026-12-06 11:34:55 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:34:55 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+22 86 ok OTHER 20437679 0 0
+USDT:2026-12-06 11:35:05 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:05 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+23 87 ok FP32_SIMT 304776836 0 0
+USDT:2026-12-06 11:35:05 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:05 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+24 10 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:09 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:10 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+25 11 ok OTHER 0 0 0
+USDT:2026-12-06 11:35:10 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:10 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+26 14 ok OTHER 0 0 0
+USDT:2026-12-06 11:35:11 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:11 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+27 15 ok OTHER 0 0 0
+USDT:2026-12-06 11:35:11 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:11 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+28 16 ok OTHER 0 0 0
+USDT:2026-12-06 11:35:12 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:12 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+29 17 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:20 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:20 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+30 19 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:21 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:21 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+31 1 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:30 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:30 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+32 20 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:40 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:40 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+33 25 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:49 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:49 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+34 26 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:58 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:58 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+35 27 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:35:59 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:35:59 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+36 2 ok OTHER 0 0 0
+USDT:2026-12-06 11:36:08 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:08 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+37 31 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:36:17 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:17 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+38 32 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:36:27 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:28 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+39 34 ok OTHER 0 0 0
+USDT:2026-12-06 11:36:38 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:38 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+40 35 ok OTHER 0 0 0
+USDT:2026-12-06 11:36:41 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:41 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+41 3 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:36:47 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:47 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+42 46 ok OTHER 0 0 0
+USDT:2026-12-06 11:36:52 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:53 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+43 47 ok OTHER 0 0 0
+USDT:2026-12-06 11:36:58 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:36:58 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+44 48 ok OTHER 0 0 0
+USDT:2026-12-06 11:37:04 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:04 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+45 4 ok OTHER 0 0 0
+USDT:2026-12-06 11:37:09 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:10 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+46 52 ok OTHER 0 0 0
+USDT:2026-12-06 11:37:15 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:15 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+48 5 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:37:17 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:17 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+50 74 ok FP32_SIMT 17664490 0 0
+USDT:2026-12-06 11:37:18 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:18 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+51 77 ok FP32_SIMT 0 0 0
+USDT:2026-12-06 11:37:19 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:19 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+52 79 ok TF32_TENSOROP 8100384 0 0
+USDT:2026-12-06 11:37:28 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:28 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+53 93 ok OTHER 0 0 0
+USDT:2026-12-06 11:37:39 18173:18173 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-06 11:37:39 18173:18173 SyncActivityProfilerHandler.cpp:46] profiler_stop
+54 76 ok FP32_SIMT 268789870 0 0
+SUMMARY {"counts_on_this_draw": {"0.0001": 27, "0.001": 0, "0.01": 0, "0.1": 0}, "n_ok": 53, "n_error": 0, "k1_k2_all": false, "wall_s": 209.5}

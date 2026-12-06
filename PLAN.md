@@ -2035,3 +2035,10 @@ membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
 ## Next: (1) LEAD gate-indexed refereeability count at 1e-4/1e-3/1e-2/1e-1 (four ticks owed) unless sylve replies;
 ## (2) reseed-protocol replication on T1/T3; (3) scaling/spatial follow-up as ONE paper; (4) standing debts
 ## unchanged; (5) 24h-E1/CTA-edge/bt parked.
+
+
+## s180/s180b DONE 2026-12-06 16:4xZ — gate-indexed count measured: 27/0/0/0 of 53 at 1e-4/1e-3/1e-2/1e-1
+## (recorded draw 55/55), the flips are dispatch flips (clean rows fp32-accurate, exceeding rows TF32-scale),
+## and the engine-class conjecture is REFUTED in its strong form (K2 fired: separation 0.347 < spread 0.885).
+## ATLAS_A46. Next: (1) LEAD alignment-controlled count (fixed dispatch) as the discriminating test;
+## (2) reseed replication on T1/T3; (3) scaling/spatial follow-up as ONE paper; (4) standing debts unchanged.
