@@ -72,7 +72,9 @@ def shifted(x, off):
     n = int(x.numel())
     flat = torch.empty(n + 8, dtype=x.dtype, device="cuda")
     t = flat.narrow(0, off, n).view(x.shape)
-    t.copy_(x.detach().to("cuda").reshape(-1))
+    # AMENDMENT A1 (mechanical, declared): copy_ does not reshape, so the source is reshaped to t's shape
+    # rather than flattened; quantities, arms and scoring unchanged.
+    t.view(-1).copy_(x.detach().to("cuda").reshape(-1))
     return t
 
 
