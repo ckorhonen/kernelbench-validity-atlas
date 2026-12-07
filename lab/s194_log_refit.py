@@ -175,7 +175,7 @@ def main():
     rows = [json.loads(l) for l in open(os.path.join(RES, "s186_weight_condition.jsonl"))]
     by = defaultdict(list)
     for r in rows:
-        if r.get("status") != "ok":
+        if r.get("status") != "ok" or r.get("kind") != "row":
             continue
         by[(r["pid"], r["op"], r["arm"])].append(r)
 
@@ -256,7 +256,7 @@ def main():
     rows2 = [json.loads(l) for l in open(os.path.join(RES, "s168_scaled_sweep.jsonl"))]
     by2 = defaultdict(list)
     for r in rows2:
-        if r.get("status") != "ok":
+        if r.get("status") != "ok" or not r.get("sigma_meas"):
             continue
         by2[(r["pid"], r["op"])].append(r)
     for (pid, op), rr in sorted(by2.items()):

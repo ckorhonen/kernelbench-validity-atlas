@@ -2130,3 +2130,24 @@ over-prediction at c=2^-8; 10/15 fits >2x); (2) repair-round manuscript: one con
 statistic distinction, drop environment locality and the family claim, restate the profile as 3/5 cells with an
 unvalidated intercept; (3) ship kb_probe/kb_draw or name the real entry points, add a reference list and LaTeX;
 (4) reseed replication T1/T3 (tenth deferral); (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt parked.
+
+## s194/s194b DONE 2026-12-07 16:2x-17:0xZ — LOG-SPACE REFIT: intercept is family-conditional
+
+Prereg 927ffda frozen pre-run; artifacts results/s194_log_refit.{json,csv}, results/s194b_deep_floor.json;
+scripts lab/s194_log_refit.py, lab/s194b_deep_floor.py (declared post-hoc); ATLAS_A53.md.
+Frozen verdict INTERCEPT_IDENTIFIED_KEEP_A, but P3 is degenerate on exact fits (D1 recorded); the substantive
+reading does not rest on it. Log-space A is 9-84x below the recorded variance-space A and predicts the bottom
+rung within 1.0-1.1x on 13/15 cell-arms => the recorded A is the artifact s192 named. Deep ladder: conv-25
+proportional to slope 0.977 over 2^-12..2^-4 (sigma/c spread 1.16), sigma 2.01e-8 at 2^-12 = 381x below the
+variance-space A => FLOOR REFUTED; the top plateau is tanh saturation of the output magnitude. gemm-95 deep
+refit A=2.17e-8, B=2.96e-5, RMS 0.005 over 7 rungs, bottom prediction 1.01x, interval excludes 0 => FLOOR
+IDENTIFIED at 2.2e-8. gemm-40 and convT-77 exactly proportional (A~0); conv-32 has no deep test.
+Consequence: the two-term profile is family-conditional; "A as a universal floor" is withdrawn and the repair
+round restates the profile per ATLAS_A53 (intercept identified on 1 of 5 cells, refuted on conv-25, A~0 on two).
+
+Next: (1) LEAD the repair-round manuscript (one contribution = corrected census 55/55 + gate vector 55/6/0/0 +
+per-element/aggregate statistic distinction + family-conditional profile; drop environment locality and the
+family claim; ship kb_probe/kb_draw or name real entry points, reference list, LaTeX; one-pass regen; package
+from inside the unpacked zip; submit with previous_submission_id=t1ItAWDKJaID54zW); (2) reseed replication
+T1/T3 (tenth deferral — state plainly); (3) home sweep + sylve novelty; (4) standing list unchanged;
+(5) 24h-E1/CTA-edge/bt parked.
