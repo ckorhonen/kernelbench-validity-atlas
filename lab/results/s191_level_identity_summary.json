@@ -1,0 +1,758 @@
+{
+ "prereg_sha": "bc7e70dd863b0af1e31811a42bd36c224f2f456f4434b0afde634dd7ce7de06b",
+ "population_n": 10,
+ "population": [
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 4,
+   "name": "4_Conv2d_Mish_Mish.py",
+   "recorded_rho": 1.980826200423961,
+   "december_rho": 0.0015543883158234812,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 1.980826200423961,
+   "oct_task": "4_Conv2d_Mish_Mish.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 47,
+   "name": "47_Conv3d_Mish_Tanh.py",
+   "recorded_rho": 2.0859817346753045,
+   "december_rho": 0.0020158650107617907,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 2.0859817346753045,
+   "oct_task": "47_Conv3d_Mish_Tanh.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 48,
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "recorded_rho": 0.9315312940584621,
+   "december_rho": 0.0006750035303730255,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 0.9315312940584621,
+   "oct_task": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 52,
+   "name": "52_Conv2d_Activation_BatchNorm.py",
+   "recorded_rho": 2.0850959186699063,
+   "december_rho": 0.0,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 2.0850959186699063,
+   "oct_task": "52_Conv2d_Activation_BatchNorm.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 16,
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "recorded_rho": 1.659770478651031,
+   "december_rho": 0.02463536525614919,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 1.659770478651031,
+   "oct_task": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "recorded_rho": 3.2767251134724433,
+   "december_rho": 0.06395681080443016,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 3.2767251134724433,
+   "oct_task": "17_Conv2d_InstanceNorm_Divide.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 2,
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "recorded_rho": 2.2515007796578925,
+   "december_rho": 0.02469295291735207,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 2.2515007796578925,
+   "oct_task": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py"
+  },
+  {
+   "kind": "FLIP",
+   "level": 2,
+   "problem_id": 10,
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "recorded_rho": 0.9063852557432663,
+   "december_rho": 0.03227685382606561,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 0.9063852557432663,
+   "oct_task": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py"
+  },
+  {
+   "kind": "CTRL",
+   "level": 1,
+   "problem_id": 61,
+   "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "recorded_rho": 1.9397791935723543,
+   "december_rho": 4.769305041004041,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 1.9397791935723543,
+   "oct_task": "61_conv_transposed_3D__square_input__square_kernel.py"
+  },
+  {
+   "kind": "CTRL",
+   "level": 1,
+   "problem_id": 54,
+   "name": "54_conv_standard_3D__square_input__square_kernel.py",
+   "recorded_rho": 1.9345441561522443,
+   "december_rho": 4.655213627744845,
+   "oct_exceed_strict": true,
+   "oct_rho_global": 1.9345441561522443,
+   "oct_task": "54_conv_standard_3D__square_input__square_kernel.py"
+  }
+ ],
+ "anchors": {
+  "L2/4": 528515072,
+  "L2/47": 118087680,
+  "L2/48": 110215168,
+  "L2/52": 130056192,
+  "L2/16": 536870912,
+  "L2/17": 260112384,
+  "L2/2": 536870912,
+  "L2/10": 8192,
+  "L1/61": 110398464,
+  "L1/54": 244047872
+ },
+ "cells": [
+  {
+   "level": 2,
+   "problem_id": 4,
+   "name": "4_Conv2d_Mish_Mish.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::mish_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::mish_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+   ],
+   "n_total": 528515072,
+   "max_dev": 0.00041371816202134815,
+   "max_ref": 1.5057781060459008,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 7577197,
+     "rho_pe": 2.7826954949764025,
+     "frac_pe": 0.01433676616132529,
+     "rho_proxy": 1.6510566559071436
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.27826954949764027,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.1651056655907144
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02782695494976403,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.01651056655907144
+    }
+   },
+   "wall_s": 4.2
+  },
+  {
+   "level": 2,
+   "problem_id": 47,
+   "name": "47_Conv3d_Mish_Tanh.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::mish_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::mish_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+   ],
+   "n_total": 118087680,
+   "max_dev": 0.00036824192818418755,
+   "max_ref": 0.8426319624137529,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 4697978,
+     "rho_pe": 2.8859514222856406,
+     "frac_pe": 0.03978381148651578,
+     "rho_proxy": 1.9984562066415563
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.2885951422285641,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.19984562066415565
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02885951422285641,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.01998456206641556
+    }
+   },
+   "wall_s": 1.4
+  },
+  {
+   "level": 2,
+   "problem_id": 48,
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::sigmoid_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+   ],
+   "n_total": 110215168,
+   "max_dev": 0.00018505712120053808,
+   "max_ref": 0.8673304469359712,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 19,
+     "rho_pe": 1.1911212941103242,
+     "frac_pe": 1.7239006522223873e-07,
+     "rho_proxy": 0.9910250298986503
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.11911212941103241,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.09910250298986502
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.011911212941103241,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.009910250298986503
+    }
+   },
+   "wall_s": 1.3
+  },
+  {
+   "level": 2,
+   "problem_id": 52,
+   "name": "52_Conv2d_Activation_BatchNorm.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::softplus_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::softplus_kernel(at::TensorIteratorBase&, c10::Scalar const&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+    "void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>(float, float, cudnnTensorStruct, float const*, cudnnTensorStruct, float*, cudnnTensorStruct, float const*, float const*, float const*, float const*, float)"
+   ],
+   "n_total": 130056192,
+   "max_dev": 0.0004565716427306077,
+   "max_ref": 1.5767713115424618,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 7714765,
+     "rho_pe": 3.319766816129641,
+     "frac_pe": 0.05931870587138212,
+     "rho_proxy": 1.7718749067308681
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.3319766816129642,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.17718749067308684
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.03319766816129641,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.017718749067308682
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "level": 2,
+   "problem_id": 16,
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})"
+   ],
+   "n_total": 536870912,
+   "max_dev": 0.00048822679895899057,
+   "max_ref": 2.0,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 1136000,
+     "rho_pe": 2.0787856264216784,
+     "frac_pe": 0.002115964889526367,
+     "rho_proxy": 1.627422663196635
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.20787856264216786,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.16274226631966351
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.020787856264216784,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.016274226631966354
+    }
+   },
+   "wall_s": 3.2
+  },
+  {
+   "level": 2,
+   "problem_id": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::batch_norm_collect_statistics_kernel<at::native::Var, float, float, float, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 2ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<3ul, int>, float const, 3ul, torch::headeronly::RestrictPtrTraits, int>, float, float, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float, 1ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float, 1ul, torch::headeronly::RestrictPtrTraits, int>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::batch_norm_calc_invstd(at::Tensor const&, at::Tensor const&, double)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::batch_norm_calc_invstd(at::Tensor const&, at::Tensor const&, double)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::batch_norm_transform_input_kernel<float, float, float, true, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 2ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<3ul, int>, float const, 3ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 2ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<3ul, int>, float, 3ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, std::conditional<true, float, float>::type, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, std::conditional<true, float, float>::type, 1ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, std::conditional<true, float, float>::type, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, std::conditional<true, float, float>::type, 1ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::RestrictPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 0ul, torch::headeronly::RestrictPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, float const, 1ul, torch::headeronly::RestrictPtrTraits, int>, float)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)"
+   ],
+   "n_total": 260112384,
+   "max_dev": 0.0013245354840917822,
+   "max_ref": 2.9058130599746996,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 134851112,
+     "rho_pe": 11.42984785416775,
+     "frac_pe": 0.5184340319605851,
+     "rho_proxy": 3.391190166434545
+    },
+    "0.001": {
+     "n_over_pe": 60,
+     "rho_pe": 1.1429847854167752,
+     "frac_pe": 2.306695247543462e-07,
+     "rho_proxy": 0.3391190166434545
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.11429847854167752,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.03391190166434545
+    }
+   },
+   "wall_s": 2.0
+  },
+  {
+   "level": 2,
+   "problem_id": 2,
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})"
+   ],
+   "n_total": 536870912,
+   "max_dev": 0.0003095915097271751,
+   "max_ref": 0.5,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 1872678,
+     "rho_pe": 3.0613420010290224,
+     "frac_pe": 0.00348813459277153,
+     "rho_proxy": 2.0639433981811672
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.3061342001029022,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.20639433981811672
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.030613420010290226,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.020639433981811672
+    }
+   },
+   "wall_s": 3.3
+  },
+  {
+   "level": 2,
+   "problem_id": 10,
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+    "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+    "void at::native::(anonymous namespace)::max_pool_forward_nchw<float, int>(int, float const*, long, long, long, int, int, int, int, int, int, int, int, int, int, float*, long*)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+   ],
+   "n_total": 8192,
+   "max_dev": 0.00013112756287714245,
+   "max_ref": 0.60488476950722,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 384,
+     "rho_pe": 1.0463958713440684,
+     "frac_pe": 0.046875,
+     "rho_proxy": 0.817052821290124
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.10463958713440687,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.08170528212901239
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.010463958713440686,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.00817052821290124
+    }
+   },
+   "wall_s": 2.4
+  },
+  {
+   "level": 1,
+   "problem_id": 61,
+   "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "n_total": 110398464,
+   "max_dev": 0.000506007584817364,
+   "max_ref": 1.7217084198361843,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 14180449,
+     "rho_pe": 4.769305041004041,
+     "frac_pe": 0.12844788311547523,
+     "rho_proxy": 1.8591542765180549
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4769305041004041,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.1859154276518055
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04769305041004041,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.01859154276518055
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "level": 1,
+   "problem_id": 54,
+   "name": "54_conv_standard_3D__square_input__square_kernel.py",
+   "arm": "b0",
+   "status": "ok",
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "n_total": 244047872,
+   "max_dev": 0.0004930655314120957,
+   "max_ref": 1.6352106335004486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 45000671,
+     "rho_pe": 4.655213627744845,
+     "frac_pe": 0.18439280224496282,
+     "rho_proxy": 1.8710668708752831
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4655213627744846,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.1871066870875283
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04655213627744846,
+     "frac_pe": 0.0,
+     "rho_proxy": 0.01871066870875283
+    }
+   },
+   "wall_s": 1.8
+  }
+ ],
+ "n_cells": 10,
+ "n_ok": 10,
+ "scored": [
+  {
+   "kind": "FLIP",
+   "key": "L2/4",
+   "task": "4_Conv2d_Mish_Mish.py",
+   "recorded_rho": 1.980826200423961,
+   "oct_rho_global": 1.980826200423961,
+   "december_wrong_task_rho": 0.0015543883158234812,
+   "measured": true,
+   "rho_proxy": 1.6510566559071436,
+   "rho_pe": 2.7826954949764025,
+   "frac_pe": 0.01433676616132529,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.01651056655907144,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/47",
+   "task": "47_Conv3d_Mish_Tanh.py",
+   "recorded_rho": 2.0859817346753045,
+   "oct_rho_global": 2.0859817346753045,
+   "december_wrong_task_rho": 0.0020158650107617907,
+   "measured": true,
+   "rho_proxy": 1.9984562066415563,
+   "rho_pe": 2.8859514222856406,
+   "frac_pe": 0.03978381148651578,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.01998456206641556,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/48",
+   "task": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "recorded_rho": 0.9315312940584621,
+   "oct_rho_global": 0.9315312940584621,
+   "december_wrong_task_rho": 0.0006750035303730255,
+   "measured": true,
+   "rho_proxy": 0.9910250298986503,
+   "rho_pe": 1.1911212941103242,
+   "frac_pe": 1.7239006522223873e-07,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.009910250298986503,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/52",
+   "task": "52_Conv2d_Activation_BatchNorm.py",
+   "recorded_rho": 2.0850959186699063,
+   "oct_rho_global": 2.0850959186699063,
+   "december_wrong_task_rho": 0.0,
+   "measured": true,
+   "rho_proxy": 1.7718749067308681,
+   "rho_pe": 3.319766816129641,
+   "frac_pe": 0.05931870587138212,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.017718749067308682,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/16",
+   "task": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "recorded_rho": 1.659770478651031,
+   "oct_rho_global": 1.659770478651031,
+   "december_wrong_task_rho": 0.02463536525614919,
+   "measured": true,
+   "rho_proxy": 1.627422663196635,
+   "rho_pe": 2.0787856264216784,
+   "frac_pe": 0.002115964889526367,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.016274226631966354,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/17",
+   "task": "17_Conv2d_InstanceNorm_Divide.py",
+   "recorded_rho": 3.2767251134724433,
+   "oct_rho_global": 3.2767251134724433,
+   "december_wrong_task_rho": 0.06395681080443016,
+   "measured": true,
+   "rho_proxy": 3.391190166434545,
+   "rho_pe": 11.42984785416775,
+   "frac_pe": 0.5184340319605851,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.03391190166434545,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/2",
+   "task": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "recorded_rho": 2.2515007796578925,
+   "oct_rho_global": 2.2515007796578925,
+   "december_wrong_task_rho": 0.02469295291735207,
+   "measured": true,
+   "rho_proxy": 2.0639433981811672,
+   "rho_pe": 3.0613420010290224,
+   "frac_pe": 0.00348813459277153,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.020639433981811672,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "FLIP",
+   "key": "L2/10",
+   "task": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "recorded_rho": 0.9063852557432663,
+   "oct_rho_global": 0.9063852557432663,
+   "december_wrong_task_rho": 0.03227685382606561,
+   "measured": true,
+   "rho_proxy": 0.817052821290124,
+   "rho_pe": 1.0463958713440684,
+   "frac_pe": 0.046875,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.00817052821290124,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "CTRL",
+   "key": "L1/61",
+   "task": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "recorded_rho": 1.9397791935723543,
+   "oct_rho_global": 1.9397791935723543,
+   "december_wrong_task_rho": 4.769305041004041,
+   "measured": true,
+   "rho_proxy": 1.8591542765180549,
+   "rho_pe": 4.769305041004041,
+   "frac_pe": 0.12844788311547523,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.01859154276518055,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  },
+  {
+   "kind": "CTRL",
+   "key": "L1/54",
+   "task": "54_conv_standard_3D__square_input__square_kernel.py",
+   "recorded_rho": 1.9345441561522443,
+   "oct_rho_global": 1.9345441561522443,
+   "december_wrong_task_rho": 4.655213627744845,
+   "measured": true,
+   "rho_proxy": 1.8710668708752831,
+   "rho_pe": 4.655213627744845,
+   "frac_pe": 0.18439280224496282,
+   "exceed_1e-4": true,
+   "rho_proxy_1e-2": 0.01871066870875283,
+   "engine": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "reproduces_october": true,
+   "reproduces_december": false
+  }
+ ],
+ "r1_ctrl_reproduce": 2,
+ "r1_verdict": "R1_PASS",
+ "e1_survives": [],
+ "e2_artifact": [
+  "L2/4",
+  "L2/47",
+  "L2/48",
+  "L2/52",
+  "L2/16",
+  "L2/17",
+  "L2/2"
+ ],
+ "verdict": "ENVIRONMENT_LOCALITY_WITHDRAWN",
+ "wall_s": 208.5
+}

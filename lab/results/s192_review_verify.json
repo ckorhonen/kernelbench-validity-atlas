@@ -1,0 +1,445 @@
+{
+ "script": "lab/s192_review_verify.py",
+ "prereg": "docstring, frozen before computation",
+ "V1": {
+  "population": 53,
+  "mismatches": 28,
+  "reviewer_claim": "28 of 53",
+  "rows": [
+   {
+    "pid": 10,
+    "census_name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "10_3D_tensor_matrix_multiplication.py"
+   },
+   {
+    "pid": 11,
+    "census_name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "11_4D_tensor_matrix_multiplication.py"
+   },
+   {
+    "pid": 14,
+    "census_name": "14_Gemm_Divide_Sum_Scaling.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "14_Matmul_for_upper_triangular_matrices.py"
+   },
+   {
+    "pid": 15,
+    "census_name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "15_Matmul_for_lower_triangular_matrices.py"
+   },
+   {
+    "pid": 16,
+    "census_name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "16_Matmul_with_transposed_A.py"
+   },
+   {
+    "pid": 17,
+    "census_name": "17_Conv2d_InstanceNorm_Divide.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "17_Matmul_with_transposed_B.py"
+   },
+   {
+    "pid": 19,
+    "census_name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "19_ReLU.py"
+   },
+   {
+    "pid": 1,
+    "census_name": "1_Conv2D_ReLU_BiasAdd.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "1_Square_matrix_multiplication_.py"
+   },
+   {
+    "pid": 20,
+    "census_name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "20_LeakyReLU.py"
+   },
+   {
+    "pid": 25,
+    "census_name": "25_Conv2d_Min_Tanh_Tanh.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "25_Swish.py"
+   },
+   {
+    "pid": 26,
+    "census_name": "26_ConvTranspose3d_Add_HardSwish.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "26_GELU_.py"
+   },
+   {
+    "pid": 27,
+    "census_name": "27_Conv3d_HardSwish_GroupNorm_Mean.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "27_SELU_.py"
+   },
+   {
+    "pid": 2,
+    "census_name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "2_Standard_matrix_multiplication_.py"
+   },
+   {
+    "pid": 31,
+    "census_name": "31_Conv2d_Min_Add_Multiply.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "31_ELU.py"
+   },
+   {
+    "pid": 32,
+    "census_name": "32_Conv2d_Scaling_Min.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "32_HardTanh.py"
+   },
+   {
+    "pid": 34,
+    "census_name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "34_InstanceNorm.py"
+   },
+   {
+    "pid": 35,
+    "census_name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "35_GroupNorm_.py"
+   },
+   {
+    "pid": 3,
+    "census_name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "3_Batched_matrix_multiplication.py"
+   },
+   {
+    "pid": 46,
+    "census_name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "46_Average_Pooling_3D.py"
+   },
+   {
+    "pid": 47,
+    "census_name": "47_Conv3d_Mish_Tanh.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "47_Sum_reduction_over_a_dimension.py"
+   },
+   {
+    "pid": 48,
+    "census_name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "48_Mean_reduction_over_a_dimension.py"
+   },
+   {
+    "pid": 4,
+    "census_name": "4_Conv2d_Mish_Mish.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "4_Matrix_vector_multiplication_.py"
+   },
+   {
+    "pid": 52,
+    "census_name": "52_Conv2d_Activation_BatchNorm.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "52_Argmin_over_a_dimension.py"
+   },
+   {
+    "pid": 5,
+    "census_name": "5_ConvTranspose2d_Subtract_Tanh.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "5_Matrix_scalar_multiplication.py"
+   },
+   {
+    "pid": 74,
+    "census_name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "74_conv_transposed_1D_dilated.py"
+   },
+   {
+    "pid": 77,
+    "census_name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "77_conv_transposed_3D_square_input_square_kernel___padded____dilated____strided__.py"
+   },
+   {
+    "pid": 79,
+    "census_name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py"
+   },
+   {
+    "pid": 93,
+    "census_name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+    "census_level": 2,
+    "dec_level": 1,
+    "dec_name": "93_masked_cumsum.py"
+   }
+  ],
+  "agrees": true,
+  "census_level_composition": {
+   "1": 25,
+   "2": 28
+  }
+ },
+ "V2": {
+  "s183b_distinct_pids": 51,
+  "s183b_exceed": 25,
+  "l2_added": 2,
+  "union_tasks": 53,
+  "union_exceed": 27,
+  "gate_counts": {
+   "0.0001": 27,
+   "0.001": 1
+  },
+  "reviewer_claim": "51/25 then 53/27; gates 27/1/0/0",
+  "agrees": true
+ },
+ "V3": {
+  "objective_is_sigma2_on_c2": true,
+  "cells": [
+   {
+    "pid": 25,
+    "op": "conv",
+    "arm": "w1",
+    "a_minus_A2": 1.2924697071141057e-26,
+    "b_minus_B2": 0.0,
+    "r2": 0.43209809286744216,
+    "c_star": 0.5618599540370194,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 3.3457514577681284e-07,
+    "pred_sigma": 7.659632977656567e-06,
+    "pred_over_meas": 22.89361022281711
+   },
+   {
+    "pid": 25,
+    "op": "conv",
+    "arm": "w025",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9995907678704644,
+    "c_star": 0.07352629348422732,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 8.541334930488467e-08,
+    "pred_sigma": 1.203182181291886e-06,
+    "pred_over_meas": 14.08658237949554
+   },
+   {
+    "pid": 25,
+    "op": "conv",
+    "arm": "wr",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": -4.1359030627651384e-25,
+    "r2": 0.980836930312833,
+    "c_star": 0.1925858346451436,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 2.832935344784398e-07,
+    "pred_sigma": 8.5350245787524e-06,
+    "pred_over_meas": 30.127848115086305
+   },
+   {
+    "pid": 32,
+    "op": "conv",
+    "arm": "w1",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999215590798052,
+    "c_star": 0.049181652261883535,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 8.383841719148079e-07,
+    "pred_sigma": 7.653049467861727e-06,
+    "pred_over_meas": 9.12833248077993
+   },
+   {
+    "pid": 32,
+    "op": "conv",
+    "arm": "w025",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999215590798052,
+    "c_star": 0.049181652261883535,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 2.0959604297870198e-07,
+    "pred_sigma": 1.9132623669654317e-06,
+    "pred_over_meas": 9.12833248077993
+   },
+   {
+    "pid": 32,
+    "op": "conv",
+    "arm": "wr",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999892311827052,
+    "c_star": 0.015464786610936608,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 8.081169507803854e-07,
+    "pred_sigma": 4.020837686123835e-06,
+    "pred_over_meas": 4.975564096559263
+   },
+   {
+    "pid": 40,
+    "op": "gemm",
+    "arm": "w1",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 3.308722450212111e-24,
+    "r2": 0.9999999999999467,
+    "c_star": 0.0,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 5.077742586865081e-07,
+    "pred_sigma": 5.07773970233649e-07,
+    "pred_over_meas": 0.9999994319269752
+   },
+   {
+    "pid": 40,
+    "op": "gemm",
+    "arm": "w025",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 2.0679515313825692e-25,
+    "r2": 0.9999999999999467,
+    "c_star": 0.0,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.2694356467162702e-07,
+    "pred_sigma": 1.2694349255841225e-07,
+    "pred_over_meas": 0.9999994319269752
+   },
+   {
+    "pid": 40,
+    "op": "gemm",
+    "arm": "wr",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 3.308722450212111e-24,
+    "r2": 0.9999999999999984,
+    "c_star": 0.0,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 5.108028968730489e-07,
+    "pred_sigma": 5.10804438499508e-07,
+    "pred_over_meas": 1.0000030180456465
+   },
+   {
+    "pid": 95,
+    "op": "gemm",
+    "arm": "w1",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999995111310085,
+    "c_star": 0.013622241823560003,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.1806390697521059e-07,
+    "pred_sigma": 4.1847375394305167e-07,
+    "pred_over_meas": 3.544468116161165
+   },
+   {
+    "pid": 95,
+    "op": "gemm",
+    "arm": "w025",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": -6.462348535570529e-27,
+    "r2": 0.9999986943265466,
+    "c_star": 0.0,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 2.695645804853787e-08,
+    "pred_sigma": 2.62931232454908e-08,
+    "pred_over_meas": 0.9753923604557888
+   },
+   {
+    "pid": 95,
+    "op": "gemm",
+    "arm": "wr",
+    "a_minus_A2": -5.048709793414476e-29,
+    "b_minus_B2": 1.0339757656912846e-25,
+    "r2": 0.9999989802311421,
+    "c_star": 0.016372507468453208,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.1845811040379975e-07,
+    "pred_sigma": 4.971356828637817e-07,
+    "pred_over_meas": 4.196721365629982
+   },
+   {
+    "pid": 77,
+    "op": "conv_transpose",
+    "arm": "w1",
+    "a_minus_A2": 9.860761315262648e-32,
+    "b_minus_B2": 4.1359030627651384e-25,
+    "r2": 0.9999999999985334,
+    "c_star": 0.0006018684924987249,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.8090251275694932e-07,
+    "pred_sigma": 1.8300716950243077e-07,
+    "pred_over_meas": 1.0116342040439712
+   },
+   {
+    "pid": 77,
+    "op": "conv_transpose",
+    "arm": "w025",
+    "a_minus_A2": -3.851859888774472e-34,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999999999985334,
+    "c_star": 0.0006018684923184299,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.1306407047308676e-08,
+    "pred_sigma": 1.1437948093822618e-08,
+    "pred_over_meas": 1.0116342040370159
+   },
+   {
+    "pid": 77,
+    "op": "conv_transpose",
+    "arm": "wr",
+    "a_minus_A2": 0.0,
+    "b_minus_B2": 0.0,
+    "r2": 0.9999999999969914,
+    "c_star": 0.0,
+    "smallest_c": 0.00390625,
+    "meas_sigma": 1.8819140236351634e-07,
+    "pred_sigma": 1.8820307105389679e-07,
+    "pred_over_meas": 1.0000620043755128
+   }
+  ],
+  "reviewer_claim": "conv-32 ratio 9.13, gemm-95 ratio 3.54",
+  "conv32_ratio": [
+   9.12833248077993
+  ],
+  "gemm95_ratio": [
+   3.544468116161165
+  ],
+  "max_ratio": 30.127848115086305
+ },
+ "V4": {
+  "within_n": 1,
+  "between_n": 5,
+  "within_median": 2.435731994295919,
+  "between_median": 3.7195487416467214,
+  "within_pair": "conv-25 vs conv-32",
+  "conv25_r2_w1": [
+   0.43209809286744216
+  ],
+  "reviewer_claim": "one within-family pair, and it is the rejected fit",
+  "agrees": true
+ }
+}
