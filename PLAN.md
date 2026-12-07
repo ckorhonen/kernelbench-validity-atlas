@@ -2052,3 +2052,16 @@ membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
 
 
 ## s183/s183b DONE 2026-12-06 23:26-00:3xZ — mode axis closed: benchmark mode moves exactly one verdict (54: 4.655->0.0041, fp32 SIMT), deterministic inert, process repeat bit-identical, no arm recovers October; 27/53 reproduces on a second process and on both s71 statistics (27 pe / 26 proxy). ATLAS_A48. Next: (1) LEAD duplicate-id repair + re-measure level2/74,79; (2) workspace-limit axis on the 8 FLIP rows; (3) reseed T1/T3 (7th tick); (4) scaling/spatial follow-up as ONE paper; (5) standing list unchanged.
+
+## s184/s184b/s185 DONE 2026-12-06 23:2xZ — count repaired to 27/51 distinct tasks (both previously duplicated level2
+## cells independently exceed; twins reproduce exactly) and the workspace-ceiling axis is INERT (0/8 engine changes,
+## 0 verdict flips, rho bit-identical at 8 GiB and 2 GiB free). ATLAS_A49. The per-task October dispatch flip is now
+## attributable only to environment-level cuDNN dispatch (build/driver), unreachable locally with one arch and one venv.
+
+Next: (1) LEAD the scaling/spatial follow-up as ONE paper — slot open, oldest unexecuted commitment: defined estimands,
+restricted domains, uncertainty, task-vs-family separation, >=2 tasks per family (s173 supplies the task-effect control,
+s166/s167/s168/s169/s170/s179/s174 supply the legs); (2) restate the December count as 27/51 distinct tasks wherever
+"27/53" appears (ATLAS_A48/A46 notes and any post); (3) reseed replication on T1/T3 (seventh tick, still deferred —
+state it plainly); (4) standing list unchanged (per-draw engine labels, s151 C5, cost column, pipeline b1, A5 flip,
+ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
+

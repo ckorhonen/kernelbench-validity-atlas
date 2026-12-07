@@ -88,3 +88,12 @@ Benchmark mode is a real but narrow axis: it can move a verdict (1/10 here, on t
 
 One draw per cell; ten tasks, not 200; engine names are top-k profiler observations; the b1 arm's search is cuDNN's,
 so its selection is not controlled, only observed; the mode result is a property of the heuristic call, not of a kernel.
+
+## Status correction (s184/s184b, 2026-12-06)
+
+The 53-cell population was 51 distinct tasks with two duplicated cells (level2/74 and level2/79 were measured against
+their level1 twins because the arm keyed by problem_id and resolved level1 first). Re-measured with per-key anchors,
+both level2 tasks independently exceed at 1e-4 (L2/74 rho 2.785280 frac 1.4462e-3 n_over 12,132; L2/79 rho 17.696029
+frac .23666 n_over 381,691), so the corrected statement is **27 of 51 distinct tasks** (Wilson 95% [.3952,.6595]).
+The integer is unchanged; the denominator is not. See ATLAS_A49.md.
+
