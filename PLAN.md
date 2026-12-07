@@ -2097,3 +2097,18 @@ numeric tokens verbatim in the manuscript. Reseed T1/T3 deferred ninth tick (dec
 geometry axis still unrun. Standing list unchanged; 24h-E1/CTA-edge/bt parked.
 
 SUBMITTED t1ItAWDKJaID54zW 2026-12-07T11:45:52Z (queued, desk). Next: desk/review watch; s186b geometry axis (engine-invariance required); reseed T1/T3 (ninth tick).
+
+## ACTIVE LANE: LEVEL-AWARE RE-CENSUS — opened 2026-12-07 16:0xZ (rejection t1ItAWDKJaID54zW, F1 identity defect)
+
+s192 verified the reviewer's five findings exactly (28/53 identity mismatches; union 53 tasks/27 exceed; gates
+27/1/0/0; fit is sigma^2 on c^2 with 9.13x/3.54x over-prediction at c=2^-8 and 10/15 fits >2x; c_star_spread
+within_n=1 on the rejected conv-25 fit). s191 (prereg aaa3f35) re-measured the 8 FLIP + 2 CTRL at correct census
+identity: ENVIRONMENT_LOCALITY_WITHDRAWN, E1 0/8, E2 7/8, R1_PASS, 8/8 exceed at 1e-4 today at October's class.
+The follow-up's central claim is dead; the December work's surviving content is the dispatch-conditional census
+and the per-element/aggregate statistic distinction.
+Next: (1) LEAD level-aware re-census of the 28 level-2 rows ((level,pid) keys, chunked fp64 anchors, cached),
+reported as measured/union with Wilson interval and a recomputed gate vector; (2) log-space refit of sigma(c) with
+ladder residuals and a proportional-model comparison; (3) repair-round manuscript: one contribution = corrected
+census + statistic distinction; drop environment locality and the family claim; (4) ship kb_probe/kb_draw or name
+the real entry points, add a reference list and LaTeX; (5) reseed T1/T3 (tenth deferral); (6) standing list
+unchanged; (7) 24h-E1/CTA-edge/bt parked.
