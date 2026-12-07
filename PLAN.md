@@ -2112,3 +2112,21 @@ ladder residuals and a proportional-model comparison; (3) repair-round manuscrip
 census + statistic distinction; drop environment locality and the family claim; (4) ship kb_probe/kb_draw or name
 the real entry points, add a reference list and LaTeX; (5) reseed T1/T3 (tenth deferral); (6) standing list
 unchanged; (7) 24h-E1/CTA-edge/bt parked.
+
+## s193 DONE 2026-12-07 13:4xZ — level-aware re-census executed: 55/55 October-exceeding tasks reproduce at 1e-4
+## at correct identity (median ratio 1.001, range 0.648-1.293), December 27/53 = 25 level1 + 2 repaired level2
+## (identity artifact, not a measurement change), correct-identity gate vector 55/6/0/0, identity manifest shipped
+
+Population: the 55 s105c rows with frac_strict>0 (25 level1 + 30 level2) addressed by (level,pid,name); sources
+s183b (25 level1), s184 (L2/74, L2/79), s191 (8 FLIP rows) and 20 new fresh-process cells with in-process fp64
+anchors (results/s193_level_census.jsonl, summary, results/s193_identity_manifest.json; prereg = docstring,
+frozen pre-run; K1 20/20, 0 errors). Per-element/aggregate divergence named on 5 rows (L2/14 rho_pe 9.7905 vs
+rho_proxy 0.01603). ATLAS_A52.md. The refereeability count at 1e-4 is 55/200 (Wilson [0.218,0.341]) and the
+gate vector to carry is 55/6/0/0, replacing 27/1/0/0 and the manuscript's 27/0/0/0.
+
+Next: (1) LEAD the log-space refit of sigma(c) with ladder residuals and a proportional-model comparison, retire
+A as a floor unless the intercept is identified (s192 V3: objective is sigma^2 on c^2; 9.13x/3.54x/22.89x
+over-prediction at c=2^-8; 10/15 fits >2x); (2) repair-round manuscript: one contribution = corrected census +
+statistic distinction, drop environment locality and the family claim, restate the profile as 3/5 cells with an
+unvalidated intercept; (3) ship kb_probe/kb_draw or name the real entry points, add a reference list and LaTeX;
+(4) reseed replication T1/T3 (tenth deferral); (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt parked.

@@ -1,0 +1,851 @@
+{
+ "prereg_sha": "914c2f429a195a37684d835848b35a3d11d7f9a4d69910a4357ad69dc6d53b8e",
+ "n": 55,
+ "rows": [
+  {
+   "level": 1,
+   "problem_id": 54,
+   "name": "54_conv_standard_3D__square_input__square_kernel.py",
+   "sha256": "98b074edf89802ed79b9b99c37d94eb1d781ab46037614390046ebf92a1f2f0d",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     3,
+     64,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 55,
+   "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+   "sha256": "47145a97c980da1d78d88da5b63d2c6aab9a4b172509f3b3663137865b9485ee",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     64,
+     512,
+     1024
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 56,
+   "name": "56_conv_standard_2D__asymmetric_input__asymmetric_kernel.py",
+   "sha256": "c04ef3c4088981e9d3547eed0a0620e8ede3d0af4bff935e4a3e7ba9ba9aa652",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     64,
+     512,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 57,
+   "name": "57_conv_transposed_2D__square_input__square_kernel.py",
+   "sha256": "9e84df45806e4fa36bef9b8ef98f255d86470ff81735e9ee98d2c721634fde52",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     64,
+     1024,
+     1024
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 58,
+   "name": "58_conv_transposed_3D__asymmetric_input__asymmetric_kernel.py",
+   "sha256": "1673075fe1a9d3fa00f625f0059011c9aa7aa864d8030311673dab91fb9b3564",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     16,
+     32,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 60,
+   "name": "60_conv_standard_3D__square_input__asymmetric_kernel.py",
+   "sha256": "3f7204c138ec6d09c25c38f39be1d5b7f43f4fa5270d68fe0323ad9b3149ffb9",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     3,
+     64,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 61,
+   "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "sha256": "e60fffd91a6a43eeefb5069f4dd0f2316c7114f5bd3ca5264723b5d0531e9c76",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     48,
+     64,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 62,
+   "name": "62_conv_standard_2D__square_input__asymmetric_kernel.py",
+   "sha256": "033e91bf69225f07e61484d14450903e3d67e7cee1a119abd8b19d3e73a0c849",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     32,
+     512,
+     512
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 63,
+   "name": "63_conv_standard_2D__square_input__square_kernel.py",
+   "sha256": "18b1d4ea7b3a52714f3607268b8a38b7457b2adcce2dc918bcdbf33cc267b463",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     16,
+     1024,
+     1024
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 64,
+   "name": "64_conv_transposed_1D.py",
+   "sha256": "0ad1a7811c8916691ae516c366a1ac888b011cf5699dd8b2e2a569cbef697c75",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     128,
+     65536
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 65,
+   "name": "65_conv_transposed_2D__square_input__asymmetric_kernel.py",
+   "sha256": "5a2f6a47e83931e2c3d1e78cff3f6793415f963308ba0c2eb5c1a27596c3cfde",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     64,
+     512,
+     512
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 66,
+   "name": "66_conv_standard_3D__asymmetric_input__asymmetric_kernel.py",
+   "sha256": "649fc141b68b3cd3fa83cdd3dda9a0e02f0367eb0a8307fe7fbe8b5968a305eb",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     3,
+     16,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 67,
+   "name": "67_conv_standard_1D.py",
+   "sha256": "d0ddb9f06cbe48f3930a31062b12514fb23eb9bb23500160f1085f795044b205",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     32,
+     64,
+     131072
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 68,
+   "name": "68_conv_transposed_3D__square_input__asymmetric_kernel.py",
+   "sha256": "eb318ee386ec2d3581938f4099366a8872936949104eabe312ec325ffdc0abbc",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     64,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 69,
+   "name": "69_conv_transposed_2D__asymmetric_input__asymmetric_kernel.py",
+   "sha256": "6014891f7ba7a66ef05c012ab98e086b042fc10ec8a2d6af4f89b00f95861095",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     128,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 70,
+   "name": "70_conv_transposed_3D__asymmetric_input__square_kernel.py",
+   "sha256": "8b56475485149dc43e7475f12434b687dbd9f05fa10738cf7595337aff7adff3",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     48,
+     96,
+     96,
+     96
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 71,
+   "name": "71_conv_transposed_2D__asymmetric_input__square_kernel.py",
+   "sha256": "02bb0b2e7744eb4c7d6576e135400b03da21efa4b999cef2ab4e5a44f49fd295",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     32,
+     512,
+     1024
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 73,
+   "name": "73_conv_transposed_3D_asymmetric_input_square_kernel__strided_padded__grouped.py",
+   "sha256": "4622db3c59f819c43af8ac286c1e5b52d5464d0a502745688fe07c5cac087a9a",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     4,
+     32,
+     32,
+     64,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 74,
+   "name": "74_conv_transposed_1D_dilated.py",
+   "sha256": "25c5106ef9f520916e0d8e778aad984fc6e88008951f0c9458f90dec80976e5e",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     32,
+     32,
+     131072
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 79,
+   "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+   "sha256": "9e1baebd13c14f9b6883023e6ca7881f8d95aa529f01b4c95e54ad713295cc89",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     131072
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 80,
+   "name": "80_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py",
+   "sha256": "4706128a7dfef02da3d2ebb72874eb81db833c6b6369b5413d40985e8ad0ea39",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     8,
+     32,
+     512,
+     512
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 81,
+   "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py",
+   "sha256": "8f292796522673552a00abd3f89843964ea9e60b06770c4554c9cba602c3499e",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     64,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 86,
+   "name": "86_conv_depthwise_separable_2D.py",
+   "sha256": "cee48ffdb13900385835c6390154a3886bd9ad8b84154ae1d37f0148cd8feabe",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     64,
+     512,
+     512
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 87,
+   "name": "87_conv_pointwise_2D.py",
+   "sha256": "5608fbde926998ce10992790b9c1b09a15481cbd005472b0ad54d70db41eb1d8",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     64,
+     1024,
+     1024
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 10,
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "sha256": "a8f0fab54e125017083473ddee3bcff6546b4eda28ba98cacbebfbe14ae8130b",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "sha256": "e10fa44d0dbc6f6d9b7fff411dae2730502c2b15236d9ec1097e7deff37f1981",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     512,
+     64,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 14,
+   "name": "14_Gemm_Divide_Sum_Scaling.py",
+   "sha256": "8bd6a36d6dafc8916d9b47d413f668fb7a4c25444378717a4c09f495b3891cd2",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     1024,
+     8192
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 15,
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "sha256": "43f63a8c7edfdde89349af7fb8c8820a73586cb28d6057c46d5e562f374cef6a",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     16,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 16,
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "sha256": "3a5a97178dad5b980b33f35b7712826a08a92a5fd8a486a22cdabc84b97dcc15",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "sha256": "bf60129922d425401714b89cf7568b2b6a793ab4303273b24d1d00ed41ed3565",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "sha256": "b7b68e7498c80dfe9491981ef97feb07aa684ce7229943d2cc701fdb83fb509c",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "sha256": "45ee3a3db038396c982207b36812086bf1b94472ebbf229c5e76c5ea0b90f89f",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 20,
+   "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+   "sha256": "d5977ca8e549aac43aa5b4fd78dcbfc11784961891668ed5008fb0978d3e4a61",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 25,
+   "name": "25_Conv2d_Min_Tanh_Tanh.py",
+   "sha256": "15e3e645a6012d772f1197e988d8a0ea4f191ad2459229fecdbe3f1d9ae344b3",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     16,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 26,
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "sha256": "807660889baed4d0c4abade85efaec7f9c1c0c2897b812a281c6f8d0d3748852",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     32,
+     16,
+     16,
+     16
+    ],
+    [
+     128,
+     64,
+     32,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 27,
+   "name": "27_Conv3d_HardSwish_GroupNorm_Mean.py",
+   "sha256": "29f0c5f4ddc5b3b7db30e61402fcb6aee535e03274b616a11218893a7c7546bb",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     1024,
+     3,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 2,
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "sha256": "2b69e31d12d28d291fb5b56634176269ba6513e8d240fc01d6f8a7b706abc109",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "sha256": "c66711246404f71123a6edf5ddcd5c0a01e2cd986725d21401424ca0669c85a5",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "sha256": "61653138241c49110250399f1544bf07db3eafa939ed6dbdab77d7f96c0e76e7",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "sha256": "81095e0048e53905573b62f7e2bb37b77505a9fe4913fd8fe736669ffce3f23c",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     32,
+     32,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 35,
+   "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+   "sha256": "40a9db82d8b092243d85dce2406c29c087f3bccb371019f8b89a68eb84769b4b",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "sha256": "43613691d1dec5ccfab8b70311ec83621c1f305ecceea490a053859d3c5b10a5",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     32,
+     32,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 46,
+   "name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py",
+   "sha256": "b52e744528e32863da06d5a713a9932fc51798c93ee252b57fbde10d769bc0ce",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 47,
+   "name": "47_Conv3d_Mish_Tanh.py",
+   "sha256": "dad33b133cc3a085e46d7237887e872c4c7c05dd34b48d742f6edabc87aa8b44",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     32,
+     32,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 48,
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "sha256": "a2f6bc6b97dfff819695956bdfb21f3a1c6873f81eb6c31e19377b1079a0a157",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     3,
+     16,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 4,
+   "name": "4_Conv2d_Mish_Mish.py",
+   "sha256": "7a234db325da9476ea44646c12e54dab1a84d8d16d993fa1061564e7f5ec0afa",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 52,
+   "name": "52_Conv2d_Activation_BatchNorm.py",
+   "sha256": "e9b0070822d17b3ba2e80c05f20e8bfd70bcde2f92a21d6d6ef811d8f4ddc898",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     128,
+     128
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "sha256": "863895c0021967f1c4976bbe0f7c408a6d3e19c92e65255e13c214978c2e67d8",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 5,
+   "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+   "sha256": "442f35521753e48196379d5a4659d13d979817fd605cfb1a1a205b536faa90cc",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     32,
+     64,
+     256,
+     256
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "sha256": "6ba34e37873d2f6221865d43dc9e73fe1b0f8db4b5ad82f2d9071a38beae9a22",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     64,
+     32,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 74,
+   "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+   "sha256": "7d05e9bcc2a444487b190089498e25fdcfd236ea00b844a5459ac13ce8121833",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     16,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 77,
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "sha256": "cc3dcfba9cd5526d515917bbae7ee2af7d7694322a91a96a4461e73ec8a6278b",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     16,
+     64,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "sha256": "9355597767e42b73adda3ce5f8d60d70a4d8cd823438b782c88b1270d91a3e2d",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     3,
+     16,
+     32,
+     32
+    ]
+   ]
+  },
+  {
+   "level": 2,
+   "problem_id": 93,
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "sha256": "3f9c3e542afa320508390c00b28bb407b3999caa919a5885bbd03e2c8f1df547",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     128,
+     64,
+     64,
+     64
+    ]
+   ]
+  },
+  {
+   "level": 1,
+   "problem_id": 76,
+   "name": "76_conv_standard_1D_dilated_strided__.py",
+   "sha256": "83736e4c38632e0f72bcba6b3b74065b2dba668913e1b1161f9b5ad8b37e64e3",
+   "init_input_shapes": [],
+   "input_shapes": [
+    [
+     64,
+     64,
+     524280
+    ]
+   ]
+  }
+ ]
+}
