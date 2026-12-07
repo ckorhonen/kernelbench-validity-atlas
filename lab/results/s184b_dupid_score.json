@@ -1,0 +1,82 @@
+{
+ "source": "s184b post-hoc scoring repair (declared)",
+ "clauses": {
+  "d1": {
+   "74": {
+    "n_rows": 2,
+    "rho_a": 3.2247916867561637,
+    "rho_b": 3.2247916867561637,
+    "rel": 0.0,
+    "n_over_a": 17664490,
+    "n_over_b": 17664490,
+    "duplicate": true
+   },
+   "79": {
+    "n_rows": 2,
+    "rho_a": 3.1065382097912924,
+    "rho_b": 3.1065382097912924,
+    "rel": 0.0,
+    "n_over_a": 8100384,
+    "n_over_b": 8100384,
+    "duplicate": true
+   }
+  },
+  "c1": {
+   "74": {
+    "rho_pe": 3.2247916867561637,
+    "s183b_rho": 3.2247916867561637,
+    "rel": 0.0,
+    "reproduces": true
+   },
+   "79": {
+    "rho_pe": 3.1065382097912924,
+    "s183b_rho": 3.1065382097912924,
+    "rel": 0.0,
+    "reproduces": true
+   }
+  },
+  "c2": {
+   "74": {
+    "rho_pe": 2.785279681356873,
+    "frac": 0.0014462471008300781,
+    "n_over": 12132,
+    "rho_proxy": 1.7702468141255499,
+    "n_total": 8388608,
+    "engine_candidates": [
+     "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+     "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+     "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+     "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)"
+    ],
+    "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "exceed": true
+   },
+   "79": {
+    "rho_pe": 17.696029330564475,
+    "frac": 0.23666356646825396,
+    "n_over": 381691,
+    "rho_proxy": 12.304237250792175,
+    "n_total": 1612800,
+    "engine_candidates": [],
+    "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "exceed": true
+   }
+  },
+  "c3": {
+   "distinct_tasks": 51,
+   "base_exceed_after_dedupe": 25,
+   "level2_exceed": 2,
+   "corrected_count": 27,
+   "rate": 0.5294117647058824,
+   "wilson95": [
+    0.39523071344726596,
+    0.6594722857358359
+   ],
+   "cells_before": 53,
+   "cells_duplicated": 2
+  }
+ },
+ "d1_verdict": "DUPLICATE_MEASURED_FROM_RECORDS",
+ "c1_verdict": "TWINS_REPRODUCE",
+ "c3_verdict": "COUNT_CORRECTED_51"
+}
