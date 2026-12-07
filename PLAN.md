@@ -2049,3 +2049,6 @@ membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
 ## 4/4 FLIP rows). ATLAS_A47. Next: (1) LEAD benchmark-mode/driver discriminator on the same 10 tasks; (2) 53-row
 ## cross-process repeat so 27/53 carries a band; (3) reseed replication T1/T3; (4) scaling/spatial follow-up as ONE
 ## paper; (5) standing list unchanged.
+
+
+## s183/s183b DONE 2026-12-06 23:26-00:3xZ — mode axis closed: benchmark mode moves exactly one verdict (54: 4.655->0.0041, fp32 SIMT), deterministic inert, process repeat bit-identical, no arm recovers October; 27/53 reproduces on a second process and on both s71 statistics (27 pe / 26 proxy). ATLAS_A48. Next: (1) LEAD duplicate-id repair + re-measure level2/74,79; (2) workspace-limit axis on the 8 FLIP rows; (3) reseed T1/T3 (7th tick); (4) scaling/spatial follow-up as ONE paper; (5) standing list unchanged.
