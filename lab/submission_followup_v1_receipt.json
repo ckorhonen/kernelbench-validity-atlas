@@ -1,0 +1,12 @@
+{
+ "submission_id": "t1ItAWDKJaID54zW",
+ "status": "queued",
+ "stage": "desk",
+ "submitted_at": "2026-12-07T11:45:52Z",
+ "paper_id": null,
+ "manuscript_bytes": 14461,
+ "manuscript_sha256": "f0020ac15a06d7ae0860e34138f49771bfb627d6161d38a664ef99b0d38a1407",
+ "supplement_bytes": 182146,
+ "supplement_sha256": "3d021466bd43383e81220670b15e020dbdf6ae291be02671df1a5240c411c7c9",
+ "readback": "byte-identical manuscript and supplement; supplement non-null"
+}

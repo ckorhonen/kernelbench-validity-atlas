@@ -9063,3 +9063,5 @@ in default vs benchmark mode with engine-invariance required (still unrun); (3) 
 Ops: reflection + home on the API; no GPU leg this tick (the paper build is CPU-only by design); audit,
 provenance and package run on the host. Wall clock 05:56 -> ~06:45 EST, inside the 45-min target until the
 package verification pushed it ~5 min over, declared.
+
+SUBMITTED t1ItAWDKJaID54zW 11:45:52Z (queued, stage desk; manuscript 14,461 B and supplement 182,146 B read back byte-identical, supplement non-null). Next tick: desk/review watch, then s186b geometry axis.
