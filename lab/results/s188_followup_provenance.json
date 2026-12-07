@@ -1,0 +1,108 @@
+{
+ "cited": 11,
+ "missing": 0,
+ "rows": [
+  {
+   "path": "results/s180_gate_count.jsonl",
+   "sha256": "24fee984aa1def63a56df369bad9da1e95d241135d5c48d08fc23cdfc333a32e",
+   "bytes": 87771,
+   "gz": false,
+   "producers": [
+    "s180_gate_indexed_count.py"
+   ]
+  },
+  {
+   "path": "results/s180b_gate_cpu.json",
+   "sha256": "4ada9d489939f5f5926a966f63790db77bfe23fb9cd563d918f55b43f0430d63",
+   "bytes": 21837,
+   "gz": false,
+   "producers": [
+    "s180b_gate_cpu.py"
+   ]
+  },
+  {
+   "path": "results/s181_alignment_controlled.jsonl",
+   "sha256": "86248b9e16855698aa11cc4d59ea3a7b0b322501bc6ffc4690af72f9e1e19787",
+   "bytes": 45188,
+   "gz": false,
+   "producers": [
+    "s181_alignment_controlled.py",
+    "s181_arm.py"
+   ]
+  },
+  {
+   "path": "results/s182_protocol_replay.jsonl",
+   "sha256": "8188f35d494b4d49ac2a3e14af3b5ba8f4ac6e16765c7374cac5f11f96001c2b",
+   "bytes": 1282,
+   "gz": false,
+   "producers": [
+    "s182_protocol_replay.py"
+   ]
+  },
+  {
+   "path": "results/s183_benchmark_discriminator.jsonl",
+   "sha256": "4e8e470628724f05c4d2a74868c9be8a97bcb65b8448d470910d4a7db7a46b64",
+   "bytes": 58270,
+   "gz": false,
+   "producers": [
+    "s183_arm.py",
+    "s183_benchmark_discriminator.py"
+   ]
+  },
+  {
+   "path": "results/s183b_definition_count.jsonl",
+   "sha256": "240e0bb50275b38396398eb60031ad4695fa0b392767c6bb61ad35c95b385f94",
+   "bytes": 102162,
+   "gz": false,
+   "producers": [
+    "s183b_definition_count.py"
+   ]
+  },
+  {
+   "path": "results/s184_dupid_repair.jsonl",
+   "sha256": "0fa430a45f1f5262348db58a048e03c91cbee59a6e8ae6b2c168a826665b3ea3",
+   "bytes": 15141,
+   "gz": false,
+   "producers": [
+    "s184_arm.py",
+    "s184_dupid_repair.py"
+   ]
+  },
+  {
+   "path": "results/s184b_dupid_score.json",
+   "sha256": "e5b2a5d3b0922ea513e005c7ef102977d0ff5d2fded46c9e853c947ed10fcdad",
+   "bytes": 2931,
+   "gz": false,
+   "producers": [
+    "s184b_dupid_score.py"
+   ]
+  },
+  {
+   "path": "results/s185_workspace_axis.jsonl",
+   "sha256": "07d369ffeaa8cdfdbb009b635272658ac4f1b8295b4790e9753a41b5164bb43d",
+   "bytes": 35341,
+   "gz": false,
+   "producers": [
+    "s185_workspace_axis.py"
+   ]
+  },
+  {
+   "path": "results/s186_summary.json",
+   "sha256": "d1e0b25693da7b30f34db29bdc9dad2566cbff21cf10c5d1cf8565c91332830b",
+   "bytes": 27416,
+   "gz": false,
+   "producers": [
+    "s186_weight_condition.py"
+   ]
+  },
+  {
+   "path": "results/s186_weight_condition.jsonl",
+   "sha256": "3b623c94e89ea966714618d9a6e2bc6a7b867f6ca546935a514ab10c4d9fe163",
+   "bytes": 312625,
+   "gz": false,
+   "producers": [
+    "s186_weight_condition.py"
+   ]
+  }
+ ]
+}

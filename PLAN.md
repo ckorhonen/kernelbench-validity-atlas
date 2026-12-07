@@ -2085,3 +2085,13 @@ with engine-invariance required; (3) reseed replication T1/T3 (eighth tick, stil
 (4) restate 27/51 distinct tasks wherever 27/53 appears; (5) standing list unchanged (per-draw engine labels, s151 C5,
 cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix);
 (6) 24h-E1/CTA-edge/bt parked.
+
+
+## FOLLOW-UP PAPER BUILT + AUDITED — DONE 2026-12-07 ~06:4xZ (s187-s190; submission follows this commit)
+
+paper/FOLLOWUP_MANUSCRIPT.md (14.4 KB, six sections, one contribution: reference error structure + environment
+locality) with a frozen-conventions audit lab/s187_followup_audit.py regenerating 21/21 cited numbers from
+committed rows (exit 0), provenance s188 (11 cited / 0 missing), package s189 (46 files, expanded 1,377,666 B,
+zip 182,142 B, manifest 46/46 and both CPU gate scripts exit 0 from a fresh unpack). Metadata v1 293 words, all
+numeric tokens verbatim in the manuscript. Reseed T1/T3 deferred ninth tick (declared in limitations); s186b
+geometry axis still unrun. Standing list unchanged; 24h-E1/CTA-edge/bt parked.

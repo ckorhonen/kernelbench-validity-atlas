@@ -1,0 +1,592 @@
+{
+ "n_rows": 200,
+ "classes": {
+  "OTHER": {
+   "n": 61,
+   "k": 6,
+   "rate": 0.0984,
+   "wilson95": [
+    0.0459,
+    0.1984
+   ],
+   "median_frac": 0.0,
+   "max_frac": 0.318336
+  },
+  "TF32_TENSOROP": {
+   "n": 110,
+   "k": 49,
+   "rate": 0.4455,
+   "wilson95": [
+    0.356,
+    0.5386
+   ],
+   "median_frac": 0.0,
+   "max_frac": 0.549516
+  },
+  "FP32_SIMT": {
+   "n": 26,
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.1287
+   ],
+   "median_frac": 0.0,
+   "max_frac": 0.0
+  },
+  "FP64": {
+   "n": 2,
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.6576
+   ],
+   "median_frac": 0.0,
+   "max_frac": 0.0
+  },
+  "CUTLASS": {
+   "n": 1,
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.7935
+   ],
+   "median_frac": 0.0,
+   "max_frac": 0.0
+  }
+ },
+ "cells": {
+  "FP32_SIMT|conv": {
+   "n": 16,
+   "k": 0,
+   "rate": 0.0
+  },
+  "FP32_SIMT|conv_transpose": {
+   "n": 10,
+   "k": 0,
+   "rate": 0.0
+  },
+  "OTHER|": {
+   "n": 6,
+   "k": 0,
+   "rate": 0.0
+  },
+  "OTHER|conv": {
+   "n": 8,
+   "k": 2,
+   "rate": 0.25
+  },
+  "OTHER|conv_transpose": {
+   "n": 6,
+   "k": 4,
+   "rate": 0.6667
+  },
+  "OTHER|elementwise": {
+   "n": 10,
+   "k": 0,
+   "rate": 0.0
+  },
+  "OTHER|other": {
+   "n": 9,
+   "k": 0,
+   "rate": 0.0
+  },
+  "OTHER|pool": {
+   "n": 5,
+   "k": 0,
+   "rate": 0.0
+  },
+  "OTHER|reduction": {
+   "n": 12,
+   "k": 0,
+   "rate": 0.0
+  },
+  "TF32_TENSOROP|conv": {
+   "n": 26,
+   "k": 23,
+   "rate": 0.8846
+  },
+  "TF32_TENSOROP|conv_transpose": {
+   "n": 31,
+   "k": 24,
+   "rate": 0.7742
+  },
+  "TF32_TENSOROP|elementwise": {
+   "n": 6,
+   "k": 0,
+   "rate": 0.0
+  },
+  "TF32_TENSOROP|gemm": {
+   "n": 46,
+   "k": 1,
+   "rate": 0.0217
+  }
+ },
+ "label_integrity": {
+  "confusion": {
+   "TF32_TENSOROP->TF32_TENSOROP": 39,
+   "TF32_TENSOROP->FP32_SIMT": 7,
+   "TF32_TENSOROP->DGRAD_OTHER": 2,
+   "TF32_TENSOROP->OTHER": 1,
+   "OTHER->OTHER": 6
+  },
+  "exceeding_rows": [
+   {
+    "problem_id": 54,
+    "name": "54_conv_standard_3D__square_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_a",
+    "frac": 0.17463461840798186
+   },
+   {
+    "problem_id": 55,
+    "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+    "frac": 0.18309618314363416
+   },
+   {
+    "problem_id": 56,
+    "name": "56_conv_standard_2D__asymmetric_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+    "frac": 0.20340893362450788
+   },
+   {
+    "problem_id": 57,
+    "name": "57_conv_transposed_2D__square_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.18234146720180283
+   },
+   {
+    "problem_id": 58,
+    "name": "58_conv_transposed_3D__asymmetric_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "DGRAD_OTHER",
+    "kernel": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsig",
+    "frac": 0.21269410686728396
+   },
+   {
+    "problem_id": 60,
+    "name": "60_conv_standard_3D__square_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "DGRAD_OTHER",
+    "kernel": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsig",
+    "frac": 0.16147082551214312
+   },
+   {
+    "problem_id": 61,
+    "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "frac": 0.1803635691887887
+   },
+   {
+    "problem_id": 62,
+    "name": "62_conv_standard_2D__square_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.16968637739862596
+   },
+   {
+    "problem_id": 63,
+    "name": "63_conv_standard_2D__square_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.20382926942349644
+   },
+   {
+    "problem_id": 64,
+    "name": "64_conv_transposed_1D.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.1666824185759836
+   },
+   {
+    "problem_id": 65,
+    "name": "65_conv_transposed_2D__square_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.172948810889214
+   },
+   {
+    "problem_id": 66,
+    "name": "66_conv_standard_3D__asymmetric_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+    "frac": 0.1614926511034411
+   },
+   {
+    "problem_id": 67,
+    "name": "67_conv_standard_1D.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.18420993359345197
+   },
+   {
+    "problem_id": 68,
+    "name": "68_conv_transposed_3D__square_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_tn_align4::Params)",
+    "frac": 0.05885721490457396
+   },
+   {
+    "problem_id": 69,
+    "name": "69_conv_transposed_2D__asymmetric_input__asymmetric_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.0606088238778199
+   },
+   {
+    "problem_id": 70,
+    "name": "70_conv_transposed_3D__asymmetric_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.28766223111224914
+   },
+   {
+    "problem_id": 71,
+    "name": "71_conv_transposed_2D__asymmetric_input__square_kernel.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.17153996101364521
+   },
+   {
+    "problem_id": 73,
+    "name": "73_conv_transposed_3D_asymmetric_input_square_kernel__strided_padded__grouped.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.005939423013299808
+   },
+   {
+    "problem_id": 74,
+    "name": "74_conv_transposed_1D_dilated.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.07894833671181266
+   },
+   {
+    "problem_id": 79,
+    "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "OTHER",
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFu",
+    "frac": 0.03820908767690591
+   },
+   {
+    "problem_id": 80,
+    "name": "80_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.16890585746503525
+   },
+   {
+    "problem_id": 81,
+    "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 3.831468967488811e-06
+   },
+   {
+    "problem_id": 86,
+    "name": "86_conv_depthwise_separable_2D.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4>(cutlass_80_tensorop_s1688gemm_128x128_16x5_tn_align4::Params)",
+    "frac": 0.0404776856303215
+   },
+   {
+    "problem_id": 87,
+    "name": "87_conv_pointwise_2D.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "FP32_SIMT",
+    "kernel": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_",
+    "frac": 0.15750349685549736
+   },
+   {
+    "problem_id": 10,
+    "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x6",
+    "frac": 0.015625
+   },
+   {
+    "problem_id": 11,
+    "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_256x64_16x4_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_256x6",
+    "frac": 0.5495157208822178
+   },
+   {
+    "problem_id": 14,
+    "name": "14_Gemm_Divide_Sum_Scaling.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4::Params)",
+    "frac": 0.00390625
+   },
+   {
+    "problem_id": 15,
+    "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.00015786724636090996
+   },
+   {
+    "problem_id": 16,
+    "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.0019033979624509811
+   },
+   {
+    "problem_id": 17,
+    "name": "17_Conv2d_InstanceNorm_Divide.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.518532658560386
+   },
+   {
+    "problem_id": 19,
+    "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x6",
+    "frac": 0.5035473232293357
+   },
+   {
+    "problem_id": 1,
+    "name": "1_Conv2D_ReLU_BiasAdd.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.050970583545918366
+   },
+   {
+    "problem_id": 20,
+    "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, st",
+    "frac": 0.013172179460525513
+   },
+   {
+    "problem_id": 25,
+    "name": "25_Conv2d_Min_Tanh_Tanh.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 2.421879843759688e-07
+   },
+   {
+    "problem_id": 26,
+    "name": "26_ConvTranspose3d_Add_HardSwish.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<ch",
+    "frac": 3.911927342414856e-05
+   },
+   {
+    "problem_id": 27,
+    "name": "27_Conv3d_HardSwish_GroupNorm_Mean.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_k",
+    "frac": 0.4375
+   },
+   {
+    "problem_id": 2,
+    "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.003012910485267639
+   },
+   {
+    "problem_id": 31,
+    "name": "31_Conv2d_Min_Add_Multiply.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.20638873541676508
+   },
+   {
+    "problem_id": 32,
+    "name": "32_Conv2d_Scaling_Min.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.08272802483104966
+   },
+   {
+    "problem_id": 34,
+    "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, ",
+    "frac": 0.31833621487021446
+   },
+   {
+    "problem_id": 35,
+    "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.0004961393918099647
+   },
+   {
+    "problem_id": 3,
+    "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.07713136076927185
+   },
+   {
+    "problem_id": 46,
+    "name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.022049484579711513
+   },
+   {
+    "problem_id": 47,
+    "name": "47_Conv3d_Mish_Tanh.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.06835609777412852
+   },
+   {
+    "problem_id": 48,
+    "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFu",
+    "frac": 4.5365806637431245e-08
+   },
+   {
+    "problem_id": 4,
+    "name": "4_Conv2d_Mish_Mish.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.01703379047627236
+   },
+   {
+    "problem_id": 52,
+    "name": "52_Conv2d_Activation_BatchNorm.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "frac": 0.05670599674331538
+   },
+   {
+    "problem_id": 54,
+    "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_128x64_32x3_nhwc_a",
+    "frac": 0.04106274569971015
+   },
+   {
+    "problem_id": 5,
+    "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.002829329430423036
+   },
+   {
+    "problem_id": 61,
+    "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "frac": 0.33959137279682095
+   },
+   {
+    "problem_id": 74,
+    "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.0009634494781494141
+   },
+   {
+    "problem_id": 77,
+    "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "frac": 0.0078125
+   },
+   {
+    "problem_id": 79,
+    "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFu",
+    "frac": 0.26875248015873016
+   },
+   {
+    "problem_id": 93,
+    "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+    "s105b": "OTHER",
+    "recoded": "OTHER",
+    "kernel": "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<flo",
+    "frac": 7.223095414201183e-09
+   },
+   {
+    "problem_id": 76,
+    "name": "76_conv_standard_1D_dilated_strided__.py",
+    "s105b": "TF32_TENSOROP",
+    "recoded": "TF32_TENSOROP",
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4>(cutlass_80_tensorop_s1688gemm_64x256_16x4_tn_align4::Params)",
+    "frac": 0.18416542922257137
+   }
+  ],
+  "n_exceeding": 55,
+  "n_recoded_tensorop": 39,
+  "n_recoded_not_tensorop": 16
+ },
+ "kills": {
+  "K1_SIMT_FALSIFIER": false,
+  "K2_LABEL_NOT_KEY": true,
+  "C3_VERDICT": "CLASS_STATEMENT_DEMOTED"
+ },
+ "within_class_family_spread": {
+  "OTHER": 0.6667,
+  "TF32_TENSOROP": 0.8846,
+  "FP32_SIMT": 0.0
+ },
+ "class_separation": 0.3471
+}

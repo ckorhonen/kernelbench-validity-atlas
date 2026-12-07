@@ -1,0 +1,134 @@
+{
+ "script": "lab/s187_followup_audit.py",
+ "n_checks": 21,
+ "n_pass": 21,
+ "n_fail": 0,
+ "checks": [
+  {
+   "id": "A01",
+   "pass_": true,
+   "cited": true,
+   "detail": "population_n=53 n_ok=53 dup74/79=True"
+  },
+  {
+   "id": "A02",
+   "pass_": true,
+   "cited": true,
+   "detail": "rate=0.5294 wilson=[0.3952,0.6595]"
+  },
+  {
+   "id": "A03",
+   "pass_": true,
+   "cited": true,
+   "detail": "pe=27 proxy=26 DEFINITION_ROBUST"
+  },
+  {
+   "id": "A04",
+   "pass_": true,
+   "cited": true,
+   "detail": "median=1.0 max=1.034907456610626"
+  },
+  {
+   "id": "A05",
+   "pass_": true,
+   "cited": true,
+   "detail": "{\"torch\": \"2.14.1+cu130\", \"cuda\": \"13.0\", \"cudnn\": 92400, \"device\": \"NVIDIA GB10\", \"sm\": \"12.1\", \"driver\": \"580.159.03\"}"
+  },
+  {
+   "id": "A06",
+   "pass_": true,
+   "cited": true,
+   "detail": "rho_a=4.655213627744845 rho_b=0.0041368088025898 spread=1125.3151523054448"
+  },
+  {
+   "id": "A07",
+   "pass_": true,
+   "cited": true,
+   "detail": "d1_moving_n=0"
+  },
+  {
+   "id": "A08",
+   "pass_": true,
+   "cited": true,
+   "detail": "a1=0/8 engine_varies=0 r1=9/10"
+  },
+  {
+   "id": "A09",
+   "pass_": true,
+   "cited": true,
+   "detail": "engine_changes=0 flips=0"
+  },
+  {
+   "id": "A10",
+   "pass_": true,
+   "cited": true,
+   "detail": "ctrl_proxy=1.9345441561522443 flips=[0.002, 0.0238, 0.0559, 0.031]"
+  },
+  {
+   "id": "A11",
+   "pass_": true,
+   "cited": true,
+   "detail": "counts={'0.0001': 27, '0.001': 0, '0.01': 0, '0.1': 0} pop=55 oct_exceed=55"
+  },
+  {
+   "id": "A12",
+   "pass_": true,
+   "cited": true,
+   "detail": "sep=0.3471 spread=0.8846"
+  },
+  {
+   "id": "A13",
+   "pass_": true,
+   "cited": true,
+   "detail": "n=533729280 frac=0.197788390024246 overlap=0.9999606594789934"
+  },
+  {
+   "id": "A14",
+   "pass_": true,
+   "cited": true,
+   "detail": "frac=0.17931113404670573 overlap=0.9999573897185798 a3=cudnn_disabled_fallback"
+  },
+  {
+   "id": "A15",
+   "pass_": true,
+   "cited": true,
+   "detail": "T1 med=0.19551 T3 med=0.19930"
+  },
+  {
+   "id": "A16",
+   "pass_": true,
+   "cited": true,
+   "detail": "n_rows=225 r2={25:0.4321,32:0.999922}"
+  },
+  {
+   "id": "A17",
+   "pass_": true,
+   "cited": true,
+   "detail": "ratios={\"25\": 2.6049, \"32\": 1.0, \"40\": 1.0, \"95\": 0.9652, \"77\": 1.0}"
+  },
+  {
+   "id": "A18",
+   "pass_": true,
+   "cited": true,
+   "detail": "sigma 1.531041e-05->1.637722e-05 ratio=1.070 rms_C floor=0.0830"
+  },
+  {
+   "id": "A19",
+   "pass_": true,
+   "cited": true,
+   "detail": "within=2.435731994295919 between=3.7195487416467214 G1=False"
+  },
+  {
+   "id": "A20",
+   "pass_": true,
+   "cited": true,
+   "detail": "{\"W1_WEIGHT_KEYED\": false, \"W1_count\": 1, \"W2_ABSOLUTE_FLOOR\": false, \"W2_count\": 0, \"W3_MIXED\": true, \"B1_RELATIVE_INVARIANT\": false, \"B1_count\": 0, \"R1_REDRAW_REPLICATES\": false, \"R1_count\": 2, \"n_scored\": 4, \"E1_engine_constant_all\": true, \"E1_moving\": [], \"falsifier_fired\": false, \"G1_FAMILY_SEPARATION\": false}"
+  },
+  {
+   "id": "A21",
+   "pass_": true,
+   "cited": true,
+   "detail": "cited=11 missing=[]"
+  }
+ ]
+}

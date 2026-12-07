@@ -1,0 +1,1878 @@
+{
+ "prereg_sha": "dbae0a2097812f8033eb9e8eddb2cd4dc803773a09542b3e5b6e64f8e1bbd7bd",
+ "arm_sha": "497fa312319b05fac2df978bdce584e9348998be98e355651b5dda52eef81c00",
+ "population": [
+  {
+   "kind": "FLIP",
+   "problem_id": 4,
+   "op_class": "conv",
+   "n_total": 2048,
+   "s180_rho_1e-4": 0.0015543883158234812,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 1.980826200423961
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 47,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0020158650107617907,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.0859817346753045
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 48,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0006750035303730255,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 0.9315312940584621
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 52,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.0850959186699063
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 16,
+   "op_class": "conv_transpose",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.02463536525614919,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 1.659770478651031
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 17,
+   "op_class": "conv",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.06395681080443016,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 3.2767251134724433
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 2,
+   "op_class": "conv_transpose",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.02469295291735207,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.2515007796578925
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 10,
+   "op_class": "conv_transpose",
+   "n_total": 12582912,
+   "s180_rho_1e-4": 0.03227685382606561,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 0.9063852557432663
+  },
+  {
+   "kind": "CTRL",
+   "problem_id": 61,
+   "op_class": "conv_transpose",
+   "n_total": 110398464,
+   "s180_rho_1e-4": 4.769305041004041,
+   "s180_frac_1e-4": 0.12844788311547523,
+   "recorded_rho_1e-4": 1.9397791935723543
+  },
+  {
+   "kind": "CTRL",
+   "problem_id": 54,
+   "op_class": "conv",
+   "n_total": 244047872,
+   "s180_rho_1e-4": 4.655213627744845,
+   "s180_frac_1e-4": 0.18439280224496282,
+   "recorded_rho_1e-4": 1.9345441561522443
+  }
+ ],
+ "anchors": {
+  "4": {
+   "path": "/tmp/s181_anchors/4.npy",
+   "n": 2048
+  },
+  "47": {
+   "path": "/tmp/s181_anchors/47.npy",
+   "n": 524160
+  },
+  "48": {
+   "path": "/tmp/s181_anchors/48.npy",
+   "n": 524160
+  },
+  "52": {
+   "path": "/tmp/s181_anchors/52.npy",
+   "n": 524160
+  },
+  "16": {
+   "path": "/tmp/s181_anchors/16.npy",
+   "n": 8388608
+  },
+  "17": {
+   "path": "/tmp/s181_anchors/17.npy",
+   "n": 8388608
+  },
+  "2": {
+   "path": "/tmp/s181_anchors/2.npy",
+   "n": 8388608
+  },
+  "10": {
+   "path": "/tmp/s181_anchors/10.npy",
+   "n": 12582912
+  },
+  "61": {
+   "path": "/tmp/s181_anchors/61.npy",
+   "n": 110398464
+  },
+  "54": {
+   "path": "/tmp/s181_anchors/54.npy",
+   "n": 244047872
+  }
+ },
+ "cells": [
+  {
+   "problem_id": 4,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0015543883158234812
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 1.554388315823481e-05
+    }
+   },
+   "wall_s": 5.6
+  },
+  {
+   "problem_id": 4,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4,
+    4
+   ],
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0015543883158234812
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 1.554388315823481e-05
+    }
+   },
+   "wall_s": 5.8
+  },
+  {
+   "problem_id": 4,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8,
+    8
+   ],
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0015543883158234812
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 1.554388315823481e-05
+    }
+   },
+   "wall_s": 5.9
+  },
+  {
+   "problem_id": 4,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12,
+    12
+   ],
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0015543883158234812
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 1.554388315823481e-05
+    }
+   },
+   "wall_s": 5.7
+  },
+  {
+   "problem_id": 47,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0020158650107617907
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 2.0158650107617908e-05
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 47,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0020158650107617907
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 2.0158650107617908e-05
+    }
+   },
+   "wall_s": 5.8
+  },
+  {
+   "problem_id": 47,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0020158650107617907
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 2.0158650107617908e-05
+    }
+   },
+   "wall_s": 5.8
+  },
+  {
+   "problem_id": 47,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0020158650107617907
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 2.0158650107617908e-05
+    }
+   },
+   "wall_s": 5.6
+  },
+  {
+   "problem_id": 48,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006750035303730255
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 6.750035303730255e-06
+    }
+   },
+   "wall_s": 5.5
+  },
+  {
+   "problem_id": 48,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006750035303730255
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 6.750035303730255e-06
+    }
+   },
+   "wall_s": 5.6
+  },
+  {
+   "problem_id": 48,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006750035303730255
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 6.750035303730255e-06
+    }
+   },
+   "wall_s": 5.8
+  },
+  {
+   "problem_id": 48,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006750035303730255
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 6.750035303730255e-06
+    }
+   },
+   "wall_s": 5.7
+  },
+  {
+   "problem_id": 52,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    }
+   },
+   "wall_s": 5.5
+  },
+  {
+   "problem_id": 52,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    }
+   },
+   "wall_s": 5.7
+  },
+  {
+   "problem_id": 52,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    }
+   },
+   "wall_s": 5.7
+  },
+  {
+   "problem_id": 52,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    }
+   },
+   "wall_s": 5.8
+  },
+  {
+   "problem_id": 16,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02463536525614919
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002463536525614919
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4,
+    4
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02463536525614919
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002463536525614919
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8,
+    8
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02463536525614919
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002463536525614919
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12,
+    12
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02463536525614919
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002463536525614919
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.06395681080443016
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006395681080443018
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4,
+    4
+   ],
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.06395681080443016
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006395681080443018
+    }
+   },
+   "wall_s": 1.2
+  },
+  {
+   "problem_id": 17,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8,
+    8
+   ],
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.06395681080443016
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006395681080443018
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12,
+    12
+   ],
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.06395681080443016
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006395681080443018
+    }
+   },
+   "wall_s": 1.2
+  },
+  {
+   "problem_id": 2,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02469295291735207
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002469295291735207
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4,
+    4
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02469295291735207
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002469295291735207
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8,
+    8
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02469295291735207
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002469295291735207
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12,
+    12
+   ],
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.02469295291735207
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0002469295291735207
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.03227685382606561
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0003227685382606562
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4,
+    4
+   ],
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.03227685382606561
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0003227685382606562
+    }
+   },
+   "wall_s": 1.0
+  },
+  {
+   "problem_id": 10,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8,
+    8
+   ],
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.03227685382606561
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0003227685382606562
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12,
+    12
+   ],
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.03227685382606561
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0003227685382606562
+    }
+   },
+   "wall_s": 1.0
+  },
+  {
+   "problem_id": 61,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "gates": {
+    "0.0001": {
+     "n_over": 14180449,
+     "frac": 0.12844788311547523,
+     "rho_max": 4.769305041004041
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04769305041004041
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 61,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "gates": {
+    "0.0001": {
+     "n_over": 14180449,
+     "frac": 0.12844788311547523,
+     "rho_max": 4.769305041004041
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04769305041004041
+    }
+   },
+   "wall_s": 1.4
+  },
+  {
+   "problem_id": 61,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "gates": {
+    "0.0001": {
+     "n_over": 14180449,
+     "frac": 0.12844788311547523,
+     "rho_max": 4.769305041004041
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04769305041004041
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 61,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "gates": {
+    "0.0001": {
+     "n_over": 14180449,
+     "frac": 0.12844788311547523,
+     "rho_max": 4.769305041004041
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04769305041004041
+    }
+   },
+   "wall_s": 1.4
+  },
+  {
+   "problem_id": 54,
+   "arm": "off0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "gates": {
+    "0.0001": {
+     "n_over": 45000671,
+     "frac": 0.18439280224496282,
+     "rho_max": 4.655213627744845
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04655213627744846
+    }
+   },
+   "wall_s": 1.6
+  },
+  {
+   "problem_id": 54,
+   "arm": "off1",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    4
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "gates": {
+    "0.0001": {
+     "n_over": 45000671,
+     "frac": 0.18439280224496282,
+     "rho_max": 4.655213627744845
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04655213627744846
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 54,
+   "arm": "off2",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    8
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "gates": {
+    "0.0001": {
+     "n_over": 45000671,
+     "frac": 0.18439280224496282,
+     "rho_max": 4.655213627744845
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04655213627744846
+    }
+   },
+   "wall_s": 1.6
+  },
+  {
+   "problem_id": 54,
+   "arm": "off3",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    12
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "gates": {
+    "0.0001": {
+     "n_over": 45000671,
+     "frac": 0.18439280224496282,
+     "rho_max": 4.655213627744845
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04655213627744846
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 4,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0,
+    0
+   ],
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0015543883158234812
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 1.554388315823481e-05
+    }
+   },
+   "wall_s": 7.4
+  },
+  {
+   "problem_id": 47,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0020158650107617907
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 2.0158650107617908e-05
+    }
+   },
+   "wall_s": 7.0
+  },
+  {
+   "problem_id": 48,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0006750035303730255
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 6.750035303730255e-06
+    }
+   },
+   "wall_s": 7.3
+  },
+  {
+   "problem_id": 52,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "gates": {
+    "0.0001": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.0
+    }
+   },
+   "wall_s": 6.9
+  },
+  {
+   "problem_id": 61,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "gates": {
+    "0.0001": {
+     "n_over": 14180449,
+     "frac": 0.12844788311547523,
+     "rho_max": 4.769305041004041
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04769305041004041
+    }
+   },
+   "wall_s": 3.4
+  },
+  {
+   "problem_id": 54,
+   "arm": "mem",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "input_ptr_mod16": [
+    0
+   ],
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "gates": {
+    "0.0001": {
+     "n_over": 45000671,
+     "frac": 0.18439280224496282,
+     "rho_max": 4.655213627744845
+    },
+    "0.01": {
+     "n_over": 0,
+     "frac": 0.0,
+     "rho_max": 0.04655213627744846
+    }
+   },
+   "wall_s": 3.3
+  }
+ ],
+ "wall_s": 210.5,
+ "n_cells": 46,
+ "n_ok": 46,
+ "n_error": 0,
+ "r1_reproduction": {
+  "4": {
+   "off0_rho": 0.0015543883158234812,
+   "s180_rho": 0.0015543883158234812,
+   "rel": 0.0
+  },
+  "47": {
+   "off0_rho": 0.0020158650107617907,
+   "s180_rho": 0.0020158650107617907,
+   "rel": 0.0
+  },
+  "48": {
+   "off0_rho": 0.0006750035303730255,
+   "s180_rho": 0.0006750035303730255,
+   "rel": 0.0
+  },
+  "52": {
+   "off0_rho": 0.0,
+   "s180_rho": 0.0,
+   "rel": null
+  },
+  "16": {
+   "off0_rho": 0.02463536525614919,
+   "s180_rho": 0.02463536525614919,
+   "rel": 0.0
+  },
+  "17": {
+   "off0_rho": 0.06395681080443016,
+   "s180_rho": 0.06395681080443016,
+   "rel": 0.0
+  },
+  "2": {
+   "off0_rho": 0.02469295291735207,
+   "s180_rho": 0.02469295291735207,
+   "rel": 0.0
+  },
+  "10": {
+   "off0_rho": 0.03227685382606561,
+   "s180_rho": 0.03227685382606561,
+   "rel": 0.0
+  },
+  "61": {
+   "off0_rho": 4.769305041004041,
+   "s180_rho": 4.769305041004041,
+   "rel": 0.0
+  },
+  "54": {
+   "off0_rho": 4.655213627744845,
+   "s180_rho": 4.655213627744845,
+   "rel": 0.0
+  }
+ },
+ "r1_pass_n": 9,
+ "r1_bar": ">=8/10 within 5%",
+ "r1_verdict": "REPRODUCES",
+ "a1_alignment": {
+  "4": {
+   "kind": "FLIP",
+   "rhos": [
+    0.0015543883158234812,
+    0.0015543883158234812,
+    0.0015543883158234812,
+    0.0015543883158234812
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "47": {
+   "kind": "FLIP",
+   "rhos": [
+    0.0020158650107617907,
+    0.0020158650107617907,
+    0.0020158650107617907,
+    0.0020158650107617907
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "48": {
+   "kind": "FLIP",
+   "rhos": [
+    0.0006750035303730255,
+    0.0006750035303730255,
+    0.0006750035303730255,
+    0.0006750035303730255
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "52": {
+   "kind": "FLIP",
+   "rhos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "spread": 0.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "16": {
+   "kind": "FLIP",
+   "rhos": [
+    0.02463536525614919,
+    0.02463536525614919,
+    0.02463536525614919,
+    0.02463536525614919
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+    ]
+   ]
+  },
+  "17": {
+   "kind": "FLIP",
+   "rhos": [
+    0.06395681080443016,
+    0.06395681080443016,
+    0.06395681080443016,
+    0.06395681080443016
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+    ],
+    [
+     "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+    ],
+    [
+     "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+    ],
+    [
+     "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+    ]
+   ]
+  },
+  "2": {
+   "kind": "FLIP",
+   "rhos": [
+    0.02469295291735207,
+    0.02469295291735207,
+    0.02469295291735207,
+    0.02469295291735207
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+    ]
+   ]
+  },
+  "10": {
+   "kind": "FLIP",
+   "rhos": [
+    0.03227685382606561,
+    0.03227685382606561,
+    0.03227685382606561,
+    0.03227685382606561
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+    ]
+   ]
+  },
+  "61": {
+   "kind": "CTRL",
+   "rhos": [
+    4.769305041004041,
+    4.769305041004041,
+    4.769305041004041,
+    4.769305041004041
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "54": {
+   "kind": "CTRL",
+   "rhos": [
+    4.655213627744845,
+    4.655213627744845,
+    4.655213627744845,
+    4.655213627744845
+   ],
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "engines": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ },
+ "a1_FLIP_moving": 0,
+ "a1_FLIP_n": 8,
+ "a1_CTRL_moving": 0,
+ "a1_CTRL_n": 2,
+ "a1_verdict": "ALIGNMENT_INERT",
+ "a2_engine_varies": 0,
+ "m1_workspace": {
+  "4": {
+   "off0": 0.0015543883158234812,
+   "mem": 0.0015543883158234812,
+   "spread": 1.0,
+   "verdict_flip": false
+  },
+  "47": {
+   "off0": 0.0020158650107617907,
+   "mem": 0.0020158650107617907,
+   "spread": 1.0,
+   "verdict_flip": false
+  },
+  "48": {
+   "off0": 0.0006750035303730255,
+   "mem": 0.0006750035303730255,
+   "spread": 1.0,
+   "verdict_flip": false
+  },
+  "52": {
+   "off0": 0.0,
+   "mem": 0.0,
+   "spread": 0.0,
+   "verdict_flip": false
+  },
+  "61": {
+   "off0": 4.769305041004041,
+   "mem": 4.769305041004041,
+   "spread": 1.0,
+   "verdict_flip": false
+  },
+  "54": {
+   "off0": 4.655213627744845,
+   "mem": 4.655213627744845,
+   "spread": 1.0,
+   "verdict_flip": false
+  }
+ },
+ "m1_verdict": "WORKSPACE_INERT"
+}
