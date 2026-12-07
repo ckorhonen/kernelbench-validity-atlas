@@ -1,0 +1,171 @@
+cell 25 w1 25_Conv2d_Min_Tanh_Tanh.py wsum 384.56 wrms 0.04798
+USDT:2026-12-07 02:44:10 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:10 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:13 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:13 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:16 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:16 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:18 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:18 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:21 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:21 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 25 w025 25_Conv2d_Min_Tanh_Tanh.py wsum 96.1399 wrms 0.01199
+USDT:2026-12-07 02:44:24 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:24 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:26 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:26 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:29 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:29 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:32 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:32 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:34 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:34 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 25 wr 25_Conv2d_Min_Tanh_Tanh.py wsum 390.872 wrms 0.04854
+USDT:2026-12-07 02:44:37 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:37 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:40 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:40 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:42 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:42 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:45 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:45 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:48 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:48 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 25 done 41s
+cell 32 w1 32_Conv2d_Scaling_Min.py wsum 1532.78 wrms 0.02399
+USDT:2026-12-07 02:44:52 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:52 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:55 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:55 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:44:59 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:44:59 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:03 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:03 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:07 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:07 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 32 w025 32_Conv2d_Scaling_Min.py wsum 383.195 wrms 0.005998
+USDT:2026-12-07 02:45:10 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:10 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:14 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:14 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:18 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:18 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:22 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:22 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:25 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:25 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 32 wr 32_Conv2d_Scaling_Min.py wsum 1539.24 wrms 0.02407
+USDT:2026-12-07 02:45:29 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:29 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:33 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:33 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:37 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:37 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:40 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:40 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:44 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:44 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 32 done 97s
+cell 40 w1 40_Matmul_Scaling_ResidualAdd.py wsum 131122 wrms 0.009022
+USDT:2026-12-07 02:45:45 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:45 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:46 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:46 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:46 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:46 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:47 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:47 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:47 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:47 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 40 w025 40_Matmul_Scaling_ResidualAdd.py wsum 32780.6 wrms 0.002256
+USDT:2026-12-07 02:45:48 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:48 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:49 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:49 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:49 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:49 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:50 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:50 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:50 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:50 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 40 wr 40_Matmul_Scaling_ResidualAdd.py wsum 131102 wrms 0.009021
+USDT:2026-12-07 02:45:51 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:51 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:52 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:52 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:52 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:52 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:53 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:53 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:53 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:53 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 40 done 106s
+cell 95 w1 95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py wsum 377243 wrms 0.01264
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:54 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:55 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:55 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:55 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:55 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 95 w025 95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py wsum 94310.9 wrms 0.00316
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:56 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:57 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:57 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 95 wr 95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py wsum 377325 wrms 0.01281
+USDT:2026-12-07 02:45:57 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:57 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:58 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:45:59 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:45:59 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 95 done 111s
+cell 77 w1 77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py wsum 4175.96 wrms 0.01207
+USDT:2026-12-07 02:46:02 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:02 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:05 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:06 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:09 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:09 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:12 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:12 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:16 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:16 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 77 w025 77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py wsum 1043.99 wrms 0.003018
+USDT:2026-12-07 02:46:19 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:19 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:23 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:23 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:26 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:26 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:29 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:30 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:33 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:33 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 77 wr 77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py wsum 4175.13 wrms 0.01207
+USDT:2026-12-07 02:46:36 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:36 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:40 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:40 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:43 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:43 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:47 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:47 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-07 02:46:50 1519468:1519468 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 02:46:50 1519468:1519468 SyncActivityProfilerHandler.cpp:46] profiler_stop
+cell 77 done 163s
+VERDICT {"W1_WEIGHT_KEYED": false, "W1_count": 1, "W2_ABSOLUTE_FLOOR": false, "W2_count": 0, "W3_MIXED": true, "B1_RELATIVE_INVARIANT": false, "B1_count": 0, "R1_REDRAW_REPLICATES": false, "R1_count": 2, "n_scored": 4, "E1_engine_constant_all": true, "E1_moving": [], "falsifier_fired": false, "G1_FAMILY_SEPARATION": false}

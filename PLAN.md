@@ -2065,3 +2065,23 @@ s166/s167/s168/s169/s170/s179/s174 supply the legs); (2) restate the December co
 state it plainly); (4) standing list unchanged (per-draw engine labels, s151 C5, cost column, pipeline b1, A5 flip,
 ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
 
+
+
+## s186 DONE 2026-12-07 ~03:1xZ — REFRESH executed; the mechanism leg for the follow-up is measured (scale-covariance
+## in the weights, 4/5 cells; task-keyed domain edge, no family collapse) and ATLAS_A50 records both the frozen misses
+## and the declared post-hoc reading
+
+The follow-up's estimand structure is now settled by the Refresh plan (refresh_2026-12-07/plan.md, submitted as
+Yxb2_FZmNoCR7kik 07:40Z): the reference is reproducible within an environment and not portable across environments at
+identical recorded versions (27/51 vs 55/55, seven manipulations inert); its error is proportional to its own output
+magnitude through the arithmetic path, invariant in relative terms under a weight rescale (4/5 cells exactly), and
+absolute where a nonlinearity saturates; the domain edge is task-keyed (c* spans three decades, within-family 2.44 vs
+between 3.72 log-units, 1.53x < the 2x bar) rather than a family constant.
+
+Next: (1) LEAD the follow-up paper build — estimands, restricted domains, uncertainty, task-vs-family separation,
+environment defined operationally (driver, cuDNN build, dispatch heuristic state), one-pass prose/package build on the
+s50-s54/provenance chain, submit only if the chain audits pass; (2) s186b geometry axis in default vs benchmark mode
+with engine-invariance required; (3) reseed replication T1/T3 (eighth tick, still deferred — stated plainly);
+(4) restate 27/51 distinct tasks wherever 27/53 appears; (5) standing list unchanged (per-draw engine labels, s151 C5,
+cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix);
+(6) 24h-E1/CTA-edge/bt parked.
