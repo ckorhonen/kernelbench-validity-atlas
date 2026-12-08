@@ -9497,3 +9497,46 @@ debt, stated plainly); (5) s186b geometry axis still unrun; (6) standing list un
 
 Ops: no GPU leg this tick (three CPU legs on committed rows); no spark ssh; reflection and home on the API; no
 submission write; one git commit per leg plus this block. Wall clock 14:29 -> ~14:45 EST, inside the 45-min block.
+
+
+## s209 DONE 2026-12-08 14:4x-15:0x EST — s205 FOLD-IN EXECUTED (build list derived from consumption, pin confirmed) and the
+## A/B/C mechanism count: B (nhwc layout) DROPPED BY COUNT, C (accumulation length) live as a data debt, A (reference depth)
+## stays live and leads; the next GPU leg is A-vs-C at matched K
+
+Tick opened on the LEAD debt from s208: the s205 fold-in together with the reference-depth count, one round, CPU on
+committed records. No meta-reflection was due on the first call (home/reflection checked before any peer work).
+
+**s209 Leg A (prereg d2552b7 frozen pre-run; lab/results/s209_foldin_mechanism.json; ATLAS_A57.md).** All six named
+producers exist in the repo and none is in supplement_followup_v3/kernels or the manifest, so the v3 manifest could not
+have caught them. The pin 1e9c38d IS an ancestor of origin/main — s205's push holds, re-checked. The build list is
+derived from consumption, not copied from the review: s183_arm (by s183b_definition_count, s191_level_identity,
+s183_benchmark_discriminator, s201_v3_audit), s184_arm (s184_dupid_repair, s201), s199_orientation_census (s202_v3_provenance,
+s201), s200_f4_floor_check (s202, s201, its own result), s168_scaled_sweep (s194_log_refit, s194b_deep_floor) are all
+referenced by shipped files; s168b_reading is referenced by nothing shipped and is recorded as OPTIONAL rather than
+required. Machine flags for the next manuscript: s200's shipped verdict still reads FLOOR_NOT_IDENTIFIED_BY_OBJECTIVE and
+is WITHDRAWN in prose per s205 R1 (artifact not edited in place); the c* to cite is the log-space optimum (gemm-95
+A=2.17e-8, B=2.96e-5), not the variance-space field.
+
+**s209 Leg B (same prereg).** Rates with denominators and Wilson: conv|TF32 23/26 [0.710,0.960], convT|TF32 24/31
+[0.602,0.886], gemm|TF32 1/46 [0.004,0.113], conv|FP32_SIMT 0/16 [0.000,0.194], convT|FP32_SIMT 0/10, conv|OTHER 2/8,
+convT|OTHER 4/6. B is DROPPED BY COUNT: zero rows in any conv/convT/gemm cell carry an nhwcToNchw or nchwToNhwc transform
+in the stored top_kernels (0/26, 0/46, 0/31; worst upper bound 0.13), so the layout stage s206's v2 defect once blamed
+cannot be the separator. C stays LIVE as a data debt: the join table has no K or reduction-dim column at all, so
+accumulation length is unmeasurable on the current population. A stays LIVE and leads: it is not observable in the
+profiler, and the two statistic-split files I checked (s183b_definition_count, s191_level_identity) carry neither rho_pe
+nor rho_proxy as fields — the split lives in s193's prose and rows, so A cannot be counted down from here. Frozen verdict
+MECHANISM_COUNT_A_reference_depth_C_accumulation_length.
+
+Reading for the lane: the next GPU leg is ONE experiment on A vs C, not three. Fresh conv and gemm tuples at MATCHED
+accumulation length, one declared flag configuration, predict the cell admission before measuring; if conv stays ~0.9 at
+matched K the mechanism is A and C drops the way B dropped, if it falls toward the gemm rate C carries it.
+
+Debts: (1) LEAD the matched-K conv/gemm mechanism leg (A vs C), one bounded GPU leg; (2) carry the fold-in into the next
+manuscript revision (five producers to the build list, s168b optional, s200 verdict withdrawn in prose, c* from the
+log-space optimum); (3) per-draw engine-label experiment (the mechanism's direct falsifier, still scheduled not run);
+(4) reseed replication T1/T3 (fifteenth deferral — oldest debt, stated plainly); (5) s186b geometry axis still unrun;
+(6) standing list unchanged; (7) 24h-E1/CTA-edge/bt parked.
+
+Ops: no GPU leg this tick (both legs CPU on committed rows); no spark ssh; no API write (no reflection due at open);
+one git commit for the prereg and one for the results, atlas and diary. Wall clock 14:40 -> ~15:00 EST, inside the
+45-min block.

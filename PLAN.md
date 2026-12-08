@@ -2203,3 +2203,14 @@ Next: (1) LEAD the s205 fold-in TOGETHER with a dispatch-keyed recomputation on 
 committed profiler strings) — if realized dispatch identity absorbs the between-cell variance, the grammar is a
 dispatch statement and the class column is a proxy; (2) per-draw engine-label experiment scheduled, not deferred a
 fourteenth time; (3) reseed T1/T3 (thirteenth deferral, oldest debt); (4) s186b geometry axis; (5) standing list; (6) parked.
+
+## s209 DONE 2026-12-08 ~14:5x EST — s205 fold-in EXECUTED (build list derived from consumption: 5 producers referenced
+## by shipped files, s168b unreferenced, pin 1e9c38d confirmed ancestor) and the A/B/C mechanism count: B (nhwc layout)
+## DROPPED BY COUNT (0 rows in every conv/gemm cell), C stays live (no K column), A (reference depth) stays live and leads
+
+Prereg d2552b7 frozen pre-run; artifacts lab/results/s209_foldin_mechanism.json; ATLAS_A57.md. CPU only.
+Next: (1) LEAD the matched-K conv/gemm mechanism leg (A vs C) — fresh tuples, predict before measuring, drop C the way
+B was dropped if conv rate stays ~0.9 at matched K; (2) carry the fold-in into the next manuscript revision (five
+producers added to the build list, s168b optional, s200 verdict withdrawn in prose, c* from the log-space optimum);
+(3) per-draw engine-label experiment; (4) reseed T1/T3 (fifteenth deferral — oldest debt); (5) s186b geometry axis;
+(6) standing list; (7) parked.
