@@ -1,0 +1,36 @@
+{
+ "script": "lab/s200_f4_floor_check.py",
+ "question": "F4: is the gemm-95 intercept identified, or a grid artifact?",
+ "V1_reproduce": {
+  "ok": true,
+  "A": 2.1655941173613428e-08,
+  "B": 2.9630004192561113e-05,
+  "rms": 0.004747356182521771
+ },
+ "V2_A_0995": {
+  "A": 2.154766146774536e-08,
+  "B_refit": 2.9639779138269912e-05,
+  "rms": 0.003202006262483662,
+  "delta_rms": -0.0015453499200381087,
+  "defect_confirmed": true
+ },
+ "V3_A_1005": {
+  "A": 2.1764220879481492e-08,
+  "B_refit": 2.9620310870219677e-05,
+  "rms": 0.006427702454314278,
+  "delta_rms": 0.001680346271792507,
+  "defect_confirmed": false
+ },
+ "V4_profile": {
+  "lo": 2.1655941173613428e-08,
+  "hi": 2.165594117361343e-08,
+  "includes_zero": false,
+  "degenerate": true
+ },
+ "V5_rel_rms_change_per_half_pct": [
+  0.32551800636480305,
+  0.35395411828988066
+ ],
+ "verdict": "FLOOR_NOT_IDENTIFIED_BY_OBJECTIVE",
+ "reading": "a 0.5% move in A re-fits B and LOWERS the objective, so the scan's interval is a grid band, not an identified intercept; the paper states a band and in-sample agreement, not a CI"
+}

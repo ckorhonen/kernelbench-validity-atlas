@@ -35,7 +35,6 @@ if not os.path.isdir(RES):
 b = json.load(open(os.path.join(RES, "s194b_deep_floor.json")))
 h = [x for x in b["H2_deep_refit"] if x["pid"] == 95][0]
 scales = h["scales"]
-sigma = [h["H1_H3"] and None]  # placeholder, replaced below
 # the rung sigmas live in the H1_H3 entry for pid 95
 h1 = [x for x in b["H1_H3"] if x["pid"] == 95][0]
 sigma = h1["sigma"]
