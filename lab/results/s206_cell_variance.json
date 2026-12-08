@@ -1,0 +1,422 @@
+{
+ "script": "lab/s206_cell_variance.py",
+ "prereg": "docstring, frozen before run",
+ "L1_label_integrity": {
+  "n_labelled": 200,
+  "n_disagree": 3,
+  "disagreement_rate": 0.015,
+  "examples": [
+   {
+    "level": 1,
+    "pid": 96,
+    "name": "96_HuberLoss.py",
+    "recorded": "FP64",
+    "derived": "OTHER",
+    "had_arith_stage": false,
+    "top": "void at::native::vectorized_elementwise_kernel<4, at::native::smooth_l1_kernel_cuda(at::Te"
+   },
+   {
+    "level": 2,
+    "pid": 54,
+    "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+    "recorded": "TF32_TENSOROP",
+    "derived": "OTHER",
+    "had_arith_stage": false,
+    "top": "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::Tenso"
+   },
+   {
+    "level": 1,
+    "pid": 34,
+    "name": "34_InstanceNorm.py",
+    "recorded": "FP64",
+    "derived": "OTHER",
+    "had_arith_stage": false,
+    "top": "void at::native::batch_norm_transform_input_kernel<float, float, float, true, int>(torch::"
+   }
+  ],
+  "verdict": "LABELS_ACCEPTABLE"
+ },
+ "L2_recorded": {
+  "label": "recorded_configuration",
+  "n": 186,
+  "n_cells": 20,
+  "n_multi_cells": 15,
+  "eta2": 0.7360020361940327,
+  "within_var_log10": 1.8885685555350449,
+  "between_var_of_cell_means_log10": 2.1986269598541335,
+  "between_over_within": 1.1641764093817855,
+  "cells": {
+   "other|OTHER": {
+    "n": 8,
+    "mean_log10_rho": -3.5550332715993807
+   },
+   "elementwise|TF32_TENSOROP": {
+    "n": 6,
+    "mean_log10_rho": -1.7558357422899742
+   },
+   "gemm|OTHER": {
+    "n": 1,
+    "mean_log10_rho": -3.826741484259459
+   },
+   "gemm|TF32_TENSOROP": {
+    "n": 45,
+    "mean_log10_rho": -1.8436587213554656
+   },
+   "elementwise|OTHER": {
+    "n": 7,
+    "mean_log10_rho": -3.466078620633645
+   },
+   "softmax|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -5.5899764144827
+   },
+   "norm|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -2.6124084228137585
+   },
+   "pool|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -2.9599175645913514
+   },
+   "reduction|OTHER": {
+    "n": 8,
+    "mean_log10_rho": -2.258011379700616
+   },
+   "conv|FP32_SIMT": {
+    "n": 16,
+    "mean_log10_rho": -2.656842418222344
+   },
+   "conv|TF32_TENSOROP": {
+    "n": 26,
+    "mean_log10_rho": 0.1639301707899849
+   },
+   "conv_transpose|TF32_TENSOROP": {
+    "n": 30,
+    "mean_log10_rho": -0.02454291688567892
+   },
+   "conv_transpose|FP32_SIMT": {
+    "n": 10,
+    "mean_log10_rho": -3.0749715205155317
+   },
+   "conv|OTHER": {
+    "n": 7,
+    "mean_log10_rho": -2.0702340215582407
+   },
+   "other|FP64": {
+    "n": 1,
+    "mean_log10_rho": -5.051733126338255
+   },
+   "attention|CUTLASS": {
+    "n": 1,
+    "mean_log10_rho": -2.509626146271672
+   },
+   "conv_transpose|OTHER": {
+    "n": 6,
+    "mean_log10_rho": -1.0298129467347112
+   },
+   "|FP64": {
+    "n": 1,
+    "mean_log10_rho": -2.736958990626183
+   },
+   "|OTHER": {
+    "n": 6,
+    "mean_log10_rho": -3.928365614373345
+   },
+   "|TF32_TENSOROP": {
+    "n": 1,
+    "mean_log10_rho": 0.2637240934821178
+   }
+  },
+  "verdict": null
+ },
+ "L3_restricted": {
+  "label": "single_kernel_instance_subset",
+  "n": 32,
+  "n_cells": 13,
+  "n_multi_cells": 8,
+  "eta2": 0.7064469127294049,
+  "within_var_log10": 1.6888523824286483,
+  "between_var_of_cell_means_log10": 1.5154536070258346,
+  "between_over_within": 0.8973274531232516,
+  "cells": {
+   "elementwise|TF32_TENSOROP": {
+    "n": 4,
+    "mean_log10_rho": -1.7515145153936231
+   },
+   "gemm|OTHER": {
+    "n": 1,
+    "mean_log10_rho": -3.826741484259459
+   },
+   "gemm|TF32_TENSOROP": {
+    "n": 4,
+    "mean_log10_rho": -1.563645338806176
+   },
+   "elementwise|OTHER": {
+    "n": 5,
+    "mean_log10_rho": -3.337843485983586
+   },
+   "softmax|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -5.5899764144827
+   },
+   "other|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -3.2406446372403876
+   },
+   "norm|OTHER": {
+    "n": 1,
+    "mean_log10_rho": -1.9053515145974387
+   },
+   "pool|OTHER": {
+    "n": 2,
+    "mean_log10_rho": -2.9599175645913514
+   },
+   "reduction|OTHER": {
+    "n": 4,
+    "mean_log10_rho": -2.6746378654268286
+   },
+   "conv|FP32_SIMT": {
+    "n": 1,
+    "mean_log10_rho": -2.7059093067558777
+   },
+   "conv|OTHER": {
+    "n": 4,
+    "mean_log10_rho": -2.9857750752790393
+   },
+   "conv|TF32_TENSOROP": {
+    "n": 1,
+    "mean_log10_rho": 0.28600741413640624
+   },
+   "|OTHER": {
+    "n": 1,
+    "mean_log10_rho": -2.569988637823602
+   }
+  },
+  "verdict": null
+ },
+ "L4_rates": {
+  "other|OTHER": {
+   "n": 9,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.2991527535509594
+   ],
+   "conditional": "of 9 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "elementwise|TF32_TENSOROP": {
+   "n": 6,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.3903430336530645
+   ],
+   "conditional": "of 6 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "gemm|OTHER": {
+   "n": 1,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.7934567085261071
+   ],
+   "conditional": "of 1 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "gemm|TF32_TENSOROP": {
+   "n": 46,
+   "exceed_strict": 1,
+   "exceed_bench": 0,
+   "rate_strict": 0.021739130434782608,
+   "wilson_strict": [
+    0.0038477551112426345,
+    0.11335554494333024
+   ],
+   "conditional": "of 46 tasks in this cell measured at the strict gate, 1 exceed"
+  },
+  "elementwise|OTHER": {
+   "n": 10,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.2775401687666166
+   ],
+   "conditional": "of 10 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "softmax|OTHER": {
+   "n": 2,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.6576280471103807
+   ],
+   "conditional": "of 2 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "norm|OTHER": {
+   "n": 2,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.6576280471103807
+   ],
+   "conditional": "of 2 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "pool|OTHER": {
+   "n": 5,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.43449149475208104
+   ],
+   "conditional": "of 5 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "reduction|OTHER": {
+   "n": 12,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.2425007574992425
+   ],
+   "conditional": "of 12 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "conv|FP32_SIMT": {
+   "n": 16,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.19361341827271994
+   ],
+   "conditional": "of 16 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "conv|TF32_TENSOROP": {
+   "n": 26,
+   "exceed_strict": 23,
+   "exceed_bench": 0,
+   "rate_strict": 0.8846153846153846,
+   "wilson_strict": [
+    0.7102370691310166,
+    0.959968281788505
+   ],
+   "conditional": "of 26 tasks in this cell measured at the strict gate, 23 exceed"
+  },
+  "conv_transpose|TF32_TENSOROP": {
+   "n": 31,
+   "exceed_strict": 24,
+   "exceed_bench": 0,
+   "rate_strict": 0.7741935483870968,
+   "wilson_strict": [
+    0.6018723994130262,
+    0.8860500840550121
+   ],
+   "conditional": "of 31 tasks in this cell measured at the strict gate, 24 exceed"
+  },
+  "conv_transpose|FP32_SIMT": {
+   "n": 10,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.2775401687666166
+   ],
+   "conditional": "of 10 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "conv|OTHER": {
+   "n": 8,
+   "exceed_strict": 2,
+   "exceed_bench": 0,
+   "rate_strict": 0.25,
+   "wilson_strict": [
+    0.07147768885802763,
+    0.5907301208974108
+   ],
+   "conditional": "of 8 tasks in this cell measured at the strict gate, 2 exceed"
+  },
+  "other|FP64": {
+   "n": 1,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.7934567085261071
+   ],
+   "conditional": "of 1 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "attention|CUTLASS": {
+   "n": 1,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.7934567085261071
+   ],
+   "conditional": "of 1 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "conv_transpose|OTHER": {
+   "n": 6,
+   "exceed_strict": 4,
+   "exceed_bench": 0,
+   "rate_strict": 0.6666666666666666,
+   "wilson_strict": [
+    0.29998832134152864,
+    0.9032306674407831
+   ],
+   "conditional": "of 6 tasks in this cell measured at the strict gate, 4 exceed"
+  },
+  "|FP64": {
+   "n": 1,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.7934567085261071
+   ],
+   "conditional": "of 1 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "|OTHER": {
+   "n": 6,
+   "exceed_strict": 0,
+   "exceed_bench": 0,
+   "rate_strict": 0.0,
+   "wilson_strict": [
+    0.0,
+    0.3903430336530645
+   ],
+   "conditional": "of 6 tasks in this cell measured at the strict gate, 0 exceed"
+  },
+  "|TF32_TENSOROP": {
+   "n": 1,
+   "exceed_strict": 1,
+   "exceed_bench": 0,
+   "rate_strict": 1.0,
+   "wilson_strict": [
+    0.20654329147389294,
+    1.0
+   ],
+   "conditional": "of 1 tasks in this cell measured at the strict gate, 1 exceed"
+  }
+ },
+ "L5_max_cell_share": 0.23,
+ "verdict": "GRAMMAR_SURVIVES",
+ "reading": "between-cell variance dominates within-cell on both the recorded and the single-kernel-instance subsets; cells separate verdicts and step 2 (held-out prediction) is justified"
+}

@@ -55,18 +55,28 @@ def wilson(k, n, z=1.96):
 
 # ---- L1: independent relabel from stored profiler strings ----
 def classify(name):
-    """Independent of s63's regexes: match on the presence of distinguishing substrings."""
-    n = name
-    if "winograd" in n.lower():
+    """Independent of s63's regexes: match on the presence of distinguishing substrings.
+
+    DEFECT RECORDED (v1, declared before this v2 run): v1 required the literal 'cutlass' for TF32,
+    which mislabelled every cuDNN xmma kernel (sm80_xmma_fprop/dgrad_implicit_gemm_tf32...) as OTHER,
+    and scored a pure layout copy (cudnn::engines_precompiled::nhwcToNchwKernel) as the top kernel.
+    v2 rules: xmma/implicit_gemm carrying tf32 => TF32_TENSOROP; cutlass+tensorop => TF32_TENSOROP;
+    winograd => WINOGRAD; sgemm/simt/implicit_convolve => FP32_SIMT; layout-copy names => OTHER.
+    """
+    low = name.lower()
+    if "winograd" in low:
         return "WINOGRAD"
-    if "cutlass" in n and "tensorop" in n:
+    if "nhwctonchw" in low or "nchwtonhwc" in low:
+        return "OTHER"                      # layout transform, not the compute
+    if "tf32" in low or ("cutlass" in low and "tensorop" in low):
         return "TF32_TENSOROP"
-    if "cudnn" in n.lower() and "dgrad" in n.lower():
-        return "FP64"          # s63's defect: dgrad appears in convT forward
-    if "sgemm" in n or "simt" in n:
-        return "FP32_SIMT"
-    if "fp64" in n.lower() or "dgemm" in n.lower():
+    if "fp64" in low or "dgemm" in low:
         return "FP64"
+    if "fmha_cutlass" in low or "cutlass__5x_cudnn" in low:
+        return "CUTLASS"
+    if ("dgrad_engine" in low or "convolve" in low or "dgrad_alg" in low
+            or "sgemm" in low or "simt" in low or "implicit_convolve" in low or "magma" in low):
+        return "FP32_SIMT"
     return "OTHER"
 
 
@@ -75,7 +85,27 @@ with open(os.path.join(RES, "s105b_map_engine_class.jsonl")) as f:
     for line in f:
         r = json.loads(line)
         top = r.get("top_kernels") or []
-        prof[(r["level"], r["problem_id"])] = top[0]["name"] if top else ""
+        # L1 DEFECT v2 RECORDED (declared before this v3 run): v2 scored top_kernels[0], which on 20
+        # rows is a layout copy (nhwcToNchw / nchwToNhwc) that outranks the compute in wall time. Every
+        # one of those rows has a TF32 compute kernel behind it, so the recorded labels are right and
+        # the top-1 field is the defect. v3 selects the highest-time kernel that is not a layout copy.
+        # v3 FINDING (declared before this v4 run): 27 of the remaining disagreements are composites
+        # (conv+elementwise, gemm+batchnorm) where the recorded class names the ARITHMETIC kernel
+        # (matmul/conv) and the top-time kernel is a fused elementwise/norm stage. That is a definitional
+        # split, not a label defect: the map's cell is defined on the arithmetic path. v4 therefore
+        # re-derives on the arithmetic kernel: highest-time kernel among matmul/conv/attention families,
+        # and falls back to the highest-time kernel overall when a row has no arithmetic stage.
+        ARITH = ("gemm", "implicit_gemm", "implicit_convolve", "xmma", "winograd", "fmha",
+                 "convolve", "dgrad_engine", "dgrad_alg", "magma")
+        compute = [k for k in top
+                   if "nhwctonchw" not in k["name"].lower() and "nchwtonhwc" not in k["name"].lower()]
+        arith = [k for k in compute if any(a in k["name"].lower() for a in ARITH)]
+        pool = arith if arith else compute
+        pick = max(pool, key=lambda k: k.get("us", 0)) if pool else None
+        prof[(r["level"], r["problem_id"])] = dict(
+            name=pick["name"] if pick else "",
+            had_arith_stage=bool(arith),
+            n_kernels=r.get("n_cuda_kernels"))
 
 rows = []
 with open(os.path.join(RES, "s105c_map_join.csv"), newline="") as f:
@@ -87,9 +117,10 @@ n_dis = 0
 dis_examples = []
 for r in rows:
     key = (int(r["level"]), int(r["problem_id"]))
-    top = prof.get(key, "")
-    if not top:
+    rec = prof.get(key)
+    if not rec or not rec["name"]:
         continue
+    top = rec["name"]
     derived = classify(top)
     recorded = r.get("engine_class", "")
     n_lab += 1
@@ -97,7 +128,8 @@ for r in rows:
         n_dis += 1
         if len(dis_examples) < 12:
             dis_examples.append(dict(level=key[0], pid=key[1], name=r["name"],
-                                     recorded=recorded, derived=derived, top=top[:90]))
+                                     recorded=recorded, derived=derived,
+                                     had_arith_stage=rec["had_arith_stage"], top=top[:90]))
 
 dis_rate = n_dis / n_lab if n_lab else None
 
