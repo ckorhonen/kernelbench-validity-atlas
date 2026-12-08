@@ -49,7 +49,7 @@ $O_R$ with the reference denominator, at four gates, plus both aggregate proxies
 
 **The ladder experiment is an input-scale experiment.** This is the correction the review demanded. In
 `s186_weight_condition.py`, `build_weights(mod, seed, wscale)` fixes the parameter set per arm with
-`wscale` in $\{1, 0.25\}$, and `make_input(mod, batch, seed, scale)` draws uniform random tensors and
+`wscale` in {1, 0.25}, and `make_input(mod, batch, seed, scale)` draws uniform random tensors and
 multiplies **the inputs** by the ladder variable $c \in \{1, 2^{-1}, \ldots, 2^{-8}\}$. Two independent
 variables are therefore at work: the input multiplier $c$, and the parameter condition `wscale`, which is
 held fixed within an arm. The producer uses parameter seeds 0 and 7, input seeds 0–2, modified batch sizes,
@@ -88,7 +88,7 @@ D1; Section 3.4 does not rely on it.
 
 ### 3.1 The census at correct identity
 
-At correct identity, **55 of 55 October-exceeding tasks still exceed at $10^{-4}$**: today/October ratio of
+At correct identity, **55 of 55 still exceed at $10^{-4}$**, i.e. every October-exceeding task in the population: today/October ratio of
 the aggregate statistic median 1.0009, range 0.6479–1.2925, 52 of 55 inside $\pm25\%$; repeat control
 bit-identical on 20 of 20 cells. The gate vector is **55/6/0/0** at $10^{-4}/10^{-3}/10^{-2}/10^{-1}$; the
 six $10^{-3}$ rows are all level-2 convolution or convolution-transpose tasks (L2/11 5,188 elements; L2/19
@@ -142,8 +142,8 @@ the parameter rescale while the output RMS at the deepest input rung of the same
 
 Refitting in log space over the 15 cell-arms gives a log-space intercept between 8.8x and 84x below the
 variance-space $A$ recorded by the earlier fit, predicting the bottom rung within 10% on all 15 cell-arms and
-within 5% on 13. The earlier $A$ was an extrapolation from weighting the saturated top: at $c=2^{-8}$ that
-fit over-predicts by 9.13x (conv-32), 3.54x (gemm-95) and 22.89x (conv-25), and 8 of 15 fits over-predict the
+within 5% on 13 of them. The earlier $A$ was an extrapolation from weighting the saturated top: at $c=2^{-8}$ that
+fit over-predicts by 9.13x (conv-32), 3.54x (gemm-95) and 22.89x (conv-25), and 8 of the 15 cell-arm fits over-predict the
 smallest rung by more than 2x, up to 30.13x.
 
 On conv L2/25, $\sigma$ falls to 2.01e-8 at $c=2^{-12}$ — 381x below the variance-space $A$ — with slope

@@ -1,5 +1,5 @@
 {
- "cited": 16,
+ "cited": 19,
  "missing": 0,
  "rows": [
   {
@@ -147,6 +147,31 @@
    "gz": false,
    "producers": [
     "s194b_deep_floor.py"
+   ]
+  },
+  {
+   "path": "results/s199_orientation_census_summary.json",
+   "sha256": "6f4de0800498a69a444da6a1c08bb4863882dd3e21bb98533d4022c68b83763b",
+   "bytes": 105963,
+   "gz": false,
+   "producers": [
+    "s199_orientation_census.py"
+   ]
+  },
+  {
+   "path": "results/s199b_tieout.json",
+   "sha256": "4e7af9795783c3b9ad1162c6303edbe1540ed534c7a8b16f27ab0421567a1be2",
+   "bytes": 335,
+   "gz": false,
+   "producers": []
+  },
+  {
+   "path": "results/s200_f4_floor_check.json",
+   "sha256": "f8397a3ea5882a4cd8d3f7ff79f9c6e18899e5506aa9023b6859cca4efa11064",
+   "bytes": 1077,
+   "gz": false,
+   "producers": [
+    "s200_f4_floor_check.py"
    ]
   }
  ]
