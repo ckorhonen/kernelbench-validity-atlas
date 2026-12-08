@@ -1,0 +1,128 @@
+{
+ "script": "lab/s208_dispatch_key.py",
+ "prereg": "docstring, frozen before run",
+ "L1_coverage": {
+  "n_rows_in_map": 200,
+  "n_scored": 186,
+  "n_no_profiler": 0,
+  "n_no_kernel_string": 0,
+  "n_arith_stage": 123,
+  "n_k2_fallback": 63,
+  "n_composite": 29
+ },
+ "L2_tieout": {
+  "cell_dec": {
+   "label": "recorded_cell_op_class_x_engine_class",
+   "n": 186,
+   "n_groups": 20,
+   "n_multi_groups": 15,
+   "eta2": 0.7360020361940327,
+   "ss_tot": 476.60032377486425,
+   "ss_within": 125.8215150258289,
+   "ss_between": 350.77880874903536,
+   "bic": 559.6559565988762,
+   "k_params": 20,
+   "within_var_log10": 1.8885685555350449,
+   "between_var_of_group_means_log10": 2.1986269598541335,
+   "between_over_within": 1.1641764093817855
+  },
+  "reproduces_s206": true,
+  "s206_eta2": 0.7360020361940327
+ },
+ "L3_dispatch": {
+  "label": "dispatch_key_family_algo_tile_prec",
+  "n": 186,
+  "n_groups": 26,
+  "n_multi_groups": 19,
+  "eta2": 0.5977883366902235,
+  "ss_tot": 476.60032377486425,
+  "ss_within": 191.69420895946624,
+  "ss_between": 284.90611481539804,
+  "bic": 669.3233345327819,
+  "k_params": 26,
+  "within_var_log10": 1.2242178672462123,
+  "between_var_of_group_means_log10": 1.9604177116946924,
+  "between_over_within": 1.6013634207974003
+ },
+ "L4_attribution": {
+  "n_keys": 26,
+  "n_keys_cross_cell": 9,
+  "key_purity": 0.6538461538461539,
+  "joint_dec": {
+   "label": "joint_cell_x_key_multi_only",
+   "n": 186,
+   "n_groups": 43,
+   "n_multi_groups": 35,
+   "eta2": 0.8478696885085598,
+   "ss_tot": 476.60032377486425,
+   "ss_within": 72.50535571279138,
+   "ss_between": 404.0949680620729,
+   "bic": 577.3242001832523,
+   "k_params": 43,
+   "within_var_log10": 0.8418445023056843,
+   "between_var_of_group_means_log10": 2.616327245922872,
+   "between_over_within": 3.1078509614984107
+  },
+  "delta_eta_joint_minus_cell": 0.11186765231452711
+ },
+ "L5_composite": {
+  "n_composite": 29,
+  "composite_rate": {
+   "n": 29,
+   "exceed": 18,
+   "rate": 0.6206896551724138,
+   "wilson": [
+    0.4400222620928496,
+    0.7731220426913266
+   ]
+  },
+  "composite_cell": {
+   "label": "composite_cell",
+   "n": 29,
+   "n_groups": 3,
+   "n_multi_groups": 3,
+   "eta2": 0.8083388085621834,
+   "ss_tot": 39.290982544524326,
+   "ss_within": 7.530556527245984,
+   "ss_between": 31.76042601727834,
+   "bic": 53.298842811587214,
+   "k_params": 3,
+   "within_var_log10": 0.2605237226463524,
+   "between_var_of_group_means_log10": 2.200369620286263,
+   "between_over_within": 8.445947255533241
+  },
+  "composite_key": {
+   "label": "composite_key",
+   "n": 29,
+   "n_groups": 4,
+   "n_multi_groups": 4,
+   "eta2": 0.8118794788766431,
+   "ss_tot": 39.290982544524326,
+   "ss_within": 7.391440111724634,
+   "ss_between": 31.89954243279969,
+   "bic": 56.12539425747839,
+   "k_params": 4,
+   "within_var_log10": 0.21685746013522833,
+   "between_var_of_group_means_log10": 1.7248916618716355,
+   "between_over_within": 7.9540342342662536
+  },
+  "noncomposite_cell": {
+   "label": "noncomposite_cell",
+   "n": 157,
+   "n_groups": 20,
+   "n_multi_groups": 15,
+   "eta2": 0.6983178298313,
+   "ss_tot": 390.8426890797089,
+   "ss_within": 117.91027063613704,
+   "ss_between": 272.93241844357186,
+   "bic": 501.71907904106644,
+   "k_params": 20,
+   "within_var_log10": 1.8905860890244726,
+   "between_var_of_group_means_log10": 2.2327140324512778,
+   "between_over_within": 1.1809639589611816
+  },
+  "composite_carries_effect": true
+ },
+ "verdict": "CELL_DOMINATES",
+ "examples": []
+}

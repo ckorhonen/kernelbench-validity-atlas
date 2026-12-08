@@ -1,0 +1,368 @@
+{
+ "script": "lab/s208b_key_concentration.py",
+ "prereg": "docstring, frozen before run",
+ "M1_nesting": {
+  "n_keys": 26,
+  "n_nested": 17,
+  "n_cross_cell": 9
+ },
+ "M2_cell_entropy": {
+  "other|OTHER": {
+   "n": 8,
+   "n_keys": 3,
+   "shares": [
+    0.75,
+    0.125,
+    0.125
+   ],
+   "H": 0.7356219397587946,
+   "H_norm": 0.6695919455357792,
+   "keys": {
+    "elementwise|vectorized_elementwise||": 6,
+    "elementwise|elementwise_kernel||": 1,
+    "other|softmax||": 1
+   }
+  },
+  "elementwise|TF32_TENSOROP": {
+   "n": 6,
+   "n_keys": 4,
+   "shares": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.16666666666666666,
+    0.16666666666666666
+   ],
+   "H": 1.329661348854758,
+   "H_norm": 0.9591479170272447,
+   "keys": {
+    "gemm|cutlass_80|128x128_32x3|": 2,
+    "gemm|cutlass_80|256x128_16x3|": 2,
+    "gemm|cutlass_80|128x256_16x3|": 1,
+    "gemm|cutlass_80|256x64_16x4|": 1
+   }
+  },
+  "gemm|TF32_TENSOROP": {
+   "n": 45,
+   "n_keys": 5,
+   "shares": [
+    0.5333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.1111111111111111,
+    0.08888888888888889
+   ],
+   "H": 1.3318453216428217,
+   "H_norm": 0.8275220257664678,
+   "keys": {
+    "gemm|cutlass_80|128x128_16x5|": 24,
+    "gemm|cutlass_80|128x256_16x3|": 6,
+    "gemm|cutlass_80|256x128_16x3|": 6,
+    "gemm|cutlass_80|128x128_32x3|": 5,
+    "gemm|cutlass_80|64x256_16x4|": 4
+   }
+  },
+  "elementwise|OTHER": {
+   "n": 7,
+   "n_keys": 2,
+   "shares": [
+    0.8571428571428571,
+    0.14285714285714285
+   ],
+   "H": 0.410116318288409,
+   "H_norm": 0.5916727785823274,
+   "keys": {
+    "elementwise|vectorized_elementwise||": 6,
+    "other|||": 1
+   }
+  },
+  "softmax|OTHER": {
+   "n": 2,
+   "n_keys": 1,
+   "shares": [
+    1.0
+   ],
+   "H": -0.0,
+   "H_norm": 0.0,
+   "keys": {
+    "other|softmax||": 2
+   }
+  },
+  "norm|OTHER": {
+   "n": 2,
+   "n_keys": 2,
+   "shares": [
+    0.5,
+    0.5
+   ],
+   "H": 0.6931471805599453,
+   "H_norm": 1.0,
+   "keys": {
+    "norm|bn_fw_inf||": 1,
+    "norm|||": 1
+   }
+  },
+  "pool|OTHER": {
+   "n": 2,
+   "n_keys": 1,
+   "shares": [
+    1.0
+   ],
+   "H": -0.0,
+   "H_norm": 0.0,
+   "keys": {
+    "other|||": 2
+   }
+  },
+  "reduction|OTHER": {
+   "n": 8,
+   "n_keys": 4,
+   "shares": [
+    0.375,
+    0.25,
+    0.25,
+    0.125
+   ],
+   "H": 1.3208883431493221,
+   "H_norm": 0.9528195311147832,
+   "keys": {
+    "other|||": 3,
+    "reduction|reduce||": 2,
+    "elementwise|elementwise_kernel||": 2,
+    "elementwise|vectorized_elementwise||": 1
+   }
+  },
+  "conv|FP32_SIMT": {
+   "n": 16,
+   "n_keys": 1,
+   "shares": [
+    1.0
+   ],
+   "H": -0.0,
+   "H_norm": 0.0,
+   "keys": {
+    "conv|sgemm||fp32": 16
+   }
+  },
+  "conv|TF32_TENSOROP": {
+   "n": 26,
+   "n_keys": 5,
+   "shares": [
+    0.5,
+    0.2692307692307692,
+    0.07692307692307693,
+    0.07692307692307693,
+    0.07692307692307693
+   ],
+   "H": 1.2917659313389112,
+   "H_norm": 0.8026193004147985,
+   "keys": {
+    "conv|xmma|128x128|tf32": 13,
+    "conv|xmma|128x32|tf32": 7,
+    "conv|xmma|128x16|tf32": 2,
+    "other|||": 2,
+    "gemm|cutlass_80|256x64_16x4|": 2
+   }
+  },
+  "conv_transpose|TF32_TENSOROP": {
+   "n": 30,
+   "n_keys": 4,
+   "shares": [
+    0.7,
+    0.16666666666666666,
+    0.1,
+    0.03333333333333333
+   ],
+   "H": 0.8919307943165984,
+   "H_norm": 0.6433920668883553,
+   "keys": {
+    "dgrad|xmma|128x128|tf32": 21,
+    "other|||": 5,
+    "dgrad|cutlass_tensorop|256x64_16x4|tf32": 3,
+    "dgrad|cutlass_tensorop|128x64_32x3|tf32": 1
+   }
+  },
+  "conv_transpose|FP32_SIMT": {
+   "n": 10,
+   "n_keys": 3,
+   "shares": [
+    0.8,
+    0.1,
+    0.1
+   ],
+   "H": 0.639031859650177,
+   "H_norm": 0.5816718657178868,
+   "keys": {
+    "dgrad|||": 8,
+    "dgrad|dgrad_engine||": 1,
+    "dgrad|dgrad_alg||": 1
+   }
+  },
+  "conv|OTHER": {
+   "n": 7,
+   "n_keys": 2,
+   "shares": [
+    0.7142857142857143,
+    0.2857142857142857
+   ],
+   "H": 0.5982695885852573,
+   "H_norm": 0.8631205685666311,
+   "keys": {
+    "other|||": 5,
+    "elementwise|elementwise_kernel||": 2
+   }
+  },
+  "conv_transpose|OTHER": {
+   "n": 6,
+   "n_keys": 4,
+   "shares": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.16666666666666666,
+    0.16666666666666666
+   ],
+   "H": 1.3296613488547582,
+   "H_norm": 0.9591479170272448,
+   "keys": {
+    "elementwise|vectorized_elementwise||": 2,
+    "other|softmax||": 2,
+    "norm|||": 1,
+    "other|||": 1
+   }
+  },
+  "|OTHER": {
+   "n": 6,
+   "n_keys": 3,
+   "shares": [
+    0.6666666666666666,
+    0.16666666666666666,
+    0.16666666666666666
+   ],
+   "H": 0.8675632284814612,
+   "H_norm": 0.7896900821428474,
+   "keys": {
+    "elementwise|elementwise_kernel||": 4,
+    "norm|elementwise_kernel||": 1,
+    "other|||": 1
+   }
+  }
+ },
+ "M3_within_cell_dispatch_variance": {
+  "other|OTHER": {
+   "n": 8,
+   "n_keys": 3,
+   "var_all": 0.29082668425152103,
+   "var_within_key": 0.3675504178524541,
+   "var_between_key_means": 0.07007856663803179,
+   "dispatch_fraction": 0.240963331196337
+  },
+  "elementwise|TF32_TENSOROP": {
+   "n": 6,
+   "n_keys": 4,
+   "var_all": 0.15882447840292915,
+   "var_within_key": 0.08347534535810827,
+   "var_between_key_means": 0.10891600132154304,
+   "dispatch_fraction": 0.6857633182035644
+  },
+  "gemm|TF32_TENSOROP": {
+   "n": 45,
+   "n_keys": 5,
+   "var_all": 0.3279440608469078,
+   "var_within_key": 0.3019941895199403,
+   "var_between_key_means": 0.09044770855392878,
+   "dispatch_fraction": 0.2758022460304654
+  },
+  "elementwise|OTHER": {
+   "n": 7,
+   "n_keys": 2,
+   "var_all": 0.40733549570274097,
+   "var_within_key": 0.3747191497373085,
+   "var_between_key_means": 0.33274338155911026,
+   "dispatch_fraction": 0.816877942309095
+  },
+  "norm|OTHER": {
+   "n": 2,
+   "n_keys": 2,
+   "var_all": 0.9998589429128423,
+   "var_within_key": null,
+   "var_between_key_means": 0.9998589429128423,
+   "dispatch_fraction": 1.0
+  },
+  "reduction|OTHER": {
+   "n": 8,
+   "n_keys": 4,
+   "var_all": 0.939850469445782,
+   "var_within_key": 0.5286974359456231,
+   "var_between_key_means": 0.7148036052898884,
+   "dispatch_fraction": 0.7605503519207679
+  },
+  "conv|TF32_TENSOROP": {
+   "n": 26,
+   "n_keys": 5,
+   "var_all": 0.11021915859518934,
+   "var_within_key": 0.06356509090098514,
+   "var_between_key_means": 0.03807768609319158,
+   "dispatch_fraction": 0.3454724802703541
+  },
+  "conv_transpose|TF32_TENSOROP": {
+   "n": 30,
+   "n_keys": 4,
+   "var_all": 0.5293130312483136,
+   "var_within_key": 0.6722430554239496,
+   "var_between_key_means": 0.09073952149092795,
+   "dispatch_fraction": 0.17142884481217285
+  },
+  "conv_transpose|FP32_SIMT": {
+   "n": 10,
+   "n_keys": 3,
+   "var_all": 0.3015771889344044,
+   "var_within_key": 0.2303586127684923,
+   "var_between_key_means": 0.4183574936428703,
+   "dispatch_fraction": 1.3872318895241995
+  },
+  "conv|OTHER": {
+   "n": 7,
+   "n_keys": 2,
+   "var_all": 3.312352037634165,
+   "var_within_key": 0.3605390815598362,
+   "var_between_key_means": 6.5906026778241715,
+   "dispatch_fraction": 1.9897047786416704
+  },
+  "conv_transpose|OTHER": {
+   "n": 6,
+   "n_keys": 4,
+   "var_all": 4.68030254754164,
+   "var_within_key": 1.4832104327292175,
+   "var_between_key_means": 3.935894879626264,
+   "dispatch_fraction": 0.8409488146644749
+  },
+  "|OTHER": {
+   "n": 6,
+   "n_keys": 3,
+   "var_all": 4.05462000083971,
+   "var_within_key": 4.988406906150386,
+   "var_between_key_means": 1.3273740049418827,
+   "dispatch_fraction": 0.32737321984969836
+  }
+ },
+ "M4_singleton": {
+  "n_singleton_rows": 7,
+  "singleton_cell": {
+   "label": "singleton_key_rows_cell_model",
+   "n": 7,
+   "n_groups": 6,
+   "n_multi_groups": 1,
+   "eta2": 0.92887482945536,
+   "ss_tot": 9.10298152151641,
+   "ss_within": 0.6474511131825602,
+   "ss_between": 8.45553040833385,
+   "bic": 14.876245391864167,
+   "k_params": 6,
+   "within_var_log10": null,
+   "between_var_of_group_means_log10": null,
+   "between_over_within": null
+  },
+  "full_cell_eta2": 0.7360020361940327,
+  "delta": -0.19287279326132734
+ },
+ "verdict": "UNDETERMINED"
+}
