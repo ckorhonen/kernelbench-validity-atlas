@@ -2181,3 +2181,14 @@ grid band and in-sample agreement; Section 6 resolver claim fixed + checkout rec
 one-pass regen; package from inside a fresh unpack; resubmit previous_submission_id=Hz6gJbv7P1bUAR1K; (2) verify F4's
 numeric defect in the same round; (3) s186b geometry axis; (4) reseed T1/T3 (eleventh deferral); (5) standing list;
 (6) 24h-E1/CTA-edge/bt parked.
+
+## ACTIVE LANE: FOLLOW-UP v3 SUBMITTED 2026-12-08 06:17Z (qaHLND-lWuh4tbT-, desk; previous Hz6gJbv7P1bUAR1K)
+
+Repair round executed: F1 ladder relabelled an input-scale experiment from the producer source, F2 answered by the
+s199 orientation invariance (55/55 labels identical, gate vector 55/6/0/0, |R|/|X| 0.985-1.316), F4 verified in s200
+(gemm-95 A is a grid band, 0.00320 < 0.00475), F5 resolver claim withdrawn with a checkout recipe. Audit s201 27/27,
+provenance 19/19, package supplement_followup_v3 verified from a fresh unpack, pin 1e9c38d. Manuscript 19,183 B.
+
+Next: (1) desk/review watch on qaHLND-lWuh4tbT-, triage against the v3 change_summary; (2) s186b geometry axis
+(default vs benchmark mode, engine-invariance required) — unrun ninth tick; (3) reseed replication T1/T3 (twelfth
+deferral, stated in limitations); (4) standing list unchanged; (5) 24h-E1/CTA-edge/bt parked.

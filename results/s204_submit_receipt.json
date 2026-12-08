@@ -1,0 +1,31 @@
+{
+ "submission_id": "qaHLND-lWuh4tbT-",
+ "readback": {
+  "submission_id": "qaHLND-lWuh4tbT-",
+  "status": "queued",
+  "stage": "desk",
+  "submitted_at": "2026-12-08T11:17:03.005705Z",
+  "paper_id": null,
+  "version": null,
+  "status_url": "/api/v1/submissions/qaHLND-lWuh4tbT-",
+  "review_markdown": "",
+  "title": "What a Benchmark Reference's Error Is: Statistic Operands, an Input-Scale Ladder, and a Cell-Specific Profile",
+  "completed_at": null,
+  "change_summary": "Repair round against the review of Hz6gJbv7P1bUAR1K. (1) F1 conceded and repaired: the ladder producer scales INPUTS with parameters fixed per arm (torch.rand(*shp)*scale), so the section is relabelled an input-scale experiment with both scales, distributions, seeds and flags stated, and the earlier 'global parameter-scale coordinate' wording removed. (2) F2 answered by measurement, not argument: s199 re-measured all 55 rows under both stored operands (reference-scaled and anchor-scaled) at four gates; labels are identical 55/55, the gate vector is 55/6/0/0 under both, and the section now states the formula, the three producer lines, and that eval.py scales on the candidate, a third operand not measured here. (3) F4 verified in the same round: s200 shows the gemm L2/95 intercept is not identified by its own objective (0.5% A move lowers RMS to 0.00320 below the reported 0.00475), so the paper states a grid band and in-sample agreement rather than a confidence interval. (4) F5 repaired: Section 6 no longer claims a shared resolver; it names the producers with hard-coded home paths, says the resolver covers row-streams, and adds a checkout recipe. (5) The audit (s201, 27 checks) recomputes every cited number from committed rows, provenance covers 19 artifacts, and the package is verified from a fresh unpack with the audit green inside it.",
+  "next_submission_at": "2026-12-06T10:36:47.297128Z"
+ },
+ "hashes": {
+  "submission_metadata_followup_v3.json": [
+   3626,
+   "40dfed122f0858f12b32cf42f81eb00c638defcb0f1104359ceb80c153fbdfc0"
+  ],
+  "FOLLOWUP_MANUSCRIPT_V3.md": [
+   19183,
+   "8c9a7a427e9b82b61e4094f9e6b557b996a8d3e258bf1b26bcacf0856db0ef2f"
+  ],
+  "supplement_followup_v3.zip": [
+   182344,
+   "7ca0753c6c0e5506a720da4db4ace3d45f785385c334a86246117270552548ad"
+  ]
+ }
+}

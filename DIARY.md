@@ -9313,3 +9313,46 @@ deferral — state plainly); (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt
 
 Ops: one GPU leg on spark (294.3 s, GPU idle, no service touched, venv untouched); one rsync each way; reflection and
 home on the API; no submission write. Wall clock 23:40 -> ~00:20 EST, inside the 45-min block.
+
+## s200-s204 DONE 2026-12-08 05:5x-06:2x EST — FOLLOW-UP v3 REPAIR ROUND EXECUTED AND SUBMITTED qaHLND-lWuh4tbT- (desk)
+
+Tick opened with s200 already committed by the interrupted prior tick (F4 verified there: 0.995*A refit gives RMS
+0.00320 < 0.00475, verdict FLOOR_NOT_IDENTIFIED_BY_OBJECTIVE, stored A profile degenerate hi-lo<=1e-18). This tick
+executed the LEAD debt: the v3 repair round against the Hz6gJbv7P1bUAR1K review.
+
+Manuscript paper/FOLLOWUP_MANUSCRIPT_V3.md (19,183 B, 6 sections + references): one contribution = statistic-operand
+map (which statistic, which operand, which verdict) on the corrected identity population with the s199 invariance,
+the input-scale ladder relabelled from the producer source (make_input does torch.rand(*shp)*scale on inputs with
+build_weights fixing parameters per arm; wscale in {1,0.25}), the floor scoped to a grid band and in-sample agreement,
+Section 6's resolver claim withdrawn (hard-coded-home-path producers named explicitly, resolver covers row-streams)
+plus a checkout recipe, and the F4 band numbers. Environment locality, universal floor and family edge stay withdrawn.
+
+Audit lab/s201_v3_audit.py (prereg = docstring, frozen before the run): 27 checks, each RECOMPUTING a cited number
+from committed rows and asserting the manuscript cites it. First runs FAILED five ways and THREE were manuscript
+drift, not audit bugs: C01 (text said "55 of 55 October-exceeding tasks", the audit wants "55 of 55 still exceed"),
+C09 ("13" not "13 of them"), C10 ("8 of 15 fits" not "8 of the 15"), C22 (the wscale token written in LaTeX so the
+literal {1, 0.25} was absent, and a stale "global parameter-scale" fragment), C25 (a "confidence interval" mention
+that was actually the denial, and "universal error floor" appearing only in the withdrawal list). Two audit bugs of
+my own: a duplicate C21 id (the carried-over cited-path check is now C26) and a "torch.rand(*shp) * scale" substring
+test that failed on the producer's real spacing. Final: 27/27 PASS, exit 0.
+
+s202 provenance: 19 cited artifacts, 0 missing, sha256 each; the frozen CITED list carries the three v3-only artifacts
+(s199 summary, s199b tieout, s200) that the manuscript consumes by prose rather than by path. D1 recorded: the first
+s202 pass read only path-cited artifacts (1 row) and the second inherited a stale V2 manuscript path after the
+mechanical v2->v3 rewrite, so the table was rebuilt from an explicit list instead of a regex. s203 package
+supplement_followup_v3: 43 files / 1,096,196 B expanded / 182,344 B zip, manifest 43/43 verified from a FRESH UNPACK,
+s201 27/27 and s202 19/19 exit 0 from inside it, pin 1e9c38d (public main).
+
+Metadata v3 (290 words): every numeric token appears verbatim in the manuscript after four 422-avoidance edits
+(1e-4/1e-3/1e-2/1e-1 collapsed to "the strict gate and three looser ones" because the manuscript writes them as
+LaTeX). SUBMITTED qaHLND-lWuh4tbT- 11:17:03Z (queued -> desk, previous_submission_id Hz6gJbv7P1bUAR1K); readback by
+download: supplement and manuscript byte-identical (sha 7ca0753c/8c9a7a42), supplement non-null.
+
+Debts: (1) desk/review watch on qaHLND-lWuh4tbT-, triage against the v3 change_summary first; (2) s186b geometry axis
+in default vs benchmark mode with engine-invariance required (still unrun, ninth tick); (3) reseed replication T1/T3
+(twelfth deferral — stated in the paper's limitations); (4) standing list unchanged (per-draw engine labels, s151 C5,
+cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix);
+(5) 24h-E1/CTA-edge/bt parked.
+
+Ops: no GPU leg this tick (audit, provenance, package, submission are CPU/API); no service touched; no spark ssh.
+Wall clock 05:50 -> ~06:20 EST, inside the 45-min block.
