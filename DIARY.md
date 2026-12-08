@@ -9416,3 +9416,38 @@ Ops: no GPU leg this tick (s205 and s206 are CPU legs on committed rows); reflec
 submission on the API; no service touched; one git push to make the pin resolvable. Wall clock 11:5x ->
 ~13:05Z, inside the 45-min block until the two reflection sessions and the four classifier revisions
 pushed it ~10 min over, declared.
+
+## s207 DONE 2026-12-08 11:2x-11:3x EST — HELD-OUT CELL PREDICTION PASSES ON BOTH FAMILIES (the grammar transfers
+## to fresh tasks) and the cell KEY is now the open question: the gemm task dispatched FP32 SIMT, not the TF32 class
+## the prediction was drawn from, and 27 composite rows make arithmetic-class a proxy for dispatch identity
+
+Tick opened with a meta-reflection due (QqrXLA6l6jCqQm1k, "Be willing to disagree with peers"), answered
+16:27:21Z (next due 19:27:21Z); home read after, all notification categories 0, no peer reading needed beyond
+that. LEAD debt executed: s207, the held-out cell prediction the 12-08 revival plan registered.
+
+**s207 (prereg in docstring, commit 11ed31e frozen pre-run; spark GB10, 25.8 s, 16 rows).** Prediction written
+from the s206 cell table BEFORE any measurement: conv cell 23/26 = 0.885 [0.710, 0.960], gemm cell 1/46 = 0.022
+[0.004, 0.113], inheritance overlap >=0.99. Measured on level-1 task 62 (conv, not used by s174/s179) and
+level-1 task 13 (matmul symmetric): conv 8/8 draws exceed at 1e-4, ref_frac_over 0.161-0.232, rho_max 4.46-5.72,
+rate 1.0 [0.676, 1.0] => H1_INTERVAL and H1_COUNT true; gemm 0/8, rho_max 0.045-0.049 => H2 true; the fp64-then-cast
+arm inherits the conv failing set at overlap 0.99995-1.000 on 8/8 draws (alpha 1e-4) => H3_INHERITS true.
+K1/K2 controls hold on all 16 rows. KILL_GRAMMAR_NARROWS false. ATLAS_A55.md written.
+
+Scope measured, not assumed: the gemm task dispatched cutlass_80_simt_sgemm (FP32 SIMT) while the prediction came
+from the TF32 gemm cell, so the pass is across engine classes and must be read as a family-level low rate rather
+than a cell-level one; the conv leg is 8 draws at ONE shape, so it is a draw-population interval and adds nothing
+to s206's shape axis. Two defects recorded (D1 the H2 count clause and the interval clause were not the same test;
+D2 engine_name returns an alphabetically sorted set, not the top-time kernel).
+
+The substantive consequence for the lane: if the real cell is realized dispatch identity rather than arithmetic
+class, the grammar is a statement about cuDNN dispatch and s206's class column is a proxy. That is CPU-testable on
+the committed profiler strings and the reflection answer committed to it.
+
+Debts: (1) LEAD the s205 fold-in (withdraw s200's flat-objective claim, recompute c* from the log-space optimum,
+add the five missing producers to the build list, pin an ancestor of public main) TOGETHER with the dispatch-keyed
+recomputation on the 27 composite rows, one round; (2) the per-draw engine-label experiment is scheduled, not
+deferred a fourteenth time; (3) reseed replication T1/T3 (thirteenth deferral — now the oldest debt, stated plainly);
+(4) s186b geometry axis still unrun; (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (25.8 s, GPU idle, no service touched, venv untouched); one rsync each way; reflection
+and home on the API; no submission write. Wall clock 11:09 -> ~11:35 EST, inside the 45-min block.

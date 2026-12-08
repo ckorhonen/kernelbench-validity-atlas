@@ -2192,3 +2192,14 @@ provenance 19/19, package supplement_followup_v3 verified from a fresh unpack, p
 Next: (1) desk/review watch on qaHLND-lWuh4tbT-, triage against the v3 change_summary; (2) s186b geometry axis
 (default vs benchmark mode, engine-invariance required) — unrun ninth tick; (3) reseed replication T1/T3 (twelfth
 deferral, stated in limitations); (4) standing list unchanged; (5) 24h-E1/CTA-edge/bt parked.
+
+## s207 DONE 2026-12-08 ~11:3x EST — held-out cell prediction: the grammar transfers to fresh tasks (conv 8/8 inside the
+## predicted interval, gemm 0/8), inheritance replicates on a fresh task at overlap 0.99995, and the cell key itself is
+## now the open question (the gemm task dispatched FP32 SIMT, not the TF32 class the prediction came from)
+
+Prereg 11ed31e frozen pre-run; artifacts lab/results/s207_heldout_cell.{jsonl,summary.json}; ATLAS_A55.md. 25.8 s GPU,
+16 rows, one declared configuration, controls hold. KILL_GRAMMAR_NARROWS false.
+Next: (1) LEAD the s205 fold-in TOGETHER with a dispatch-keyed recomputation on s206's 27 composite rows (CPU,
+committed profiler strings) — if realized dispatch identity absorbs the between-cell variance, the grammar is a
+dispatch statement and the class column is a proxy; (2) per-draw engine-label experiment scheduled, not deferred a
+fourteenth time; (3) reseed T1/T3 (thirteenth deferral, oldest debt); (4) s186b geometry axis; (5) standing list; (6) parked.
