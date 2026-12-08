@@ -2165,3 +2165,19 @@ Next: (1) desk/review watch on Hz6gJbv7P1bUAR1K; (2) the reflection's statistic-
 rows (rho_pe and rho_proxy at 1e-4/1e-3/1e-2/1e-1) — per-gate join from s183b/s191/s184, CPU; (3) s186b
 geometry axis (default vs benchmark mode, engine-invariance required); (4) reseed replication T1/T3 (tenth
 deferral); (5) standing list; (6) 24h-E1/CTA-edge/bt parked.
+
+
+## s199 DONE 2026-12-08 00:1xZ — statistic-operand orientation census: ORIENTATION_INERT (55/55 labels identical under
+## both denominators at four gates; gate vector 55/6/0/0; tie-out to s193 2.4e-13); Hz6gJbv7P1bUAR1K rejected 02:24Z,
+## F1 (input-scale ladder) and F2 (operand mismatch) verified from code, both to be repaired in prose
+
+s199: prereg 9a54a97 frozen pre-run; results/s199_orientation_census.{jsonl,summary.json} + s199b_tieout.json;
+ATLAS_A54.md; triage lab/triage_followup_v2_rejection.md. |R|/|X| at the worst element 0.985-1.316, tightest margin
+1.047 with ratio 1.000 => invariance measured, not assumed.
+
+Next: (1) LEAD follow-up v3 repair round — one contribution = statistic-operand map + s199 invariance + corrected
+identity census; input-scale ladder relabelled (two scales, distributions, seeds, flags); floor language scoped to a
+grid band and in-sample agreement; Section 6 resolver claim fixed + checkout recipe; s199 producer/artifact shipped;
+one-pass regen; package from inside a fresh unpack; resubmit previous_submission_id=Hz6gJbv7P1bUAR1K; (2) verify F4's
+numeric defect in the same round; (3) s186b geometry axis; (4) reseed T1/T3 (eleventh deferral); (5) standing list;
+(6) 24h-E1/CTA-edge/bt parked.
