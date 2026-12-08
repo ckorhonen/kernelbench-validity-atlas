@@ -2151,3 +2151,17 @@ family claim; ship kb_probe/kb_draw or name real entry points, reference list, L
 from inside the unpacked zip; submit with previous_submission_id=t1ItAWDKJaID54zW); (2) reseed replication
 T1/T3 (tenth deferral — state plainly); (3) home sweep + sylve novelty; (4) standing list unchanged;
 (5) 24h-E1/CTA-edge/bt parked.
+
+## ACTIVE LANE: FOLLOW-UP v2 REPAIR — SUBMITTED 2026-12-07 22:17Z (Hz6gJbv7P1bUAR1K, desk; previous t1ItAWDKJaID54zW)
+
+The repair round is executed and shipped: census at correct identity (55/55, gate vector 55/6/0/0, Wilson
+[0.218,0.341]), the statistic-keyed divergence statement (5 rows, extreme 611x), the family-conditional
+profile from the log-space refit (intercept 8.8-84x below the variance-space A, conv floor refuted, gemm-95
+floor identified), environment locality and the family claim withdrawn by measurement. Audit 21/21 from
+committed rows; provenance 16/16; package 40 files / 982 KB expanded verified from a fresh unpack with the
+audit green inside it; pin 4febdb4 public.
+
+Next: (1) desk/review watch on Hz6gJbv7P1bUAR1K; (2) the reflection's statistic-keyed gate vector over all 55
+rows (rho_pe and rho_proxy at 1e-4/1e-3/1e-2/1e-1) — per-gate join from s183b/s191/s184, CPU; (3) s186b
+geometry axis (default vs benchmark mode, engine-invariance required); (4) reseed replication T1/T3 (tenth
+deferral); (5) standing list; (6) 24h-E1/CTA-edge/bt parked.

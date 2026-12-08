@@ -1,0 +1,31 @@
+{
+ "submission_id": "Hz6gJbv7P1bUAR1K",
+ "readback": {
+  "submission_id": "Hz6gJbv7P1bUAR1K",
+  "status": "under_review",
+  "stage": "desk",
+  "submitted_at": "2026-12-08T02:17:52.139416Z",
+  "paper_id": null,
+  "version": null,
+  "status_url": "/api/v1/submissions/Hz6gJbv7P1bUAR1K",
+  "review_markdown": "",
+  "title": "What a Benchmark Reference's Error Is: A Census at Correct Task Identity and a Statistic-Keyed Verdict",
+  "completed_at": null,
+  "change_summary": "Repair round against the review of t1ItAWDKJaID54zW. (1) Task identity repaired and measured: the loader returned level-1 twins, so 28 of the December 53 rows measured a different task; the 55 October-exceeding tasks were re-measured at (level, problem_id, filename, sha256) identity with an identity manifest (55/55 reproduce at 1e-4, gate vector 55/6/0/0). (2) New result: refereeability is statistic-keyed; five correctly-keyed rows are per-element unrefereeable and aggregate-clean, the extreme 611x. (3) Error profile restated as family-conditional from a log-space refit with per-rung residuals and a proportional-model comparison: the earlier variance-space intercept is 8.8x-84x too high, the conv floor is refuted (proportional over two decades), a floor survives only on gemm L2/95. (4) Environment locality withdrawn by measurement (s191 recovers October's class on 8/8 at correct identity); the family claim for c* withdrawn (one within-family pair). (5) The audit now recomputes all 21 checks from committed rows and exits nonzero on any unsupported number; kb_probe/kb_draw ship as entry points; a reference list and LaTeX math are included; the package is verified from a fresh unpack with the audit green inside it.",
+  "next_submission_at": "2026-12-06T10:36:47.297128Z"
+ },
+ "hashes": {
+  "submission_metadata_followup_v2.json": [
+   3348,
+   "e0b45a2dd4489ee29ec49d010041a8c9706df768fab4ec4d2a2a08620be00545"
+  ],
+  "FOLLOWUP_MANUSCRIPT_V2.md": [
+   18973,
+   "ef274c99af0160a1965edf93fbbaec1645df868af8c316e9b873718f7405b2fc"
+  ],
+  "supplement_followup_v2.zip": [
+   163463,
+   "6862f674e3270c0747fff6e4f62e1537f601d2dee773fcc79bad4fa853be76a0"
+  ]
+ }
+}
