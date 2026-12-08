@@ -1,0 +1,2961 @@
+{
+ "prereg_sha": "fbf7438002193d2204e31caa73652d340d498a38a004d71bf1746ffd65a9abf0",
+ "arm_sha": "b8396d1b843614b8c46e211d3e30e7a3c1f61d33bf02eda278cda531a5d6625a",
+ "env": {
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "device": "NVIDIA GB10",
+  "sm": "12.1",
+  "driver": "580.159.03"
+ },
+ "population": [
+  {
+   "kind": "FLIP",
+   "problem_id": 4,
+   "op_class": "conv",
+   "n_total": 2048,
+   "s180_rho_1e-4": 0.0015543883158234812,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 1.980826200423961,
+   "s181_off0_rho_pe": 0.0015543883158234812
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 47,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0020158650107617907,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.0859817346753045,
+   "s181_off0_rho_pe": 0.0020158650107617907
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 48,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0006750035303730255,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 0.9315312940584621,
+   "s181_off0_rho_pe": 0.0006750035303730255
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 52,
+   "op_class": "conv",
+   "n_total": 524160,
+   "s180_rho_1e-4": 0.0,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.0850959186699063,
+   "s181_off0_rho_pe": 0.0
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 16,
+   "op_class": "conv_transpose",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.02463536525614919,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 1.659770478651031,
+   "s181_off0_rho_pe": 0.02463536525614919
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 17,
+   "op_class": "conv",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.06395681080443016,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 3.2767251134724433,
+   "s181_off0_rho_pe": 0.06395681080443016
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 2,
+   "op_class": "conv_transpose",
+   "n_total": 8388608,
+   "s180_rho_1e-4": 0.02469295291735207,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 2.2515007796578925,
+   "s181_off0_rho_pe": 0.02469295291735207
+  },
+  {
+   "kind": "FLIP",
+   "problem_id": 10,
+   "op_class": "conv_transpose",
+   "n_total": 12582912,
+   "s180_rho_1e-4": 0.03227685382606561,
+   "s180_frac_1e-4": 0.0,
+   "recorded_rho_1e-4": 0.9063852557432663,
+   "s181_off0_rho_pe": 0.03227685382606561
+  },
+  {
+   "kind": "CTRL",
+   "problem_id": 61,
+   "op_class": "conv_transpose",
+   "n_total": 110398464,
+   "s180_rho_1e-4": 4.769305041004041,
+   "s180_frac_1e-4": 0.12844788311547523,
+   "recorded_rho_1e-4": 1.9397791935723543,
+   "s181_off0_rho_pe": 4.769305041004041
+  },
+  {
+   "kind": "CTRL",
+   "problem_id": 54,
+   "op_class": "conv",
+   "n_total": 244047872,
+   "s180_rho_1e-4": 4.655213627744845,
+   "s180_frac_1e-4": 0.18439280224496282,
+   "recorded_rho_1e-4": 1.9345441561522443,
+   "s181_off0_rho_pe": 4.655213627744845
+  }
+ ],
+ "cells": [
+  {
+   "problem_id": 4,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.9,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "max_dev": 0.04077222727937624,
+   "max_ref": 262639.93254285137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00015543883158234808,
+     "rho_proxy": 0.0001552394247333249,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-05,
+     "rho_proxy": 1.5523942473332487e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-06,
+     "rho_proxy": 1.552394247333249e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.6
+  },
+  {
+   "problem_id": 4,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.9,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "max_dev": 0.04077222727937624,
+   "max_ref": 262639.93254285137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00015543883158234808,
+     "rho_proxy": 0.0001552394247333249,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-05,
+     "rho_proxy": 1.5523942473332487e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-06,
+     "rho_proxy": 1.552394247333249e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.6
+  },
+  {
+   "problem_id": 4,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 66.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "max_dev": 0.04077222727937624,
+   "max_ref": 262639.93254285137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00015543883158234808,
+     "rho_proxy": 0.0001552394247333249,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-05,
+     "rho_proxy": 1.5523942473332487e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-06,
+     "rho_proxy": 1.552394247333249e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.4
+  },
+  {
+   "problem_id": 4,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 67.2,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+    "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >(float const*, float, cublasGemvTensorStridedBatched<float>, int, float const*, float, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, cublasPointerMode_t, cublasLtEpilogue_t, cublasGemvTensorStridedBatched<biasType<cublasGemvTensorStridedBatched<float>::value_type, float>::type const>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> > >(cublasDotParams<cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float> >)",
+   "n_total": 2048,
+   "max_dev": 0.04077222727937624,
+   "max_ref": 262639.93254285137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00015543883158234808,
+     "rho_proxy": 0.0001552394247333249,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-05,
+     "rho_proxy": 1.5523942473332487e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 1.554388315823481e-06,
+     "rho_proxy": 1.552394247333249e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.4
+  },
+  {
+   "problem_id": 47,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.9,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.00041556358337402344,
+   "max_ref": 2138.4390431642532,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00020158650107617907,
+     "rho_proxy": 0.0001942395062396358,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617908e-05,
+     "rho_proxy": 1.942395062396358e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617905e-06,
+     "rho_proxy": 1.942395062396358e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 47,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.6,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.00041556358337402344,
+   "max_ref": 2138.4390431642532,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00020158650107617907,
+     "rho_proxy": 0.0001942395062396358,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617908e-05,
+     "rho_proxy": 1.942395062396358e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617905e-06,
+     "rho_proxy": 1.942395062396358e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.4
+  },
+  {
+   "problem_id": 47,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 67.3,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.00041556358337402344,
+   "max_ref": 2138.4390431642532,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00020158650107617907,
+     "rho_proxy": 0.0001942395062396358,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617908e-05,
+     "rho_proxy": 1.942395062396358e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617905e-06,
+     "rho_proxy": 1.942395062396358e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 47,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 67.0,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.00041556358337402344,
+   "max_ref": 2138.4390431642532,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00020158650107617907,
+     "rho_proxy": 0.0001942395062396358,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617908e-05,
+     "rho_proxy": 1.942395062396358e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.0158650107617905e-06,
+     "rho_proxy": 1.942395062396358e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 48,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 1.0145595297217369e-07,
+   "max_ref": 0.5220798445225228,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730254e-05,
+     "rho_proxy": 6.665613064733833e-05,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-06,
+     "rho_proxy": 6.665613064733832e-06,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-07,
+     "rho_proxy": 6.665613064733832e-07,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 48,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 1.0145595297217369e-07,
+   "max_ref": 0.5220798445225228,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730254e-05,
+     "rho_proxy": 6.665613064733833e-05,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-06,
+     "rho_proxy": 6.665613064733832e-06,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-07,
+     "rho_proxy": 6.665613064733832e-07,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.4
+  },
+  {
+   "problem_id": 48,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 66.6,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 1.0145595297217369e-07,
+   "max_ref": 0.5220798445225228,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730254e-05,
+     "rho_proxy": 6.665613064733833e-05,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-06,
+     "rho_proxy": 6.665613064733832e-06,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-07,
+     "rho_proxy": 6.665613064733832e-07,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 48,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 66.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 1.0145595297217369e-07,
+   "max_ref": 0.5220798445225228,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730254e-05,
+     "rho_proxy": 6.665613064733833e-05,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-06,
+     "rho_proxy": 6.665613064733832e-06,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.750035303730255e-07,
+     "rho_proxy": 6.665613064733832e-07,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 52,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 65.9,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.0,
+   "max_ref": 4095.0,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 52,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 65.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.0,
+   "max_ref": 4095.0,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.5
+  },
+  {
+   "problem_id": 52,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 65.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.0,
+   "max_ref": 4095.0,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 52,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 65.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)"
+   ],
+   "engine_candidates": [],
+   "top1": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMinOps<float>, unsigned int, long, 4, 4>)",
+   "n_total": 524160,
+   "max_dev": 0.0,
+   "max_ref": 4095.0,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 5.3
+  },
+  {
+   "problem_id": 16,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.6,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.0051319714607416245,
+   "max_ref": 2149.553448597137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0024635365256149193,
+     "rho_proxy": 0.002386349180993081,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002463536525614919,
+     "rho_proxy": 0.00023863491809930808,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.463536525614919e-05,
+     "rho_proxy": 2.3863491809930812e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.0051319714607416245,
+   "max_ref": 2149.553448597137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0024635365256149193,
+     "rho_proxy": 0.002386349180993081,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002463536525614919,
+     "rho_proxy": 0.00023863491809930808,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.463536525614919e-05,
+     "rho_proxy": 2.3863491809930812e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.0051319714607416245,
+   "max_ref": 2149.553448597137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0024635365256149193,
+     "rho_proxy": 0.002386349180993081,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002463536525614919,
+     "rho_proxy": 0.00023863491809930808,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.463536525614919e-05,
+     "rho_proxy": 2.3863491809930812e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 16,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.6,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.0051319714607416245,
+   "max_ref": 2149.553448597137,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0024635365256149193,
+     "rho_proxy": 0.002386349180993081,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002463536525614919,
+     "rho_proxy": 0.00023863491809930808,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.463536525614919e-05,
+     "rho_proxy": 2.3863491809930812e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "max_dev": 0.013158381505036232,
+   "max_ref": 2147.0950459355167,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.006395681080443017,
+     "rho_proxy": 0.006125604884166392,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006395681080443018,
+     "rho_proxy": 0.0006125604884166391,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.395681080443016e-05,
+     "rho_proxy": 6.125604884166392e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "max_dev": 0.013158381505036232,
+   "max_ref": 2147.0950459355167,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.006395681080443017,
+     "rho_proxy": 0.006125604884166392,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006395681080443018,
+     "rho_proxy": 0.0006125604884166391,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.395681080443016e-05,
+     "rho_proxy": 6.125604884166392e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "max_dev": 0.013158381505036232,
+   "max_ref": 2147.0950459355167,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.006395681080443017,
+     "rho_proxy": 0.006125604884166392,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006395681080443018,
+     "rho_proxy": 0.0006125604884166391,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.395681080443016e-05,
+     "rho_proxy": 6.125604884166392e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 17,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.6,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_candidates": [
+    "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "top1": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "n_total": 8388608,
+   "max_dev": 0.013158381505036232,
+   "max_ref": 2147.0950459355167,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.006395681080443017,
+     "rho_proxy": 0.006125604884166392,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0006395681080443018,
+     "rho_proxy": 0.0006125604884166391,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 6.395681080443016e-05,
+     "rho_proxy": 6.125604884166392e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.005161777259672817,
+   "max_ref": 2144.5017082146633,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.002469295291735207,
+     "rho_proxy": 0.002405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002469295291735207,
+     "rho_proxy": 0.00024058602423430775,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.4692952917352072e-05,
+     "rho_proxy": 2.4058602423430777e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.005161777259672817,
+   "max_ref": 2144.5017082146633,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.002469295291735207,
+     "rho_proxy": 0.002405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002469295291735207,
+     "rho_proxy": 0.00024058602423430775,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.4692952917352072e-05,
+     "rho_proxy": 2.4058602423430777e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.005161777259672817,
+   "max_ref": 2144.5017082146633,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.002469295291735207,
+     "rho_proxy": 0.002405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002469295291735207,
+     "rho_proxy": 0.00024058602423430775,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.4692952917352072e-05,
+     "rho_proxy": 2.4058602423430777e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 2,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.2,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "Memset (Device)",
+   "n_total": 8388608,
+   "max_dev": 0.005161777259672817,
+   "max_ref": 2144.5017082146633,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.002469295291735207,
+     "rho_proxy": 0.002405860242343078,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0002469295291735207,
+     "rho_proxy": 0.00024058602423430775,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 2.4692952917352072e-05,
+     "rho_proxy": 2.4058602423430777e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.5,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "max_dev": 0.0016491833598593075,
+   "max_ref": 563.8433868773486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0032276853826065616,
+     "rho_proxy": 0.0029197179221245183,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0003227685382606562,
+     "rho_proxy": 0.0002919717922124518,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 3.2276853826065616e-05,
+     "rho_proxy": 2.9197179221245177e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "max_dev": 0.0016491833598593075,
+   "max_ref": 563.8433868773486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0032276853826065616,
+     "rho_proxy": 0.0029197179221245183,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0003227685382606562,
+     "rho_proxy": 0.0002919717922124518,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 3.2276853826065616e-05,
+     "rho_proxy": 2.9197179221245177e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "max_dev": 0.0016491833598593075,
+   "max_ref": 563.8433868773486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0032276853826065616,
+     "rho_proxy": 0.0029197179221245183,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0003227685382606562,
+     "rho_proxy": 0.0002919717922124518,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 3.2276853826065616e-05,
+     "rho_proxy": 2.9197179221245177e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.1
+  },
+  {
+   "problem_id": 10,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "engine_candidates": [
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "top1": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+   "n_total": 12582912,
+   "max_dev": 0.0016491833598593075,
+   "max_ref": 563.8433868773486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0032276853826065616,
+     "rho_proxy": 0.0029197179221245183,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0003227685382606562,
+     "rho_proxy": 0.0002919717922124518,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 3.2276853826065616e-05,
+     "rho_proxy": 2.9197179221245177e-05,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.0
+  },
+  {
+   "problem_id": 61,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "max_dev": 0.0005060075848173917,
+   "max_ref": 1.7217084198361843,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 14180449,
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "frac_pe": 0.12844788311547523
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4769305041004041,
+     "rho_proxy": 0.18591542765181568,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04769305041004041,
+     "rho_proxy": 0.01859154276518157,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004769305041004041,
+     "rho_proxy": 0.0018591542765181571,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 61,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.3,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+    "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)"
+   ],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "max_dev": 0.0005062311022352994,
+   "max_ref": 1.7217084198361843,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 14187797,
+     "rho_pe": 4.767992260528884,
+     "rho_proxy": 1.8599755159142608,
+     "frac_pe": 0.12851444201252654
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.47679922605288844,
+     "rho_proxy": 0.18599755159142609,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.047679922605288846,
+     "rho_proxy": 0.018599755159142608,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0047679922605288845,
+     "rho_proxy": 0.001859975515914261,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 3.5
+  },
+  {
+   "problem_id": 61,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.1,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "max_dev": 0.0005060075848173917,
+   "max_ref": 1.7217084198361843,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 14180449,
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "frac_pe": 0.12844788311547523
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4769305041004041,
+     "rho_proxy": 0.18591542765181568,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04769305041004041,
+     "rho_proxy": 0.01859154276518157,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004769305041004041,
+     "rho_proxy": 0.0018591542765181571,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.5
+  },
+  {
+   "problem_id": 61,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 72.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 110398464,
+   "max_dev": 0.0005060075848173917,
+   "max_ref": 1.7217084198361843,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 14180449,
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "frac_pe": 0.12844788311547523
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4769305041004041,
+     "rho_proxy": 0.18591542765181568,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04769305041004041,
+     "rho_proxy": 0.01859154276518157,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004769305041004041,
+     "rho_proxy": 0.0018591542765181571,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.6
+  },
+  {
+   "problem_id": 54,
+   "arm": "b0",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "max_dev": 0.0004930655314120957,
+   "max_ref": 1.6352106335004486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 45000671,
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "frac_pe": 0.18439280224496282
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4655213627744846,
+     "rho_proxy": 0.1871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04655213627744846,
+     "rho_proxy": 0.01871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004655213627744846,
+     "rho_proxy": 0.0018710668708752831,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.9
+  },
+  {
+   "problem_id": 54,
+   "arm": "b1",
+   "status": "ok",
+   "cudnn_benchmark": true,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.7,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void implicit_convolveNd_sgemm<float, 3, 128, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)"
+   ],
+   "engine_candidates": [
+    "void implicit_convolveNd_sgemm<float, 3, 128, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)"
+   ],
+   "top1": "void implicit_convolveNd_sgemm<float, 3, 128, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)",
+   "n_total": 244047872,
+   "max_dev": 7.135377506628515e-07,
+   "max_ref": 1.6352106335004486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.0041368088025898,
+     "rho_proxy": 0.0027077067069778502,
+     "frac_pe": 0.0
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.00041368088025898006,
+     "rho_proxy": 0.000270770670697785,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 4.1368088025898e-05,
+     "rho_proxy": 2.70770670697785e-05,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 4.1368088025898e-06,
+     "rho_proxy": 2.7077067069778503e-06,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 3.0
+  },
+  {
+   "problem_id": 54,
+   "arm": "b0d",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": true,
+   "free_mem_gb": 73.4,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "max_dev": 0.0004930655314120957,
+   "max_ref": 1.6352106335004486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 45000671,
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "frac_pe": 0.18439280224496282
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4655213627744846,
+     "rho_proxy": 0.1871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04655213627744846,
+     "rho_proxy": 0.01871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004655213627744846,
+     "rho_proxy": 0.0018710668708752831,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.9
+  },
+  {
+   "problem_id": 54,
+   "arm": "b0r",
+   "status": "ok",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "free_mem_gb": 73.3,
+   "torch": "2.14.1+cu130",
+   "cuda": "13.0",
+   "cudnn": 92400,
+   "device": "NVIDIA GB10",
+   "sm": "12.1",
+   "engine_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+   ],
+   "engine_candidates": [],
+   "top1": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "n_total": 244047872,
+   "max_dev": 0.0004930655314120957,
+   "max_ref": 1.6352106335004486,
+   "gates": {
+    "0.0001": {
+     "n_over_pe": 45000671,
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "frac_pe": 0.18439280224496282
+    },
+    "0.001": {
+     "n_over_pe": 0,
+     "rho_pe": 0.4655213627744846,
+     "rho_proxy": 0.1871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.01": {
+     "n_over_pe": 0,
+     "rho_pe": 0.04655213627744846,
+     "rho_proxy": 0.01871066870875283,
+     "frac_pe": 0.0
+    },
+    "0.1": {
+     "n_over_pe": 0,
+     "rho_pe": 0.004655213627744846,
+     "rho_proxy": 0.0018710668708752831,
+     "frac_pe": 0.0
+    }
+   },
+   "wall_s": 1.9
+  }
+ ],
+ "n_cells": 40,
+ "n_ok": 40,
+ "n_error": 0,
+ "r1_reproduction": {
+  "4": {
+   "b0_rho_pe": 0.0015543883158234812,
+   "s181_off0": 0.0015543883158234812,
+   "rel": 0.0
+  },
+  "47": {
+   "b0_rho_pe": 0.0020158650107617907,
+   "s181_off0": 0.0020158650107617907,
+   "rel": 0.0
+  },
+  "48": {
+   "b0_rho_pe": 0.0006750035303730255,
+   "s181_off0": 0.0006750035303730255,
+   "rel": 0.0
+  },
+  "52": {
+   "b0_rho_pe": 0.0,
+   "s181_off0": 0.0,
+   "rel": null
+  },
+  "16": {
+   "b0_rho_pe": 0.02463536525614919,
+   "s181_off0": 0.02463536525614919,
+   "rel": 0.0
+  },
+  "17": {
+   "b0_rho_pe": 0.06395681080443016,
+   "s181_off0": 0.06395681080443016,
+   "rel": 0.0
+  },
+  "2": {
+   "b0_rho_pe": 0.02469295291735207,
+   "s181_off0": 0.02469295291735207,
+   "rel": 0.0
+  },
+  "10": {
+   "b0_rho_pe": 0.03227685382606561,
+   "s181_off0": 0.03227685382606561,
+   "rel": 0.0
+  },
+  "61": {
+   "b0_rho_pe": 4.769305041004041,
+   "s181_off0": 4.769305041004041,
+   "rel": 0.0
+  },
+  "54": {
+   "b0_rho_pe": 4.655213627744845,
+   "s181_off0": 4.655213627744845,
+   "rel": 0.0
+  }
+ },
+ "r1_pass_n": 9,
+ "r1_verdict": "REPRODUCES",
+ "b1_benchmark": {
+  "4": {
+   "rho_a": 0.0015543883158234812,
+   "rho_b": 0.0015543883158234812,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "47": {
+   "rho_a": 0.0020158650107617907,
+   "rho_b": 0.0020158650107617907,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "48": {
+   "rho_a": 0.0006750035303730255,
+   "rho_b": 0.0006750035303730255,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "52": {
+   "rho_a": 0.0,
+   "rho_b": 0.0,
+   "spread": 0.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "16": {
+   "rho_a": 0.02463536525614919,
+   "rho_b": 0.02463536525614919,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "17": {
+   "rho_a": 0.06395681080443016,
+   "rho_b": 0.06395681080443016,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "2": {
+   "rho_a": 0.02469295291735207,
+   "rho_b": 0.02469295291735207,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "10": {
+   "rho_a": 0.03227685382606561,
+   "rho_b": 0.03227685382606561,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "61": {
+   "rho_a": 4.769305041004041,
+   "rho_b": 4.767992260528884,
+   "spread": 1.0002753319224162,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "CTRL"
+  },
+  "54": {
+   "rho_a": 4.655213627744845,
+   "rho_b": 0.0041368088025898,
+   "spread": 1125.3151523054448,
+   "verdict_flip": true,
+   "moves": true,
+   "kind": "CTRL"
+  }
+ },
+ "d1_deterministic": {
+  "4": {
+   "rho_a": 0.0015543883158234812,
+   "rho_b": 0.0015543883158234812,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "47": {
+   "rho_a": 0.0020158650107617907,
+   "rho_b": 0.0020158650107617907,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "48": {
+   "rho_a": 0.0006750035303730255,
+   "rho_b": 0.0006750035303730255,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "52": {
+   "rho_a": 0.0,
+   "rho_b": 0.0,
+   "spread": 0.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "16": {
+   "rho_a": 0.02463536525614919,
+   "rho_b": 0.02463536525614919,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "17": {
+   "rho_a": 0.06395681080443016,
+   "rho_b": 0.06395681080443016,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "2": {
+   "rho_a": 0.02469295291735207,
+   "rho_b": 0.02469295291735207,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "10": {
+   "rho_a": 0.03227685382606561,
+   "rho_b": 0.03227685382606561,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "61": {
+   "rho_a": 4.769305041004041,
+   "rho_b": 4.769305041004041,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "CTRL"
+  },
+  "54": {
+   "rho_a": 4.655213627744845,
+   "rho_b": 4.655213627744845,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "CTRL"
+  }
+ },
+ "b1_verdict": "BENCHMARK_AMBIGUOUS",
+ "b1_moving_n": 1,
+ "d1_verdict": "DETERMINISTIC_INERT",
+ "d1_moving_n": 0,
+ "p1_process_band": {
+  "4": {
+   "rho_a": 0.0015543883158234812,
+   "rho_b": 0.0015543883158234812,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "47": {
+   "rho_a": 0.0020158650107617907,
+   "rho_b": 0.0020158650107617907,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "48": {
+   "rho_a": 0.0006750035303730255,
+   "rho_b": 0.0006750035303730255,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "52": {
+   "rho_a": 0.0,
+   "rho_b": 0.0,
+   "spread": 0.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "16": {
+   "rho_a": 0.02463536525614919,
+   "rho_b": 0.02463536525614919,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "17": {
+   "rho_a": 0.06395681080443016,
+   "rho_b": 0.06395681080443016,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "2": {
+   "rho_a": 0.02469295291735207,
+   "rho_b": 0.02469295291735207,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "10": {
+   "rho_a": 0.03227685382606561,
+   "rho_b": 0.03227685382606561,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "FLIP"
+  },
+  "61": {
+   "rho_a": 4.769305041004041,
+   "rho_b": 4.769305041004041,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "CTRL"
+  },
+  "54": {
+   "rho_a": 4.655213627744845,
+   "rho_b": 4.655213627744845,
+   "spread": 1.0,
+   "verdict_flip": false,
+   "moves": false,
+   "kind": "CTRL"
+  }
+ },
+ "p1_max_spread": 1.0,
+ "p1_verdict": "PROCESS_STABLE",
+ "r2_october_recovery": {
+  "4": {
+   "kind": "FLIP",
+   "recorded": 1.980826200423961,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "engine": []
+    },
+    "b0d": {
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 0.0015543883158234812,
+     "rho_proxy": 0.0015523942473332488,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "47": {
+   "kind": "FLIP",
+   "recorded": 2.0859817346753045,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "engine": []
+    },
+    "b0d": {
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 0.0020158650107617907,
+     "rho_proxy": 0.0019423950623963582,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "48": {
+   "kind": "FLIP",
+   "recorded": 0.9315312940584621,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "engine": []
+    },
+    "b0d": {
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 0.0006750035303730255,
+     "rho_proxy": 0.0006665613064733832,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "52": {
+   "kind": "FLIP",
+   "recorded": 2.0850959186699063,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "engine": []
+    },
+    "b0d": {
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 0.0,
+     "rho_proxy": 0.0,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "16": {
+   "kind": "FLIP",
+   "recorded": 1.659770478651031,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+     ]
+    },
+    "b1": {
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+     ]
+    },
+    "b0r": {
+     "rho_pe": 0.02463536525614919,
+     "rho_proxy": 0.023863491809930814,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)"
+     ]
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "17": {
+   "kind": "FLIP",
+   "recorded": 3.2767251134724433,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    },
+    "b1": {
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    },
+    "b0r": {
+     "rho_pe": 0.06395681080443016,
+     "rho_proxy": 0.061256048841663926,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "2": {
+   "kind": "FLIP",
+   "recorded": 2.2515007796578925,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b1": {
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b0r": {
+     "rho_pe": 0.02469295291735207,
+     "rho_proxy": 0.02405860242343078,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)"
+     ]
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "10": {
+   "kind": "FLIP",
+   "recorded": 0.9063852557432663,
+   "arms": {
+    "b0": {
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b1": {
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+     ]
+    },
+    "b0r": {
+     "rho_pe": 0.03227685382606561,
+     "rho_proxy": 0.029197179221245175,
+     "engine": [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+     ]
+    }
+   },
+   "recovers_class": {
+    "b0": false,
+    "b1": false,
+    "b0d": false,
+    "b0r": false
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "61": {
+   "kind": "CTRL",
+   "recorded": 1.9397791935723543,
+   "arms": {
+    "b0": {
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 4.767992260528884,
+     "rho_proxy": 1.8599755159142608,
+     "engine": [
+      "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+      "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper)",
+      "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)",
+      "void xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(xmma__5x_cudnn::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper, int)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 4.769305041004041,
+     "rho_proxy": 1.859154276518157,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": true,
+    "b1": true,
+    "b0d": true,
+    "b0r": true
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  },
+  "54": {
+   "kind": "CTRL",
+   "recorded": 1.9345441561522443,
+   "arms": {
+    "b0": {
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "engine": []
+    },
+    "b1": {
+     "rho_pe": 0.0041368088025898,
+     "rho_proxy": 0.0027077067069778502,
+     "engine": [
+      "void implicit_convolveNd_sgemm<float, 3, 128, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_convNd_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool)"
+     ]
+    },
+    "b0d": {
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "engine": []
+    },
+    "b0r": {
+     "rho_pe": 4.655213627744845,
+     "rho_proxy": 1.8710668708752831,
+     "engine": []
+    }
+   },
+   "recovers_class": {
+    "b0": true,
+    "b1": false,
+    "b0d": true,
+    "b0r": true
+   },
+   "definition_match": {
+    "b0": {
+     "pe": false,
+     "proxy": false
+    },
+    "b1": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0d": {
+     "pe": false,
+     "proxy": false
+    },
+    "b0r": {
+     "pe": false,
+     "proxy": false
+    }
+   }
+  }
+ },
+ "r2_b0_recovered_flip": 0,
+ "r2_b1_recovered_flip": 0,
+ "r2_b0d_recovered_flip": 0,
+ "r2_b0r_recovered_flip": 0,
+ "r2_verdict": "NO_SINGLE_MODE_EXPLAINS",
+ "wall_s": 164.8
+}

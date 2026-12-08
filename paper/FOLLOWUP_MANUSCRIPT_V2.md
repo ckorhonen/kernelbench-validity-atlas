@@ -126,12 +126,12 @@ exponent shift, and positive homogeneous computations preserve relative rounding
 exact relative invariance is a property of the arithmetic, not a signature of two error sources. What the
 ladder does establish is the domain over which the reference's error tracks its own output magnitude —
 and, for conv-25, the one cell where it stops doing so: absolute $\sigma$ at $c=1$ moves 1.531e-5 to
-1.638e-5 (1.07x) under the rescale while the output RMS floors at 0.0825.
+1.638e-5 (1.07x) under the rescale while the output RMS at the deepest rung of the same ladder is 0.08296.
 
 ### 3.4 The error profile is family-conditional
 
 Refitting in log space over the 15 cell-arms (5 cells x 3 parameter conditions, 5 rungs each) gives a
-log-space intercept 9–84x below the variance-space $A$ recorded by the earlier fit, and predicts the
+log-space intercept between 8.8x and 84x below the variance-space $A$ recorded by the earlier fit, and predicts the
 bottom rung within 10% on all 15 cell-arms and within 5% on 13 of them. The earlier $A$ was therefore an extrapolation produced
 by weighting the saturated top of the ladder: at $c=2^{-8}$ that fit over-predicts the measurement by
 9.13x (conv-32), 3.54x (gemm-95) and 22.89x (conv-25), and 8 of the 15 cell-arm fits over-predict the
@@ -225,6 +225,18 @@ Entry points, all shipped and runnable from inside the supplement package:
 
 Row-streams are shipped gzipped where the budget requires it; readers resolve plain or gzip transparently.
 `paper/FOLLOWUP_PROVENANCE.md` lists every cited artifact with its sha256.
+
+Cited artifacts, by section:
+
+- Census and identity: `results/s193_level_census.jsonl`, `results/s193_level_census_summary.json`,
+  `results/s193_identity_manifest.json`, `results/s191_level_identity.jsonl`, `results/s184_dupid_repair.jsonl`,
+  `results/s183b_definition_count.jsonl`.
+- Statistic divergence: the same census rows (per-gate `rho_pe`, `rho_proxy`, `n_over_pe`).
+- Error profile: `results/s194_log_refit.json`, `results/s194_log_refit_ladders.csv`,
+  `results/s194b_deep_floor.json`, `results/s186_summary.json`, `results/s186_weight_condition.jsonl`.
+- Inheritance: `results/s174_pair_coordinate_summary.json`, `results/s174b_pair_coordinate_ext_summary.json`,
+  `results/s179_analysis.json`.
+- Environment and class: `results/s180b_gate_cpu.json`, `results/s183_benchmark_discriminator_summary.json`.
 
 ## References
 

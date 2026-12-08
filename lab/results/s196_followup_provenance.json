@@ -1,0 +1,153 @@
+{
+ "cited": 16,
+ "missing": 0,
+ "rows": [
+  {
+   "path": "results/s174_pair_coordinate_summary.json",
+   "sha256": "d29e9fe34d5880047f66a2bc9af64a0e87b291cd4ef421b7edde24db2890537b",
+   "bytes": 7048,
+   "gz": false,
+   "producers": [
+    "s174_pair_coordinate.py"
+   ]
+  },
+  {
+   "path": "results/s174b_pair_coordinate_ext_summary.json",
+   "sha256": "de5a38a8ea49f06af8060ef2a1acf75743b37f1a4440f691b14feb5c6010620a",
+   "bytes": 5342,
+   "gz": false,
+   "producers": [
+    "s174b_pair_coordinate_ext.py"
+   ]
+  },
+  {
+   "path": "results/s179_analysis.json",
+   "sha256": "2ff3481b69aef96f89e844d27e36097ac3c77d1d54c755c9d18100b784d68e21",
+   "bytes": 4689,
+   "gz": false,
+   "producers": [
+    "s179_analysis.py",
+    "s179_draw_inheritance.py"
+   ]
+  },
+  {
+   "path": "results/s180b_gate_cpu.json",
+   "sha256": "4ada9d489939f5f5926a966f63790db77bfe23fb9cd563d918f55b43f0430d63",
+   "bytes": 21837,
+   "gz": false,
+   "producers": [
+    "s180b_gate_cpu.py"
+   ]
+  },
+  {
+   "path": "results/s183_benchmark_discriminator_summary.json",
+   "sha256": "a7713901501fd4350adcfc1447edc1ebec5a2f4da1e26c2e3af9ac52d0f0672f",
+   "bytes": 88524,
+   "gz": false,
+   "producers": [
+    "s183_arm.py",
+    "s183_benchmark_discriminator.py"
+   ]
+  },
+  {
+   "path": "results/s183b_definition_count.jsonl",
+   "sha256": "240e0bb50275b38396398eb60031ad4695fa0b392767c6bb61ad35c95b385f94",
+   "bytes": 102162,
+   "gz": false,
+   "producers": [
+    "s183b_definition_count.py"
+   ]
+  },
+  {
+   "path": "results/s184_dupid_repair.jsonl",
+   "sha256": "0fa430a45f1f5262348db58a048e03c91cbee59a6e8ae6b2c168a826665b3ea3",
+   "bytes": 15141,
+   "gz": false,
+   "producers": [
+    "s184_arm.py",
+    "s184_dupid_repair.py"
+   ]
+  },
+  {
+   "path": "results/s186_summary.json",
+   "sha256": "d1e0b25693da7b30f34db29bdc9dad2566cbff21cf10c5d1cf8565c91332830b",
+   "bytes": 27416,
+   "gz": false,
+   "producers": [
+    "s186_weight_condition.py"
+   ]
+  },
+  {
+   "path": "results/s186_weight_condition.jsonl",
+   "sha256": "3b623c94e89ea966714618d9a6e2bc6a7b867f6ca546935a514ab10c4d9fe163",
+   "bytes": 312625,
+   "gz": false,
+   "producers": [
+    "s186_weight_condition.py"
+   ]
+  },
+  {
+   "path": "results/s191_level_identity.jsonl",
+   "sha256": "87a4b550184e33ecefdfb248ceddb045bd5316e09cd4cf29ac475e1002e92ed5",
+   "bytes": 25456,
+   "gz": false,
+   "producers": [
+    "s191_level_identity.py"
+   ]
+  },
+  {
+   "path": "results/s193_identity_manifest.json",
+   "sha256": "95fa5b86fbe1500bddf815eecf0dcb79fc234dc77eed2c425d059a62f49c5963",
+   "bytes": 16200,
+   "gz": false,
+   "producers": [
+    "s193_level_census.py"
+   ]
+  },
+  {
+   "path": "results/s193_level_census.jsonl",
+   "sha256": "4a7454e1e6a3565b18ec3e6aabd039473d67e879ad7064d614d87a12b2d469c4",
+   "bytes": 57864,
+   "gz": false,
+   "producers": [
+    "s193_level_census.py"
+   ]
+  },
+  {
+   "path": "results/s193_level_census_summary.json",
+   "sha256": "91287806126a561fd5546accd762e2150603c7f941a59b27f66c923f29397a28",
+   "bytes": 48325,
+   "gz": false,
+   "producers": [
+    "s193_level_census.py"
+   ]
+  },
+  {
+   "path": "results/s194_log_refit.json",
+   "sha256": "ed523416550b6e9ee2f0d9c6c71be0f8bfb4d5aa5423e50dcbbb7c9a76812574",
+   "bytes": 34869,
+   "gz": false,
+   "producers": [
+    "s194_log_refit.py"
+   ]
+  },
+  {
+   "path": "results/s194_log_refit_ladders.csv",
+   "sha256": "0b67298915b0698444cd65a358c12bcee7c16ac311c7a65edc85588d25fd2263",
+   "bytes": 8276,
+   "gz": false,
+   "producers": [
+    "s194_log_refit.py"
+   ]
+  },
+  {
+   "path": "results/s194b_deep_floor.json",
+   "sha256": "183e3c3a6043c356ed3ee7113d7dc2c96cb5e9ea1c0988bcd79ff623c461719b",
+   "bytes": 3635,
+   "gz": false,
+   "producers": [
+    "s194b_deep_floor.py"
+   ]
+  }
+ ]
+}

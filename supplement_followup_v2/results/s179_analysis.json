@@ -1,0 +1,121 @@
+{
+ "n_rows": 16,
+ "tasks": {
+  "T1": {
+   "problem_id": 55,
+   "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+   "n_draws": 8,
+   "n_ref_exceed": 8,
+   "ref_frac_over_1e-4": {
+    "median": 0.19551497530733186,
+    "min": 0.17358936912735984,
+    "max": 0.2085082234948774
+   },
+   "ref_rho_max": {
+    "median": 5.1738339235690525,
+    "min": 4.734470909693562,
+    "max": 5.704153040086359
+   },
+   "a2": {
+    "alpha_median": 8.673367870857195e-05,
+    "alpha_max": 0.0001001045031386325,
+    "n_fail_1e-4": 8,
+    "frac_over_median": 0.1955140722277781,
+    "overlap_min": 0.9999506465944679,
+    "n_pass_1e-2": 8,
+    "frac_1e-2_max": 0.0
+   },
+   "a4": {
+    "alpha_median": 0.001476000051080734,
+    "alpha_min": 0.001346845093333826,
+    "alpha_max": 0.0016299106869491324,
+    "n_alpha_le_0.5": 8,
+    "n_fail_1e-4": 8,
+    "frac_over_median": 0.19551324409258566,
+    "overlap_median": 0.9991806350451538,
+    "n_pass_1e-2": 8
+   },
+   "a3": {
+    "n_present": 8,
+    "alpha_median": 0.9999877546679249,
+    "n_fail_1e-4": 0,
+    "n_pass_1e-2": 8
+   },
+   "engines_A0": [
+    "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+   ],
+   "engines_A4": [
+    "void at::native::im2col_kernel<float>(long, float const*, long, long, long, long, long, long, long, long, long, long, long, long, float*)",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+   ],
+   "controls": {
+    "repeat_identical": 8,
+    "anchor_paths": [
+     "whole"
+    ],
+    "anchor_self_check_max": 0
+   }
+  },
+  "T3": {
+   "problem_id": 57,
+   "name": "57_conv_transposed_2D__square_input__square_kernel.py",
+   "n_draws": 8,
+   "n_ref_exceed": 8,
+   "ref_frac_over_1e-4": {
+    "median": 0.19929609937257523,
+    "min": 0.17203366185915706,
+    "max": 0.21750030361609365
+   },
+   "ref_rho_max": {
+    "median": 5.108606717185644,
+    "min": 4.757616240378855,
+    "max": 5.386128716116126
+   },
+   "a2": {
+    "alpha_median": 8.367870321643401e-05,
+    "alpha_max": 9.103628366212696e-05,
+    "n_fail_1e-4": 8,
+    "frac_over_median": 0.1992987943272075,
+    "overlap_min": 0.9999527876645645,
+    "n_pass_1e-2": 8,
+    "frac_1e-2_max": 0.0
+   },
+   "a4": {
+    "alpha_median": 0.0005347897961595164,
+    "alpha_min": 0.0005155851710494655,
+    "alpha_max": 0.0005745783185985167,
+    "n_alpha_le_0.5": 8,
+    "n_fail_1e-4": 8,
+    "frac_over_median": 0.19929881102572158,
+    "overlap_median": 0.9996314550330919,
+    "n_pass_1e-2": 8
+   },
+   "a3": {
+    "n_present": 8,
+    "alpha_median": 0.9999686411208868,
+    "n_fail_1e-4": 0,
+    "n_pass_1e-2": 8
+   },
+   "engines_A0": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4>(cutlass_tensorop_s1688dgrad_optimized_tf32_128x64_32x3_nhwc_unity_stride_align4::Params)"
+   ],
+   "engines_A4": [
+    "void at::native::col2im_kernel<float, float>(long, float const*, long, long, long, long, long, long, long, long, long, long, long, long, float*)",
+    "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, float const*, float*, float*, float const*, float const*, float const*, float const*, float*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_nt_align1>(cutlass_80_simt_sgemm_128x64_8x5_nt_align1::Params)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nt_align1>(cutlass_80_simt_sgemm_64x64_8x5_nt_align1::Params)"
+   ],
+   "controls": {
+    "repeat_identical": 8,
+    "anchor_paths": [
+     "whole"
+    ],
+    "anchor_self_check_max": 0
+   }
+  }
+ }
+}
