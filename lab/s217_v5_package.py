@@ -48,7 +48,9 @@ ARTIFACTS = ["s199_orientation_census_summary.json", "s199b_tieout.json", "s200_
              "s186_summary.json", "s186_weight_condition.jsonl",
              "s174_pair_coordinate_summary.json", "s174b_pair_coordinate_ext_summary.json",
              "s179_analysis.json", "s180b_gate_cpu.json", "s183_benchmark_discriminator_summary.json",
-             "s179_draw_inheritance_summary.json", "s174b_pair_coordinate_ext_summary.json"]
+             "s179_draw_inheritance_summary.json", "s174_pair_coordinate.jsonl",
+             "s179_draw_inheritance.jsonl", "s199_orientation_census.jsonl",
+             "s193_level_census.jsonl"]
 
 READ_ME = """# Follow-up v5: reference error structure, dispatch-keyed gate statement, instance-addressable column
 
