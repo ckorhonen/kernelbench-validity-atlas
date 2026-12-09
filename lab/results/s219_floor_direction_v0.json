@@ -1,0 +1,2022 @@
+{
+ "prereg": "lab/s219_prereg.md",
+ "population": 200,
+ "gate": 0.0001,
+ "source": "lab/results/s71_full_audit.jsonl",
+ "rows": [
+  {
+   "pid": 100,
+   "name": "100_HingeLoss.py",
+   "op": "other",
+   "A_over_t": 0.000533587241058342,
+   "B_over_t": 0.000533587241058342,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 10,
+   "name": "10_3D_tensor_matrix_multiplication.py",
+   "op": "elementwise",
+   "A_over_t": 17.55163159714357,
+   "B_over_t": 17.55163159714357,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 11,
+   "name": "11_4D_tensor_matrix_multiplication.py",
+   "op": "elementwise",
+   "A_over_t": 1.0477432579136803,
+   "B_over_t": 1.0477432579136803,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 12,
+   "name": "12_Matmul_with_diagonal_matrices_.py",
+   "op": "gemm",
+   "A_over_t": 0.0002980232238769531,
+   "B_over_t": 0.0002980232238769531,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 13,
+   "name": "13_Matmul_for_symmetric_matrices.py",
+   "op": "gemm",
+   "A_over_t": 50.383117472847516,
+   "B_over_t": 50.383117472847516,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 14,
+   "name": "14_Matmul_for_upper_triangular_matrices.py",
+   "op": "gemm",
+   "A_over_t": 36.504286608760594,
+   "B_over_t": 36.504286608760594,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 15,
+   "name": "15_Matmul_for_lower_triangular_matrices.py",
+   "op": "gemm",
+   "A_over_t": 38.59150682046675,
+   "B_over_t": 38.59150682046675,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 16,
+   "name": "16_Matmul_with_transposed_A.py",
+   "op": "gemm",
+   "A_over_t": 51.21225582342959,
+   "B_over_t": 51.21225582342959,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 17,
+   "name": "17_Matmul_with_transposed_B.py",
+   "op": "gemm",
+   "A_over_t": 120.36026654186571,
+   "B_over_t": 120.36026654186571,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 18,
+   "name": "18_Matmul_with_transposed_both.py",
+   "op": "gemm",
+   "A_over_t": 15.600026713400439,
+   "B_over_t": 15.600026713400439,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 19,
+   "name": "19_ReLU.py",
+   "op": "elementwise",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 1,
+   "name": "1_Square_matrix_multiplication_.py",
+   "op": "elementwise",
+   "A_over_t": 46.53355237451251,
+   "B_over_t": 46.53355237451251,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 20,
+   "name": "20_LeakyReLU.py",
+   "op": "elementwise",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 21,
+   "name": "21_Sigmoid.py",
+   "op": "elementwise",
+   "A_over_t": 0.0008490661063120797,
+   "B_over_t": 0.0008490661063120797,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 22,
+   "name": "22_Tanh.py",
+   "op": "elementwise",
+   "A_over_t": 0.0010817303908172704,
+   "B_over_t": 0.0010817303908172704,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 23,
+   "name": "23_Softmax.py",
+   "op": "softmax",
+   "A_over_t": 9.051748845639081e-09,
+   "B_over_t": 9.051748845639081e-09,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 24,
+   "name": "24_LogSoftmax.py",
+   "op": "softmax",
+   "A_over_t": 0.010530023484278672,
+   "B_over_t": 0.010530023484278672,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 25,
+   "name": "25_Swish.py",
+   "op": "other",
+   "A_over_t": 0.0010637519598510892,
+   "B_over_t": 0.0010637519598510892,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 26,
+   "name": "26_GELU_.py",
+   "op": "elementwise",
+   "A_over_t": 0.0008658262728999944,
+   "B_over_t": 0.0008658262728999944,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 27,
+   "name": "27_SELU_.py",
+   "op": "other",
+   "A_over_t": 0.0009437772940934508,
+   "B_over_t": 0.0009437772940934508,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 28,
+   "name": "28_HardSigmoid.py",
+   "op": "elementwise",
+   "A_over_t": 0.0004470348180518613,
+   "B_over_t": 0.0004470348180518613,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 29,
+   "name": "29_Softplus.py",
+   "op": "other",
+   "A_over_t": 0.0016594657181734362,
+   "B_over_t": 0.0016594657181734362,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 2,
+   "name": "2_Standard_matrix_multiplication_.py",
+   "op": "elementwise",
+   "A_over_t": 52.98289517668309,
+   "B_over_t": 52.98289517668309,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 30,
+   "name": "30_Softsign.py",
+   "op": "other",
+   "A_over_t": 0.00029801944634311184,
+   "B_over_t": 0.00029801944634311184,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 31,
+   "name": "31_ELU.py",
+   "op": "other",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 32,
+   "name": "32_HardTanh.py",
+   "op": "elementwise",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 33,
+   "name": "33_BatchNorm.py",
+   "op": "norm",
+   "A_over_t": 0.0009584369886628252,
+   "B_over_t": 0.0009584369886628252,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 34,
+   "name": "34_InstanceNorm.py",
+   "op": "norm",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 35,
+   "name": "35_GroupNorm_.py",
+   "op": "norm",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 36,
+   "name": "36_RMSNorm_.py",
+   "op": "norm",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 37,
+   "name": "37_FrobeniusNorm_.py",
+   "op": "other",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 38,
+   "name": "38_L1Norm_.py",
+   "op": "other",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 39,
+   "name": "39_L2Norm_.py",
+   "op": "other",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 3,
+   "name": "3_Batched_matrix_multiplication.py",
+   "op": "elementwise",
+   "A_over_t": 6.837983340801657,
+   "B_over_t": 6.837983340801657,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 40,
+   "name": "40_LayerNorm.py",
+   "op": "norm",
+   "A_over_t": 0.033984506231377054,
+   "B_over_t": 0.033984506231377054,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 41,
+   "name": "41_Max_Pooling_1D.py",
+   "op": "pool",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 42,
+   "name": "42_Max_Pooling_2D.py",
+   "op": "pool",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 43,
+   "name": "43_Max_Pooling_3D.py",
+   "op": "pool",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 44,
+   "name": "44_Average_Pooling_1D.py",
+   "op": "pool",
+   "A_over_t": 0.001564621925354004,
+   "B_over_t": 0.001564621925354004,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 45,
+   "name": "45_Average_Pooling_2D.py",
+   "op": "pool",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 46,
+   "name": "46_Average_Pooling_3D.py",
+   "op": "pool",
+   "A_over_t": 0.002715322706681178,
+   "B_over_t": 0.002715322706681178,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 47,
+   "name": "47_Sum_reduction_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 4.351139068603516,
+   "B_over_t": 4.351139068603516,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 48,
+   "name": "48_Mean_reduction_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 0.0010622898116707802,
+   "B_over_t": 0.0010622898116707802,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 49,
+   "name": "49_Max_reduction_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 4,
+   "name": "4_Matrix_vector_multiplication_.py",
+   "op": "elementwise",
+   "A_over_t": 449.882170651108,
+   "B_over_t": 449.882170651108,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 50,
+   "name": "50_conv_standard_2D__square_input__square_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.01879818230632324,
+   "B_over_t": 0.01879818230632324,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 51,
+   "name": "51_Argmax_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 52,
+   "name": "52_Argmin_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 53,
+   "name": "53_Min_reduction_over_a_dimension.py",
+   "op": "reduction",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 54,
+   "name": "54_conv_standard_3D__square_input__square_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.111770678859484,
+   "B_over_t": 0.008898627386066948,
+   "AB_over_t": 5.1116943359375,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 55,
+   "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.247876365350734,
+   "B_over_t": 0.02728149135489133,
+   "AB_over_t": 5.247592926025391,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 56,
+   "name": "56_conv_standard_2D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.480197437157108,
+   "B_over_t": 0.03939932440299998,
+   "AB_over_t": 5.4804980754852295,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 57,
+   "name": "57_conv_transposed_2D__square_input__square_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 5.39637049490338,
+   "B_over_t": 0.021620315833192905,
+   "AB_over_t": 5.39630651473999,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 58,
+   "name": "58_conv_transposed_3D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 6.627677724073688,
+   "B_over_t": 0.05675088977863396,
+   "AB_over_t": 6.628930568695068,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 59,
+   "name": "59_conv_standard_3D__asymmetric_input__square_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.005582758129119014,
+   "B_over_t": 0.005582758129119014,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 5,
+   "name": "5_Matrix_scalar_multiplication.py",
+   "op": "elementwise",
+   "A_over_t": 0.002229213711402167,
+   "B_over_t": 0.002229213711402167,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 60,
+   "name": "60_conv_standard_3D__square_input__asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.27074888002077,
+   "B_over_t": 0.019399616526527552,
+   "AB_over_t": 5.270279943943024,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 61,
+   "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 5.171791166198175,
+   "B_over_t": 0.03774480969109817,
+   "AB_over_t": 5.171345546841621,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 62,
+   "name": "62_conv_standard_2D__square_input__asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.071991503644568,
+   "B_over_t": 0.03243454818724345,
+   "AB_over_t": 5.071461200714111,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 63,
+   "name": "63_conv_standard_2D__square_input__square_kernel.py",
+   "op": "conv",
+   "A_over_t": 6.440083031753474,
+   "B_over_t": 0.01499422019879404,
+   "AB_over_t": 6.440877914428711,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 64,
+   "name": "64_conv_transposed_1D.py",
+   "op": "conv_transpose",
+   "A_over_t": 5.294026136577479,
+   "B_over_t": 0.01895350624003811,
+   "AB_over_t": 5.294680595397949,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 65,
+   "name": "65_conv_transposed_2D__square_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 5.2001914122842825,
+   "B_over_t": 0.005210799087773665,
+   "AB_over_t": 5.200505256652832,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 66,
+   "name": "66_conv_standard_3D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 5.377132458821709,
+   "B_over_t": 0.017433918308995544,
+   "AB_over_t": 5.377680063247681,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 67,
+   "name": "67_conv_standard_1D.py",
+   "op": "conv",
+   "A_over_t": 5.235402724748095,
+   "B_over_t": 0.015898072376341332,
+   "AB_over_t": 5.235522985458374,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 68,
+   "name": "68_conv_transposed_3D__square_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 3.7422108460252734,
+   "B_over_t": 0.02951230102077318,
+   "AB_over_t": 3.742426633834839,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 69,
+   "name": "69_conv_transposed_2D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 3.751948140146913,
+   "B_over_t": 0.005764470349944872,
+   "AB_over_t": 3.751330077648163,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 6,
+   "name": "6_Matmul_with_large_K_dimension_.py",
+   "op": "gemm",
+   "A_over_t": 3272.2900723456405,
+   "B_over_t": 3272.2900723456405,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 70,
+   "name": "70_conv_transposed_3D__asymmetric_input__square_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 6.987470213733193,
+   "B_over_t": 0.0478873861142759,
+   "AB_over_t": 6.98581337928772,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 71,
+   "name": "71_conv_transposed_2D__asymmetric_input__square_kernel.py",
+   "op": "conv_transpose",
+   "A_over_t": 5.179660810470388,
+   "B_over_t": 0.01518774607411899,
+   "AB_over_t": 5.18113374710083,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 72,
+   "name": "72_conv_transposed_3D_asymmetric_input_asymmetric_kernel___strided_padded_grouped_.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.0021013275386394525,
+   "B_over_t": 0.0020493600427773373,
+   "AB_over_t": 0.002384185791015625,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 73,
+   "name": "73_conv_transposed_3D_asymmetric_input_square_kernel__strided_padded__grouped.py",
+   "op": "conv_transpose",
+   "A_over_t": 2.9458605194199183,
+   "B_over_t": 0.001956131772118397,
+   "AB_over_t": 2.945810556411743,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 74,
+   "name": "74_conv_transposed_1D_dilated.py",
+   "op": "conv_transpose",
+   "A_over_t": 4.130741732426557,
+   "B_over_t": 0.002565540653254317,
+   "AB_over_t": 4.1309744119644165,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 75,
+   "name": "75_conv_transposed_2D_asymmetric_input_asymmetric_kernel_strided__grouped____padded____dilated__.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.0010138899497746934,
+   "B_over_t": 0.0010429524216482022,
+   "AB_over_t": 0.0011920928955078125,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 76,
+   "name": "76_conv_standard_1D_dilated_strided__.py",
+   "op": "conv",
+   "A_over_t": null,
+   "B_over_t": null,
+   "AB_over_t": 5.491375923156738,
+   "exceed_strict": false,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 77,
+   "name": "77_conv_transposed_3D_square_input_square_kernel___padded____dilated____strided__.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.003265974445332276,
+   "B_over_t": 0.003294085160199245,
+   "AB_over_t": 0.0029802322387695312,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 78,
+   "name": "78_conv_transposed_2D_asymmetric_input_asymmetric_kernel___padded__.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.02074580599642495,
+   "B_over_t": 0.02074580599642495,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 79,
+   "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+   "op": "conv_transpose",
+   "A_over_t": 3.6399516147464506,
+   "B_over_t": 0.0027914681144380893,
+   "AB_over_t": 3.6400556564331055,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 7,
+   "name": "7_Matmul_with_small_K_dimension_.py",
+   "op": "gemm",
+   "A_over_t": 0.13857494291613648,
+   "B_over_t": 0.13857494291613648,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 80,
+   "name": "80_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py",
+   "op": "conv",
+   "A_over_t": 4.853382928352579,
+   "B_over_t": 0.03416136329814634,
+   "AB_over_t": 4.852712154388428,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 81,
+   "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.3353158224892192,
+   "B_over_t": 0.0011737323080129869,
+   "AB_over_t": 1.33538618683815,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 82,
+   "name": "82_conv_depthwise_2D_square_input_square_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.002720224570040841,
+   "B_over_t": 0.002720224570040841,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 83,
+   "name": "83_conv_depthwise_2D_square_input_asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.0011674790201254837,
+   "B_over_t": 0.0011674790201254837,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 84,
+   "name": "84_conv_depthwise_2D_asymmetric_input_square_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.0033312051717082625,
+   "B_over_t": 0.0033312051717082625,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 85,
+   "name": "85_conv_depthwise_2D_asymmetric_input_asymmetric_kernel.py",
+   "op": "conv",
+   "A_over_t": 0.004390092112060984,
+   "B_over_t": 0.004390092112060984,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 86,
+   "name": "86_conv_depthwise_separable_2D.py",
+   "op": "conv",
+   "A_over_t": 3.6647434402969914,
+   "B_over_t": 0.004671202253891948,
+   "AB_over_t": 3.6644935607910156,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 87,
+   "name": "87_conv_pointwise_2D.py",
+   "op": "conv",
+   "A_over_t": 5.404400105035734,
+   "B_over_t": 0.009115520374081143,
+   "AB_over_t": 5.4042041301727295,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 88,
+   "name": "88_MinGPTNewGelu.py",
+   "op": "reduction",
+   "A_over_t": 0.0010531548011449843,
+   "B_over_t": 0.0010531548011449843,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 89,
+   "name": "89_cumsum.py",
+   "op": "reduction",
+   "A_over_t": 701.5371322631836,
+   "B_over_t": 701.5371322631836,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 8,
+   "name": "8_Matmul_with_irregular_shapes_.py",
+   "op": "gemm",
+   "A_over_t": 35.14585475159038,
+   "B_over_t": 35.14585475159038,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 90,
+   "name": "90_cumprod.py",
+   "op": "reduction",
+   "A_over_t": 0.000672693629688581,
+   "B_over_t": 0.000672693629688581,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 91,
+   "name": "91_cumsum_reverse.py",
+   "op": "reduction",
+   "A_over_t": 826.3528347015381,
+   "B_over_t": 826.3528347015381,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 92,
+   "name": "92_cumsum_exclusive.py",
+   "op": "reduction",
+   "A_over_t": 701.5371322631836,
+   "B_over_t": 701.5371322631836,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 93,
+   "name": "93_masked_cumsum.py",
+   "op": "reduction",
+   "A_over_t": 301.98752880096436,
+   "B_over_t": 301.98752880096436,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 94,
+   "name": "94_MSELoss.py",
+   "op": "other",
+   "A_over_t": 1.923918385715595e-05,
+   "B_over_t": 1.923918385715595e-05,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 95,
+   "name": "95_CrossEntropyLoss.py",
+   "op": "other",
+   "A_over_t": 0.006767190292578107,
+   "B_over_t": 0.006767190292578107,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 96,
+   "name": "96_HuberLoss.py",
+   "op": "other",
+   "A_over_t": 9.619591928577975e-06,
+   "B_over_t": 9.619591928577975e-06,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 97,
+   "name": "97_ScaledDotProductAttention.py",
+   "op": "attention",
+   "A_over_t": 0.004852501294116962,
+   "B_over_t": 0.004852501294116962,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 98,
+   "name": "98_KLDivLoss.py",
+   "op": "elementwise",
+   "A_over_t": 1.6408437039650003e-05,
+   "B_over_t": 1.6408437039650003e-05,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 99,
+   "name": "99_TripletMarginLoss.py",
+   "op": "other",
+   "A_over_t": 0.0005663277513612286,
+   "B_over_t": 0.0005663277513612286,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 9,
+   "name": "9_Tall_skinny_matrix_multiplication_.py",
+   "op": "elementwise",
+   "A_over_t": 0.055946336914303174,
+   "B_over_t": 0.055946336914303174,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 100,
+   "name": "100_ConvTranspose3d_Clamp_Min_Divide.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.9970131304530561,
+   "B_over_t": 0.0008804732520850678,
+   "AB_over_t": 0.9970366954803467,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 10,
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.47477412879099,
+   "B_over_t": 0.0012885030020726163,
+   "AB_over_t": 1.4747679233551025,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "op": "conv_transpose",
+   "A_over_t": 18.909063587071174,
+   "B_over_t": 278.3253756671154,
+   "AB_over_t": 269.65443044900894,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 12,
+   "name": "12_Gemm_Multiply_LeakyReLU.py",
+   "op": "gemm",
+   "A_over_t": 1.1873864847800064,
+   "B_over_t": 1.1873864847800064,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 13,
+   "name": "13_ConvTranspose3d_Mean_Add_Softmax_Tanh_Scaling.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.11936672231538381,
+   "B_over_t": 0.0013914181831720107,
+   "AB_over_t": 0.1189112663269043,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 14,
+   "name": "14_Gemm_Divide_Sum_Scaling.py",
+   "op": "gemm",
+   "A_over_t": 110.18176027846494,
+   "B_over_t": 110.18176027846494,
+   "AB_over_t": 0.0,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 15,
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.7773677710744562,
+   "B_over_t": 0.0012254359110785984,
+   "AB_over_t": 1.777559518814087,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 16,
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "op": "conv_transpose",
+   "A_over_t": 4.979311435953093,
+   "B_over_t": 0.006319085359418608,
+   "AB_over_t": 4.979372024536133,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "op": "conv",
+   "A_over_t": 12.920212842912319,
+   "B_over_t": 0.29708141145112776,
+   "AB_over_t": 12.910403311252594,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 18,
+   "name": "18_Matmul_Sum_Max_AvgPool_LogSumExp_LogSumExp.py",
+   "op": "gemm",
+   "A_over_t": 1.9106641817145942,
+   "B_over_t": 1.9106641817145942,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "op": "conv_transpose",
+   "A_over_t": 30.675210510475726,
+   "B_over_t": 0.44567856946287066,
+   "AB_over_t": 30.672550201416016,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "op": "conv",
+   "A_over_t": 5.269147822946074,
+   "B_over_t": 0.08816929355059955,
+   "AB_over_t": 5.261898040771484,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 20,
+   "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+   "op": "conv_transpose",
+   "A_over_t": 4.976083619393501,
+   "B_over_t": 0.004223324527874439,
+   "AB_over_t": 4.974603652954102,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 21,
+   "name": "21_Conv2d_Add_Scale_Sigmoid_GroupNorm.py",
+   "op": "conv",
+   "A_over_t": 0.021363594711054645,
+   "B_over_t": 0.021363594711054645,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 22,
+   "name": "22_Matmul_Scale_ResidualAdd_Clamp_LogSumExp_Mish.py",
+   "op": "gemm",
+   "A_over_t": 0.22458470738229153,
+   "B_over_t": 0.22458470738229153,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 23,
+   "name": "23_Conv3d_GroupNorm_Mean.py",
+   "op": "conv",
+   "A_over_t": 0.0002543131395569515,
+   "B_over_t": 0.00026073518450739884,
+   "AB_over_t": 0.0003429374295649268,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 24,
+   "name": "24_Conv3d_Min_Softmax.py",
+   "op": "conv",
+   "A_over_t": 0.3142405076657362,
+   "B_over_t": 0.00043823203441095693,
+   "AB_over_t": 0.31419098377227783,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 25,
+   "name": "25_Conv2d_Min_Tanh_Tanh.py",
+   "op": "conv",
+   "A_over_t": 1.6793830808975452,
+   "B_over_t": 0.0034859208042359313,
+   "AB_over_t": 1.6802549362182617,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 26,
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "op": "conv_transpose",
+   "A_over_t": 3.25900627136555,
+   "B_over_t": 0.005017726631972863,
+   "AB_over_t": 3.260374069213867,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 27,
+   "name": "27_Conv3d_HardSwish_GroupNorm_Mean.py",
+   "op": "conv",
+   "A_over_t": 4.144805167578258,
+   "B_over_t": 0.0032074391409508962,
+   "AB_over_t": 4.144608974456787,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 28,
+   "name": "28_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
+   "op": "gemm",
+   "A_over_t": 0.9898727839185995,
+   "B_over_t": 0.9898727839185995,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 29,
+   "name": "29_Matmul_Mish_Mish.py",
+   "op": "gemm",
+   "A_over_t": 0.5936933285433099,
+   "B_over_t": 0.5936933285433099,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 2,
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "op": "conv_transpose",
+   "A_over_t": 3.377251169486839,
+   "B_over_t": 0.0034065410270400776,
+   "AB_over_t": 3.377199172973633,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 30,
+   "name": "30_Gemm_GroupNorm_Hardtanh.py",
+   "op": "gemm",
+   "A_over_t": 0.17403986901420865,
+   "B_over_t": 0.17403986901420865,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "op": "conv",
+   "A_over_t": 10.538295645892148,
+   "B_over_t": 0.19468622467044838,
+   "AB_over_t": 10.523796081542969,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "op": "conv",
+   "A_over_t": 8.32722592512214,
+   "B_over_t": 0.1061625711051839,
+   "AB_over_t": 8.33272933959961,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 33,
+   "name": "33_Gemm_Scale_BatchNorm.py",
+   "op": "gemm",
+   "A_over_t": 1.488089348455901,
+   "B_over_t": 1.488089348455901,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "op": "conv_transpose",
+   "A_over_t": 32.89613939513325,
+   "B_over_t": 0.02204535663352658,
+   "AB_over_t": 32.89222717285156,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 35,
+   "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+   "op": "conv",
+   "A_over_t": 2.1938976349850092,
+   "B_over_t": 0.02443989228079202,
+   "AB_over_t": 2.192258834838867,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 36,
+   "name": "36_ConvTranspose2d_Min_Sum_GELU_Add.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 37,
+   "name": "37_Matmul_Swish_Sum_GroupNorm.py",
+   "op": "gemm",
+   "A_over_t": 0.07581013539592618,
+   "B_over_t": 0.07581013539592618,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 38,
+   "name": "38_ConvTranspose3d_AvgPool_Clamp_Softmax_Multiply.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.4666466351792427e-05,
+   "B_over_t": 1.3899862448649332e-07,
+   "AB_over_t": 1.4688339433632791e-05,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 39,
+   "name": "39_Gemm_Scale_BatchNorm.py",
+   "op": "gemm",
+   "A_over_t": 0.8591086486831045,
+   "B_over_t": 0.8591086486831045,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "op": "conv_transpose",
+   "A_over_t": 6.428232855781868,
+   "B_over_t": 0.030512656528092208,
+   "AB_over_t": 6.429553031921387,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 40,
+   "name": "40_Matmul_Scaling_ResidualAdd.py",
+   "op": "gemm",
+   "A_over_t": 0.5625205866088834,
+   "B_over_t": 0.5625205866088834,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 41,
+   "name": "41_Gemm_BatchNorm_GELU_ReLU.py",
+   "op": "gemm",
+   "A_over_t": 0.38337873695226676,
+   "B_over_t": 0.38337873695226676,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 42,
+   "name": "42_ConvTranspose2d_GlobalAvgPool_BiasAdd_LogSumExp_Sum_Multiply.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.1896871903994679,
+   "B_over_t": 0.04810274731426034,
+   "AB_over_t": 0.2288818359375,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 43,
+   "name": "43_Conv3d_Max_LogSumExp_ReLU.py",
+   "op": "conv",
+   "A_over_t": 0.5211026537299546,
+   "B_over_t": 0.005546162977765334,
+   "AB_over_t": 0.5197525024414062,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 44,
+   "name": "44_ConvTranspose2d_Multiply_GlobalAvgPool_GlobalAvgPool_Mean.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.13956099673265165,
+   "B_over_t": 6.990238360371492e-05,
+   "AB_over_t": 0.1395493745803833,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 45,
+   "name": "45_Gemm_Sigmoid_LogSumExp.py",
+   "op": "gemm",
+   "A_over_t": 0.005712534152380044,
+   "B_over_t": 0.005712534152380044,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 46,
+   "name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py",
+   "op": "conv",
+   "A_over_t": 3.0346760640070913,
+   "B_over_t": 0.028674035558173827,
+   "AB_over_t": 3.0347704887390137,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 47,
+   "name": "47_Conv3d_Mish_Tanh.py",
+   "op": "conv",
+   "A_over_t": 3.8297918422902644,
+   "B_over_t": 0.013889714046144697,
+   "AB_over_t": 3.8295984268188477,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 48,
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "op": "conv",
+   "A_over_t": 1.5511078647234555,
+   "B_over_t": 0.0014129650671712568,
+   "AB_over_t": 1.550912857055664,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 49,
+   "name": "49_ConvTranspose3d_Softmax_Sigmoid.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.008320894697710912,
+   "B_over_t": 0.0006684931674882932,
+   "AB_over_t": 0.008344650268554688,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 4,
+   "name": "4_Conv2d_Mish_Mish.py",
+   "op": "conv",
+   "A_over_t": 4.586266553965324,
+   "B_over_t": 0.06641993218980957,
+   "AB_over_t": 4.58836555480957,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 50,
+   "name": "50_ConvTranspose3d_Scaling_AvgPool_BiasAdd_Scaling.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.0006701406807252397,
+   "B_over_t": 0.0006701406807252397,
+   "AB_over_t": 0.0011920928955078125,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 51,
+   "name": "51_Gemm_Subtract_GlobalAvgPool_LogSumExp_GELU_ResidualAdd.py",
+   "op": "gemm",
+   "A_over_t": 0.0006655667883492811,
+   "B_over_t": 0.0006655667883492811,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 52,
+   "name": "52_Conv2d_Activation_BatchNorm.py",
+   "op": "conv",
+   "A_over_t": 4.81547046223163,
+   "B_over_t": 0.07177180817607987,
+   "AB_over_t": 4.812479019165039,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 53,
+   "name": "53_Gemm_Scaling_Hardtanh_GELU.py",
+   "op": "gemm",
+   "A_over_t": 0.03523498746382803,
+   "B_over_t": 0.03523498746382803,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "op": "conv",
+   "A_over_t": 10.206975980404653,
+   "B_over_t": 0.03240240647350845,
+   "AB_over_t": 10.208487510681152,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 55,
+   "name": "55_Matmul_MaxPool_Sum_Scale.py",
+   "op": "gemm",
+   "A_over_t": 2.5661997597126174,
+   "B_over_t": 2.5661997597126174,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 56,
+   "name": "56_Matmul_Sigmoid_Sum.py",
+   "op": "gemm",
+   "A_over_t": 13.829144481860567,
+   "B_over_t": 13.829144481860567,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 57,
+   "name": "57_Conv2d_ReLU_HardSwish.py",
+   "op": "conv",
+   "A_over_t": 0.005835034518897331,
+   "B_over_t": 0.005835034518897331,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 58,
+   "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.001280962994565371,
+   "B_over_t": 0.001280962994565371,
+   "AB_over_t": 0.0017881393432617188,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 59,
+   "name": "59_Matmul_Swish_Scaling.py",
+   "op": "gemm",
+   "A_over_t": 4.717678900760802,
+   "B_over_t": 4.717678900760802,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 5,
+   "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+   "op": "conv_transpose",
+   "A_over_t": 2.5620656453503865,
+   "B_over_t": 0.00297059198461902,
+   "AB_over_t": 2.561807632446289,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 60,
+   "name": "60_ConvTranspose3d_Swish_GroupNorm_HardSwish.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.01986107664553316,
+   "B_over_t": 0.020100603679296114,
+   "AB_over_t": 0.026226043701171875,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "op": "conv_transpose",
+   "A_over_t": 26.896450378284253,
+   "B_over_t": 0.026078649106864304,
+   "AB_over_t": 26.892423629760742,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 62,
+   "name": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+   "op": "gemm",
+   "A_over_t": 0.3633752556181369,
+   "B_over_t": 0.3633752556181369,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 63,
+   "name": "63_Gemm_ReLU_Divide.py",
+   "op": "gemm",
+   "A_over_t": 0.2968466211950016,
+   "B_over_t": 0.2968466211950016,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 64,
+   "name": "64_Gemm_LogSumExp_LeakyReLU_LeakyReLU_GELU_GELU.py",
+   "op": "gemm",
+   "A_over_t": 0.589410882980701,
+   "B_over_t": 0.589410882980701,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 65,
+   "name": "65_Conv2d_AvgPool_Sigmoid_Sum.py",
+   "op": "conv",
+   "A_over_t": 283.368150703609,
+   "B_over_t": 283.368150703609,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 66,
+   "name": "66_Matmul_Dropout_Softmax.py",
+   "op": "gemm",
+   "A_over_t": 0.0021381873049897138,
+   "B_over_t": 0.0021381873049897138,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 67,
+   "name": "67_Conv2d_GELU_GlobalAvgPool.py",
+   "op": "conv",
+   "A_over_t": 0.0006207869540642008,
+   "B_over_t": 0.0006207869540642008,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 68,
+   "name": "68_Matmul_Min_Subtract.py",
+   "op": "gemm",
+   "A_over_t": 0.08538762028109659,
+   "B_over_t": 0.08538762028109659,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 69,
+   "name": "69_Conv2d_HardSwish_ReLU.py",
+   "op": "conv",
+   "A_over_t": 0.005481610629853861,
+   "B_over_t": 0.005481610629853861,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 6,
+   "name": "6_Conv3d_Softmax_MaxPool_MaxPool.py",
+   "op": "conv",
+   "A_over_t": 0.534334555218341,
+   "B_over_t": 0.0011990202872236289,
+   "AB_over_t": 0.5340576171875,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 70,
+   "name": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py",
+   "op": "gemm",
+   "A_over_t": 0.5917906630514835,
+   "B_over_t": 0.5917906630514835,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 71,
+   "name": "71_Conv2d_Divide_LeakyReLU.py",
+   "op": "conv",
+   "A_over_t": 0.003125400824810498,
+   "B_over_t": 0.003125400824810498,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 72,
+   "name": "72_ConvTranspose3d_BatchNorm_AvgPool_AvgPool.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.0002239035146178736,
+   "B_over_t": 0.0002239035146178736,
+   "AB_over_t": 0.00022351741790771484,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 73,
+   "name": "73_Conv2d_BatchNorm_Scaling.py",
+   "op": "conv",
+   "A_over_t": 0.01895498806359086,
+   "B_over_t": 0.01895498806359086,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 74,
+   "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+   "op": "conv_transpose",
+   "A_over_t": 2.3705960947573157,
+   "B_over_t": 0.0010325489890883333,
+   "AB_over_t": 2.370774745941162,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 75,
+   "name": "75_Gemm_GroupNorm_Min_BiasAdd.py",
+   "op": "gemm",
+   "A_over_t": 0.0670153069393109,
+   "B_over_t": 0.0670153069393109,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 76,
+   "name": "76_Gemm_Add_ReLU.py",
+   "op": "gemm",
+   "A_over_t": 0.21871824616326307,
+   "B_over_t": 0.21871824616326307,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 77,
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.2994424766380601,
+   "B_over_t": 0.001160901731411812,
+   "AB_over_t": 1.2994557619094849,
+   "exceed_strict": true,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 78,
+   "name": "78_ConvTranspose3d_Max_Max_Sum.py",
+   "op": "conv_transpose",
+   "A_over_t": 10.506160843100076,
+   "B_over_t": 0.017613254961190705,
+   "AB_over_t": 10.509490966796875,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "op": "conv",
+   "A_over_t": 34.40114780385639,
+   "B_over_t": 0.04016497418213305,
+   "AB_over_t": 34.39903259277344,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 7,
+   "name": "7_Conv3d_ReLU_LeakyReLU_GELU_Sigmoid_BiasAdd.py",
+   "op": "conv",
+   "A_over_t": 0.0027908810729115885,
+   "B_over_t": 0.0027908810729115885,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 80,
+   "name": "80_Gemm_Max_Subtract_GELU.py",
+   "op": "gemm",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 81,
+   "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+   "op": "gemm",
+   "A_over_t": 0.028345714803146294,
+   "B_over_t": 0.028345714803146294,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 82,
+   "name": "82_Conv2d_Tanh_Scaling_BiasAdd_Max.py",
+   "op": "conv",
+   "A_over_t": 0.00888454615655121,
+   "B_over_t": 0.00888454615655121,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 83,
+   "name": "83_Conv3d_GroupNorm_Min_Clamp_Dropout.py",
+   "op": "conv",
+   "A_over_t": 0.0,
+   "B_over_t": 0.0,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 84,
+   "name": "84_Gemm_BatchNorm_Scaling_Softmax.py",
+   "op": "gemm",
+   "A_over_t": 0.004382166707284085,
+   "B_over_t": 0.004382166707284085,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 85,
+   "name": "85_Conv2d_GroupNorm_Scale_MaxPool_Clamp.py",
+   "op": "conv",
+   "A_over_t": 0.013213081606622268,
+   "B_over_t": 0.013213081606622268,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 86,
+   "name": "86_Matmul_Divide_GELU.py",
+   "op": "gemm",
+   "A_over_t": 0.06767041878408264,
+   "B_over_t": 0.06767041878408264,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 87,
+   "name": "87_Conv2d_Subtract_Subtract_Mish.py",
+   "op": "conv",
+   "A_over_t": 0.0071986682170788185,
+   "B_over_t": 0.0071986682170788185,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 88,
+   "name": "88_Gemm_GroupNorm_Swish_Multiply_Swish.py",
+   "op": "gemm",
+   "A_over_t": 0.3490470756695174,
+   "B_over_t": 0.3490470756695174,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 89,
+   "name": "89_ConvTranspose3d_MaxPool_Softmax_Subtract_Swish_Max.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.002856115228766498,
+   "B_over_t": 0.002856115228766498,
+   "AB_over_t": 0.0035762786865234375,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 8,
+   "name": "8_Conv3d_Divide_Max_GlobalAvgPool_BiasAdd_Sum.py",
+   "op": "conv",
+   "A_over_t": 0.00942835199246872,
+   "B_over_t": 0.00942835199246872,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 90,
+   "name": "90_Conv3d_LeakyReLU_Sum_Clamp_GELU.py",
+   "op": "conv",
+   "A_over_t": 0.00952405263765499,
+   "B_over_t": 0.00952405263765499,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 91,
+   "name": "91_ConvTranspose2d_Softmax_BiasAdd_Scaling_Sigmoid.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.007795831278856191,
+   "B_over_t": 0.0009589423100031524,
+   "AB_over_t": 0.007748603820800781,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 92,
+   "name": "92_Conv2d_GroupNorm_Tanh_HardSwish_ResidualAdd_LogSumExp.py",
+   "op": "conv",
+   "A_over_t": 0.005370838476181916,
+   "B_over_t": 0.005370838476181916,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 93,
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "op": "conv_transpose",
+   "A_over_t": 1.1400817492288051,
+   "B_over_t": 0.0015302752113047213,
+   "AB_over_t": 1.1401902884244919,
+   "exceed_strict": true,
+   "B_passes_vs_A": false
+  },
+  {
+   "pid": 94,
+   "name": "94_Gemm_BiasAdd_Hardtanh_Mish_GroupNorm.py",
+   "op": "gemm",
+   "A_over_t": 0.17523298355304195,
+   "B_over_t": 0.17523298355304195,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 95,
+   "name": "95_Matmul_Add_Swish_Tanh_GELU_Hardtanh.py",
+   "op": "gemm",
+   "A_over_t": 0.03566343834360275,
+   "B_over_t": 0.03566343834360275,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 96,
+   "name": "96_ConvTranspose3d_Multiply_Max_GlobalAvgPool_Clamp.py",
+   "op": "conv_transpose",
+   "A_over_t": 0.00014401593764756804,
+   "B_over_t": 0.0001313874373187751,
+   "AB_over_t": 0.00014901161193847656,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 97,
+   "name": "97_Matmul_BatchNorm_BiasAdd_Divide_Swish.py",
+   "op": "gemm",
+   "A_over_t": 0.5848478855341455,
+   "B_over_t": 0.5848478855341455,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 98,
+   "name": "98_Matmul_AvgPool_GELU_Scale_Max.py",
+   "op": "gemm",
+   "A_over_t": 0.07741660577265108,
+   "B_over_t": 0.07741660577265108,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 99,
+   "name": "99_Matmul_GELU_Softmax.py",
+   "op": "gemm",
+   "A_over_t": 0.0054850067920941825,
+   "B_over_t": 0.0054850067920941825,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  },
+  {
+   "pid": 9,
+   "name": "9_Matmul_Subtract_Multiply_ReLU.py",
+   "op": "gemm",
+   "A_over_t": 0.8953082351581543,
+   "B_over_t": 0.8953082351581543,
+   "AB_over_t": 0.0,
+   "exceed_strict": false,
+   "B_passes_vs_A": true
+  }
+ ],
+ "K1_s199_tieout_rel": 0.03673251387494647,
+ "K1_ok": false,
+ "strata": {
+  "exceed_strict_n": 54,
+  "exceed_strict_A_over_t_median": 5.091881091252026,
+  "exceed_strict_A_over_t_max": 110.18176027846494,
+  "deep_gt5t_n": 28,
+  "deep_gt5t_candidate_fails_n": 27,
+  "deep_gt5t_candidate_fails_frac": 0.9642857142857143,
+  "passing_vs_ref_n": 130,
+  "passing_ratio_median": 0.007976761945511873,
+  "passing_B_over_t_median": 0.009156449074509965
+ },
+ "verdict": "INSTRUMENT_FAILED"
+}

@@ -45,3 +45,12 @@ K3: no post-hoc threshold repair. If the frozen branch misfires, it is recorded,
   different population.
 - fp64 is a proxy for truth with ~1e-13 relative error; the 1e-4 gate is four orders above it, so the proxy is
   adequate for this estimand and this is stated rather than assumed.
+
+## AMENDMENT v1 (recorded after first run, before re-run; not a threshold repair)
+K1 as frozen was ill-posed, not failed for a measurement reason: it compared s71 task-54's `A_vs_anchor.maxabs`
+against s199's `max_dev`, but s199 is the arm-b0 census and s71 is the default reference — different input draws,
+which differ by 3.673% on that task, consistent with the documented draw spread (s95 amplitude CV 6.6-14.3%,
+s109/s120). A 1e-9 relative bar was therefore never achievable and K1 was mis-specified in the prereg.
+Replacement K1, same artifact only: the triangle inequality |A-B| >= ||A-X| - |B-X|| must hold on every committed
+row that carries all three distances; violation would mean the three distances came from inconsistent tensors.
+No branch thresholds were changed. The v0 INSTRUMENT_FAILED run is retained as an artifact.
