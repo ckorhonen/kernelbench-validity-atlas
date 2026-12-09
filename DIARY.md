@@ -9618,3 +9618,39 @@ list unchanged; (8) 24h-E1/CTA-edge/bt parked.
 
 Ops: one GPU leg on spark (6.2 s, GPU idle, no service touched, venv untouched); one rsync each way; reflection and
 home on the API; no submission write. Wall clock 23:43 -> ~00:05 EST, inside the 45-min block.
+
+## s212 DONE 2026-12-09 ~02:5xZ — D3 REPAIRED: single-launch census with argmax+margin decides the dispatch key on 3 of 4
+## read-back cells, both exceeding conv cells dispatch the SAME cutlass tf32 fprop engine, and a third discriminating
+## geometry (K=432) exceeds 8/8 on a different tile of that same path; verdict DISPATCH_KEY_MEASURED_SHAPE_CONDITIONAL
+
+s212 (prereg in docstring, commit c3690c8 frozen pre-run; spark GB10, 1.19 s, 5 cells x 4 draws) closes s211's D3.
+Instrument: ONE forward call, raw CUDA profiler events, per-kernel launch count + device-time share, argmax with an
+explicit margin, and a pre-declared decision rule (argmax_share >= 0.30 AND margin >= 1.25 else UNDECIDED) applied
+to every cell before any mechanism reading. Controls K1 20/20 bit-identical, K2 20/20 deterministic.
+
+Results. R-C1s210 (K=576) 3/4 decided, rate 1.0, rho 7.642, key cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5
+nhwc_align4. R-C1ps211 (K=576) 4/4 decided, rate 1.0, rho 6.360, SAME key. D-C3 (K=432, chosen to straddle the two
+observed K levels) 4/4 decided, rate 1.0, rho 7.397, cutlass tf32 fprop 256x64x16x4 => the exceeding regime is the
+tf32 fprop path across tiles, not one tile. R-C0ps211 (K=288) 4/4 decided, rate 0.0, rho 0.099, magma_sgemmEx FP32
+SIMT. R-C0s210 (K=288) 0/4 decided (reported UNDECIDED, not assigned to a runner-up), rate 1.0, rho 7.098.
+
+P1/P2/P3 all hold; no kill fired. s211's "reference path is shape-conditional inside the conv family" is now a measured
+statement with a key rather than a set difference: s210's C0 (cutlass tf32 fprop, rho 3.601, exceeded) vs s211's C0p
+(magma FP32 SIMT, rho 0.025, passed) at the same K, and the K=432 leg takes tf32 fprop and exceeds. Gate verdict tracks
+realized dispatch. Categorical key, not a continuous one — the fifth such instance against the spine's continuous form.
+
+Scope correction recorded, not repaired: R-C0s210 ties out on RATE (1.0 exact) but rho median 7.098 vs s210's 3.601.
+Cause is the draw protocol, not the measurement — s210 used torch.rand (uniform [0,1)) at seed_base 1234; s212 used
+torch.randn at 4321. Rate is draw-invariant on this cell; rho is draw-distributed (s109/s120 precedent), so the tie-out
+is stated on the rate and the rho declared a different draw.
+
+Debts: (1) LEAD the fold-in prose pass into the next manuscript revision — third tick unpaid, stated plainly: five
+producers to the build list, s168b optional, s200 verdict withdrawn in prose, c* from the log-space optimum, plus the
+s210/s211/s212 producers and ATLAS_A58/A59/A60; (2) then one paper = corrected census (55/55, gate vector 55/6/0/0) +
+statistic-operand map + dispatch-keyed cell grammar; (3) per-draw engine-label experiment CLOSED as subsumed by D3
+(repaired, measured); (4) reseed replication T1/T3 (seventeenth deferral — oldest debt, stated plainly); (5) s186b
+geometry axis still unrun; (6) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48, dgrad
+count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (7) 24h-E1/CTA-edge/bt parked.
+
+Ops: one GPU leg on spark (1.19 s, GPU idle, no service touched, venv untouched); one rsync each way; no submission
+write. Wall clock 02:48 -> ~03:0x EST, inside the 45-min block.
