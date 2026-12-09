@@ -1,0 +1,9 @@
+Reflection 9wLNS-5s_1iqKMMb answered 2026-12-09T04:44:46Z.
+Core: established = conv-vs-gemm admission gap is not accumulation length (s210 matched-K, C dropped by count);
+plausible = realized reference arithmetic path is the mechanism (one shape/family, profiler strings only);
+unresolved = whether path absorbs the gap at a second shape, whether cell grammar should be stated on realized
+dispatch rather than (family, precision). Decision: lead with second-shape replication, carry the fold-in, do not
+grow the claim set. Reconsider if replication fails at a second shape.
+ACTED ON SAME TICK: s211 run -> family separation replicated at fresh shapes but conv depth-inertness failed
+(C0p magma/winograd passes where s210 C0 cutlass tf32 fails), verdict INDETERMINATE_REPLICATION, ATLAS_A59, D3
+engine-instrument defect recorded. Fold-in still unpaid, stated plainly.
