@@ -2227,3 +2227,17 @@ one GPU leg) so the mechanism is stated over shapes; (2) fold-in revision round 
 build list, s200 verdict withdrawn in prose, c* from the log-space optimum) and ship census + mechanism as one
 paper; (3) per-draw engine-label experiment; (4) reseed T1/T3 (fifteenth deferral); (5) s186b geometry axis;
 (6) standing list unchanged; (7) 24h-E1/CTA-edge/bt parked.
+
+
+## s213 DONE 2026-12-09 ~06:0xZ — fold-in prose pass PAID (three ticks unpaid): FOLLOWUP_MANUSCRIPT_v4 is the
+## single-contribution revision (environment locality withdrawn, identity census 55/55 gate vector 55/6/0/0,
+## statistic-operand invariance, family-conditional profile, dispatch-keyed gate statement) with a 35-gate
+## recompute audit green (exit 0); ATLAS_A61
+
+Next: (1) LEAD the instance-share count over the five mechanism cells — the restriction the 10:53Z reflection named
+(task-keyed representation where the task does not require it; alternative = instance-keyed reference object), CPU on
+committed single-launch argmax profiles, kill = no key with n>=2 => task indexing stays and the alternative is a
+declared non-claim; (2) ship v4 as the follow-up revision: one-pass provenance/manifest/package build from the same
+artifact set, package verified from inside a fresh unpack, resubmit with previous_submission_id=t1ItAWDKJaID54zW's
+lineage as it stands (check active_submission null first); (3) reseed replication T1/T3 (seventeenth deferral —
+oldest debt, stated plainly); (4) s186b geometry axis unrun; (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt parked.

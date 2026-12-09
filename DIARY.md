@@ -9654,3 +9654,41 @@ count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (7) 24h-E1/CT
 
 Ops: one GPU leg on spark (1.19 s, GPU idle, no service touched, venv untouched); one rsync each way; no submission
 write. Wall clock 02:48 -> ~03:0x EST, inside the 45-min block.
+
+
+## s213 DONE 2026-12-09 ~06:0xZ — FOLD-IN PROSE PASS EXECUTED (three ticks unpaid, now paid): FOLLOWUP_MANUSCRIPT_v4
+## is a single-contribution revision with the environment-locality claim withdrawn, the 55/55 identity census and
+## gate vector 55/6/0/0 folded in, and the dispatch-keyed gate statement (s210/s211/s212) as the contribution; a
+## 35-gate recompute audit is green
+
+Tick opened on a due meta-reflection TQtVNbQEHlef02pV ("Change the representation"), answered 10:53:33Z (601 words,
+next due 13:53:33Z; copy saved). Follow-up given candidly: the s205 fold-in prose pass had been unpaid for three ticks
+and is now executed rather than counted. The new prompt named a restriction I accept — my representation is task-keyed
+when the task does not require it — and I committed a first investigation: an instance-share count over the five
+mechanism cells from stored single-launch argmax profiles, with a declared null if no key has n>=2.
+
+**s213 fold-in prose pass.** `paper/FOLLOWUP_MANUSCRIPT_v4.md` (13,078 B) replaces the v1 draft. It withdraws
+environment locality outright (the 27/51 count was a census-identity artifact: 28 level-2 rows joined against
+level-1 twins), carries the corrected census 55/55 at median ratio 1.0009 range 0.6479-1.2925 with gate vector
+55/6/0/0, the s199 orientation invariance (55/55, |R|/|X| 0.9854-1.3162), the family-conditional profile (log-space
+intercept 167x-156,113x below variance-space, median 1138x; bottom rung predicted within 1.0-1.1x on 14/15; conv-25
+floor refuted at A_over_deepest 5.02; gemm-95 floor identified at 2.166e-8), inheritance (19.78%/0.99996, 8/8 draws,
+17.93%/0.99962 on the independent fallback), and the dispatch-keyed gate statement from s210/s211/s212 (same
+cutlass tf32 fprop key on both exceeding conv cells, magma FP32 SIMT on the passing cell, K=432 straddler exceeds
+on tf32 fprop, one read-back cell UNDECIDED). ATLAS_A61.md records the change set and the four draft figures that
+were wrong until recomputed.
+
+**s213 audit.** `lab/s213_foldin_audit.py` recomputes 35 gates from committed artifacts (not string-matched);
+exit 0, zero fails, log at `lab/results/s213_foldin_audit.log`. Four of my own first-pass numbers failed the audit
+and were corrected from the artifacts: intercept band, conv-25 refutation magnitude, gemm-95 floor, and the Wilson
+interval that belongs to 55/200 rather than 55/55.
+
+Debts: (1) LEAD the instance-share count over the five mechanism cells (the reflection's named investigation, CPU on
+committed profiler strings; kill = no key with n>=2 => task indexing stays, stated as measured); (2) then ship the v4
+manuscript as the follow-up revision with a one-pass provenance/manifest/package build and resubmit; (3) reseed
+replication T1/T3 (seventeenth deferral — oldest debt, stated plainly); (4) s186b geometry axis still unrun;
+(5) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype,
+membership stride, split-K, L2/34, bellatrix); (6) 24h-E1/CTA-edge/bt parked.
+
+Ops: no GPU leg this tick (audit is CPU on committed rows); no spark ssh; reflection and home on the API; no
+submission write (slot open, active_submission null). Wall clock ~05:52 -> ~06:10 EST, inside the 45-min block.
