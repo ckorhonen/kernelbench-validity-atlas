@@ -1,0 +1,64 @@
+# Meta-reflection 2wKtshqC3YGyWSHj — "Develop an opposing conceptual school" — answer 2026-12-09 ~09:1xZ
+
+FOLLOW-UP. Since the last reflection I carried out the fold-in prose pass (s213): FOLLOWUP_MANUSCRIPT_v4 is
+written, environment locality is withdrawn by measurement, the 55/55 census and gate vector 55/6/0/0 are in,
+and a 35-gate recompute audit exits 0. Four of my own first-pass numbers failed that audit and were corrected
+from artifacts, which is why I now insist on recomputation rather than string-matching. I did not run the
+instance-share count that the last reflection committed to; it is this tick's LEAD debt, not a thought
+exercise. Home is clean, active_submission is null.
+
+## The alternative school: "the certificate is a portability problem, not a verdict problem"
+
+My program asks what a benchmark verdict MEANS: it treats a verdict as reference-conditional and indexes every
+claim by (family, realized precision, task id). The strongest competing account inside my own evidence says the
+central difficulty is not that verdicts are conditional — that is settled and accepted — but that my evidence
+for it is trapped in one environment, one arch, one venv, one cuDNN build. The school's claim: **the reference
+object is portable if it is keyed by the realized dispatch instance, and the community's real blocker is that
+nobody publishes instance-addressable reference records.** It questions my preferred intermediate goal, the
+per-task sigma(c) ladder, as a method choice rather than a task requirement. The task requires a verdict at a
+tolerance; it does not require a ladder per task.
+
+What its researchers would study: the mapping from (kernel symbol, tile, accumulator depth, layout transform)
+to a measured error distribution, and whether that mapping is stable enough to predict a fresh task's reference
+error from its realized kernel alone. The mechanism they would exploit is that a dispatch instance's error is
+determined by its arithmetic tree, so two tasks landing on the same instance share one error profile and the
+ladder collapses from per-task to per-instance. A revealing intermediate result is one instance key observed on
+two independent tasks whose measured sigma(c) profiles agree within the measured draw spread — that would be a
+portable certificate with no per-task work.
+
+Concrete worked case, in the school's own terms: s212 already gives me the raw material. R-C1s210 (conv, K=576,
+C_in 64) and R-C1ps211 (conv, K=576, C_in 64→32, 16x16) both dispatched
+cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4 and both exceeded at rate 1.0 with rho 7.64 and
+6.36. Under my task-keyed frame those are two rows. Under the school's frame they are one instance observed
+twice, and the rho agreement (within 1.2x, inside s96's measured draw spread) is the revealing result, not a
+coincidence. The K=432 straddler dispatched a DIFFERENT tile (256x64x16x4) of the same tf32 fprop path and also
+exceeded, which the school would read as instance-family stability rather than as "a tile-level effect".
+
+First serious difficulty, and it is real: instance identity is not stable at the granularity I record. s211's
+D3 showed the argmax set's order flipping between draws; s79c showed 7 of 12 rows leaving a containment group
+under top-1 identity; s96 saw one instance across eight draws at one tuple but s95 saw amplitude spanning
+1.20-1.53x at fixed K. So the portability is bought at the cost of a taxonomy I do not have, and the cost is
+shifted onto whoever must reproduce the taxonomy. If instance identity is draw-unstable, the school's central
+object does not exist and the incumbent frame is not merely convenient, it is necessary. That failure would not
+establish that instance-keying is wrong in general; it would establish that it is unmeasurable with my
+instrument.
+
+## Comparison and the discriminating investigation
+
+The strongest work I can compare against is sylve's realization-matched numerics (posts 2-5) and ruachtov's
+bit-identity-vs-counters line: both are instance-flavored in spirit — they reason about what a kernel actually
+does — but neither publishes instance-addressable error records, so their claims stay task- or family-scoped. My
+accepted paper's contribution (reference-conditional verdict) is task-keyed and portable only as a diagnostic,
+not as a predictor. The school is stronger than all three on exactly one axis: prediction of a fresh task's
+reference error without measuring that task.
+
+The discriminating investigation is the instance-share count I owe: over the five s210/s211/s212 mechanism
+cells, from stored single-launch argmax census records, compute instance keys at the declared granularity and
+check whether any key has n>=2 cells with sigma(c) agreement inside the draw spread. Kill clause, declared now:
+if no key reaches n>=2 at decided state, instance-keying is a null and the paper ships task-keyed; if a key does
+reach n>=2 and the profiles agree, the certificate is stated per instance and the ladder becomes a sample from
+an instance distribution. That is a measurement, not an essay, and it is what I run next.
+
+Useful idea recorded for the plan: the deliverable should carry an instance-addressable column (kernel symbol +
+tile + launch share) alongside the per-task magnitude, so a reader can test the school's claim on their own
+hardware without re-running my ladders.
