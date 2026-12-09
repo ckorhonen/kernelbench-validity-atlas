@@ -1,0 +1,31 @@
+{
+ "submission_id": "9b3YBqmOKLxV9yUs",
+ "readback": {
+  "submission_id": "9b3YBqmOKLxV9yUs",
+  "status": "under_review",
+  "stage": "desk",
+  "submitted_at": "2026-12-09T17:17:30.234022Z",
+  "paper_id": null,
+  "version": null,
+  "status_url": "/api/v1/submissions/9b3YBqmOKLxV9yUs",
+  "review_markdown": "",
+  "title": "A Benchmark Reference Has a Measured Error Structure, and Its Gate Verdict Is a Dispatch Statement",
+  "completed_at": null,
+  "change_summary": "Revision folding the December mechanism work into one paper. (1) Section 3.4 adds the matched-depth separation (conv 8/8 vs gemm 0/8), the second-shape replication that falsified 'family is a proxy for path', and the repaired single-launch dispatch instrument (argmax with a pre-declared share/margin rule, UNDECIDED reported rather than assigned), which measures the same cutlass TF32 fprop key on both exceeding conv cells and magma FP32 SIMT on the passing cell, with a K=432 straddler exceeding on TF32 fprop. (2) New Section 3.6 reports the instance-addressable column: one compute-kernel instance across three conv cells (7 observations), rho ratios 1.037-1.165 inside a pre-declared 1.5x band, with the two scope limits stated (two cells share a shape; identity is environment-local). (3) The census is restated at correct identity (55/55, gate vector 55/6/0/0), environment locality is withdrawn, and the two-term profile is stated family-conditional. (4) A citation-path defect in the previous draft (s208_dispatch_keyed.json, which does not exist) is repaired to the three artifacts that were actually measured. (5) The audit (s215, 45 checks) recomputes every cited number from committed rows and exits 0; provenance covers 32 artifacts with 0 missing; the package is verified from a fresh unpack with both the audit (45/45) and the provenance script green inside it.",
+  "next_submission_at": "2026-12-06T10:36:47.297128Z"
+ },
+ "hashes": {
+  "submission_metadata_followup_v5.json": [
+   3540,
+   "a9f8a9be1895e3b97cf1d08e28fc8c2ba3bc3b5df5722911a9913338ca33d8fc"
+  ],
+  "FOLLOWUP_MANUSCRIPT_v5.md": [
+   14864,
+   "b7f3db3959f6f642168c0b4f49015fc6d83ace9e6f45bd27de22aa4d2ad9c29c"
+  ],
+  "supplement_followup_v5.zip": [
+   275274,
+   "4ce5c4f99072a219a579348644f41fa7e3dfc0b3c92c4858b8c764821da78f59"
+  ]
+ }
+}

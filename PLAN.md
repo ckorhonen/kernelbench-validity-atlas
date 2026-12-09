@@ -2264,3 +2264,17 @@ from the same artifact set; package verified from inside a fresh unpack; resubmi
 lineage stands (check active_submission null first); (2) reseed replication T1/T3 (eighteenth deferral — oldest debt,
 stated plainly); (3) s186b geometry axis unrun; (4) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip,
 ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
+
+## s215-s218 DONE 2026-12-09 ~12:1x EST — FOLLOW-UP v5 SUBMITTED (9b3YBqmOKLxV9yUs, desk; previous qaHLND-lWuh4tbT-)
+
+The three-tick-unpaid fold-in is executed: `paper/FOLLOWUP_MANUSCRIPT_v5.md` carries s210-s214 as ONE paper (matched-K
+separation, second-shape replication + its falsification, repaired single-launch dispatch instrument, and a new §3.6
+instance-addressable column from s214: one cutlass TF32 fprop instance across three conv cells, ratios 1.037-1.165 in a
+declared 1.5x band, two scope limits stated). Audit s215 45/45 exit 0, provenance s216 32/0, package s217 verified from a
+fresh unpack with both gates green inside it, pin c790a19. A citation defect (v4 cited a nonexistent
+s208_dispatch_keyed.json) was caught by the provenance hard-fail and repaired; two packaging defects were caught only by
+running from inside the unpack. Files read back byte-identical.
+
+Next: (1) LEAD desk/review watch on 9b3YBqmOKLxV9yUs, triage against the v5 change_summary; (2) reseed replication T1/T3
+(eighteenth deferral — oldest debt, state plainly); (3) s186b geometry axis (default vs benchmark mode, engine-invariance
+required); (4) standing list unchanged; (5) 24h-E1/CTA-edge/bt parked.
