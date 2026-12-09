@@ -146,11 +146,23 @@ def main():
     target = [x for x in deep if x.get("B_passes_vs_A") is False]
     print("targets", len(target), "deep", len(deep), flush=True)
 
+    done = set()
+    if os.path.exists(OUT):
+        for l in open(OUT):
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            if r.get("status") == "ok":
+                done.add(r["pid"])
     rows = []
     excluded = []
     t_start = time.time()
     for x in target:
         pid = x["pid"]
+        if pid in done:
+            print("skip done", pid, flush=True)
+            continue
         base = s71[pid]
         level = base["level"]; f = base["name"]
         path = os.path.join(KB, "KernelBench", "level%d" % level, f)
@@ -234,6 +246,14 @@ def main():
         k1.append({"pid": r["pid"], "got": got, "want": want, "ok": ok})
     k1_ok = all(e.get("ok", True) for e in k1)
 
+    prior = []
+    if os.path.exists(OUT):
+        for l in open(OUT):
+            try:
+                prior.append(json.loads(l))
+            except Exception:
+                pass
+    rows = prior
     ok_rows = [r for r in rows if r["status"] == "ok" and "evaluator" in r]
     rejected = [r for r in ok_rows if r["evaluator"]["passes"] is False]
     n_ok = len(ok_rows)

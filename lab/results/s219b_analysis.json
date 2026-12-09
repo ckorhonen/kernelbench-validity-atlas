@@ -1,0 +1,483 @@
+{
+ "prereg": "lab/s219b_prereg.md",
+ "amendment": "lab/s219b_amendment_v1.md",
+ "gate": 0.0001,
+ "denominator_tasks": 25,
+ "distinct_pids": [
+  1,
+  3,
+  11,
+  17,
+  19,
+  31,
+  32,
+  34,
+  54,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  70,
+  71,
+  79,
+  87
+ ],
+ "K1_ok_amended": true,
+ "K1_rows": [
+  {
+   "pid": 54,
+   "got": 0.0010208487510681152,
+   "want": 0.0010208487510681152,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 55,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 56,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 57,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 58,
+   "got": 1.7881393432617188e-07,
+   "want": 1.7881393432617188e-07,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 60,
+   "got": 2.6226043701171875e-06,
+   "want": 2.6226043701171875e-06,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 61,
+   "got": 0.0026892423629760742,
+   "want": 0.0026892423629760742,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 62,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 63,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 64,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 65,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 66,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 67,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 70,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 71,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 87,
+   "got": 0.0,
+   "want": 0.0,
+   "rel": null,
+   "ok": true
+  },
+  {
+   "pid": 11,
+   "got": 0.026965443044900894,
+   "want": 0.026965443044900894,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 17,
+   "got": 0.0012910403311252594,
+   "want": 0.0012910403311252594,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 19,
+   "got": 0.0030672550201416016,
+   "want": 0.0030672550201416016,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 1,
+   "got": 0.0005261898040771484,
+   "want": 0.0005261898040771484,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 31,
+   "got": 0.0010523796081542969,
+   "want": 0.0010523796081542969,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 32,
+   "got": 0.0008332729339599609,
+   "want": 0.0008332729339599609,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 34,
+   "got": 0.003289341926574707,
+   "want": 0.0032892227172851562,
+   "rel": 3.624238909828936e-05,
+   "ok": true
+  },
+  {
+   "pid": 3,
+   "got": 0.0006429553031921387,
+   "want": 0.0006429553031921387,
+   "rel": 0.0,
+   "ok": true
+  },
+  {
+   "pid": 79,
+   "got": 0.0034399032592773438,
+   "want": 0.0034399032592773438,
+   "rel": 0.0,
+   "ok": true
+  }
+ ],
+ "evaluator_exact_rejects_n": 11,
+ "evaluator_exact_rejects_frac": 0.44,
+ "majority_fraction_bar": 12.5,
+ "majority_reading_27": 14,
+ "majority_reading_25": 13,
+ "mechanism": {
+  "rows_with_both": 25,
+  "delta_median": 0.0,
+  "delta_max": 0.06975357425254103,
+  "n_delta_le_1e-3": 24
+ },
+ "passing_n": 14,
+ "passing_B_over_t_median": 0.1581348925672188,
+ "passing_B_over_t_max": 283.368150703609,
+ "A_over_gate_frac_max": 0.0,
+ "rejected_rows": [
+  {
+   "pid": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "A_over_t": 5.111770678859484,
+   "eval_fail_frac": 0.04106540219916378,
+   "A_over_frac": 0.04106274569971015
+  },
+  {
+   "pid": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "A_over_t": 5.171791166198175,
+   "eval_fail_frac": 0.3395932859688263,
+   "A_over_frac": 0.33959137279682095
+  },
+  {
+   "pid": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "A_over_t": 18.909063587071174,
+   "eval_fail_frac": 0.6192692951347588,
+   "A_over_frac": 0.5495157208822178
+  },
+  {
+   "pid": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "A_over_t": 12.920212842912319,
+   "eval_fail_frac": 0.5185371604606107,
+   "A_over_frac": 0.518532658560386
+  },
+  {
+   "pid": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "A_over_t": 30.675210510475726,
+   "eval_fail_frac": 0.5035520179592197,
+   "A_over_frac": 0.5035473232293357
+  },
+  {
+   "pid": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "A_over_t": 5.269147822946074,
+   "eval_fail_frac": 0.05096982233648668,
+   "A_over_frac": 0.050970583545918366
+  },
+  {
+   "pid": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "A_over_t": 10.538295645892148,
+   "eval_fail_frac": 0.20638985416396013,
+   "A_over_frac": 0.20638873541676508
+  },
+  {
+   "pid": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "A_over_t": 8.32722592512214,
+   "eval_fail_frac": 0.08277234523219046,
+   "A_over_frac": 0.08272802483104966
+  },
+  {
+   "pid": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "A_over_t": 32.89613939513325,
+   "eval_fail_frac": 0.31833695620298386,
+   "A_over_frac": 0.31833621487021446
+  },
+  {
+   "pid": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "A_over_t": 6.428232855781868,
+   "eval_fail_frac": 0.07713723182678223,
+   "A_over_frac": 0.07713136076927185
+  },
+  {
+   "pid": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "A_over_t": 34.40114780385639,
+   "eval_fail_frac": 0.26873821924603175,
+   "A_over_frac": 0.26875248015873016
+  }
+ ],
+ "all_rows": [
+  {
+   "pid": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "eval_fail_frac": 0.04106540219916378,
+   "A_over_frac": 0.04106274569971015,
+   "delta": 2.6564994536279474e-06
+  },
+  {
+   "pid": 55,
+   "name": "55_Matmul_MaxPool_Sum_Scale.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 56,
+   "name": "56_Matmul_Sigmoid_Sum.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 57,
+   "name": "57_Conv2d_ReLU_HardSwish.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 58,
+   "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 60,
+   "name": "60_ConvTranspose3d_Swish_GroupNorm_HardSwish.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "eval_fail_frac": 0.3395932859688263,
+   "A_over_frac": 0.33959137279682095,
+   "delta": 1.9131720053744417e-06
+  },
+  {
+   "pid": 62,
+   "name": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 63,
+   "name": "63_Gemm_ReLU_Divide.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 64,
+   "name": "64_Gemm_LogSumExp_LeakyReLU_LeakyReLU_GELU_GELU.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 65,
+   "name": "65_Conv2d_AvgPool_Sigmoid_Sum.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 66,
+   "name": "66_Matmul_Dropout_Softmax.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 67,
+   "name": "67_Conv2d_GELU_GlobalAvgPool.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 70,
+   "name": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 71,
+   "name": "71_Conv2d_Divide_LeakyReLU.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 87,
+   "name": "87_Conv2d_Subtract_Subtract_Mish.py",
+   "eval_fail_frac": 0.0,
+   "A_over_frac": 0.0,
+   "delta": 0.0
+  },
+  {
+   "pid": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "eval_fail_frac": 0.6192692951347588,
+   "A_over_frac": 0.5495157208822178,
+   "delta": 0.06975357425254103
+  },
+  {
+   "pid": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "eval_fail_frac": 0.5185371604606107,
+   "A_over_frac": 0.518532658560386,
+   "delta": 4.501900224718192e-06
+  },
+  {
+   "pid": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "eval_fail_frac": 0.5035520179592197,
+   "A_over_frac": 0.5035473232293357,
+   "delta": 4.6947298839583596e-06
+  },
+  {
+   "pid": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "eval_fail_frac": 0.05096982233648668,
+   "A_over_frac": 0.050970583545918366,
+   "delta": 7.612094316891693e-07
+  },
+  {
+   "pid": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "eval_fail_frac": 0.20638985416396013,
+   "A_over_frac": 0.20638873541676508,
+   "delta": 1.1187471950502292e-06
+  },
+  {
+   "pid": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "eval_fail_frac": 0.08277234523219046,
+   "A_over_frac": 0.08272802483104966,
+   "delta": 4.43204011408016e-05
+  },
+  {
+   "pid": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "eval_fail_frac": 0.31833695620298386,
+   "A_over_frac": 0.31833621487021446,
+   "delta": 7.413327693939209e-07
+  },
+  {
+   "pid": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "eval_fail_frac": 0.07713723182678223,
+   "A_over_frac": 0.07713136076927185,
+   "delta": 5.8710575103759766e-06
+  },
+  {
+   "pid": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "eval_fail_frac": 0.26873821924603175,
+   "A_over_frac": 0.26875248015873016,
+   "delta": 1.4260912698405015e-05
+  }
+ ],
+ "verdict": "EVALUATOR_EXACT_WEAKER"
+}

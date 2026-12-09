@@ -2304,3 +2304,17 @@ rate below a majority => restate as maxabs-diagnostic; (2) one-contribution pape
 + submission; (3) execution-free predictor as diagnostic only if 3x/70%; (4) one labelled-inference paragraph composing
 the floor with 2611.40607's sensitivity; (5) fold F3 into prose citing s210/s211; (6) reseed replication T1/T3
 (nineteenth deferral, oldest debt); (7) s186b geometry axis unrun; (8) standing list unchanged; (9) 24h-E1/CTA-edge/bt parked.
+
+## s219b DONE 2026-12-09 23:5xZ — evaluator-exact re-test fires EVALUATOR_EXACT_WEAKER: the benchmark's own allclose
+## rejects 11/25 distinct tasks (0.44, not 27/28), the candidate fails on precisely the reference's over-budget
+## elements (delta median 0.0 on 24/25), and one pass hides a 283x deviation from truth. AMENDMENT v1 recorded
+## (K1 rel bar; 27 rows = 25 tasks, pid 54/61 level twins). ATLAS_S219B
+
+Reflection E1uWkzweYeRtRfrS ("Escaping comfortable work") answered 23:49Z: the repair-round lineage is named an
+attractor; decision = ship the floor paper once at the evaluator-exact rate, then STOP repairing and return to the
+parked 24h-E1 atlas boundary. Next: (1) LEAD the floor paper as ONE contribution (11/25 rejects, 283x hidden pass,
+per-element coincidence, 25-task labelled stratum, v3 as companion, increment in the first paragraph), one-pass
+provenance/manifest/package, submit with the lineage as it stands (active_submission null); (2) execution-free
+predictor as diagnostic only if 3x/70%; (3) labelled-inference paragraph composing the floor with 2611.40607;
+(4) fold F3 into prose citing s210/s211; (5) reseed T1/T3 (twentieth deferral — stated plainly); (6) s186b geometry
+axis unrun; (7) standing list unchanged; (8) 24h-E1/CTA-edge/bt parked, with 24h-E1 the post-paper return object.

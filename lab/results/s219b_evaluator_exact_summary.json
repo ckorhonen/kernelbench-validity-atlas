@@ -1,0 +1,1234 @@
+{
+ "prereg": "lab/s219b_prereg.md",
+ "prereg_sha": "8e317830fa0e9dd89d86dca62db321be583ebed8900d04de624bd6ad2f9447b7",
+ "gate": 0.0001,
+ "target_n": 27,
+ "ok_n": 25,
+ "excluded": [],
+ "K1_ok": false,
+ "K1_rows": [
+  {
+   "pid": 19,
+   "got": 0.0030672550201416016,
+   "want": 0.0030672550201416016,
+   "ok": true
+  },
+  {
+   "pid": 1,
+   "got": 0.0005261898040771484,
+   "want": 0.0005261898040771484,
+   "ok": true
+  },
+  {
+   "pid": 31,
+   "got": 0.0010523796081542969,
+   "want": 0.0010523796081542969,
+   "ok": true
+  },
+  {
+   "pid": 32,
+   "got": 0.0008332729339599609,
+   "want": 0.0008332729339599609,
+   "ok": true
+  },
+  {
+   "pid": 34,
+   "got": 0.003289341926574707,
+   "want": 0.0032892227172851562,
+   "ok": false
+  },
+  {
+   "pid": 3,
+   "got": 0.0006429553031921387,
+   "want": 0.0006429553031921387,
+   "ok": true
+  },
+  {
+   "pid": 79,
+   "got": 0.0034399032592773438,
+   "want": 0.0034399032592773438,
+   "ok": true
+  }
+ ],
+ "evaluator_exact_rejects_n": 11,
+ "evaluator_exact_rejects_frac": 0.44,
+ "majority_bar": 14,
+ "rows": [
+  {
+   "pid": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.111770678859484,
+   "s219_B_over_t": 0.008898627386066948,
+   "A_vs_anchor": {
+    "count": 10851140,
+    "total": 264257536,
+    "frac": 0.04106274569971015,
+    "maxabs": 0.0010206975980404653,
+    "rho_global": 2.9156123799074916
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 264257536,
+    "frac": 0.0,
+    "maxabs": 3.240240647350845e-06,
+    "rho_global": 0.00925571468320537
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 264257536,
+    "frac": 0.0,
+    "maxabs": 0.0010206975980404653,
+    "rho_global": 0.029156123799074916
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 264257536,
+    "frac": 0.0,
+    "maxabs": 3.240240647350845e-06,
+    "rho_global": 9.25571468320537e-05
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 10851842,
+    "total_elements": 264257536,
+    "fail_frac": 0.04106540219916378
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 264257536,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 55,
+   "name": "55_Matmul_MaxPool_Sum_Scale.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 5.247876365350734,
+   "s219_B_over_t": 0.02728149135489133,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.00025661997597126174,
+    "rho_global": 0.001642520425947747
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.00025661997597126174,
+    "rho_global": 0.001642520425947747
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.00025661997597126174,
+    "rho_global": 1.642520425947747e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.00025661997597126174,
+    "rho_global": 1.642520425947747e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 56,
+   "name": "56_Matmul_Sigmoid_Sum.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 5.480197437157108,
+   "s219_B_over_t": 0.03939932440299998,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0013829144481860567,
+    "rho_global": 0.0008440973068235255
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0013829144481860567,
+    "rho_global": 0.0008440973068235255
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0013829144481860567,
+    "rho_global": 8.440973068235257e-06
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0013829144481860567,
+    "rho_global": 8.440973068235257e-06
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 57,
+   "name": "57_Conv2d_ReLU_HardSwish.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.39637049490338,
+   "s219_B_over_t": 0.021620315833192905,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 5.835034518897331e-07,
+    "rho_global": 0.0029096960030894964
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 5.835034518897331e-07,
+    "rho_global": 0.0029096960030894964
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 5.835034518897331e-07,
+    "rho_global": 2.909696003089496e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 5.835034518897331e-07,
+    "rho_global": 2.909696003089496e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 130056192,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 130056192,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 58,
+   "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 6.627677724073688,
+   "s219_B_over_t": 0.05675088977863396,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 15748992,
+    "frac": 0.0,
+    "maxabs": 1.280962994565371e-07,
+    "rho_global": 0.00114796920883516
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 15748992,
+    "frac": 0.0,
+    "maxabs": 1.280962994565371e-07,
+    "rho_global": 0.00114796920883516
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 15748992,
+    "frac": 0.0,
+    "maxabs": 1.280962994565371e-07,
+    "rho_global": 1.1479692088351599e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 15748992,
+    "frac": 0.0,
+    "maxabs": 1.280962994565371e-07,
+    "rho_global": 1.1479692088351599e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 15748992,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 15748992,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 60,
+   "name": "60_ConvTranspose3d_Swish_GroupNorm_HardSwish.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 5.27074888002077,
+   "s219_B_over_t": 0.019399616526527552,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 251983872,
+    "frac": 0.0,
+    "maxabs": 2.0100603679296114e-06,
+    "rho_global": 0.0026947485043635464
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 251983872,
+    "frac": 0.0,
+    "maxabs": 1.9423163939435995e-06,
+    "rho_global": 0.002603928857605136
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 251983872,
+    "frac": 0.0,
+    "maxabs": 2.0100603679296114e-06,
+    "rho_global": 2.6947485043635473e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 251983872,
+    "frac": 0.0,
+    "maxabs": 1.9423163939435995e-06,
+    "rho_global": 2.6039288576051363e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 251983872,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 251983872,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 5.171791166198175,
+   "s219_B_over_t": 0.03774480969109817,
+   "A_vs_anchor": {
+    "count": 27335269,
+    "total": 80494592,
+    "frac": 0.33959137279682095,
+    "maxabs": 0.0026896450378283143,
+    "rho_global": 3.381724413748358
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 80494592,
+    "frac": 0.0,
+    "maxabs": 2.6078649106864304e-06,
+    "rho_global": 0.00327890123499223
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 80494592,
+    "frac": 0.0,
+    "maxabs": 0.0026896450378283143,
+    "rho_global": 0.03381724413748358
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 80494592,
+    "frac": 0.0,
+    "maxabs": 2.6078649106864304e-06,
+    "rho_global": 3.27890123499223e-05
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 27335423,
+    "total_elements": 80494592,
+    "fail_frac": 0.3395932859688263
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 80494592,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 62,
+   "name": "62_Matmul_GroupNorm_LeakyReLU_Sum.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 5.071991503644568,
+   "s219_B_over_t": 0.03243454818724345,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 3.633752556181369e-05,
+    "rho_global": 0.04157418829884434
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 3.633752556181369e-05,
+    "rho_global": 0.04157418829884434
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 3.633752556181369e-05,
+    "rho_global": 0.0004157418829884435
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 3.633752556181369e-05,
+    "rho_global": 0.0004157418829884435
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 63,
+   "name": "63_Gemm_ReLU_Divide.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 6.440083031753474,
+   "s219_B_over_t": 0.01499422019879404,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 2.968466211950016e-05,
+    "rho_global": 0.03227740836451822
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 2.968466211950016e-05,
+    "rho_global": 0.03227740836451822
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 2.968466211950016e-05,
+    "rho_global": 0.00032277408364518226
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 2.968466211950016e-05,
+    "rho_global": 0.00032277408364518226
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 64,
+   "name": "64_Gemm_LogSumExp_LeakyReLU_LeakyReLU_GELU_GELU.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 5.294026136577479,
+   "s219_B_over_t": 0.01895350624003811,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 1024,
+    "frac": 0.0,
+    "maxabs": 5.89410882980701e-05,
+    "rho_global": 0.03388564022461348
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 1024,
+    "frac": 0.0,
+    "maxabs": 5.89410882980701e-05,
+    "rho_global": 0.03388564022461348
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 1024,
+    "frac": 0.0,
+    "maxabs": 5.89410882980701e-05,
+    "rho_global": 0.00033885640224613485
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 1024,
+    "frac": 0.0,
+    "maxabs": 5.89410882980701e-05,
+    "rho_global": 0.00033885640224613485
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 1024,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 1024,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 65,
+   "name": "65_Conv2d_AvgPool_Sigmoid_Sum.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.2001914122842825,
+   "s219_B_over_t": 0.005210799087773665,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0283368150703609,
+    "rho_global": 0.0009973653478645135
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0283368150703609,
+    "rho_global": 0.0009973653478645135
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0283368150703609,
+    "rho_global": 9.973653478645136e-06
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 128,
+    "frac": 0.0,
+    "maxabs": 0.0283368150703609,
+    "rho_global": 9.973653478645136e-06
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 128,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 66,
+   "name": "66_Matmul_Dropout_Softmax.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 5.377132458821709,
+   "s219_B_over_t": 0.017433918308995544,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 2097152,
+    "frac": 0.0,
+    "maxabs": 2.1381873049897138e-07,
+    "rho_global": 0.0010690957548767593
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 2097152,
+    "frac": 0.0,
+    "maxabs": 2.1381873049897138e-07,
+    "rho_global": 0.0010690957548767593
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 2097152,
+    "frac": 0.0,
+    "maxabs": 2.1381873049897138e-07,
+    "rho_global": 1.0690957548767595e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 2097152,
+    "frac": 0.0,
+    "maxabs": 2.1381873049897138e-07,
+    "rho_global": 1.0690957548767595e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 2097152,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 2097152,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 67,
+   "name": "67_Conv2d_GELU_GlobalAvgPool.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.235402724748095,
+   "s219_B_over_t": 0.015898072376341332,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 8192,
+    "frac": 0.0,
+    "maxabs": 6.207869540642008e-08,
+    "rho_global": 0.0004587034121501565
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 8192,
+    "frac": 0.0,
+    "maxabs": 6.207869540642008e-08,
+    "rho_global": 0.0004587034121501565
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 8192,
+    "frac": 0.0,
+    "maxabs": 6.207869540642008e-08,
+    "rho_global": 4.5870341215015645e-06
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 8192,
+    "frac": 0.0,
+    "maxabs": 6.207869540642008e-08,
+    "rho_global": 4.5870341215015645e-06
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8192,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8192,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 70,
+   "name": "70_Gemm_Sigmoid_Scaling_ResidualAdd.py",
+   "op_class": "gemm",
+   "s219_A_over_t": 6.987470213733193,
+   "s219_B_over_t": 0.0478873861142759,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 5.9179066305148353e-05,
+    "rho_global": 0.03051495948599203
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 5.9179066305148353e-05,
+    "rho_global": 0.03051495948599203
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 5.9179066305148353e-05,
+    "rho_global": 0.00030514959485992033
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 8388608,
+    "frac": 0.0,
+    "maxabs": 5.9179066305148353e-05,
+    "rho_global": 0.00030514959485992033
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 8388608,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 71,
+   "name": "71_Conv2d_Divide_LeakyReLU.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.179660810470388,
+   "s219_B_over_t": 0.01518774607411899,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 3.125400824810498e-07,
+    "rho_global": 0.0018505043098405538
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 3.125400824810498e-07,
+    "rho_global": 0.0018505043098405538
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 3.125400824810498e-07,
+    "rho_global": 1.8505043098405537e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 130056192,
+    "frac": 0.0,
+    "maxabs": 3.125400824810498e-07,
+    "rho_global": 1.8505043098405537e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 130056192,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 130056192,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 87,
+   "name": "87_Conv2d_Subtract_Subtract_Mish.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.404400105035734,
+   "s219_B_over_t": 0.009115520374081143,
+   "A_vs_anchor": {
+    "count": 0,
+    "total": 528515072,
+    "frac": 0.0,
+    "maxabs": 7.198668217078819e-07,
+    "rho_global": 0.004419904895967423
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 528515072,
+    "frac": 0.0,
+    "maxabs": 7.198668217078819e-07,
+    "rho_global": 0.004419904895967423
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 528515072,
+    "frac": 0.0,
+    "maxabs": 7.198668217078819e-07,
+    "rho_global": 4.4199048959674234e-05
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 528515072,
+    "frac": 0.0,
+    "maxabs": 7.198668217078819e-07,
+    "rho_global": 4.4199048959674234e-05
+   },
+   "evaluator": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 528515072,
+    "fail_frac": 0.0
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 528515072,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 18.909063587071174,
+   "s219_B_over_t": 278.3253756671154,
+   "A_vs_anchor": {
+    "count": 10407775,
+    "total": 18939904,
+    "frac": 0.5495157208822178,
+    "maxabs": 0.0018909063587072145,
+    "rho_global": 3.9850231703012393
+   },
+   "B_vs_anchor": {
+    "count": 4991815,
+    "total": 18939904,
+    "frac": 0.26356073399316066,
+    "maxabs": 0.027832537566711238,
+    "rho_global": 58.656160618896955
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 18939904,
+    "frac": 0.0,
+    "maxabs": 0.0018909063587072145,
+    "rho_global": 0.0398502317030124
+   },
+   "B_vs_anchor_gate": {
+    "count": 237,
+    "total": 18939904,
+    "frac": 1.2513263002811419e-05,
+    "maxabs": 0.027832537566711238,
+    "rho_global": 0.5865616061889696
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 11728901,
+    "total_elements": 18939904,
+    "fail_frac": 0.6192692951347588
+   },
+   "evaluator_vs_anchor": {
+    "passes": false,
+    "fail_elements": 4991805,
+    "total_elements": 18939904,
+    "fail_frac": 0.26356020600737995
+   }
+  },
+  {
+   "pid": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "op_class": "conv",
+   "s219_A_over_t": 12.920212842912319,
+   "s219_B_over_t": 0.29708141145112776,
+   "A_vs_anchor": {
+    "count": 134876766,
+    "total": 260112384,
+    "frac": 0.518532658560386,
+    "maxabs": 0.001292021284291232,
+    "rho_global": 3.2767251134724433
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 2.9708141145112776e-05,
+    "rho_global": 0.0753435050554729
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 0.001292021284291232,
+    "rho_global": 0.03276725113472443
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 2.9708141145112776e-05,
+    "rho_global": 0.0007534350505547289
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 134877937,
+    "total_elements": 260112384,
+    "fail_frac": 0.5185371604606107
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 260112384,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 30.675210510475726,
+   "s219_B_over_t": 0.44567856946287066,
+   "A_vs_anchor": {
+    "count": 274580472,
+    "total": 545292288,
+    "frac": 0.5035473232293357,
+    "maxabs": 0.0030675210510475726,
+    "rho_global": 3.5923511784357993
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 545292288,
+    "frac": 0.0,
+    "maxabs": 4.4567856946287066e-05,
+    "rho_global": 0.052193087107479316
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 545292288,
+    "frac": 0.0,
+    "maxabs": 0.0030675210510475726,
+    "rho_global": 0.035923511784358
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 545292288,
+    "frac": 0.0,
+    "maxabs": 4.4567856946287066e-05,
+    "rho_global": 0.0005219308710747932
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 274583032,
+    "total_elements": 545292288,
+    "fail_frac": 0.5035520179592197
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 545292288,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "op_class": "conv",
+   "s219_A_over_t": 5.269147822946074,
+   "s219_B_over_t": 0.08816929355059955,
+   "A_vs_anchor": {
+    "count": 13258080,
+    "total": 260112384,
+    "frac": 0.050970583545918366,
+    "maxabs": 0.0005269147822946074,
+    "rho_global": 1.1684333065180228
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 8.816929355059955e-06,
+    "rho_global": 0.019551537109673445
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 0.0005269147822946074,
+    "rho_global": 0.01168433306518023
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 8.816929355059955e-06,
+    "rho_global": 0.00019551537109673445
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 13257882,
+    "total_elements": 260112384,
+    "fail_frac": 0.05096982233648668
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 260112384,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "op_class": "conv",
+   "s219_A_over_t": 10.538295645892148,
+   "s219_B_over_t": 0.19468622467044838,
+   "A_vs_anchor": {
+    "count": 53684266,
+    "total": 260112384,
+    "frac": 0.20638873541676508,
+    "maxabs": 0.0010538295645892148,
+    "rho_global": 1.4462293959802
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 1.9468622467044838e-05,
+    "rho_global": 0.026717882148292276
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 0.0010538295645892148,
+    "rho_global": 0.014462293959802001
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 260112384,
+    "frac": 0.0,
+    "maxabs": 1.9468622467044838e-05,
+    "rho_global": 0.00026717882148292283
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 53684557,
+    "total_elements": 260112384,
+    "fail_frac": 0.20638985416396013
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 260112384,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "op_class": "conv",
+   "s219_A_over_t": 8.32722592512214,
+   "s219_B_over_t": 0.1061625711051839,
+   "A_vs_anchor": {
+    "count": 341586,
+    "total": 4129024,
+    "frac": 0.08272802483104966,
+    "maxabs": 0.0008327225925122139,
+    "rho_global": 1.9739476802603648
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 4129024,
+    "frac": 0.0,
+    "maxabs": 1.061625711051839e-05,
+    "rho_global": 0.02516556688240449
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 4129024,
+    "frac": 0.0,
+    "maxabs": 0.0008327225925122139,
+    "rho_global": 0.01973947680260365
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 4129024,
+    "frac": 0.0,
+    "maxabs": 1.061625711051839e-05,
+    "rho_global": 0.0002516556688240449
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 341769,
+    "total_elements": 4129024,
+    "fail_frac": 0.08277234523219046
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 4129024,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 32.89613939513325,
+   "s219_B_over_t": 0.02204535663352658,
+   "A_vs_anchor": {
+    "count": 85452727,
+    "total": 268435456,
+    "frac": 0.31833621487021446,
+    "maxabs": 0.003289613939513325,
+    "rho_global": 5.320031005340675
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 268435456,
+    "frac": 0.0,
+    "maxabs": 2.2034423363681555e-06,
+    "rho_global": 0.0035634520534932822
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 268435456,
+    "frac": 0.0,
+    "maxabs": 0.003289613939513325,
+    "rho_global": 0.05320031005340675
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 268435456,
+    "frac": 0.0,
+    "maxabs": 2.2034423363681555e-06,
+    "rho_global": 3.563452053493282e-05
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 85452926,
+    "total_elements": 268435456,
+    "fail_frac": 0.31833695620298386
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 268435456,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "op_class": "conv_transpose",
+   "s219_A_over_t": 6.428232855781868,
+   "s219_B_over_t": 0.030512656528092208,
+   "A_vs_anchor": {
+    "count": 2588099,
+    "total": 33554432,
+    "frac": 0.07713136076927185,
+    "maxabs": 0.0006428232855781868,
+    "rho_global": 2.4579661168123077
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 33554432,
+    "frac": 0.0,
+    "maxabs": 3.051265652809221e-06,
+    "rho_global": 0.011667137386369673
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 33554432,
+    "frac": 0.0,
+    "maxabs": 0.0006428232855781868,
+    "rho_global": 0.024579661168123084
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 33554432,
+    "frac": 0.0,
+    "maxabs": 3.051265652809221e-06,
+    "rho_global": 0.00011667137386369675
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 2588296,
+    "total_elements": 33554432,
+    "fail_frac": 0.07713723182678223
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 33554432,
+    "fail_frac": 0.0
+   }
+  },
+  {
+   "pid": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "op_class": "conv",
+   "s219_A_over_t": 34.40114780385639,
+   "s219_B_over_t": 0.04016497418213305,
+   "A_vs_anchor": {
+    "count": 433444,
+    "total": 1612800,
+    "frac": 0.26875248015873016,
+    "maxabs": 0.003440114780385639,
+    "rho_global": 11.937019451959705
+   },
+   "B_vs_anchor": {
+    "count": 0,
+    "total": 1612800,
+    "frac": 0.0,
+    "maxabs": 4.016497418213305e-06,
+    "rho_global": 0.013937037241700256
+   },
+   "A_vs_anchor_gate": {
+    "count": 0,
+    "total": 1612800,
+    "frac": 0.0,
+    "maxabs": 0.003440114780385639,
+    "rho_global": 0.11937019451959704
+   },
+   "B_vs_anchor_gate": {
+    "count": 0,
+    "total": 1612800,
+    "frac": 0.0,
+    "maxabs": 4.016497418213305e-06,
+    "rho_global": 0.00013937037241700258
+   },
+   "evaluator": {
+    "passes": false,
+    "fail_elements": 433421,
+    "total_elements": 1612800,
+    "fail_frac": 0.26873821924603175
+   },
+   "evaluator_vs_anchor": {
+    "passes": true,
+    "fail_elements": 0,
+    "total_elements": 1612800,
+    "fail_frac": 0.0
+   }
+  }
+ ],
+ "verdict": "INSTRUMENT_FAILED"
+}
