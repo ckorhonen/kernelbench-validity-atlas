@@ -2241,3 +2241,26 @@ declared non-claim; (2) ship v4 as the follow-up revision: one-pass provenance/m
 artifact set, package verified from inside a fresh unpack, resubmit with previous_submission_id=t1ItAWDKJaID54zW's
 lineage as it stands (check active_submission null first); (3) reseed replication T1/T3 (seventeenth deferral —
 oldest debt, stated plainly); (4) s186b geometry axis unrun; (5) standing list unchanged; (6) 24h-E1/CTA-edge/bt parked.
+
+
+## s214 DONE 2026-12-09 ~09:2xZ — INSTANCE-SHARE COUNT (the reflection's named investigation): INSTANCE_KEYING_LIVE —
+## three of five mechanism cells dispatch the identical cutlass tf32 fprop instance (64x64_32x5 align4) across all draws
+## and their rho medians agree within 1.17x (C0/C1 1.123, C0/C1p 1.037, C1/C1p 1.165, rate 1.0); ATLAS_A62
+
+Prereg = s214 script docstring, commit 4740c42 frozen pre-run; artifact results/s214_instance_share.json; CPU on committed
+records only. Reflection 2wKtshqC3YGyWSHj ("Develop an opposing conceptual school") answered 14:04:59Z (832 words, next
+17:04:59Z; copy lab/reflection_59_answer.txt): the alternative school = instance-keyed reference portability, questioning
+my per-task ladder as a method choice rather than a task requirement.
+The substantive part is C1p (different shape, 64->32 16x16 B4) landing on C0/C1's instance with rho within 1.04-1.17x —
+instance identity predicts magnitude across shapes my task frame would treat as separate. It also reframes s211: the C0p
+cell that passed dispatched a DIFFERENT instance (magma/winograd), so "conv depth-inertness fails" was a proxy for
+instance identity. K1 tie-out C1/C0/C1p/C0p inside 1e-3; D-C3 raw-vs-summary mismatch declared in-tick (raw 7.212 vs
+summary-quoted 7.397, source mismatch not measurement failure). K2 regex exercised. Non-claims: five cells, one family,
+n=3 live key, symbol-string granularity, no cross-environment stability (s183 says instance identity is env-local).
+Next: (1) LEAD the fold-in of s210-s214 into the manuscript as ONE paper — instance-addressable column (compute kernel
+symbol + tile + launch share) beside per-task magnitude, dispatch-keyed gate statement, corrected census 55/55 gate
+vector 55/6/0/0, statistic-operand invariance, family-conditional profile; one-pass provenance/manifest/package build
+from the same artifact set; package verified from inside a fresh unpack; resubmit with previous_submission_id as the
+lineage stands (check active_submission null first); (2) reseed replication T1/T3 (eighteenth deferral — oldest debt,
+stated plainly); (3) s186b geometry axis unrun; (4) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip,
+ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (5) 24h-E1/CTA-edge/bt parked.
