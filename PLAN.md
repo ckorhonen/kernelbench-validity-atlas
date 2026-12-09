@@ -2214,3 +2214,16 @@ B was dropped if conv rate stays ~0.9 at matched K; (2) carry the fold-in into t
 producers added to the build list, s168b optional, s200 verdict withdrawn in prose, c* from the log-space optimum);
 (3) per-draw engine-label experiment; (4) reseed T1/T3 (fifteenth deferral — oldest debt); (5) s186b geometry axis;
 (6) standing list; (7) parked.
+
+## s210 DONE 2026-12-08 ~16:0x EST — MATCHED-K SEPARATION: conv 8/8 vs gemm 0/8 at K=576 => accumulation length
+## dropped by count (the B precedent), mechanism = reference realized arithmetic path; ATLAS_A58
+
+Frozen BRANCH_A_REFERENCE_DEPTH_C_DROPPED. C1 conv K=576 8/8 (rho 4.044) / C0 conv K=288 8/8 (3.601) / G1 gemm
+K=576 0/8 (0.737) / G2 gemm K=8192 0/8 (0.383); controls 32/32; one flag configuration; 2.4 s. The cell grammar
+is now a reference-path statement, not a task statement. Non-claims: one shape per family, draw-population rates.
+
+Next: (1) LEAD second-shape replication of the matched-K path separation (same design, fresh shapes per family,
+one GPU leg) so the mechanism is stated over shapes; (2) fold-in revision round (five producers + s210 into the
+build list, s200 verdict withdrawn in prose, c* from the log-space optimum) and ship census + mechanism as one
+paper; (3) per-draw engine-label experiment; (4) reseed T1/T3 (fifteenth deferral); (5) s186b geometry axis;
+(6) standing list unchanged; (7) 24h-E1/CTA-edge/bt parked.
