@@ -1,0 +1,268 @@
+{
+ "script": "lab/s209_foldin_mechanism.py",
+ "prereg": "docstring, frozen before run",
+ "legA_build_list": {
+  "producers": {
+   "s199_orientation_census.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "4060011cfa0c0f7aebe34d43c2008f551dcc9dd89db1082aec45e151848201ba",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   },
+   "s200_f4_floor_check.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "9a915f87629ff336352831cc77fa6ff9fb1bd0ebf9363e497a0b2b8561f918e0",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   },
+   "s183_arm.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "b8396d1b843614b8c46e211d3e30e7a3c1f61d33bf02eda278cda531a5d6625a",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   },
+   "s184_arm.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "744e2a777d7b5982305ea69ef0bcf141e3ae7a222cff1f352fa7ecec4d73e79b",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   },
+   "s168_scaled_sweep.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "12040dcf1a835946e98d700f1d916875a8ada2945b7725a1177bac0282aea0d4",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   },
+   "s168b_reading.py": {
+    "in_package": false,
+    "in_repo": true,
+    "repo_sha256": "3d8956f6d2bdd7d7075846bbd586d596088cbdc7989dad2c0da1caeaab3bf67c",
+    "manifest_sha256": null,
+    "sha_matches_manifest": false
+   }
+  },
+  "manifest_entries": 43,
+  "referenced_by": {
+   "s183_arm.py": [
+    "kernels/s183b_definition_count.py",
+    "kernels/s191_level_identity.py",
+    "kernels/s183_benchmark_discriminator.py",
+    "kernels/s201_v3_audit.py"
+   ],
+   "s184_arm.py": [
+    "kernels/s184_dupid_repair.py",
+    "kernels/s201_v3_audit.py"
+   ],
+   "s199_orientation_census.py": [
+    "kernels/s202_v3_provenance.py",
+    "kernels/s201_v3_audit.py"
+   ],
+   "s200_f4_floor_check.py": [
+    "kernels/s202_v3_provenance.py",
+    "kernels/s201_v3_audit.py",
+    "results/s200_f4_floor_check.json"
+   ],
+   "s168_scaled_sweep.py": [
+    "kernels/s194_log_refit.py",
+    "kernels/s194b_deep_floor.py"
+   ]
+  },
+  "missing_but_referenced": [
+   "s168_scaled_sweep.py",
+   "s183_arm.py",
+   "s184_arm.py",
+   "s199_orientation_census.py",
+   "s200_f4_floor_check.py"
+  ],
+  "missing_and_unreferenced": [
+   "s168b_reading.py"
+  ],
+  "pin_is_ancestor_of_origin_main": true,
+  "withdrawals": {
+   "s200_verdict": "FLOOR_NOT_IDENTIFIED_BY_OBJECTIVE",
+   "s200_note": "flat-objective claim WITHDRAWN per s205 R1; objective not flat",
+   "s194_present": true,
+   "s194_source": "log-space optimum is the c* to cite (gemm-95 A=2.17e-8, B=2.96e-5)"
+  }
+ },
+ "legB_mechanism": {
+  "cells": {
+   "gemm|OTHER": {
+    "n": 1,
+    "exceed": 0,
+    "exceed_rate": 0.0,
+    "exceed_wilson": [
+     0.0,
+     0.7934567085261071
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.7934567085261071
+    ]
+   },
+   "gemm|TF32_TENSOROP": {
+    "n": 46,
+    "exceed": 1,
+    "exceed_rate": 0.021739130434782608,
+    "exceed_wilson": [
+     0.0038477551112426345,
+     0.11335554494333024
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.07707617732978073
+    ]
+   },
+   "conv|FP32_SIMT": {
+    "n": 16,
+    "exceed": 0,
+    "exceed_rate": 0.0,
+    "exceed_wilson": [
+     0.0,
+     0.19361341827271994
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.19361341827271994
+    ]
+   },
+   "conv|TF32_TENSOROP": {
+    "n": 26,
+    "exceed": 23,
+    "exceed_rate": 0.8846153846153846,
+    "exceed_wilson": [
+     0.7102370691310166,
+     0.959968281788505
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.12873304380462175
+    ]
+   },
+   "conv_transpose|TF32_TENSOROP": {
+    "n": 31,
+    "exceed": 24,
+    "exceed_rate": 0.7741935483870968,
+    "exceed_wilson": [
+     0.6018723994130262,
+     0.8860500840550121
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.11025900073475385
+    ]
+   },
+   "conv_transpose|FP32_SIMT": {
+    "n": 10,
+    "exceed": 0,
+    "exceed_rate": 0.0,
+    "exceed_wilson": [
+     0.0,
+     0.2775401687666166
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.2775401687666166
+    ]
+   },
+   "conv|OTHER": {
+    "n": 8,
+    "exceed": 2,
+    "exceed_rate": 0.25,
+    "exceed_wilson": [
+     0.07147768885802763,
+     0.5907301208974108
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.3244156195108769
+    ]
+   },
+   "conv_transpose|OTHER": {
+    "n": 6,
+    "exceed": 4,
+    "exceed_rate": 0.6666666666666666,
+    "exceed_wilson": [
+     0.29998832134152864,
+     0.9032306674407831
+    ],
+    "layout_rows": 0,
+    "layout_rate": 0.0,
+    "layout_wilson": [
+     0.0,
+     0.3903430336530645
+    ]
+   }
+  },
+  "B_layout_live": false,
+  "B_layout_absent_both": true,
+  "A_reference_depth": {
+   "observable_in_profiler": false,
+   "statistic_split_artifacts": [
+    {
+     "file": "s183b_definition_count.jsonl",
+     "has_rho_pe": false,
+     "has_rho_proxy": false
+    },
+    {
+     "file": "s191_level_identity.jsonl",
+     "has_rho_pe": false,
+     "has_rho_proxy": false
+    }
+   ]
+  },
+  "A_stays_live": true,
+  "C_accumulation": {
+   "K_column_present": false,
+   "columns": [
+    "engine_class",
+    "engine_class_s63",
+    "exceed_bench",
+    "exceed_strict",
+    "frac_bench",
+    "frac_strict",
+    "level",
+    "matched_kernel",
+    "n_cuda_kernels",
+    "name",
+    "op_class",
+    "problem_id",
+    "ref_max_abs",
+    "rho_bench",
+    "rho_strict",
+    "status",
+    "u_bench",
+    "u_strict"
+   ]
+  },
+  "C_stays_live": true,
+  "surviving_competitors": [
+   "A_reference_depth",
+   "C_accumulation_length"
+  ],
+  "verdict": "MECHANISM_COUNT_A_reference_depth_C_accumulation_length"
+ },
+ "verdict": {
+  "legA": "BUILD_LIST_DERIVED",
+  "legB": "MECHANISM_COUNT_A_reference_depth_C_accumulation_length"
+ }
+}

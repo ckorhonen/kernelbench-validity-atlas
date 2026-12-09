@@ -1,0 +1,226 @@
+{
+ "prereg_sha": "d720a669092cfb7f9be06ebaee760556333294f38b00b8a65d0c5a26108fd8af",
+ "rows": [
+  {
+   "task": "T1",
+   "problem_id": 55,
+   "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+   "n_total": 533729280,
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_self_bit_identical": true,
+   "a3_construction": "chunked",
+   "a1_note": "compile",
+   "arms": {
+    "A0": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 105565185,
+      "tail_overlap": null,
+      "rho_max": 5.00375706171026,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.0500375706171026,
+      "verdict": "pass"
+     },
+     "alpha": 1.0,
+     "n_total": 533729280,
+     "engine": [
+      "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+      "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+     ]
+    },
+    "A1": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 105565182,
+      "tail_overlap": null,
+      "rho_max": 5.003755930342496,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.050037559303424954,
+      "verdict": "pass"
+     },
+     "alpha": 1.000066441029975,
+     "n_total": 533729280,
+     "engine": [
+      "triton_poi_fused_convolution_0",
+      "triton_poi_fused_convolution_1",
+      "triton_poi_fused_convolution_2"
+     ]
+    },
+    "A2": {
+     "1e-4": {
+      "frac_over": 0.197788390024246,
+      "n_fail": 105565455,
+      "n_ref_over": 105565531,
+      "tail_overlap": 0.9999606594789934,
+      "rho_max": 5.001254559975164,
+      "verdict": "fail"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.05001254559975164,
+      "verdict": "pass"
+     },
+     "alpha": 8.620198887047789e-05,
+     "n_total": 533729280,
+     "engine": [
+      "fp64_model_cast"
+     ]
+    },
+    "A3": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 105565150,
+      "tail_overlap": null,
+      "rho_max": 5.0037574540395235,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.050037574540395244,
+      "verdict": "pass"
+     },
+     "alpha": 1.000243489563048,
+     "n_total": 533729280,
+     "engine": [
+      "sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn",
+      "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+      "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)"
+     ]
+    }
+   }
+  },
+  {
+   "task": "T2",
+   "problem_id": 17,
+   "name": "17_Matmul_with_transposed_B.py",
+   "n_total": 8388608,
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_self_bit_identical": true,
+   "a3_construction": "cudnn_disabled_fallback",
+   "a1_note": "compile",
+   "arms": {
+    "A0": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.06395681080443016,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.0006395681080443017,
+      "verdict": "pass"
+     },
+     "alpha": 1.0,
+     "n_total": 8388608,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    },
+    "A1": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.06395681080443016,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.0006395681080443017,
+      "verdict": "pass"
+     },
+     "alpha": 1.0,
+     "n_total": 8388608,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    },
+    "A2": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.06395722063818036,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.0006395722063818037,
+      "verdict": "pass"
+     },
+     "alpha": 0.023014790539312723,
+     "n_total": 8388608,
+     "engine": [
+      "fp64_model_cast"
+     ]
+    },
+    "A3": {
+     "1e-4": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.06395681080443016,
+      "verdict": "pass"
+     },
+     "1e-2": {
+      "frac_over": 0.0,
+      "n_fail": 0,
+      "n_ref_over": 0,
+      "tail_overlap": null,
+      "rho_max": 0.0006395681080443017,
+      "verdict": "pass"
+     },
+     "alpha": 1.0,
+     "n_total": 8388608,
+     "engine": [
+      "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+     ]
+    }
+   }
+  }
+ ],
+ "kills": {
+  "A2_INHERITS": true,
+  "KILL_ACCURACY_SUFFICES": false
+ },
+ "controls": {
+  "k1_k2_all": true
+ },
+ "wall_s": 14.1
+}

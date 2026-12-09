@@ -1,0 +1,93 @@
+{
+ "script": "lab/s205_round19_verify.py",
+ "prereg": "docstring, frozen before run",
+ "R1": {
+  "stored_fit": {
+   "A": 2.1655941173613428e-08,
+   "B": 2.9630004192561113e-05,
+   "rms": 0.004747356182521771
+  },
+  "reviewer_fit": {
+   "A": 2.13996e-08,
+   "B": 2.96533e-05,
+   "rms": 0.0020189927748359717,
+   "A_over_B": 0.0007216599838803776
+  },
+  "reviewer_reproduced": true,
+  "joint_optimum": {
+   "A": 2.137962089497318e-08,
+   "B": 2.9648313895276984e-05,
+   "rms": 0.002056745121409817,
+   "A_over_B": 0.0007211074791804259
+  },
+  "sensitivity_reviewer_A": {
+   "+0.5%": 0.0027181719668294036,
+   "-0.5%": 0.0027230347294456324,
+   "+10%": 0.03539910006423433,
+   "-10%": 0.03776003656163885
+  },
+  "A_zero": 0.43800431817333424,
+  "verdict": "OBJECTIVE_NOT_FLAT",
+  "s200_flat_claim_falsified": true
+ },
+ "R2": {
+  "cited": {
+   "conv-25": 0.56186,
+   "conv-32": 0.04918,
+   "gemm-95": 0.01362,
+   "convT-77": 0.000602
+  },
+  "matches_s186_w1": {
+   "conv-25": {
+    "cited": 0.56186,
+    "s186_w1": 0.5618599540370194,
+    "is_variance_space_fit": true
+   },
+   "conv-32": {
+    "cited": 0.04918,
+    "s186_w1": 0.049181652261883535,
+    "is_variance_space_fit": false
+   },
+   "gemm-95": {
+    "cited": 0.01362,
+    "s186_w1": 0.013622241823560003,
+    "is_variance_space_fit": false
+   },
+   "convT-77": {
+    "cited": 0.000602,
+    "s186_w1": 0.0006018684924987249,
+    "is_variance_space_fit": true
+   }
+  },
+  "log_space_cstar": {
+   "gemm-95": {
+    "joint_optimum": 0.0007211074791804259,
+    "reviewer_fit": 0.0007216599838803776,
+    "variance_space_cited": 0.01362,
+    "ratio_cited_over_optimum": 18.887614389299912
+   }
+  },
+  "verdict": "CSTAR_FROM_VARIANCE_SPACE_FIT_MISMATCHES_LOGGED_OPTIMUM"
+ },
+ "R3": {
+  "package_present": true,
+  "missing": [
+   "s199_orientation_census.py",
+   "s200_f4_floor_check.py",
+   "s183_arm.py",
+   "s184_arm.py",
+   "s168_scaled_sweep.py",
+   "s168_scaled_sweep.jsonl"
+  ],
+  "present": [],
+  "n_files": 44,
+  "exists_in_repo": {
+   "s199_orientation_census.py": true,
+   "s200_f4_floor_check.py": true,
+   "s183_arm.py": true,
+   "s184_arm.py": true,
+   "s168_scaled_sweep.py": true
+  },
+  "verdict": "PRODUCERS_MISSING_FROM_PACKAGE_BUT_PRESENT_IN_REPO"
+ }
+}

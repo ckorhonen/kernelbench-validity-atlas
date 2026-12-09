@@ -1,0 +1,143 @@
+{
+ "prereg": "s214 docstring, frozen pre-run",
+ "cells": {
+  "C1": {
+   "rate": 1.0,
+   "rho_median": 4.044165592272245,
+   "n_draws": 8,
+   "distinct_compute_keys": 1
+  },
+  "C0": {
+   "rate": 1.0,
+   "rho_median": 3.6010587935542966,
+   "n_draws": 8,
+   "distinct_compute_keys": 1
+  },
+  "C1p": {
+   "rate": 1.0,
+   "rho_median": 3.4722096824932978,
+   "n_draws": 8,
+   "distinct_compute_keys": 1
+  },
+  "C0p": {
+   "rate": 0.0,
+   "rho_median": 0.025443407229831377,
+   "n_draws": 8,
+   "distinct_compute_keys": 2
+  },
+  "D-C3": {
+   "rate": 1.0,
+   "rho_median": 7.212289154671888,
+   "n_draws": 4,
+   "distinct_compute_keys": 1
+  }
+ },
+ "k1_tieout": {
+  "C1": {
+   "expected": 4.044,
+   "got": 4.044165592272245,
+   "abs_err": 0.0001655922722454406
+  },
+  "C0": {
+   "expected": 3.601,
+   "got": 3.6010587935542966,
+   "abs_err": 5.879355429661004e-05
+  },
+  "C1p": {
+   "expected": 3.472,
+   "got": 3.4722096824932978,
+   "abs_err": 0.00020968249329778033
+  },
+  "C0p": {
+   "expected": 0.0254,
+   "got": 0.025443407229831377,
+   "abs_err": 4.34072298313784e-05
+  },
+  "D-C3": {
+   "expected": 7.397,
+   "got": 7.212289154671888,
+   "abs_err": 0.18471084532811233,
+   "scope": "raw median vs prereg summary quote; mismatch recorded, not a measurement fail"
+  }
+ },
+ "k1_pass": true,
+ "k2_regex": {
+  "drops_plumbing": true,
+  "keeps_compute": true
+ },
+ "k2_pass": true,
+ "instance_table": {
+  "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+   "cells": [
+    "C0",
+    "C1",
+    "C1p"
+   ],
+   "n_distinct_cells": 3,
+   "n_obs": 7
+  },
+  "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)": {
+   "cells": [
+    "C0p"
+   ],
+   "n_distinct_cells": 1,
+   "n_obs": 2
+  },
+  "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)": {
+   "cells": [
+    "C0p"
+   ],
+   "n_distinct_cells": 1,
+   "n_obs": 2
+  },
+  "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)": {
+   "cells": [
+    "C0p"
+   ],
+   "n_distinct_cells": 1,
+   "n_obs": 1
+  },
+  "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)": {
+   "cells": [
+    "D-C3"
+   ],
+   "n_distinct_cells": 1,
+   "n_obs": 4
+  }
+ },
+ "max_multiplicity": 3,
+ "shared_pairs": [
+  {
+   "key_short": "void cutlass__5x_cudnn::Kernel",
+   "a": "C0",
+   "b": "C1",
+   "rho_a": 3.6010587935542966,
+   "rho_b": 4.044165592272245,
+   "ratio": 1.1230490319988904,
+   "same_rate": true,
+   "meets_band": true
+  },
+  {
+   "key_short": "void cutlass__5x_cudnn::Kernel",
+   "a": "C0",
+   "b": "C1p",
+   "rho_a": 3.6010587935542966,
+   "rho_b": 3.4722096824932978,
+   "ratio": 1.0371086780014034,
+   "same_rate": true,
+   "meets_band": true
+  },
+  {
+   "key_short": "void cutlass__5x_cudnn::Kernel",
+   "a": "C1",
+   "b": "C1p",
+   "rho_a": 4.044165592272245,
+   "rho_b": 3.4722096824932978,
+   "ratio": 1.164723896907125,
+   "same_rate": true,
+   "meets_band": true
+  }
+ ],
+ "band": 1.5,
+ "verdict": "INSTANCE_KEYING_LIVE"
+}

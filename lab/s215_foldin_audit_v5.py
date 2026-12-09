@@ -7,6 +7,8 @@ string-match.
 import json, os, statistics, sys
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+if not os.path.isdir(R):
+    R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 fails = []
 
 

@@ -1,0 +1,74 @@
+{
+ "prereg_sha": "0febf824af34cd6a943ea792236477adde411d4428bfa8611bbea4b80e9aeafa",
+ "prediction": {
+  "H1": {
+   "rate": 0.8846153846153846,
+   "lo": 0.71,
+   "hi": 0.96,
+   "min_fail_draws": 6
+  },
+  "H2": {
+   "rate": 0.021739130434782608,
+   "lo": 0.004,
+   "hi": 0.113,
+   "max_fail_draws": 2
+  },
+  "H3": {
+   "min_overlap": 0.99
+  }
+ },
+ "rows": [
+  {
+   "task": "H1",
+   "fail_draws": 8,
+   "n_draws": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.6755843804891231,
+    1.0
+   ],
+   "a2_overlap_min": 0.9999496382298892,
+   "a2_overlap_max": 0.9999636202099783,
+   "a2_fail_draws": 8,
+   "engines": [
+    [
+     "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cudnn",
+     "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+    ]
+   ]
+  },
+  {
+   "task": "H2",
+   "fail_draws": 0,
+   "n_draws": 8,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "a2_overlap_min": null,
+   "a2_overlap_max": null,
+   "a2_fail_draws": 0,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)"
+    ]
+   ]
+  }
+ ],
+ "verdicts": {
+  "H1_INTERVAL": true,
+  "H1_COUNT": true,
+  "H1_CELL_PREDICTS": true,
+  "H2_INTERVAL": true,
+  "H2_COUNT": true,
+  "H2_CELL_PREDICTS": true,
+  "H3_INHERITS": true,
+  "KILL_GRAMMAR_NARROWS": false
+ },
+ "controls": {
+  "k1_k2_all": true
+ },
+ "wall_s": 25.8
+}

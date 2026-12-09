@@ -1,0 +1,136 @@
+{
+ "prereg_sha": "a79462ff967d2a2f88fba97bbd1a0f671b51a7e9c203720af3beb65e2f760068",
+ "flags": {
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "benchmark": false,
+  "deterministic": false,
+  "seed_base": 4321
+ },
+ "prediction": {
+  "H_A2_conv_rate_min": 6,
+  "H_A2_wilson_lo": 0.6,
+  "H_A2_gemm_rate_max": 2,
+  "H_A2_depth_delta_max": 2,
+  "H_FAIL_conv_rate_max": 5,
+  "conv_band_ref": [
+   0.71,
+   0.96
+  ],
+  "gemm_band_ref": [
+   0.004,
+   0.113
+  ]
+ },
+ "cells": [
+  {
+   "tag": "C1p",
+   "family": "conv",
+   "K": 576,
+   "n_draws": 8,
+   "exceed_draws": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.6755843804891231,
+    1.0
+   ],
+   "rho_median": 3.4722096824932978,
+   "engines": [
+    [
+     "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+    ],
+    [
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+    ],
+    [
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+     "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+    ]
+   ]
+  },
+  {
+   "tag": "C0p",
+   "family": "conv",
+   "K": 288,
+   "n_draws": 8,
+   "exceed_draws": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "rho_median": 0.025443407229831377,
+   "engines": [
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)"
+    ],
+    [
+     "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+     "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)",
+     "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)"
+    ]
+   ]
+  },
+  {
+   "tag": "G1p",
+   "family": "gemm",
+   "K": 576,
+   "n_draws": 8,
+   "exceed_draws": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "rho_median": 0.7289064985290792,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4>(cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4::Params)"
+    ]
+   ]
+  },
+  {
+   "tag": "G2p",
+   "family": "gemm",
+   "K": 8192,
+   "n_draws": 8,
+   "exceed_draws": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "rho_median": 0.3819106006674228,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4::Params)",
+     "Memset (Device)"
+    ]
+   ]
+  }
+ ],
+ "verdicts": {
+  "H_A2_conv_stays": true,
+  "H_A2_gemm_low": true,
+  "H_A2_conv_depth_inert": false,
+  "H_FAIL_conv_falls": false,
+  "conv_cell_band_contains": true,
+  "FROZEN": "INDETERMINATE_REPLICATION"
+ },
+ "controls": {
+  "k5_shape_novelty": {
+   "conv_novel": true,
+   "gemm_novel": true,
+   "s210_present": true
+  },
+  "k1_k2_all": true
+ },
+ "wall_s": 6.2
+}

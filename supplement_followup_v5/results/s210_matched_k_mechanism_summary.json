@@ -1,0 +1,134 @@
+{
+ "prereg_sha": "f636e746afd44f9f3abf938599b6541c8ea63b2ab36951f9e24325503e96c9f0",
+ "flags": {
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "benchmark": false,
+  "deterministic": false,
+  "seed_base": 1234
+ },
+ "prediction": {
+  "H_A_conv_rate_min": 6,
+  "H_A_wilson_lo": 0.6,
+  "H_C_conv_rate_max": 3,
+  "H_C_min_verdict_changes": 2,
+  "H_G_gemm_rate_max": 2,
+  "conv_cell_ref": {
+   "rate": 0.8846153846153846,
+   "wilson": [
+    0.71,
+    0.96
+   ]
+  },
+  "gemm_cell_ref": {
+   "rate": 0.021739130434782608,
+   "wilson": [
+    0.004,
+    0.113
+   ]
+  }
+ },
+ "cells": [
+  {
+   "tag": "C1",
+   "family": "conv",
+   "K": 576,
+   "n_draws": 8,
+   "exceed_draws": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.6755843804891231,
+    1.0
+   ],
+   "rho_median": 4.044165592272245,
+   "engines": [
+    [
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+    ],
+    [
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+     "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)"
+    ],
+    [
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+    ]
+   ]
+  },
+  {
+   "tag": "C0",
+   "family": "conv",
+   "K": 288,
+   "n_draws": 8,
+   "exceed_draws": 8,
+   "rate": 1.0,
+   "wilson": [
+    0.6755843804891231,
+    1.0
+   ],
+   "rho_median": 3.6010587935542966,
+   "engines": [
+    [
+     "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+     "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)",
+     "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+    ]
+   ]
+  },
+  {
+   "tag": "G1",
+   "family": "gemm",
+   "K": 576,
+   "n_draws": 8,
+   "exceed_draws": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "rho_median": 0.7368383831280162,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4>(cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4::Params)"
+    ]
+   ]
+  },
+  {
+   "tag": "G2",
+   "family": "gemm",
+   "K": 8192,
+   "n_draws": 8,
+   "exceed_draws": 0,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.3244156195108769
+   ],
+   "rho_median": 0.38321680266493924,
+   "engines": [
+    [
+     "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4>(cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4::Params)",
+     "Memset (Device)"
+    ]
+   ]
+  }
+ ],
+ "verdicts": {
+  "H_A_conv_stays": true,
+  "H_C_conv_falls": false,
+  "H_A_conv_in_cell_band": true,
+  "C1_C0_delta_draws": 0,
+  "H_A_depth_inert": true,
+  "H_G_gemm_low_both": true,
+  "gemm_depth_delta_draws": 0,
+  "FROZEN": "BRANCH_A_REFERENCE_DEPTH_C_DROPPED"
+ },
+ "controls": {
+  "k1_k2_all": true
+ },
+ "wall_s": 2.4
+}

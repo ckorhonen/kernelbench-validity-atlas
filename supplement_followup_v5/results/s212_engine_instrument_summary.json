@@ -1,0 +1,1014 @@
+{
+ "prereg_sha": "44ef250dc5c90ba8bf8cf3e17cc2ac12efde8379fdf0a231386a16e62d5ef7b1",
+ "flags": {
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "benchmark": false,
+  "deterministic": false,
+  "seed_base": 4321
+ },
+ "decide_share": 0.3,
+ "decide_margin": 1.25,
+ "rows": [
+  {
+   "tag": "R-C1s210",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 0,
+   "seed": 4321,
+   "n_total": 460800,
+   "ref_n_over": 190856,
+   "ref_frac_over": 0.4141840277777778,
+   "rho_max": 7.641815647422537,
+   "argmax_name": "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+   "argmax_share": 0.40376939736178025,
+   "margin": 1.0713810790273521,
+   "n_names": 3,
+   "dispatch_key": "MULTI:3_names",
+   "key_state": "UNDECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.40376939736178025
+    },
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.37686814268583146
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.21936245995238832
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1s210",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 1,
+   "seed": 4322,
+   "n_total": 460800,
+   "ref_n_over": 188380,
+   "ref_frac_over": 0.4088107638888889,
+   "rho_max": 7.376920256018101,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.4386248518159245,
+   "margin": 1.5251442704039415,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.4386248518159245
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.28759564608255234
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2737795021015232
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1s210",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 2,
+   "seed": 4323,
+   "n_total": 460800,
+   "ref_n_over": 188011,
+   "ref_frac_over": 0.4080099826388889,
+   "rho_max": 7.574450453772474,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.4507199464225895,
+   "margin": 1.6220776090624252,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.4507199464225895
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2778658332403155
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.271414220337095
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1s210",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 3,
+   "seed": 4324,
+   "n_total": 460800,
+   "ref_n_over": 189153,
+   "ref_frac_over": 0.41048828125,
+   "rho_max": 8.750749890731743,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.43364036673828593,
+   "margin": 1.4849213286713456,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.43364036673828593
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2920291859005701
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.274330447361144
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C0s210",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 0,
+   "seed": 4321,
+   "n_total": 460800,
+   "ref_n_over": 175511,
+   "ref_frac_over": 0.3808832465277778,
+   "rho_max": 6.6714905287434725,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.4003690568866557,
+   "margin": 1.136147929962341,
+   "n_names": 3,
+   "dispatch_key": "MULTI:3_names",
+   "key_state": "UNDECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.4003690568866557
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.3523916616209708
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.24723928149237354
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C0s210",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 1,
+   "seed": 4322,
+   "n_total": 460800,
+   "ref_n_over": 174966,
+   "ref_frac_over": 0.37970052083333333,
+   "rho_max": 8.052764206050895,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.39215686274509776,
+   "margin": 1.0421836228287917,
+   "n_names": 3,
+   "dispatch_key": "MULTI:3_names",
+   "key_state": "UNDECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.39215686274509776
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.37628384687207916
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.23155929038282305
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C0s210",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 2,
+   "seed": 4323,
+   "n_total": 460800,
+   "ref_n_over": 175068,
+   "ref_frac_over": 0.379921875,
+   "rho_max": 7.098064648579098,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.4028301886792464,
+   "margin": 1.120734908136486,
+   "n_names": 3,
+   "dispatch_key": "MULTI:3_names",
+   "key_state": "UNDECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.4028301886792464
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.359433962264151
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2377358490566026
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C0s210",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "draw": 3,
+   "seed": 4324,
+   "n_total": 460800,
+   "ref_n_over": 175750,
+   "ref_frac_over": 0.3814019097222222,
+   "rho_max": 6.566078338239618,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.4110797459421313,
+   "margin": 1.146935761752399,
+   "n_names": 3,
+   "dispatch_key": "MULTI:3_names",
+   "key_state": "UNDECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.4110797459421313
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.3584156669019057
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.230504587155963
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1ps211",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 0,
+   "seed": 4321,
+   "n_total": 25088,
+   "ref_n_over": 10321,
+   "ref_frac_over": 0.4113919005102041,
+   "rho_max": 6.197083981537742,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.5437776882803157,
+   "margin": 1.517760791366947,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.5437776882803157
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.35827627869512363
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.09794603302456063
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1ps211",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 1,
+   "seed": 4322,
+   "n_total": 25088,
+   "ref_n_over": 10203,
+   "ref_frac_over": 0.4066884566326531,
+   "rho_max": 6.3603316942466686,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.610429726537657,
+   "margin": 2.1425382653061043,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.610429726537657
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2849096029799239
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.10466067048241903
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1ps211",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 2,
+   "seed": 4323,
+   "n_total": 25088,
+   "ref_n_over": 10283,
+   "ref_frac_over": 0.40987723214285715,
+   "rho_max": 8.966882297251914,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.6092781625956994,
+   "margin": 2.176815369586476,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6092781625956994
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2798942763397717
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.11082756106452883
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C1ps211",
+   "family": "conv",
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 3,
+   "seed": 4324,
+   "n_total": 25088,
+   "ref_n_over": 10412,
+   "ref_frac_over": 0.41501913265306123,
+   "rho_max": 5.685436625172953,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "argmax_share": 0.6127021411148258,
+   "margin": 2.1856268127618317,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6127021411148258
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.2803324600234908
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.10696539886168338
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "R-C0ps211",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 0,
+   "seed": 4321,
+   "n_total": 25088,
+   "ref_n_over": 0,
+   "ref_frac_over": 0.0,
+   "rho_max": 0.07724556525802037,
+   "argmax_name": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "argmax_share": 0.42664266426642444,
+   "margin": 1.894622093023249,
+   "n_names": 4,
+   "dispatch_key": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": true,
+   "census": {
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)": {
+     "n_launch": 1,
+     "share": 0.42664266426642444
+    },
+    "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.22518615497913394
+    },
+    "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.17535389902626777
+    },
+    "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.17281728172817387
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": false
+  },
+  {
+   "tag": "R-C0ps211",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 1,
+   "seed": 4322,
+   "n_total": 25088,
+   "ref_n_over": 0,
+   "ref_frac_over": 0.0,
+   "rho_max": 0.09711242143375318,
+   "argmax_name": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "argmax_share": 0.42204301075268436,
+   "margin": 1.8690476190475882,
+   "n_names": 4,
+   "dispatch_key": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": true,
+   "census": {
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)": {
+     "n_launch": 1,
+     "share": 0.42204301075268436
+    },
+    "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.2258064516129049
+    },
+    "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.17741935483871
+    },
+    "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.17473118279570074
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": false
+  },
+  {
+   "tag": "R-C0ps211",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 2,
+   "seed": 4323,
+   "n_total": 25088,
+   "ref_n_over": 0,
+   "ref_frac_over": 0.0,
+   "rho_max": 0.10795023618399945,
+   "argmax_name": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "argmax_share": 0.43729518024139696,
+   "margin": 2.2203733766234306,
+   "n_names": 4,
+   "dispatch_key": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": true,
+   "census": {
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)": {
+     "n_launch": 1,
+     "share": 0.43729518024139696
+    },
+    "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.19694668691551379
+    },
+    "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.18927343937335045
+    },
+    "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.1764846934697388
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": false
+  },
+  {
+   "tag": "R-C0ps211",
+   "family": "conv",
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "draw": 3,
+   "seed": 4324,
+   "n_total": 25088,
+   "ref_n_over": 0,
+   "ref_frac_over": 0.0,
+   "rho_max": 0.09897972619235694,
+   "argmax_name": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "argmax_share": 0.42432704987976255,
+   "margin": 1.9213206884439993,
+   "n_names": 4,
+   "dispatch_key": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": true,
+   "census": {
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)": {
+     "n_launch": 1,
+     "share": 0.42432704987976255
+    },
+    "void cudnn::winograd_nonfused::winogradForwardData4x4<float, float>(cudnn::winograd_nonfused::WinogradDataParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.22085175703979332
+    },
+    "void cudnn::winograd_nonfused::winogradForwardFilter4x4<float, float>(cudnn::winograd_nonfused::WinogradFilterParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.18609882864013633
+    },
+    "void cudnn::winograd_nonfused::winogradForwardOutput4x4<float, float>(cudnn::winograd_nonfused::WinogradOutputParams<float, float>)": {
+     "n_launch": 1,
+     "share": 0.1687223644403078
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": false
+  },
+  {
+   "tag": "D-C3",
+   "family": "conv",
+   "K": 432,
+   "spec": {
+    "C_in": 48,
+    "C_out": 64,
+    "k": 3,
+    "H": 24,
+    "W": 24,
+    "B": 6
+   },
+   "draw": 0,
+   "seed": 4321,
+   "n_total": 185856,
+   "ref_n_over": 74634,
+   "ref_frac_over": 0.40156895661157027,
+   "rho_max": 7.4711199883621635,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "argmax_share": 0.6752450980392146,
+   "margin": 3.6490066225165507,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6752450980392146
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.18504901960784312
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.1397058823529423
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "D-C3",
+   "family": "conv",
+   "K": 432,
+   "spec": {
+    "C_in": 48,
+    "C_out": 64,
+    "k": 3,
+    "H": 24,
+    "W": 24,
+    "B": 6
+   },
+   "draw": 1,
+   "seed": 4322,
+   "n_total": 185856,
+   "ref_n_over": 74712,
+   "ref_frac_over": 0.40198863636363635,
+   "rho_max": 7.397000552039755,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "argmax_share": 0.6879606879606907,
+   "margin": 4.028776978417404,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6879606879606907
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.1707616707616656
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.14127764127764372
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "D-C3",
+   "family": "conv",
+   "K": 432,
+   "spec": {
+    "C_in": 48,
+    "C_out": 64,
+    "k": 3,
+    "H": 24,
+    "W": 24,
+    "B": 6
+   },
+   "draw": 2,
+   "seed": 4323,
+   "n_total": 185856,
+   "ref_n_over": 75220,
+   "ref_frac_over": 0.40472193526170797,
+   "rho_max": 7.027577757304021,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "argmax_share": 0.6815224967087455,
+   "margin": 3.767337328767149,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6815224967087455
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.18090296600325195
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.1375745372880025
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  },
+  {
+   "tag": "D-C3",
+   "family": "conv",
+   "K": 432,
+   "spec": {
+    "C_in": 48,
+    "C_out": 64,
+    "k": 3,
+    "H": 24,
+    "W": 24,
+    "B": 6
+   },
+   "draw": 3,
+   "seed": 4324,
+   "n_total": 185856,
+   "ref_n_over": 74900,
+   "ref_frac_over": 0.4030001721763085,
+   "rho_max": 6.367170216996076,
+   "argmax_name": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "argmax_share": 0.6883482614307515,
+   "margin": 3.956609712230232,
+   "n_names": 3,
+   "dispatch_key": "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)",
+   "key_state": "DECIDED",
+   "argmax_is_engine": false,
+   "census": {
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)": {
+     "n_launch": 1,
+     "share": 0.6883482614307515
+    },
+    "void cudnn::engines_precompiled::nhwcToNchwKernel<float, float, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, float const*, float*)": {
+     "n_launch": 1,
+     "share": 0.1739742636992994
+    },
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)": {
+     "n_launch": 2,
+     "share": 0.1376774748699491
+    }
+   },
+   "k1_a0_repeat_bit_identical": true,
+   "k2_anchor_deterministic": true,
+   "exceeds_1e-4": true
+  }
+ ],
+ "cells": {
+  "R-C1s210": {
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "n_decided": 3,
+   "n_draws": 4,
+   "keys": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "exceed_rate": 1.0,
+   "rho_median": 7.641815647422537,
+   "argmax_names": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "engine_argmax_frac": 0.0
+  },
+  "R-C0s210": {
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "n_decided": 0,
+   "n_draws": 4,
+   "keys": [],
+   "exceed_rate": 1.0,
+   "rho_median": 7.098064648579098,
+   "argmax_names": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "engine_argmax_frac": 0.0
+  },
+  "R-C1ps211": {
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "n_decided": 4,
+   "n_draws": 4,
+   "keys": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "exceed_rate": 1.0,
+   "rho_median": 6.3603316942466686,
+   "argmax_names": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "engine_argmax_frac": 0.0
+  },
+  "R-C0ps211": {
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "n_decided": 4,
+   "n_draws": 4,
+   "keys": [
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "exceed_rate": 0.0,
+   "rho_median": 0.09897972619235694,
+   "argmax_names": [
+    "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)"
+   ],
+   "engine_argmax_frac": 1.0
+  },
+  "D-C3": {
+   "K": 432,
+   "spec": {
+    "C_in": 48,
+    "C_out": 64,
+    "k": 3,
+    "H": 24,
+    "W": 24,
+    "B": 6
+   },
+   "n_decided": 4,
+   "n_draws": 4,
+   "keys": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)"
+   ],
+   "exceed_rate": 1.0,
+   "rho_median": 7.397000552039755,
+   "argmax_names": [
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_256x64_16x4_nhwc_align4::Params)"
+   ],
+   "engine_argmax_frac": 0.0
+  }
+ },
+ "kills": {
+  "KILL_INSTRUMENT_UNDECIDED": false,
+  "KILL_P1_FALSE": false,
+  "KILL_P3_FALSE": false
+ },
+ "controls": {
+  "K1_all_bit_identical": true,
+  "K2_all_deterministic": true,
+  "K4_tieout": {}
+ },
+ "verdict": "DISPATCH_KEY_MEASURED_SHAPE_CONDITIONAL",
+ "wall_s": 1.19,
+ "sha_out": "13f951c85c4759b9cf423d0139735ab271572f688564944a206b5704b55e6457"
+}
