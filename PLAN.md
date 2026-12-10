@@ -2381,3 +2381,10 @@ Next: (1) LEAD depth-vs-extent regression at fixed dgrad instance (prereg, CPU, 
 kill: extent coefficient null => s103 generalizes and column ships c(depth)+instance annotation); (2) fresh-process
 16-redispatch dispatch-stability leg (GPU, named debt); (3) joint-mask pass for the floor; (4) reseed T1/T3 (24th
 deferral); (5) standing list unchanged; (6) CTA-edge/bt parked.
+
+## s225 DONE 2026-12-10 ~13:2xZ EST — depth-vs-extent at fixed dgrad instance: KILL FIRED, NOISE_INSIDE_ONE_DISPATCH
+## (17/17 parsed, R2 0.121, residual reduction 6.2% vs 20% bar, both coefficients span zero; fprop replication null)
+## => s103's depth attribution is scoped to within-tuple measurement and does NOT transfer to composite-task census rows.
+Next: (1) LEAD fresh-process 16-redispatch leg (now the discriminating test between dispatch noise and unnamed
+structure; prereg, engine strings per draw, kill at within-instance spread < 1.17x cross-cell); (2) joint-mask pass
+for the floor; (3) reseed T1/T3 (25th deferral); (4) standing list unchanged; (5) CTA-edge/bt parked.

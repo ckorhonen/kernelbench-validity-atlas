@@ -115,46 +115,44 @@ def build_rows():
         seen.add(k); out.append(r)
     return out
 
+TASKDIR = os.path.join(HERE, "tasks")
+
 def fetch_tasks(names, levels):
-    """One ssh call: cat each task file."""
-    paths = []
-    for lv, nm in zip(levels, names):
-        if not nm or not lv:
-            paths.append("")
-            continue
-        lvnum = "level1" if lv == "1" else "level2"
-        paths.append(f"~/kernelbench/KernelBench/KernelBench/{lvnum}/{nm}")
-    cmd = "for f in " + " ".join(f'"{p}"' for p in paths if p) + "; do echo \"@@FILE $f\"; cat \"$f\"; done"
-    res = subprocess.run(["ssh", "-o", "BatchMode=yes", "spark", cmd], capture_output=True, text=True)
+    """Read task definitions from a local mirror of the KernelBench task tree
+    (rsynced from spark; the ssh loop truncated multi-file output)."""
     chunks = {}
-    cur = None; buf = []
-    for line in res.stdout.splitlines():
-        if line.startswith("@@FILE "):
-            if cur:
-                chunks[cur] = "\n".join(buf)
-            cur = line[7:].strip().split("/")[-1]
-            buf = []
-        else:
-            buf.append(line)
-    if cur:
-        chunks[cur] = "\n".join(buf)
+    for lv, nm in zip(levels, names):
+        if not nm:
+            continue
+        lvnum = "level1" if str(lv) == "1" else "level2"
+        p = os.path.join(TASKDIR, lvnum, nm)
+        if os.path.exists(p):
+            chunks[nm] = open(p, encoding="utf-8", errors="replace").read()
     return chunks
 
 def parse_geom(text, name):
-    consts = dict(re.findall(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(-?\d+)\s*$", text, re.M))
+    consts = dict(re.findall(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(-?\d+)", text, re.M))
+    tuples = {k: [int(x) for x in v.split(",") if x.strip()] for k, v in
+              re.findall(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\(([0-9,\s]+)\)", text, re.M)}
+    def prod(v):
+        return v[0] if isinstance(v, int) else (1 if not v else __import__("math").prod(v))
     g = lambda k: int(consts[k]) if k in consts else None
     low = name.lower()
-    if "matmul" in low:
-        return {"depth": g("k"), "kind": "matmul_K",
-                "extent_proxy": (g("batch_size") or 1) * (g("m") or g("n") or 0)}
-    cin, ks = g("in_channels"), g("kernel_size")
+    if "matmul" in low or "gemm" in low:
+        kk = g("k") or g("in_features") or g("K")
+        mm = g("m") or g("M"); nn = g("n") or g("N")
+        ext = (g("batch_size") or 1) * ((mm or 0) * (nn or 0) if (mm and nn) else (mm or nn or 0))
+        return {"depth": kk, "kind": "matmul_K", "extent_proxy": ext}
+    cin = g("in_channels")
+    ks = tuples.get("kernel_size") or g("kernel_size")
     cout = g("out_channels")
     if cin is None or ks is None:
         return {"depth": None, "kind": "unparsed", "extent_proxy": None}
     b = g("batch_size") or 1
-    h = g("height") or g("h"); w = g("width") or g("w")
-    ext = b * (h or 0) * (w or 0) * (cout or 0)
-    return {"depth": cin * ks * ks, "kind": "conv_Cin_x_k2", "extent_proxy": ext}
+    h = g("height") or g("h"); w = g("width") or g("w"); dd = g("depth") or 1
+    kvol = prod(ks) if isinstance(ks, list) else ks * ks
+    ext = b * (h or 1) * (w or 1) * (cout or 1) * (dd or 1)
+    return {"depth": cin * kvol, "kind": "conv_Cin_x_kvol", "extent_proxy": ext}
 
 def ols(y, X):
     n = len(y); p = len(X[0])
@@ -216,6 +214,31 @@ def main():
                         "rho_min": min(rhos) if rhos else None, "rho_max": max(rhos) if rhos else None,
                         "span": (max(rhos)/min(rhos)) if rhos else None,
                         "s224_quote": {"n_rows": 17, "rho_med": 2.785, "span": 16.825}}
+    # name-less rows (s183b/s184) are resolved by pid against the task directory listing
+    need = [r for r in sel if not r["name"]]
+    if need:
+        pids = sorted({r["pid"] for r in need})
+        listing = {}
+        for lvnum in ("level1", "level2"):
+            d = os.path.join(TASKDIR, lvnum)
+            if not os.path.isdir(d):
+                continue
+            for tok in os.listdir(d):
+                mm = re.match(r"(\d+)_", tok)
+                if mm:
+                    listing.setdefault(mm.group(1), []).append(tok)
+        for r in need:
+            cands = listing.get(r["pid"], [])
+            if len(cands) == 1:
+                r["name"] = cands[0]
+                if not r["level"]:
+                    r["level"] = "2"
+            elif len(cands) > 1:
+                # prefer the candidate whose level matches the row's level prefix
+                pref = "level" + (r["level"] or "2")
+                pref_c = [c for c in cands if os.path.exists(os.path.join(TASKDIR, pref, c))]
+                if len(pref_c) == 1:
+                    r["name"] = pref_c[0]
     names = [r["name"] for r in sel]; levels = [r["level"] for r in sel]
     texts = fetch_tasks(names, levels)
     recs = []
