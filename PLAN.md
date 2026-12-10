@@ -2371,3 +2371,13 @@ dispatch-stability sub-block (CPU; this is the 2nd deferral and the reflection n
 even-k 2D ladder) — s223b already bounds the impact, so not urgent; (5) standing list unchanged (s151 C5, cost
 column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix);
 (6) CTA-edge/bt parked.
+
+## s224 DONE 2026-12-10 ~10:2xZ EST — instance-keyed census overlay EXECUTED (2nd-deferred, reflection-named):
+## INSTANCE_OVERLAY_LIVE_BUT_DIVERGENT. 23 instances / 85 deduped rows, max multiplicity 17, 301/803 pairs in band (37.5%);
+## xmma strided_dgrad_indexed covers 17 rows with a 16.8x span (18.20->1.08) => instance identity groups rows, magnitude
+## stays depth-owned (s103); s214 bounded not falsified. ATLAS_S224. Reflection bUeHWyJ_vF2vheze answered 15:16:44Z
+## (next 18:16:44Z); its new prompt is depth-vs-extent at fixed instance.
+Next: (1) LEAD depth-vs-extent regression at fixed dgrad instance (prereg, CPU, log rho on depth and extent separately;
+kill: extent coefficient null => s103 generalizes and column ships c(depth)+instance annotation); (2) fresh-process
+16-redispatch dispatch-stability leg (GPU, named debt); (3) joint-mask pass for the floor; (4) reseed T1/T3 (24th
+deferral); (5) standing list unchanged; (6) CTA-edge/bt parked.

@@ -56,7 +56,15 @@ RES = os.path.join(HERE, "results")
 
 PLUMB = re.compile(
     r"nchwToNhwc|nhwcToNchw|copy|elementwise|bn_fw|tanh|mish|sigmoid|relu|exp_|pow_|"
-    r"fill|memcpy|reduce_kernel|catArrayBatchedCopy",
+    r"fill|memcpy|reduce_kernel|catArrayBatchedCopy|RowwiseMoments|ComputeFusedParams|"
+    r"Memset|max_pool|avg_pool|softmax|layer_norm|LayerNorm|NormCUDA|gelu|hardswish|"
+    r"vectorized_elementwise|gpu_kernel_impl|at::native::\(anonymous namespace\)::\w+Pool",
+    re.I,
+)
+# positive filter: the compute kernel must be a conv/gemm-class reference kernel
+COMPUTE = re.compile(
+    r"implicit_gemm|cutlass|winograd|magma_sgemm|cudnn.*Kernel<|Kernel2<cutlass|"
+    r"implicit_convolve|volta|ampere|turing|sm\d+_xmma|s1688|sgemm",
     re.I,
 )
 
@@ -66,11 +74,19 @@ def load_jsonl(p):
 
 
 def compute_key(engines):
-    """Return the sorted set of non-plumbing compute symbols, or []."""
+    """Return the sorted set of conv/gemm-class compute symbols, or [].
+
+    Declared: a symbol qualifies only if it matches COMPUTE (conv/gemm reference arithmetic) and not
+    PLUMB. Elementwise/normalization/pooling kernels are excluded by construction: they are not the
+    reference op the rho measures.
+    """
     out = set()
     for e in engines or []:
-        if not PLUMB.search(e):
-            out.add(e)
+        if PLUMB.search(e):
+            continue
+        if not COMPUTE.search(e):
+            continue
+        out.add(e)
     return sorted(out)
 
 
@@ -90,8 +106,10 @@ def add(rec, source):
     rho_pe = None
     if isinstance(g, dict):
         rho_pe = g.get("rho_pe")
+    lvl = str(rec.get("level", "")) or ("?" if source in ("s183b", "s184") else "")
     rows.append({
         "source": source,
+        "level": lvl,
         "level": str(rec.get("level", "")) or "",
         "pid": str(rec.get("problem_id", "")),
         "name": rec.get("name") or rec.get("task_name") or "",
@@ -183,6 +201,22 @@ for k, v in multi.items():
 
 max_mult = max([len({(x["level"], x["pid"], x["name"]) for x in v}) for v in inst.values()], default=0)
 
+# ---- per-instance aggregate (the shippable table) ----
+inst_summary = []
+for k, v in multi.items():
+    rho = sorted(x["rho_pe_1e4"] for x in v if x["rho_pe_1e4"] is not None)
+    if len(rho) < 2:
+        continue
+    inst_summary.append({
+        "key_short": short(k),
+        "n_rows": len(rho),
+        "rho_min": rho[0], "rho_med": st.median(rho), "rho_max": rho[-1],
+        "span": rho[-1] / rho[0] if rho[0] > 0 else None,
+        "frac_in_band_1p5x": sum(1 for p in pairs if p["key_short"] == short(k) and p["meets_band"]) /
+                             max(1, sum(1 for p in pairs if p["key_short"] == short(k))),
+    })
+inst_summary.sort(key=lambda d: -d["n_rows"])
+
 if kill:
     verdict = "INSTRUMENT_INSUFFICIENT"
 elif max_mult < 2:
@@ -224,7 +258,7 @@ summary = {
         "multi_instances": {short(k): len({(x["level"], x["pid"], x["name"]) for x in v})
                             for k, v in sorted(multi.items(), key=lambda kv: -len(kv[1]))[:15]},
     },
-    "pairs": pairs,
+    "pairs": pairs, "inst_summary": inst_summary,
     "stability_subblock": stability,
     "verdict": verdict,
     "non_claims": [
