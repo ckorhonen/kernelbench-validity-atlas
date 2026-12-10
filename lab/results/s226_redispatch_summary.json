@@ -1,0 +1,129 @@
+{
+ "prereg_sha": "232e52d9ca5a96f8ceff3507ac854b72a70f05bf94d1906bee712100f29ed5d1",
+ "flags": {
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "benchmark": false,
+  "deterministic": false,
+  "seed_base": 4321
+ },
+ "draws_per_cell": 16,
+ "band": 1.17,
+ "fresh_process": true,
+ "cells": {
+  "R-C1s210": {
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "n": 16,
+   "rho_min": 6.782831646155159,
+   "rho_max": 9.158228710855582,
+   "rho_median": 7.461484019029565,
+   "rho_mean": 7.602493458982479,
+   "rho_sd": 0.6780369888284028,
+   "within_cell_spread": 1.3502072863693901,
+   "exceed_rate": 1.0,
+   "distinct_engines": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)"
+   ],
+   "engine_stable": true,
+   "s212_rho_median": 7.641815647422537,
+   "rho_median_ratio_to_s212": 0.9764019917892425,
+   "s212_key_match": false,
+   "k1_all_bit_identical": true,
+   "k2_all_deterministic": true,
+   "k3_same_seed_repeat": {
+    "same_seed_rho_delta": 0.0,
+    "same_seed_n_over_equal": true,
+    "same_seed_engine_equal": true,
+    "bit_identical_by_rho": true
+   }
+  },
+  "R-C0s210": {
+   "K": 288,
+   "spec": {
+    "C_in": 32,
+    "C_out": 64,
+    "k": 3,
+    "H": 32,
+    "W": 32,
+    "B": 8
+   },
+   "n": 16,
+   "rho_min": 6.566078338239618,
+   "rho_max": 8.052764206050895,
+   "rho_median": 6.851630730511316,
+   "rho_mean": 7.01983197108644,
+   "rho_sd": 0.4270419676979911,
+   "within_cell_spread": 1.2264191487258225,
+   "exceed_rate": 1.0,
+   "distinct_engines": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "engine_stable": false,
+   "s212_rho_median": 7.098064648579098,
+   "rho_median_ratio_to_s212": 0.9652815337322811,
+   "s212_key_match": null,
+   "k1_all_bit_identical": true,
+   "k2_all_deterministic": true,
+   "k3_same_seed_repeat": {
+    "same_seed_rho_delta": 0.0,
+    "same_seed_n_over_equal": true,
+    "same_seed_engine_equal": false,
+    "bit_identical_by_rho": true
+   }
+  },
+  "R-C1ps211": {
+   "K": 576,
+   "spec": {
+    "C_in": 64,
+    "C_out": 32,
+    "k": 3,
+    "H": 16,
+    "W": 16,
+    "B": 4
+   },
+   "n": 16,
+   "rho_min": 5.666553170669507,
+   "rho_max": 8.966882297251914,
+   "rho_median": 6.246929371270043,
+   "rho_mean": 6.413496877742645,
+   "rho_sd": 0.7662625401141177,
+   "within_cell_spread": 1.5824226875104872,
+   "exceed_rate": 1.0,
+   "distinct_engines": [
+    "void cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, false, true, (cudnnKernelDataType_t)2>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, float const*, float*)",
+    "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+   ],
+   "engine_stable": false,
+   "s212_rho_median": 6.3603316942466686,
+   "rho_median_ratio_to_s212": 0.9821703759445116,
+   "s212_key_match": true,
+   "k1_all_bit_identical": true,
+   "k2_all_deterministic": true,
+   "k3_same_seed_repeat": {
+    "same_seed_rho_delta": 0.0,
+    "same_seed_n_over_equal": true,
+    "same_seed_engine_equal": true,
+    "bit_identical_by_rho": true
+   }
+  }
+ },
+ "max_within_cell_spread_W": 1.5824226875104872,
+ "verdict": "DISPATCH_UNSTABLE_DRAW",
+ "kills": {
+  "KILL_INSTRUMENT_FAILED": false,
+  "KILL_ENGINE_UNSTABLE": true
+ },
+ "n_draws_ok": 48,
+ "n_draws_failed": 0,
+ "failures": [],
+ "non_claims": "3 cells, one arch (GB10 sm_120), one flag config, torch 2.14.1+cu130; draw stability only"
+}

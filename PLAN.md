@@ -2388,3 +2388,11 @@ deferral); (5) standing list unchanged; (6) CTA-edge/bt parked.
 Next: (1) LEAD fresh-process 16-redispatch leg (now the discriminating test between dispatch noise and unnamed
 structure; prereg, engine strings per draw, kill at within-instance spread < 1.17x cross-cell); (2) joint-mask pass
 for the floor; (3) reseed T1/T3 (25th deferral); (4) standing list unchanged; (5) CTA-edge/bt parked.
+
+## s226 DONE 2026-12-10 ~16:4xZ EST — fresh-process 16-redispatch: DISPATCH_UNSTABLE_DRAW (1.23-1.58x at fixed shape/seed)
+## and the engine-stability kill was an instrument artifact (argmax lands on the nchwToNhwc plumbing kernel while the compute
+## instance is identical in 48/48 draws). ATLAS_S226; reflection EHPgRx4FzCc9A5L7 answered 21:40:22Z (next 00:40:22Z).
+Next: (1) LEAD pre-warm control (warm the layout kernel before the measured call; same three cells, 16 fresh processes; kill
+if spread does not collapse => allocator/launch-order state owns the residual); (2) allocator-state test if null; (3) joint-mask
+pass for the floor; (4) reseed T1/T3 (26th deferral); (5) engine-keying must use compute-filtered argmax (new instrument debt);
+(6) standing list unchanged; (7) CTA-edge/bt parked.

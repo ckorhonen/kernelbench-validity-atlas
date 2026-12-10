@@ -1,0 +1,35 @@
+{
+ "R-C1s210": {
+  "n": 16,
+  "compute_keys": [
+   "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+  ],
+  "n_distinct_compute": 1,
+  "compute_share_min": 0.34864436472845545,
+  "compute_share_max": 0.3836289766750111,
+  "compute_argmax_distinct": 1,
+  "argmax_was_plumbing": 16
+ },
+ "R-C0s210": {
+  "n": 16,
+  "compute_keys": [
+   "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+  ],
+  "n_distinct_compute": 1,
+  "compute_share_min": 0.3325815526982726,
+  "compute_share_max": 0.41954887218045156,
+  "compute_argmax_distinct": 1,
+  "argmax_was_plumbing": 7
+ },
+ "R-C1ps211": {
+  "n": 16,
+  "compute_keys": [
+   "void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4>(cutlass_tensorop_s1688fprop_optimized_tf32_64x64_32x5_nhwc_align4::Params)"
+  ],
+  "n_distinct_compute": 1,
+  "compute_share_min": 0.38391224862888346,
+  "compute_share_max": 0.5638647668830594,
+  "compute_argmax_distinct": 1,
+  "argmax_was_plumbing": 15
+ }
+}
