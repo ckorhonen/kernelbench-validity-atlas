@@ -1,0 +1,56 @@
+{
+ "rule": {
+  "knee_frac_of_peak": 0.5,
+  "step_frac": 0.9,
+  "spill_frac": 0.75
+ },
+ "source": "results/s221_e1_realization_boundary.jsonl",
+ "arms": {
+  "R1": {
+   "peak_bw_gbs": 153.1,
+   "knee_interval": [
+    65536,
+    131072
+   ],
+   "knee_bw_before_after": [
+    75.0,
+    121.0
+   ],
+   "spill_n": 16777216,
+   "max_spread_rel": 0.414,
+   "n_points": 16
+  },
+  "R2": {
+   "peak_bw_gbs": 212.8,
+   "knee_interval": [
+    65536,
+    131072
+   ],
+   "knee_bw_before_after": [
+    97.3,
+    113.6
+   ],
+   "spill_n": 1048576,
+   "max_spread_rel": 0.532,
+   "n_points": 16
+  },
+  "R3": {
+   "peak_bw_gbs": 123.7,
+   "knee_interval": [
+    32768,
+    65536
+   ],
+   "knee_bw_before_after": [
+    53.7,
+    105.0
+   ],
+   "spill_n": 8388608,
+   "max_spread_rel": 0.551,
+   "n_points": 16
+  }
+ },
+ "distinct_knee_intervals": 2,
+ "kill_fired": false,
+ "branch": "BRANCH_REALIZATION_IS_A_COORDINATE_FOR_ELEMENTWISE",
+ "peak_ratio_max_min": 1.72
+}

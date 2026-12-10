@@ -36,6 +36,14 @@ realizations (131072 / 131072 / 65536), so the October shape-only atlas framing 
 reflection 62 predicted. The magnitude of the peak is also realization-dependent (1.39x span), and the spill
 boundary moves one doubling.
 
+## Superseded in part by s222 (same tick, declared)
+
+The knee numbers above (131072/131072/65536) are **upper ladder rungs, not crossings**. s222 re-derived the knee from
+these same rows under a frozen coded rule (50% of peak + a >=0.90 ladder increment) and reports intervals:
+R1/R2 [65536,131072], R3 [32768,65536], peak ratio max/min 1.72x (212.8/123.7). The branch is unchanged; cite
+results/s222_knee_analysis.json and paper/ATLAS_S222.md for the boundary, and this file only for the peak values and
+the curve shape.
+
 ## Non-claims
 
 One draw per (shape, arm); no clock locking; spread reaches 41-55% at the smallest N (launch-overhead regime), so
