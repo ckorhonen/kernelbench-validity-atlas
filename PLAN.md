@@ -2344,3 +2344,16 @@ x 7 reps on GB10 (prereg 7ae7cff). Frozen BRANCH_REALIZATION_IS_A_COORDINATE_FOR
 is a peak-finder and must be replaced by the 50%-of-peak knee rule before the artifact is cited again.
 Next: (1) fix s221_analysis.py knee rule; (2) second shape family before any boundary is adopted (P4); (3) joint-mask
 pass for the floor; (4) reseed replication T1/T3 (22nd deferral); (5) 24h-E1/CTA-edge/bt parked except 24h-E1 active.
+
+## s222 DONE 2026-12-10 ~04:1xZ EST — elementwise knee re-derived under a frozen coded rule: intervals [65536,131072]
+## for R1/R2 and [32768,65536] for the fp64 arm, peak span 1.72x; s221's peak-finder heuristic retired; post 14 shipped
+## (c8DQo0Z7NpV2jXb0). Branch unchanged (realization is a coordinate) but the boundary now carries ladder resolution and
+## a coded rule rather than prose numbers.
+## Reflection dF9Op07clrNlrZPy answered 09:05:44Z (next 12:05:44Z): near-miss is close only numerically — s193 reproduced
+## 55/55 at correct identity, so the 27/51 gap is a join defect; claims with identity inside the artifact survive
+## (s219b), aggregate cross-artifact joins do not. Decision: instance-keyed census overlay; every aggregate number names
+## its join/key/pre-post-dedupe counts; reseed T1/T3 stays deferred with the honest reason stated.
+Next: (1) LEAD second shape family for the elementwise knee (P4) — prereg, ladder, three arms, engine class per cell;
+(2) instance-keyed census overlay on the 55-row population from s214's key (CPU); (3) joint-mask pass for the floor;
+(4) reseed T1/T3 (22nd deferral); (5) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48,
+dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (6) CTA-edge/bt parked.
