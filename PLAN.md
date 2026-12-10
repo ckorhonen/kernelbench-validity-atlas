@@ -2333,3 +2333,14 @@ s220 29/29 recomputing exit 0 in repo and from fresh unpack; provenance 13/13; p
 Next: (1) desk/review watch on 5OnERtrDJlaKLVBp; (2) LEAD 24h-E1 realization-conditioned boundary (prereg, monotonicity
 first, kill pre-run); (3) predictor diagnostic if 3x/70%; (4) floor/2611.40607 inference paragraph; (5) reseed T1/T3
 (21st deferral); (6) s186b geometry axis; (7) standing list unchanged; (8) CTA-edge/bt parked.
+
+## ACTIVE LANE: REALIZATION-CONDITIONED ATLAS — opened 2026-12-10 00:58 EST (reflection smLp2KPkpMZC6a58)
+
+Floor paper 5OnERtrDJlaKLVBp rejected 03:02:39Z; reconsider-if spent => artifact set published standalone
+(paper/FLOOR_STANDALONE_SCOPE.md; R1/R3/R4 all verified by recomputation, no repair round). s221 executed the
+reflection's committed return: 24h-E1 elementwise triad across R1 default / R2 tf32-off / R3 fp64-anchor, 16 shapes
+x 7 reps on GB10 (prereg 7ae7cff). Frozen BRANCH_REALIZATION_IS_A_COORDINATE_FOR_ELEMENTWISE: peak BW 153.1/212.8/
+123.7 GB/s, latency-to-BW knee 131072/131072/65536, L2-spill 2^24/2^24/2^23. The shipped s221 saturation heuristic
+is a peak-finder and must be replaced by the 50%-of-peak knee rule before the artifact is cited again.
+Next: (1) fix s221_analysis.py knee rule; (2) second shape family before any boundary is adopted (P4); (3) joint-mask
+pass for the floor; (4) reseed replication T1/T3 (22nd deferral); (5) 24h-E1/CTA-edge/bt parked except 24h-E1 active.

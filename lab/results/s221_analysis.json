@@ -1,0 +1,30 @@
+{
+ "arms": {
+  "R1": {
+   "peak_bw": 153.12149555100677,
+   "peak_n": 524288,
+   "saturation_n": 524288,
+   "nonmonotone_steps": 6,
+   "points": 16,
+   "max_spread": 0.41448603723331917
+  },
+  "R2": {
+   "peak_bw": 212.7792251491692,
+   "peak_n": 524288,
+   "saturation_n": 524288,
+   "nonmonotone_steps": 6,
+   "points": 16,
+   "max_spread": 0.5324675913722335
+  },
+  "R3": {
+   "peak_bw": 123.70469839328808,
+   "peak_n": 524288,
+   "saturation_n": 524288,
+   "nonmonotone_steps": 9,
+   "points": 16,
+   "max_spread": 0.5508840153944508
+  }
+ },
+ "kill_fired": true,
+ "saturation_ratio": 1.0
+}
