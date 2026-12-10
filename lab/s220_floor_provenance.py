@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""s220 provenance generator: hard-fail on any missing cited artifact."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+CITED = [
+    "results/s219b_evaluator_exact_summary.json",
+    "results/s219b_evaluator_exact.jsonl",
+    "results/s219b_analysis.json",
+    "results/s219_floor_direction.json",
+    "lab/s219_prereg.md",
+    "lab/s219b_prereg.md",
+    "lab/s219b_amendment_v1.md",
+    "lab/s219_floor_direction.py",
+    "lab/s219b_evaluator_exact.py",
+    "lab/s219b_analysis.py",
+    "lab/s220_floor_audit.py",
+    "results/s71_full_audit.jsonl",
+    "paper/ATLAS_S219B.md",
+]
+
+
+def resolve(rel):
+    # rel is repo-relative (lab/..., results/..., paper/...); the package remaps lab->kernels
+    bases = (REPO, HERE, os.path.join(REPO, "lab"), os.path.join(HERE, "kernels"),
+             os.path.join(os.path.dirname(HERE), "kernels"), os.path.join(os.path.dirname(HERE), "results"))
+    tail = rel.split("/", 1)[1] if "/" in rel else rel
+    for base in bases:
+        for cand in (os.path.join(base, rel), os.path.join(base, tail)):
+            if os.path.exists(cand) or os.path.exists(cand + ".gz"):
+                return cand
+    return None
+
+
+found = 0
+missing = []
+for rel in CITED:
+    p = resolve(rel)
+    if p:
+        found += 1
+    else:
+        missing.append(rel)
+
+print(f"cited {len(CITED)} found {found} missing {len(missing)}")
+if missing:
+    for m in missing:
+        print("  MISSING:", m)
+    sys.exit(1)
+print("s220 provenance: OK")

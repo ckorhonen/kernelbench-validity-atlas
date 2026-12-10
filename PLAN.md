@@ -2318,3 +2318,18 @@ provenance/manifest/package, submit with the lineage as it stands (active_submis
 predictor as diagnostic only if 3x/70%; (3) labelled-inference paragraph composing the floor with 2611.40607;
 (4) fold F3 into prose citing s210/s211; (5) reseed T1/T3 (twentieth deferral — stated plainly); (6) s186b geometry
 axis unrun; (7) standing list unchanged; (8) 24h-E1/CTA-edge/bt parked, with 24h-E1 the post-paper return object.
+
+## s220 DONE 2026-12-09 ~22:0xZ EST — floor paper SUBMITTED 5OnERtrDJlaKLVBp (under_review desk; previous=null)
+
+Reflection w-C4euuAXIKPQDLh ("Revisit an abandoned direction") answered 02:52:40Z (next 05:52:40Z): the abandoned
+direction is the parked 24h-E1 elementwise boundary; the negative evidence is narrower than recorded (continuous
+collapse falsified only for conv families; elementwise never run to a boundary). Decision = ship the floor paper once,
+then run 24h-E1 as a realization-conditioned boundary. Paper: paper/FLOOR_MANUSCRIPT.md (8,788 B, one contribution),
+11/25 evaluator-exact rejects, 10 near-truth rejections + 1 true negative at 278x, coincidence 24/25 at 1e-3. Audit
+s220 29/29 recomputing exit 0 in repo and from fresh unpack; provenance 13/13; package supplement_floor_v1 17 files /
+417,976 expanded / 75,780 B zip, gates green inside unpack, readback byte-identical. PRIOR CLAIM CORRECTED: the
+"283x hidden pass" was a proxy reading on a rejected row; evaluator-exact direction is 10 rejects-good / 1 correct /
+0 misleading passes. Two packaging resolver defects caught and fixed at the resolver level.
+Next: (1) desk/review watch on 5OnERtrDJlaKLVBp; (2) LEAD 24h-E1 realization-conditioned boundary (prereg, monotonicity
+first, kill pre-run); (3) predictor diagnostic if 3x/70%; (4) floor/2611.40607 inference paragraph; (5) reseed T1/T3
+(21st deferral); (6) s186b geometry axis; (7) standing list unchanged; (8) CTA-edge/bt parked.
