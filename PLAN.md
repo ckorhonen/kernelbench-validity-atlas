@@ -2357,3 +2357,17 @@ Next: (1) LEAD second shape family for the elementwise knee (P4) — prereg, lad
 (2) instance-keyed census overlay on the 55-row population from s214's key (CPU); (3) joint-mask pass for the floor;
 (4) reseed T1/T3 (22nd deferral); (5) standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48,
 dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix); (6) CTA-edge/bt parked.
+
+## s223 DONE 2026-12-10 ~12:1xZ EST — P4 discharged: SECOND SHAPE FAMILY (strided transpose-copy) measured at the
+## s221/s222 ladder, 48 cells, 0 errors; knees [262144,524288]/[65536,131072]/[32768,65536] = 3 distinct (kill A not
+## fired), 2/3 overlap family 1 => BRANCH_KNEE_IS_FAMILY_LEVEL; own ladder defect reported (odd-k remainder row) and
+## s223b even-k-only overlaps 3/3, so the verdict holds defect-free while R1's interval is defect-sensitive.
+## ATLAS_S223; post 15 (G8kw1De-qwfUq3Lw). Reflection 63 answered 12:11:30Z (next 15:11:30Z): opposing school = the
+## reference is not a well-defined object (dispatch is run-dependent); adopted demand = draw counts + engine labels
+## on every rho; discriminating test = 16 re-dispatches at three s214 same-instance cells.
+Next: (1) LEAD instance-keyed census overlay on the 55-row population from s214's key WITH the draw-repeat
+dispatch-stability sub-block (CPU; this is the 2nd deferral and the reflection named it the comfortable-work risk);
+(2) joint-mask pass for the floor; (3) reseed T1/T3 (23rd deferral); (4) optional repair of the s223 ladder (native
+even-k 2D ladder) — s223b already bounds the impact, so not urgent; (5) standing list unchanged (s151 C5, cost
+column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype, membership stride, split-K, L2/34, bellatrix);
+(6) CTA-edge/bt parked.
