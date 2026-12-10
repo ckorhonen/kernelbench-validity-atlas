@@ -1,0 +1,92 @@
+{
+ "source": "results/s223_family2_boundary.jsonl",
+ "rule": {
+  "knee_frac_of_peak": 0.5,
+  "step_frac": 0.9
+ },
+ "defect": "odd-k rungs concatenate a square with a half-size remainder row",
+ "arms": {
+  "R1": {
+   "all_rungs": {
+    "interval": [
+     262144,
+     524288
+    ],
+    "peak_bw_gbs": 373.4,
+    "bw_before_after": [
+     184.1,
+     373.4
+    ]
+   },
+   "even_k_only": {
+    "interval": [
+     65536,
+     262144
+    ],
+    "peak_bw_gbs": 184.1,
+    "bw_before_after": [
+     70.9,
+     184.1
+    ]
+   },
+   "knee_moved": true
+  },
+  "R2": {
+   "all_rungs": {
+    "interval": [
+     65536,
+     131072
+    ],
+    "peak_bw_gbs": 290.9,
+    "bw_before_after": [
+     75.2,
+     148.3
+    ]
+   },
+   "even_k_only": {
+    "interval": [
+     65536,
+     262144
+    ],
+    "peak_bw_gbs": 187.8,
+    "bw_before_after": [
+     75.2,
+     187.8
+    ]
+   },
+   "knee_moved": true
+  },
+  "R3": {
+   "all_rungs": {
+    "interval": [
+     32768,
+     65536
+    ],
+    "peak_bw_gbs": 171.1,
+    "bw_before_after": [
+     32.9,
+     89.0
+    ]
+   },
+   "even_k_only": {
+    "interval": [
+     16384,
+     65536
+    ],
+    "peak_bw_gbs": 137.8,
+    "bw_before_after": [
+     28.0,
+     89.0
+    ]
+   },
+   "knee_moved": true
+  }
+ },
+ "overlap_with_family1_evenonly": {
+  "R1": true,
+  "R2": true,
+  "R3": true
+ },
+ "overlap_count_evenonly": 3,
+ "verdict_under_evenonly": "BRANCH_KNEE_IS_FAMILY_LEVEL"
+}

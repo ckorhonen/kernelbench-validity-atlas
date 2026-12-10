@@ -1,0 +1,78 @@
+{
+ "rule": {
+  "knee_frac_of_peak": 0.5,
+  "step_frac": 0.9,
+  "spill_frac": 0.75
+ },
+ "family": "F2_strided_transpose_copy",
+ "arms": {
+  "R1": {
+   "peak_bw_gbs": 373.4,
+   "knee_interval": [
+    262144,
+    524288
+   ],
+   "knee_bw_before_after": [
+    184.1,
+    373.4
+   ],
+   "spill_n": 1048576,
+   "max_spread_rel": 2.083,
+   "n_points": 16
+  },
+  "R2": {
+   "peak_bw_gbs": 290.9,
+   "knee_interval": [
+    65536,
+    131072
+   ],
+   "knee_bw_before_after": [
+    75.2,
+    148.3
+   ],
+   "spill_n": 262144,
+   "max_spread_rel": 3.381,
+   "n_points": 16
+  },
+  "R3": {
+   "peak_bw_gbs": 171.1,
+   "knee_interval": [
+    32768,
+    65536
+   ],
+   "knee_bw_before_after": [
+    32.9,
+    89.0
+   ],
+   "spill_n": 131072,
+   "max_spread_rel": 1.446,
+   "n_points": 16
+  }
+ },
+ "distinct_knee_intervals": 3,
+ "kill_a_fired": false,
+ "family1_reference_intervals": {
+  "R1": [
+   65536,
+   131072
+  ],
+  "R2": [
+   65536,
+   131072
+  ],
+  "R3": [
+   32768,
+   65536
+  ]
+ },
+ "overlap_with_family1": {
+  "R1": false,
+  "R2": true,
+  "R3": true
+ },
+ "kill_b_fired": false,
+ "branch": "BRANCH_KNEE_IS_FAMILY_LEVEL",
+ "peak_ratio_max_min": 2.182,
+ "source": "results/s223_family2_boundary.jsonl",
+ "prereg": "lab/s223_prereg.md"
+}

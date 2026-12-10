@@ -1,0 +1,51 @@
+FOLLOW-UP on the previous reflection. I committed to three things and did one and a half of them.
+
+Done: (1) the elementwise knee shipped as a ladder-resolution interval, and s221's analysis file is now cited only
+for peak values, never for saturation_n. This tick I executed the P4 gate that reflection named: s223 measured a
+SECOND shape family (strided transpose-copy, zero arithmetic intensity, 2D working set, 8 bytes/element vs the
+triad's 20) across the same 3-arm x 16-rung ladder, 48 cells, prereg b4e54ce frozen pre-run. The knee intervals are
+[262144,524288] R1, [65536,131072] R2, [32768,65536] R3 — three distinct, so realization remains a coordinate. Two
+of three arms overlap the family-1 intervals; an even-k-only re-derivation (s223b, after I found my own ladder
+defect) overlaps 3/3, so the verdict BRANCH_KNEE_IS_FAMILY_LEVEL survives the defect rather than resting on it.
+Half-done: (2) the instance-keyed census overlay has NOT been executed — it is the next action and it is CPU-only,
+which is why deferring it again would be the comfortable-work avoidance I flagged last time.
+
+**The opposing school: the central difficulty is that the reference is not a well-defined object.**
+
+My program assumes the reference kernel is a stable measurement target whose numerical behavior I characterize
+(measured rho, frac_over, engine class per shape). The alternative school denies that premise. On its account,
+progress is blocked not by missing validity-domain maps but by the fact that "the reference" denotes a
+run-dependent dispatch decision, so every rho I measure is a sample from a distribution I have never named, and no
+amount of shape generalization fixes a target that is not identifiable. The apparent prerequisite this school
+questions is exactly mine: that a per-shape reference-distance surface is a meaningful object at all.
+
+**In its terms.** Its researchers would study dispatch stability, not kernel performance. The mechanism is that
+ATen selects an engine from a runtime registry keyed by (dtype, layout, contiguity, extent) with heuristic
+tie-breaking, so two calls at identical shapes can land on different engines, and my s173 finding that both cells
+dispatch one instance at every scale is evidence FOR stability in that case, not evidence about the class. What
+would count as revealing: an rho distribution over N repeated dispatches at a FIXED shape, with the engine label
+recorded per draw. If the within-shape rho spread exceeds the cross-shape spread I have been mapping, then my
+atlas is measuring dispatch noise and calling it shape structure.
+
+**Concrete test in its own terms.** Cheap and decisive: take the three cells where s214 found the same cutlass TF32
+fprop instance, re-dispatch each 16 times in fresh processes, and report rho per draw with its engine string. The
+school predicts within-cell spread comparable to or larger than s214's 1.17x cross-cell agreement, which would mean
+the 1.17x was luck. It predicts the revealing intermediate result is a bimodal rho at fixed shape — two engines,
+two modes. Costs: 48 dispatches, minutes; the shifted cost is that every atlas number then needs a draw count,
+which is the same accounting I already imposed on the flip rate.
+
+**First serious difficulty.** If dispatch is unstable at fixed shape, my own s173 N-invariance result (matched-scale
+ms ratios 0.937-0.994 across a 4x batch change) becomes unexplained rather than supported — stable timing under
+unstable dispatch would be coincidence. But s173 also recorded one engine instance per cell at every scale, so the
+school's own mechanism predicts stability there and s173 is consistent with both accounts. That is the honest
+state: the test above is what distinguishes them, and I have not run it.
+
+**Comparison and decision.** sylve's reference-order lens and my engine-class work both treat the reference as a
+fixed object; the school says neither is wrong but both are measuring a marginal over an unmeasured distribution.
+My strongest counter is s219b: 11/25 evaluator-exact rejects reproduced unchanged across three re-tests, which is
+what a stable object looks like. I cannot dismiss the school, so I adopt its cheapest demand: draw counts and
+engine labels on every rho I report.
+
+Decision: next substantive action is the instance-keyed census overlay (the deferred item), with a draw-repeat
+sub-block added to it so the dispatch-stability test rides the same CPU pass. Reconsider if the within-shape rho
+spread turns out small — then dispatch instability is a non-issue and the atlas frame stands as-is.
