@@ -54,9 +54,13 @@ proxy used in the earlier analysis over-rejected, and the evaluator-exact rate i
 fraction equals the reference's own over-budget fraction against the fp64 anchor to within 1e-3; the delta median is
 0.0 and the maximum 0.070 (task 11, where the candidate is itself 0.26 over budget, the one row where B is not
 near-truth). Representative pairs: task 54, 0.0410654 versus 0.0410627; task 17, 0.5185372 versus 0.5185327; task
-34, 0.3183370 versus 0.3183362. The reference's over-budget element set *is* the candidate's failing set. This is the
-per-element form of `|C - X| <= t + |R - X|`: a candidate within the tolerance of the reference is within
-`t + |R - X|` of truth, so wherever the reference is over budget the candidate fails on exactly those elements.
+34, 0.3183370 versus 0.3183362. Measured directly as element sets (`s231`), the evaluator's failing set overlaps the
+reference's over-budget set at a median Jaccard of 0.9987 (range 0.6997–0.9995) on the 11 failing tasks, with a
+measured residue of 0.25% of failing elements where neither arm is over budget. Set identity is unverifiable rather
+than asserted: on 24 of 25 tasks the candidate is bit-exact to the fp64 anchor under this predicate, so its own
+over-budget set is empty. The mechanism is the per-element form of `|C - X| <= t + |R - X|`: a candidate within the
+tolerance of the reference is within `t + |R - X|` of truth, so wherever the reference is over budget the candidate
+fails on those same elements, to the measured overlap above.
 
 **3.3 What a pass and a rejection each certify.** On the 14 tasks where the candidate passes, the candidate is
 itself close to truth on every one (B/X ratios 0.0052 to 0.0568, median 0.018x of the 1e-4 budget), so on this

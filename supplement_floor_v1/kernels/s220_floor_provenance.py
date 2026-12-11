@@ -20,6 +20,13 @@ CITED = [
     "lab/s220_floor_audit.py",
     "results/s71_full_audit.jsonl",
     "paper/ATLAS_S219B.md",
+    "results/s231_joint_mask_summary.json",
+    "results/s231_joint_mask.jsonl",
+    "results/s231_rows",
+    "lab/s231_prereg.md",
+    "lab/s231_joint_mask.py",
+    "lab/s231_analysis.py",
+    "paper/ATLAS_S231.md",
 ]
 
 

@@ -157,6 +157,31 @@ check("amendment_no_threshold_change", "no branch threshold" in open(
     os.path.join(SCRIPTS, "s219b_amendment_v1.md")).read().lower()
     or "no thresholds" in open(os.path.join(SCRIPTS, "s219b_amendment_v1.md")).read().lower())
 
+# --- §3.2 s231 element-set sentences (D14: audit must regenerate, not string-match) -------
+try:
+    s231 = load("s231_joint_mask_summary.json")
+except FileNotFoundError:
+    s231 = None
+if s231 is None:
+    check("s231_artifact_shipped", False, "s231_joint_mask_summary.json missing from results/")
+else:
+    jbr = s231["jaccard_BA_R"]
+    check("s231_jaccard_BA_R_median_09973", near(jbr["median"], 0.997313, 1e-5), f"{jbr['median']:.6f}")
+    check("s231_jaccard_BA_R_range", near(jbr["min"], 0.699686, 1e-5) and near(jbr["max"], 0.999481, 1e-5),
+          f"{jbr['min']:.6f}-{jbr['max']:.6f}")
+    check("s231_frac_BA_and_R_median_09987", near(s231["frac_BA_and_R_of_BA"]["median"], 0.998652, 1e-5),
+          f"{s231['frac_BA_and_R_of_BA']['median']:.6f}")
+    nb = s231["nBA_outside_both"]
+    resid = nb["total"] / nb["nBA_total"]
+    check("s231_residue_025pct", near(resid, 0.002461, 1e-4), f"{resid:.6f}")
+    check("s231_vacuous_24", s231["n_vacuous_S_B"] == 24, f"{s231['n_vacuous_S_B']}")
+    check("s231_finite_tasks_11", jbr["n"] == 11, f"{jbr['n']}")
+    flat = re.sub(r"\s+", " ", manu)
+    check("manu_jaccard_sentence", "0.9987" in flat and "0.6997" in flat and "0.9995" in flat)
+    check("manu_residue_sentence", "0.25%" in flat)
+    check("manu_set_identity_correction", "Set identity is unverifiable rather than asserted" in flat)
+    check("manu_no_set_identity_overclaim", "element set *is* the" not in flat)
+
 # --- no forbidden claims -------------------------------------------------
 check("no_283x_hidden_pass_claim", "283x" not in manu,
       "283x belongs to s219's proxy; evaluator-exact says 278x on a rejected row")

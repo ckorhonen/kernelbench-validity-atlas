@@ -19,7 +19,7 @@ OUT = os.path.join(REPO, "supplement_floor_v1")
 MARKER = ".build_output"
 
 IN_GIT = os.path.isdir(os.path.join(REPO, ".git"))
-IN_PACKAGE = os.path.exists(os.path.join(OUT, "MANIFEST.sha256")) and os.path.basename(
+IN_PACKAGE = os.path.exists(os.path.join(REPO, "MANIFEST.sha256")) and os.path.basename(
     os.path.dirname(os.path.abspath(__file__))) == "kernels"
 
 FILES = [
@@ -34,11 +34,19 @@ FILES = [
     ("lab/s219b_analysis.py", "kernels/s219b_analysis.py"),
     ("lab/s220_floor_audit.py", "kernels/s220_floor_audit.py"),
     ("lab/s220_floor_provenance.py", "kernels/s220_floor_provenance.py"),
+    ("lab/s220_floor_build.py", "kernels/s220_floor_build.py"),
     ("lab/results/s219b_evaluator_exact_summary.json", "results/s219b_evaluator_exact_summary.json"),
     ("lab/results/s219b_analysis.json", "results/s219b_analysis.json"),
     ("lab/results/s219_floor_direction.json", "results/s219_floor_direction.json"),
     ("lab/results/s71_full_audit.jsonl", "results/s71_full_audit.jsonl"),
     ("lab/results/s219b_evaluator_exact.jsonl", "results/s219b_evaluator_exact.jsonl"),
+    # s231 element-set leg: the audit now regenerates §3.2's numbers from these
+    ("lab/results/s231_joint_mask_summary.json", "results/s231_joint_mask_summary.json"),
+    ("lab/results/s231_joint_mask.jsonl", "results/s231_joint_mask.jsonl"),
+    ("lab/s231_prereg.md", "kernels/s231_prereg.md"),
+    ("lab/s231_joint_mask.py", "kernels/s231_joint_mask.py"),
+    ("lab/s231_analysis.py", "kernels/s231_analysis.py"),
+    ("paper/ATLAS_S231.md", "paper/ATLAS_S231.md"),
 ]
 
 
@@ -53,7 +61,7 @@ def sha(path):
 def main():
     if IN_PACKAGE:
         # Running from inside the package: verify, do not rebuild.
-        return verify(os.path.dirname(os.path.abspath(__file__)))
+        return verify(REPO)
 
     if os.path.exists(OUT):
         if IN_GIT or os.path.exists(os.path.join(OUT, MARKER)):
@@ -66,8 +74,37 @@ def main():
     open(os.path.join(OUT, MARKER), "w").write("s220 floor package build\n")
 
     missing = []
+    # In the package the sources live under kernels/ and results/ (the build lists are repo-relative).
+    bases = [REPO]
+    if os.path.basename(HERE) == "kernels":
+        bases = [os.path.dirname(HERE), HERE]
     for src_rel, dst_rel in FILES:
-        src = os.path.join(REPO, src_rel)
+        src = None
+        # repo-relative "lab/x" -> package "kernels/x"; "lab/results/y" -> "results/y"; "results/y" unchanged
+        if src_rel.startswith("lab/results/"):
+            tail = src_rel[len("lab/"):]
+        elif src_rel.startswith("lab/"):
+            tail = src_rel[len("lab/"):]
+        elif "/" in src_rel:
+            tail = src_rel
+        else:
+            tail = src_rel
+        for base in bases:
+            for cand in (os.path.join(base, src_rel), os.path.join(base, tail),
+                         os.path.join(base, tail) + ".gz"):
+                if os.path.exists(cand):
+                    src = cand
+                    break
+            if src:
+                break
+        if src is None:
+            src = os.path.join(REPO, src_rel)
+        if src.endswith(".gz") and os.path.exists(src):
+            gz_rel = dst_rel + ".gz" if not dst_rel.endswith(".jsonl") else dst_rel[:-6] + ".jsonl.gz"
+            dst = os.path.join(OUT, gz_rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            continue
         if not os.path.exists(src):
             missing.append(src_rel)
             continue
@@ -78,11 +115,28 @@ def main():
         print("MISSING:", missing)
         sys.exit(1)
 
-    # gzip the large row stream
+    # s231 per-task mask rows (s228 D8 convention: one file per cell)
+    src_rows = os.path.join(REPO, "lab", "results", "s231_rows")
+    for cand in (os.path.join(os.path.dirname(HERE), "results", "s231_rows"),
+                 os.path.join(HERE, "results", "s231_rows")):
+        if not os.path.isdir(src_rows) and os.path.isdir(cand):
+            src_rows = cand
+    if os.path.isdir(src_rows):
+        dst_rows = os.path.join(OUT, "results", "s231_rows")
+        os.makedirs(dst_rows, exist_ok=True)
+        for n in sorted(os.listdir(src_rows)):
+            if n.endswith(".json"):
+                shutil.copy2(os.path.join(src_rows, n), os.path.join(dst_rows, n))
+    else:
+        print("MISSING: lab/results/s231_rows")
+        sys.exit(1)
+
+    # gzip the large row stream (already gzipped when built from inside the package)
     jl = os.path.join(OUT, "results/s219b_evaluator_exact.jsonl")
-    with open(jl, "rb") as f, gzip.open(jl + ".gz", "wb") as g:
-        g.write(f.read())
-    os.remove(jl)
+    if os.path.exists(jl):
+        with open(jl, "rb") as f, gzip.open(jl + ".gz", "wb") as g:
+            g.write(f.read())
+        os.remove(jl)
 
     # manifest
     entries = []

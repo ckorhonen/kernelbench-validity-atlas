@@ -1,0 +1,340 @@
+{
+ "prereg_commit": "20f1d1e",
+ "population": "s229 dgrad composite rows (17 tasks, 12 declared draws each)",
+ "flags": "census flags (tf32 default reference, tf32-off candidate, chunked fp64 anchor), gate 1e-4",
+ "n_tasks": 17,
+ "excluded_tasks": [
+  "L2/93",
+  "L?/58"
+ ],
+ "below_gate_all_draws": [
+  "L2/77",
+  "L?/58",
+  "L?/68",
+  "L?/73",
+  "L?/81"
+ ],
+ "residual": {
+  "unexplained_span_ge": 10.436,
+  "census_span_over_S_max": 2.633,
+  "sampling_explained_frac": 0.3798,
+  "failed_keys": [
+   "engine class (s75b)",
+   "geometry (s85/s86)",
+   "depth+extent (s225)",
+   "dispatch/allocator state (s226/s227)"
+  ],
+  "statement": "census span across tasks at the census scale is >=10.4x after sampling; no magnitude law claimed (s229 decision)"
+ },
+ "columns": [
+  {
+   "task": "L1/79",
+   "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+   "census_rho": 3.106538,
+   "n_draws": 12,
+   "rho_interval": [
+    2.5502775928979102,
+    7.66156942147776
+   ],
+   "rho_median": 4.969767,
+   "interval_width": 3.0042099898512733,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/15",
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "census_rho": 1.706856,
+   "n_draws": 12,
+   "rho_interval": [
+    1.1908826849104472,
+    3.940657662649257
+   ],
+   "rho_median": 2.400684,
+   "interval_width": 3.3090225532547644,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/16",
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "census_rho": 2.078786,
+   "n_draws": 12,
+   "rho_interval": [
+    1.3996276571828992,
+    4.78387979206311
+   ],
+   "rho_median": 2.892394,
+   "interval_width": 3.4179660336891775,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": 0.9849,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/2",
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "census_rho": 3.061342,
+   "n_draws": 12,
+   "rho_interval": [
+    2.0027935287773264,
+    6.410229875595552
+   ],
+   "rho_median": 4.095006,
+   "interval_width": 3.200644391690688,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/20",
+   "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+   "census_rho": 4.361003,
+   "n_draws": 12,
+   "rho_interval": [
+    3.152870230037814,
+    9.675105582830671
+   ],
+   "rho_median": 6.351482,
+   "interval_width": 3.068665970027771,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/26",
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "census_rho": 1.514082,
+   "n_draws": 12,
+   "rho_interval": [
+    0.9396095878346158,
+    3.963111279572436
+   ],
+   "rho_median": 2.253637,
+   "interval_width": 4.217827628500102,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": 1.1885,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/3",
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "census_rho": 4.350677,
+   "n_draws": 12,
+   "rho_interval": [
+    3.803142837235501,
+    4.49677042614119
+   ],
+   "rho_median": 3.950798,
+   "interval_width": 1.182382734120469,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/34",
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "census_rho": 18.199759,
+   "n_draws": 12,
+   "rho_interval": [
+    11.253353109825165,
+    15.063477879693524
+   ],
+   "rho_median": 13.3036,
+   "interval_width": 1.3385768430692702,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/5",
+   "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+   "census_rho": 2.483034,
+   "n_draws": 12,
+   "rho_interval": [
+    1.4634837061038302,
+    4.902307426597786
+   ],
+   "rho_median": 2.954161,
+   "interval_width": 3.349751969325978,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/74",
+   "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+   "census_rho": 2.78528,
+   "n_draws": 12,
+   "rho_interval": [
+    2.2376169749925245,
+    6.462126887361345
+   ],
+   "rho_median": 4.123049,
+   "interval_width": 2.887950422070307,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L2/77",
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "census_rho": 1.08171,
+   "n_draws": 12,
+   "rho_interval": [
+    0.026265766076404042,
+    0.04397545481555661
+   ],
+   "rho_median": 0.037442,
+   "interval_width": 1.6742498462689859,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": true
+  },
+  {
+   "task": "L2/93",
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "census_rho": 1.138054,
+   "n_draws": 6,
+   "rho_interval": [
+    2.84887360565378,
+    3.457104538341293
+   ],
+   "rho_median": 2.945688,
+   "interval_width": 1.213498742618991,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": "F4 saturation cells (rho exactly 0.0 under clamp/LogSumExp) excluded; interval computed on F1 cells only (s229 declared effect a / D12)",
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L?/58",
+   "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py",
+   "census_rho": 5.971899,
+   "n_draws": 6,
+   "rho_interval": [
+    0.0004729521788891156,
+    0.0005993168043974702
+   ],
+   "rho_median": 0.000507,
+   "interval_width": 1.267182669091754,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "void convolveNd_dgrad_float_engine<float, 3, 128, 6, 8, 3, 3, 5, false>(int, int, int, float const*, int, float const*, int, float*, kernel_gradNd_params, unsigned long long, int, unsigned long long, int, float, int)",
+   "engine_count": 1,
+   "excluded_reason": "F4 saturation cells (rho exactly 0.0 under clamp/LogSumExp) excluded; interval computed on F1 cells only (s229 declared effect a / D12)",
+   "below_gate_all_draws": true
+  },
+  {
+   "task": "L?/68",
+   "name": "68_Matmul_Min_Subtract.py",
+   "census_rho": 3.362061,
+   "n_draws": 12,
+   "rho_interval": [
+    0.020684671191171757,
+    0.1321636155037904
+   ],
+   "rho_median": 0.064618,
+   "interval_width": 6.389447252137032,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_tn_align1>(cutlass_80_simt_sgemm_256x128_8x4_tn_align1::Params)",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": true
+  },
+  {
+   "task": "L?/73",
+   "name": "73_Conv2d_BatchNorm_Scaling.py",
+   "census_rho": 2.531552,
+   "n_draws": 12,
+   "rho_interval": [
+    0.005039627326958941,
+    0.01442438387673438
+   ],
+   "rho_median": 0.008815,
+   "interval_width": 2.8621925672108133,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "void implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, float const*, int, float*, float const*, kernel_conv_params, unsigned long long, int, float, float, int, float const*, float const*, bool, bool, int, int)",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": true
+  },
+  {
+   "task": "L?/79",
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "census_rho": 3.106538,
+   "n_draws": 12,
+   "rho_interval": [
+    12.366365380163195,
+    18.01543216435704
+   ],
+   "rho_median": 13.892417,
+   "interval_width": 1.4568089823106372,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4_alignc8_execute_kernel__5x_cudnn",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": false
+  },
+  {
+   "task": "L?/81",
+   "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+   "census_rho": 1.2898,
+   "n_draws": 12,
+   "rho_interval": [
+    0.011984204870458773,
+    0.031580113394049494
+   ],
+   "rho_median": 0.020477,
+   "interval_width": 2.6351446537679695,
+   "family_effect_F1_over_F4": null,
+   "scale_term_loglog_slope": null,
+   "engine_instance": "void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+   "engine_count": 1,
+   "excluded_reason": null,
+   "below_gate_all_draws": true
+  }
+ ],
+ "verdict": "COLUMN_PACKAGEABLE",
+ "checks": 22,
+ "fails": []
+}
