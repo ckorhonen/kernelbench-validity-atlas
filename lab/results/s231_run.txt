@@ -1,0 +1,27 @@
+tasks 25
+{"pid": 54, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9981084103834331, "nB": 0, "nR": 10851140, "nBA": 10851842}
+{"pid": 55, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 56, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 57, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 58, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 60, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 61, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.999456382563895, "nB": 0, "nR": 27335269, "nBA": 27335383}
+{"pid": 62, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 63, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 64, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 65, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 66, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 67, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 70, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 71, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 87, "status": "ok", "J_BR": null, "J_BA_R": null, "nB": 0, "nR": 0, "nBA": 0}
+{"pid": 11, "status": "ok", "J_BR": 0.23645702274097705, "J_BA_R": 0.699686094395576, "nB": 4991815, "nR": 10407775, "nBA": 11728901}
+{"pid": 17, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9969253807485492, "nB": 0, "nR": 134876766, "nBA": 134877937}
+{"pid": 19, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9977151923975963, "nB": 0, "nR": 274580472, "nBA": 274583032}
+{"pid": 1, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.99679184461931, "nB": 0, "nR": 13258080, "nBA": 13257882}
+{"pid": 31, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9973128341843104, "nB": 0, "nR": 53684266, "nBA": 53684557}
+{"pid": 32, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9946321771644235, "nB": 0, "nR": 341586, "nBA": 341769}
+{"pid": 34, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9994638476386676, "nB": 0, "nR": 85452727, "nBA": 85452851}
+{"pid": 3, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9934174980639134, "nB": 0, "nR": 2588099, "nBA": 2588274}
+{"pid": 79, "status": "ok", "J_BR": 0.0, "J_BA_R": 0.9994810227312044, "nB": 0, "nR": 433444, "nBA": 433421}
+DONE
