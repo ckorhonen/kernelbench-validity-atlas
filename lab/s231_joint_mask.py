@@ -38,6 +38,7 @@ signal.signal(signal.SIGALRM, _alarm)
 def load_task(path):
     name = "kb_" + os.path.basename(path).replace(".py", "").replace("-", "_")
     spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -197,7 +198,7 @@ def main():
             if X is None or X.shape != A.shape:
                 raise RuntimeError("anchor missing or shape mismatch")
             out["anchor"] = "admissible"
-            out["masks"] = mask_counts(A, B, X)
+            out["masks"] = mask_counts(A, B, X, TOL)
             del X, A, B
             model.float()
             torch.cuda.empty_cache()
