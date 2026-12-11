@@ -1,0 +1,136 @@
+{
+ "prereg": "lab/s234_prereg.md @ fd5f481",
+ "n_rows": 204,
+ "n_tasks": 17,
+ "fr_rho_bar": 5.0,
+ "discordant_n": 4,
+ "discordant_conv_n": 4,
+ "conv_share": 1.0,
+ "fr_share": 0.75,
+ "fr_side_n": 3,
+ "gate_side_n": 1,
+ "verdict": "SCOPE_NOTE",
+ "verdict_reason": "conv-only dominance: 4/4 discordant tasks conv/convT",
+ "controls": {
+  "K1_tie_out_rows": 17,
+  "K1_tie_out_ok": 16,
+  "K1_fail": [
+   {
+    "task": "2/93",
+    "recomputed": 0.5,
+    "recorded": 1.0
+   }
+  ],
+  "K2_census_span": 16.825,
+  "K2_ok": true,
+  "K3": {
+   "tasks_with_bitexact_near_truth": 5,
+   "tasks_near_truth_nonzero_and_not_exceeding": []
+  },
+  "K4_excluded_saturation": [
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9601,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9602,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9603,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9604,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9605,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "2/93",
+    "family": "F4",
+    "seed": 9606,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9601,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9602,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9603,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9604,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9605,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   },
+   {
+    "task": "L?/58",
+    "family": "F4",
+    "seed": 9606,
+    "rho_max": 0.0,
+    "max_dev": 0.0
+   }
+  ]
+ }
+}
+
+per-task:
+   1/79 conv=1 exceed=1 max_rho=7.662 nt=0.0 disc=1 adj=FR_reference_side
+   2/15 conv=1 exceed=1 max_rho=3.941 nt=None disc=0 adj=None
+   2/16 conv=1 exceed=1 max_rho=4.784 nt=None disc=0 adj=None
+   2/20 conv=1 exceed=1 max_rho=9.675 nt=None disc=0 adj=None
+   2/26 conv=1 exceed=1 max_rho=3.963 nt=None disc=0 adj=None
+    2/2 conv=1 exceed=1 max_rho=6.410 nt=None disc=0 adj=None
+   2/34 conv=1 exceed=1 max_rho=15.063 nt=0.0 disc=1 adj=FR_reference_side
+    2/3 conv=1 exceed=1 max_rho=4.497 nt=0.0 disc=1 adj=gate_side
+    2/5 conv=1 exceed=1 max_rho=4.902 nt=None disc=0 adj=None
+   2/74 conv=1 exceed=1 max_rho=6.462 nt=None disc=0 adj=None
+   2/77 conv=1 exceed=0 max_rho=0.044 nt=None disc=0 adj=None
+   2/93 conv=1 exceed=1 max_rho=3.457 nt=None disc=0 adj=None
+  L?/58 conv=1 exceed=0 max_rho=0.001 nt=0.0 disc=0 adj=None
+  L?/68 conv=0 exceed=0 max_rho=0.132 nt=None disc=0 adj=None
+  L?/73 conv=1 exceed=0 max_rho=0.014 nt=None disc=0 adj=None
+  L?/79 conv=1 exceed=1 max_rho=18.015 nt=0.0 disc=1 adj=FR_reference_side
+  L?/81 conv=0 exceed=0 max_rho=0.032 nt=None disc=0 adj=None
