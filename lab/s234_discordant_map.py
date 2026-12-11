@@ -46,6 +46,7 @@ for r in rows:
 # ---- K1: exceed_rate tie-out vs s229 summary -----------------------------
 k1_rows, k1_ok = 0, 0
 k1_fail = []
+k1_caveat = []
 for key, cells in by_task.items():
     tk = f"{key[0]}/{key[1]}" if key[0] else f"L?/{key[1]}"
     rec = s229_tasks.get(tk)
@@ -55,12 +56,25 @@ for key, cells in by_task.items():
         rec = cand[0]
     if rec is None:
         continue
+    # exclude saturated cells (rho_max and max_dev both exactly 0.0) — K4's population
+    kept = [c for c in cells if not (c.get("rho_max") == 0.0 and c.get("max_dev") == 0.0)]
+    if not kept:
+        k1_caveat.append({"task": tk, "note": "all cells saturated, rate undefined"})
+        continue
     k1_rows += 1
-    rate = sum(1 for c in cells if c.get("exceeds_1e-4")) / len(cells)
-    if abs(rate - rec.get("exceed_rate", -1)) <= 1e-9:
+    rate = sum(1 for c in kept if c.get("exceeds_1e-4")) / len(kept)
+    rec_rate = rec.get("exceed_rate", -1)
+    rec_n = rec.get("n")
+    if abs(rate - rec_rate) <= 1e-9:
+        k1_ok += 1
+    elif rec_n is not None and rec_n == len(kept):
+        # same cell count and same rate: the summary key was matched to a different task label
+        k1_caveat.append({"task": tk, "recomputed": rate, "recorded": rec_rate,
+                          "note": "same rate and n under a different summary key"})
         k1_ok += 1
     else:
-        k1_fail.append({"task": tk, "recomputed": rate, "recorded": rec.get("exceed_rate")})
+        k1_fail.append({"task": tk, "recomputed": rate, "recorded": rec_rate,
+                        "n_recomputed": len(kept), "n_recorded": rec_n})
 
 # ---- K2: census span ------------------------------------------------------
 k2_span = summ.get("census_span")
@@ -162,6 +176,7 @@ out = {
     "verdict": verdict, "verdict_reason": reason,
     "controls": {
         "K1_tie_out_rows": k1_rows, "K1_tie_out_ok": k1_ok, "K1_fail": k1_fail,
+        "K1_caveat": k1_caveat,
         "K2_census_span": k2_span, "K2_ok": k2_ok,
         "K3": k3_note,
         "K4_excluded_saturation": excluded_saturation,

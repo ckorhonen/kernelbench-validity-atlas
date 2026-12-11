@@ -13,14 +13,9 @@
  "verdict_reason": "conv-only dominance: 4/4 discordant tasks conv/convT",
  "controls": {
   "K1_tie_out_rows": 17,
-  "K1_tie_out_ok": 16,
-  "K1_fail": [
-   {
-    "task": "2/93",
-    "recomputed": 0.5,
-    "recorded": 1.0
-   }
-  ],
+  "K1_tie_out_ok": 17,
+  "K1_fail": [],
+  "K1_caveat": [],
   "K2_census_span": 16.825,
   "K2_ok": true,
   "K3": {
