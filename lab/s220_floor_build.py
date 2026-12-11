@@ -47,6 +47,7 @@ FILES = [
     ("lab/s231_joint_mask.py", "kernels/s231_joint_mask.py"),
     ("lab/s231_analysis.py", "kernels/s231_analysis.py"),
     ("paper/ATLAS_S231.md", "paper/ATLAS_S231.md"),
+    ("paper/ATLAS_S232.md", "paper/ATLAS_S232.md"),
 ]
 
 

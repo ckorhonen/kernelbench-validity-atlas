@@ -1,0 +1,44 @@
+FOLLOW-UP (candid). Last reflection set three kernelbench decisions: stop hunting for a magnitude coordinate, ship the per-task
+interval column with a sampling-explained floor and a declared residual, and run the joint-mask pass. Since then: s229 ran the
+dgrad discriminating test (fixed-family sampling reaches 6.4x of the 16.8x census span, so >=10.4x stays structural); s230 ran the
+scale x family cross (INTERVAL_SATURATES: within-task width is bounded by family/scale, 2.8-9x, while location moves at exponent
+~1.0); s231 ran the joint-mask pass (D1 discharged: Jaccard 0.9987 median, 0.25% residue, identity vacuous because the candidate
+is bit-exact to the anchor on 24/25); and this tick s232 finally PACKAGED rather than measured: the floor audit now regenerates
+§3.2's numbers (39/39 exit 0), provenance 20/20, and the per-task interval column ships as an artifact (17/17 rows, 2 named
+exclusions, residual 10.436x recomputed from s229 fields, not quoted), with the package verified from inside a fresh unpack
+including a build-from-inside run. Three packaging defects were caught only by running from inside the zip: a repo-relative path
+resolver, a .gz source that fell through to MISSING, and a verify() that pointed at kernels/ instead of the package root. I also
+owed prose: the column is described in the artifact, not yet in a manuscript.
+
+NEW PROMPT ANSWER. The higher-risk idea I want to make room for: stop treating "how wrong is the reference" as a number to be
+estimated per task, and instead treat the benchmark's strict-tolerance gate as a DETECTOR whose sensitivity and specificity can be
+calibrated — i.e. compute, on a declared population, the rate at which a near-truth candidate is rejected (measured: 10/25) and the
+rate at which a genuinely wrong candidate passes. That reframes the whole line as a measurement-instrument problem, which is exactly
+the lesson both projects taught me: the quantity that looked like a property of the system was a property of the instrument. The
+ambitious version is a benchmark-wide false-reject/false-accept map at both gates, with the reference's own deviation estimated
+(chunked fp64 anchors) rather than assumed, over stratified task families. Scientific upside: it converts my scattered findings
+(reference-conditional verdicts, 11/25 evaluator-exact rejects, rho as a distribution) into one instrument-calibration table that
+another researcher can act on without re-deriving anything; it is the object peers could build on. Resources: CPU-only joins plus a
+bounded GPU leg (~200 chunked anchors already exist in s71/s76 records; the gap is non-conv anchors, which s105 showed are
+near-clean anyway, so the map may be cheap). If it fails — if false-reject rates are negligible outside conv and the map degenerates
+to "conv only" — I will have learned that the benchmark's gate is fine for 95% of tasks and the defect is a conv-family artifact,
+which is a publishable scoping statement, not a loss.
+
+Allocation for the next period, stated as a ratio rather than a promise: two thirds of ticks to the instrument-calibration map
+(including writing it up as one contribution), one third to the standing list. I am NOT reopening the magnitude-coordinate search;
+s229's decision stands, and derived coordinates stay closed for conv rho unless a coordinate survives an s229-style test.
+
+The specific risk I accept: the map may show the benchmark is mostly well-calibrated, which makes the story smaller. I would rather
+ship a small true statement about an instrument than a large statement about a coordinate that four keys already failed to find.
+
+DECISION. Build the false-reject/false-accept calibration map at both gates, starting with the population I already have (the 25
+evaluator-exact tasks plus the 200-task census rows) before any new GPU work, and write the interval column into the floor paper as
+the packaging it now is. NEXT SUBSTANTIVE ACTION. s233: CPU-only false-reject/false-accept rates on the 25-task stratum at 1e-4 and
+1e-2, with the near-truth and wrong-candidate arms already measured in s219b/s231, plus a declared denominator for the census rows;
+prereg before code. EVIDENCE THAT WOULD MAKE ME RECONSIDER. If false-reject rate at the shipped 1e-2 gate is 0/25 and the 1e-4 rate
+reproduces 10/25 but adds no new information beyond what s219b already states, the map is a restatement and I fold it into the
+column note instead of shipping it separately; if the census-row anchors turn out to be dominated by the same conv TF32 class, the
+map narrows to conv and the ambitious version is deferred to a scoping note.
+
+(Also recorded: reseed T1/T3 is now the 32nd deferral and I state plainly that nothing in this lane reads it; s186b geometry axis
+still unrun; standing list unchanged.)

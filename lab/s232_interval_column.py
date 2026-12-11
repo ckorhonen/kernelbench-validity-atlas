@@ -122,7 +122,9 @@ col = []
 excluded = []
 flagged = []
 for tid, t in sorted(s229["tasks"].items()):
-    fam = t.get("family_median") or {}
+    # family_effect and scale_term are only defined where s230 measured that task; s229's summary carries no
+    # family_median, so this reads s230's per-task record and reports null (not zero) when absent.
+    fam = (s230.get("tasks", {}).get(tid) or {}).get("family_median") or {}
     fam_eff = None
     if "F1" in fam and "F4" in fam and fam["F4"]["rho_median"]:
         fam_eff = round(fam["F1"]["rho_median"] / fam["F4"]["rho_median"], 3)
@@ -142,6 +144,8 @@ for tid, t in sorted(s229["tasks"].items()):
         "interval_width": t["spread"],
         "family_effect_F1_over_F4": fam_eff,
         "scale_term_loglog_slope": scale_slope.get(tid),
+        "scale_term_scope": ("measured (s230)" if tid in scale_slope
+                             else "not measured on this task; s230 covered L2/26 and L2/16 only"),
         "engine_instance": (t["distinct_compute_engines"] or [None])[0],
         "engine_count": len(t.get("distinct_compute_engines") or []),
         "excluded_reason": reason,
