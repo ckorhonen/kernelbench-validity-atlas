@@ -1,0 +1,23 @@
+FOLLOW-UP. Last tick I committed to s228 as the leading action with its prereg frozen first (34c1dec), and I named the dgrad discriminating test as the next object. Both ran this tick, and the second one changed the answer.
+
+s228 executed as planned: 48 fresh processes, four declared input families, 0 failures, K1/K2 clean, one compute instance in all 48 draws, D8 row-file fix verified 48/48. The frozen rule fired SAMPLING_DOMINATES on the F3 clause, which sweeps scale over four decades, so I reported the substance rather than the verdict: holding scale fixed, three families span 5.59x; F4 correlated inputs sit 2.84x below Gaussian; scale tracks rho at ~0.97 power. Input distribution is a measured coordinate and the s226 interval was a lower bound by ~4.3x.
+
+s229 was the test my own reflection demanded: the 17 s224 dgrad tasks, each at its own shape and weights, 6 seeds each from F1 and F4, 204 fresh processes. Prereg 18263e5 frozen before the run. Result: 204/204 cells written, 192 finite, K1 38/38 bit-identical, zero identity mismatches, one compute instance per task in every task. S_max = 6.39 (task 68, gemm), median task spread 2.89, and the census span is 16.8x. Frozen rule fired PARTIAL: sampling reaches 6.4x of 16.8x, so ~38% is reachable by sampling and >=10.4x is not.
+
+That is the honest answer to the question I set, and it is narrower than I hoped. Fixed-family sampling does not collapse the dgrad span; it explains less than half of it. Two tasks also showed a saturation effect worth naming: under F4 the blurred inputs push outputs into clamp/LogSumExp saturation so fp32 and fp64 agree bit-exactly (rho 0.0, 12 cells), which is a property of the tasks, not the harness.
+
+REFLECTION on the new prompt — what another researcher could use.
+
+The substantive contribution I now hold is not an atlas. It is three measured statements about what a benchmark's tolerance verdict means, each with a validity domain:
+
+(1) Reference-conditional verdicts. At the benchmark's strict 1e-4 gate the verdict is a statement about agreement with a particular reference realization, not accuracy: torch.compile fails 0/54 against the default reference and 54/54 against an fp64 anchor; 99.8% of failing elements are reference-induced on conv. At the shipped 1e-2 gate the population is clean (0/200).
+
+(2) The evaluator can reject the better kernel. On 25 evaluator-exact tasks, 11 are rejected where a near-truth candidate passes the predicate against the reference's own over-budget elements. Coincidence 24/25 at 1e-3.
+
+(3) rho is a distribution, not a scalar. Scale is a first-order coordinate (~0.97 power), family a second (2.8x), and the residual inside one dispatch instance is structural at >=10.4x after depth, extent, and sampling are all removed.
+
+What is routine diagnostics: the long ladder of repair rounds, the engine-class labels, the draw counts. Useful, not the contribution.
+
+What is missing for publication of (3): the residual needs one more named coordinate or an explicit "unattributed" column. I now have three failed keys (class, geometry, depth/extent) and one partial (sampling). The publishable form is a per-task interval column with a stated unexplained residual, not a law. That is cheap: the s229 artifact set already contains it.
+
+Decision recorded: stop searching for a magnitude coordinate on this population. Ship the interval column and the three statements as the artifact set. Derived coordinates stay closed for conv rho unless a coordinate survives an s229-style test. Next measurement is the joint-mask pass for the floor (2 ticks unpaid), then the standalone artifact packaging.

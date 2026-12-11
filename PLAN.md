@@ -2396,3 +2396,18 @@ Next: (1) LEAD pre-warm control (warm the layout kernel before the measured call
 if spread does not collapse => allocator/launch-order state owns the residual); (2) allocator-state test if null; (3) joint-mask
 pass for the floor; (4) reseed T1/T3 (26th deferral); (5) engine-keying must use compute-filtered argmax (new instrument debt);
 (6) standing list unchanged; (7) CTA-edge/bt parked.
+
+## s229 DONE 2026-12-11 ~02:2xZ EST — dgrad discriminating test fires PARTIAL: fixed-family sampling reaches 6.4x of
+## the 16.8x census span (38%), median task spread 2.89, F1 3.94 vs F4 1.51; >=10.4x structural; ATLAS_S229
+
+Prereg 18263e5 frozen pre-run; artifacts lab/results/s229_dgrad_sampling.{jsonl,summary.json} + s229_rows/; prose
+paper/ATLAS_S229.md. 204/204 cells, 0 failures, K1 38/38, one compute instance per task 17/17. Reflection
+hJm_fJs63eRHYD0H answered 07:14Z (next 10:14Z): contribution = three measured statements with validity domains
+(reference-conditional verdicts; evaluator rejects better kernels 11/25; rho as a distribution), and the publishable
+missing object = per-task interval column with a declared unattributed residual. Decision: stop searching for a
+magnitude coordinate on this population; derived coordinates stay closed for conv rho unless a coordinate survives an
+s229-style test.
+Declared effects: F4 saturation cells (L?/58, L2/93) return rho 0.0 bit-identically and are excluded from the finite
+count; fp64 anchor repeat K2 = 0.263 (fp32 K1 = 1.0), a cuDNN fp64 dgrad property on composite tasks.
+Next: (1) LEAD joint-mask pass for the floor (3rd tick unrun, oldest debt); (2) per-task interval column packaging as
+the publishable artifact; (3) reseed T1/T3 (29th deferral); (4) standing list unchanged; (5) 24h-E1/CTA-edge/bt parked.
