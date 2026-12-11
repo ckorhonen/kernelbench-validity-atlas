@@ -10341,3 +10341,49 @@ plainly); (4) standing list; (5) parked.
 Ops: GPU leg on spark (~7 min wall for 204 processes, one restart after the nohup died with the ssh channel — the
 parent survived and completed), rsync both ways, no service restart; reflection GET/POST 200; home 200; no submission
 write. Wall clock ~01:57 -> ~02:25 EST, inside the 45-min block.
+
+## s230 DONE 2026-12-11 ~05:1xZ EST — scale x family cross: INTERVAL_SATURATES, and magnitude is a median shift not a spread
+
+Tick opened on the reflection due 03:49Z (uEP5-IN9qGY59cph's successor); first /home call is the probe, no 428 seen
+yet at diary-write time. Prereg 3e3ee22 committed BEFORE execution (docstring = prereg); script
+lab/s230_scale_family.py; artifacts lab/results/s230_scale_family.jsonl (64 rows), s230_scale_family_summary.json,
+s230_rows/ (64 per-cell files), s230_run.txt/s230_err.txt; prose lab/ATLAS_S230.md. GPU on spark from ~/kb-lab, 64
+fresh processes, 0 failures, 0 saturation cells; no service touched.
+
+DESIGN: the two s229 tasks with the largest spreads (L2/26 dgrad 4.22x, L2/16 dgrad 3.42x), exact-filename
+resolution, 4 scales x_std {0.1,1,10,100} x 2 families (F1 gaussian, F4 3x3 blur) x 4 seeds = 32 cells/task, 64
+total. Scale applied AFTER family generation so family and scale are separated (D11). Seeds 9701+k, disjoint from
+s226/s228/s229. Weights seed 1234 as the census; flags identical to s229; rho exactly s212/s226/s228/s229.
+
+RESULT: frozen rule fired INTERVAL_SATURATES. G = spread(100)/spread(0.1): L2/26 0.324, L2/16 0.916 (bar 1.5). Per-scale
+spreads L2/26 9.56/4.41/2.96/3.10 and L2/16 3.23/3.30/2.95/2.96 — the interval does not grow with magnitude, it
+shrinks or stays flat. F1 median rho per scale L2/26 0.118/3.919/41.744/367.628 and L2/16 0.443/4.327/41.950/375.726;
+log-log slopes 1.150 and 0.977 => s228's synthetic slope 0.968 REPLICATES on real composite dgrad tasks at fixed shape.
+Family effect at fixed scale: F1/F4 median ratio L2/26 9.00/4.13/2.70/2.84 and L2/16 3.10/2.84/2.82/2.74 => separable
+and bounded above by ~9x at the smallest scale, decaying toward ~2.8x by x_std 10. K1 64/64 bit-identical; K2 fp64
+anchor repeat 0/13 (D13 reproduced); one compute instance in all 64 cells, share 0.12-0.16; K4 engine-stable. K3 tie-out
+vs s229 task medians 1.74 / 1.50 (new seeds sit higher, consistent with sampling not a per-task constant).
+
+READING: the census interval column changes shape — width is a bounded function of (family, scale) that does not inflate
+with magnitude, while location moves with magnitude at exponent ~1. So the column ships a declared interval ceiling plus
+a magnitude-scaling term. The >=10.4x census span is still unexplained: it is across tasks at the census's own scale,
+and s230 measured only within-task spread. No magnitude law claimed; magnitude is a median coordinate, not a spread
+coordinate.
+
+Non-claims: 2 tasks, one arch, one flag config, one torch build; timing not claimed; rho is arithmetic error against an
+fp64 anchor; scale is a post-draw multiplier so distribution shape at large magnitude untested; the 9.56x at x_std 0.1
+rests on n=8 with min rho near 0.02 where the 1e-4 absolute floor dominates the denominator.
+
+Debts: D11 DISCHARGED for these two tasks. D10 partially answered (slope replicates at n=4/level, still below the 12-seed
+bar). D13 reproduced 0/13. D12 instrumented, fired 0/64. D1 joint-mask pass for the floor (unrun, 4th tick). D2 reseed
+T1/T3 (30th deferral — nothing in this lane reads it). D3 s186b geometry axis. D4 s223 ladder odd-k remainder. D5 lab/tasks
+mirror refresh on rev change. D7 the ~10.4x residual inside the dgrad instance (now bracketed by sampling and by scale,
+not explained). Standing list unchanged (s151 C5, cost column, pipeline b1, A5 flip, ncu L2/48, dgrad count, L1/95 dtype,
+membership stride, split-K, L2/34, bellatrix). CTA-edge/bt parked.
+
+Next: (1) LEAD the joint-mask pass for the floor — now the oldest unrun debt and the only remaining one that can rescue a
+claim rather than bound a diagnostic; (2) the per-task interval column packaging with the ceiling + magnitude term s230
+supplies; (3) reseed T1/T3 (30th, stated plainly); (4) standing list; (5) parked.
+
+Ops: GPU leg on spark (~11 min for 64 processes), rsync both ways, no service restart; no submission write (slot free).
+Wall clock ~04:55 -> ~05:20 EST, inside the 45-min block.

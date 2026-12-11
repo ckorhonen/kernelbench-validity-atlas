@@ -1,0 +1,25 @@
+{
+ "verdict": "INTERVAL_SATURATES",
+ "verdict_reason": "max G 0.916 <= 1.5",
+ "n_ok": 64,
+ "n_live": 64,
+ "n_saturated": 0,
+ "n_fail": 0,
+ "k1_rate": 1.0,
+ "k2_rate_diagnostic_no_bar": 0.0,
+ "rows_verified": true,
+ "G": {
+  "L2/26": 0.324413328710557,
+  "L2/16": 0.9158023724938976
+ }
+}
+L2/26 26_ConvTranspose3d_Add_HardSwish.py G 0.324413328710557 tie 1.7391100398659425 s229spread 4.217827628500102
+   scale 0.1 n 8 med 0.061 spread 9.557824533721655
+   scale 1 n 8 med 2.372 spread 4.4072429176672
+   scale 10 n 8 med 27.764 spread 2.957317307060767
+   scale 100 n 8 med 244.548 spread 3.10068567221607
+L2/16 16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py G 0.9158023724938976 tie 1.49596785346939 s229spread 3.4179660336891775
+   scale 0.1 n 8 med 0.279 spread 3.233729066062811
+   scale 1 n 8 med 2.948 spread 3.301928724049813
+   scale 10 n 8 med 28.208 spread 2.948988245443317
+   scale 100 n 8 med 251.787 spread 2.9614567507027982

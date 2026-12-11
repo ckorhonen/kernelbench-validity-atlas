@@ -1,0 +1,148 @@
+{
+ "prereg_sha": "0fa8d6803dd1f2765fbb87745f50ec046609bb3e70ac3fb5aac35efc84bec922",
+ "targets": [
+  [
+   "2",
+   "26",
+   "26_ConvTranspose3d_Add_HardSwish.py"
+  ],
+  [
+   "2",
+   "16",
+   "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py"
+  ]
+ ],
+ "scales": [
+  0.1,
+  1.0,
+  10.0,
+  100.0
+ ],
+ "families": [
+  "F1",
+  "F4"
+ ],
+ "seeds_per_cell": 4,
+ "n_cells": 64,
+ "n_ok": 64,
+ "n_live": 64,
+ "n_saturated": 0,
+ "n_fail": 0,
+ "verdict": "INTERVAL_SATURATES",
+ "verdict_reason": "max G 0.916 <= 1.5",
+ "G": {
+  "L2/26": 0.324413328710557,
+  "L2/16": 0.9158023724938976
+ },
+ "tasks": {
+  "L2/26": {
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "per_scale": {
+    "0.1": {
+     "n": 8,
+     "rho_min": 0.012629413835561834,
+     "rho_median": 0.06064009298774697,
+     "rho_max": 0.12070972140405661,
+     "spread": 9.557824533721655
+    },
+    "1": {
+     "n": 8,
+     "rho_min": 0.9065415125900818,
+     "rho_median": 2.3724316803027277,
+     "rho_max": 3.9953486609339484,
+     "spread": 4.4072429176672
+    },
+    "10": {
+     "n": 8,
+     "rho_min": 14.97719676556221,
+     "rho_median": 27.763771364288644,
+     "rho_max": 44.29232320605166,
+     "spread": 2.957317307060767
+    },
+    "100": {
+     "n": 8,
+     "rho_min": 124.2805077770186,
+     "rho_median": 244.54802372862008,
+     "rho_max": 385.3547897999394,
+     "spread": 3.10068567221607
+    }
+   },
+   "family_median": {
+    "F1": {
+     "n": 16,
+     "rho_median": 21.190376627498214
+    },
+    "F4": {
+     "n": 16,
+     "rho_median": 7.97505055666573
+    }
+   },
+   "distinct_compute_engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true,
+   "G_0p1_to_100": 0.324413328710557,
+   "k3_ratio_vs_s229": 1.7391100398659425,
+   "s229_spread": 4.217827628500102,
+   "n_live": 32
+  },
+  "L2/16": {
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "per_scale": {
+    "0.1": {
+     "n": 8,
+     "rho_min": 0.1407942104129389,
+     "rho_median": 0.27851600191056464,
+     "rho_max": 0.45529033054568385,
+     "spread": 3.233729066062811
+    },
+    "1": {
+     "n": 8,
+     "rho_min": 1.4276470935284393,
+     "rho_median": 2.9482800504642035,
+     "rho_max": 4.713988945927784,
+     "spread": 3.301928724049813
+    },
+    "10": {
+     "n": 8,
+     "rho_min": 14.46969540211929,
+     "rho_median": 28.208410093046236,
+     "rho_max": 42.670961655995,
+     "spread": 2.948988245443317
+    },
+    "100": {
+     "n": 8,
+     "rho_min": 131.0982402001728,
+     "rho_median": 251.78655325395843,
+     "rho_max": 388.2417684460587,
+     "spread": 2.9614567507027982
+    }
+   },
+   "family_median": {
+    "F1": {
+     "n": 16,
+     "rho_median": 22.689099332170713
+    },
+    "F4": {
+     "n": 16,
+     "rho_median": 8.055916891948119
+    }
+   },
+   "distinct_compute_engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true,
+   "G_0p1_to_100": 0.9158023724938976,
+   "k3_ratio_vs_s229": 1.49596785346939,
+   "s229_spread": 3.4179660336891775,
+   "n_live": 32
+  }
+ },
+ "fails": [],
+ "k1_rate": 1.0,
+ "k2_rate_diagnostic_no_bar": 0.0,
+ "k1_n": 12,
+ "identity_mismatch": 0,
+ "rows_verified": true,
+ "saturated_cells": []
+}
