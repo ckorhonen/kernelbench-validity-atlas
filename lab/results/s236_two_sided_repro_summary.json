@@ -1,0 +1,681 @@
+{
+ "prereg_sha": "f2ceb740f56dca9a4804ec755872840023f7da437533b95ebb27524cfd2a85a3",
+ "declared_tasks": [
+  {
+   "tid": "T1",
+   "level": "2",
+   "pid": 34,
+   "role": "reference_side_positive"
+  },
+  {
+   "tid": "T2",
+   "level": "1",
+   "pid": 68,
+   "role": "gemm_flag_inert_control"
+  },
+  {
+   "tid": "T3",
+   "level": "1",
+   "pid": 79,
+   "role": "negative_control"
+  }
+ ],
+ "arms": [
+  "R1",
+  "R2",
+  "C1",
+  "C2"
+ ],
+ "repeats": 3,
+ "n_rows": 36,
+ "n_ok": 36,
+ "n_fail": 0,
+ "verdict": "PAIR_STABLE",
+ "verdict_reason": "both sides bit-stable",
+ "ref_draw": false,
+ "cand_draw": false,
+ "arm_table": {
+  "T1/R1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "8bdcb05e7c88758d730752d538b301e1"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T1/R2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "8bdcb05e7c88758d730752d538b301e1"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T1/C1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "957eaf81881d66c169eb2fa130419f33"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "triton_per_fused_convolution_gelu_mul_native_layer_norm_0"
+   ],
+   "engine_stable": false
+  },
+  "T1/C2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "957eaf81881d66c169eb2fa130419f33"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "triton_per_fused_convolution_gelu_mul_native_layer_norm_0"
+   ],
+   "engine_stable": false
+  },
+  "T2/R1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "0290ce815b306440b5176f9ef20a87ef"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T2/R2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "0290ce815b306440b5176f9ef20a87ef"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T2/C1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "0290ce815b306440b5176f9ef20a87ef"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T2/C2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "0290ce815b306440b5176f9ef20a87ef"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T3/R1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "49e4780c3f288e682843a90df19aa8d7"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T3/R2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "49e4780c3f288e682843a90df19aa8d7"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T3/C1": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "49e4780c3f288e682843a90df19aa8d7"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  },
+  "T3/C2": {
+   "n": 3,
+   "distinct_hashes": 1,
+   "hashes": [
+    "49e4780c3f288e682843a90df19aa8d7"
+   ],
+   "engines": [
+    "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn"
+   ],
+   "engine_stable": true
+  }
+ },
+ "kill_instrument_fired": false,
+ "fails": [],
+ "rows": [
+  {
+   "tid": "T1",
+   "arm": "R1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.13161804341574707,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 11.6
+  },
+  {
+   "tid": "T1",
+   "arm": "R1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.13062949246466188,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 10.7
+  },
+  {
+   "tid": "T1",
+   "arm": "R1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.1304377752629992,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 12.0
+  },
+  {
+   "tid": "T1",
+   "arm": "R2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.1294004616072796,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 9.7
+  },
+  {
+   "tid": "T1",
+   "arm": "R2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.13026355896014669,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 11.8
+  },
+  {
+   "tid": "T1",
+   "arm": "R2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "8bdcb05e7c88758d730752d538b301e1",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.13043316034494928,
+    "n_names": 11
+   },
+   "finite": true,
+   "wall_s": 11.0
+  },
+  {
+   "tid": "T1",
+   "arm": "C1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "triton_per_fused_convolution_gelu_mul_native_layer_norm_0",
+    "share": 0.3162791966311149,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 16.2
+  },
+  {
+   "tid": "T1",
+   "arm": "C1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.31426153372743476,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 10.8
+  },
+  {
+   "tid": "T1",
+   "arm": "C1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "triton_per_fused_convolution_gelu_mul_native_layer_norm_0",
+    "share": 0.30796146177337586,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 2.9
+  },
+  {
+   "tid": "T1",
+   "arm": "C2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "triton_per_fused_convolution_gelu_mul_native_layer_norm_0",
+    "share": 0.31624212829569587,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 11.9
+  },
+  {
+   "tid": "T1",
+   "arm": "C2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.31511539975760133,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 10.6
+  },
+  {
+   "tid": "T1",
+   "arm": "C2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "957eaf81881d66c169eb2fa130419f33",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3149070271599524,
+    "n_names": 8
+   },
+   "finite": true,
+   "wall_s": 12.3
+  },
+  {
+   "tid": "T2",
+   "arm": "R1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.765532081612837,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.1
+  },
+  {
+   "tid": "T2",
+   "arm": "R1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7656090028012371,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.4
+  },
+  {
+   "tid": "T2",
+   "arm": "R1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7655012020073262,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.5
+  },
+  {
+   "tid": "T2",
+   "arm": "R2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.767077549788838,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.2
+  },
+  {
+   "tid": "T2",
+   "arm": "R2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7683670051475112,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.5
+  },
+  {
+   "tid": "T2",
+   "arm": "R2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7691314888405268,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.5
+  },
+  {
+   "tid": "T2",
+   "arm": "C1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7696507604097252,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 14.3
+  },
+  {
+   "tid": "T2",
+   "arm": "C1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7646242492775265,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 3.4
+  },
+  {
+   "tid": "T2",
+   "arm": "C1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7651338670979939,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.9
+  },
+  {
+   "tid": "T2",
+   "arm": "C2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7638908918793417,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.8
+  },
+  {
+   "tid": "T2",
+   "arm": "C2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7692679484093339,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 14.0
+  },
+  {
+   "tid": "T2",
+   "arm": "C2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "0290ce815b306440b5176f9ef20a87ef",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.7688515963665697,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 13.7
+  },
+  {
+   "tid": "T3",
+   "arm": "R1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.34710240290572314,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.1
+  },
+  {
+   "tid": "T3",
+   "arm": "R1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3472416686369004,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 11.7
+  },
+  {
+   "tid": "T3",
+   "arm": "R1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.34364898021235685,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 9.9
+  },
+  {
+   "tid": "T3",
+   "arm": "R2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3438693823536393,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.1
+  },
+  {
+   "tid": "T3",
+   "arm": "R2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.34466392751956537,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.0
+  },
+  {
+   "tid": "T3",
+   "arm": "R2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.34531251853676376,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 11.8
+  },
+  {
+   "tid": "T3",
+   "arm": "C1",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3440952639074874,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 3.1
+  },
+  {
+   "tid": "T3",
+   "arm": "C1",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3478265240865641,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 2.9
+  },
+  {
+   "tid": "T3",
+   "arm": "C1",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3480654104766745,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 12.6
+  },
+  {
+   "tid": "T3",
+   "arm": "C2",
+   "rep": "0",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.34621843773673977,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 11.3
+  },
+  {
+   "tid": "T3",
+   "arm": "C2",
+   "rep": "1",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3446601340152072,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 11.0
+  },
+  {
+   "tid": "T3",
+   "arm": "C2",
+   "rep": "2",
+   "status": "ok",
+   "out_hash": "49e4780c3f288e682843a90df19aa8d7",
+   "engine": {
+    "compute_argmax_name": "sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn",
+    "share": 0.3443296969893796,
+    "n_names": 7
+   },
+   "finite": true,
+   "wall_s": 12.1
+  }
+ ]
+}
