@@ -1,0 +1,834 @@
+{
+ "population": {
+  "attempted": 200,
+  "adm": 192,
+  "ran": 200,
+  "admissibility": 0.96,
+  "excluded": [
+   {
+    "level": 1,
+    "problem_id": 34,
+    "name": "34_InstanceNorm.py",
+    "reason": "fp64 estimated working set 28.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 35,
+    "name": "35_GroupNorm_.py",
+    "reason": "fp64 estimated working set 28.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 36,
+    "name": "36_RMSNorm_.py",
+    "reason": "fp64 estimated working set 28.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 37,
+    "name": "37_FrobeniusNorm_.py",
+    "reason": "fp64 estimated working set 28.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 38,
+    "name": "38_L1Norm_.py",
+    "reason": "fp64 estimated working set 32.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 39,
+    "name": "39_L2Norm_.py",
+    "reason": "fp64 estimated working set 32.00 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 45,
+    "name": "45_Average_Pooling_2D.py",
+    "reason": "fp64 estimated working set 32.26 GiB > 24 GiB"
+   },
+   {
+    "level": 1,
+    "problem_id": 76,
+    "name": "76_conv_standard_1D_dilated_strided__.py",
+    "reason": "fp64 estimated working set 26.67 GiB > 24 GiB"
+   }
+  ]
+ },
+ "op_class_counts": {
+  "attention": {
+   "adm": 1,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.7935
+   ],
+   "exceed_strict": 0
+  },
+  "conv": {
+   "adm": 50,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.0714
+   ],
+   "exceed_strict": 25
+  },
+  "conv_transpose": {
+   "adm": 47,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.0756
+   ],
+   "exceed_strict": 28
+  },
+  "elementwise": {
+   "adm": 8,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.3244
+   ],
+   "exceed_strict": 0
+  },
+  "gemm": {
+   "adm": 55,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.0653
+   ],
+   "exceed_strict": 1
+  },
+  "norm": {
+   "adm": 2,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.6576
+   ],
+   "exceed_strict": 0
+  },
+  "other": {
+   "adm": 10,
+   "exceed_bench": 0,
+   "ci": [
+    -0.0,
+    0.2775
+   ],
+   "exceed_strict": 0
+  },
+  "pool": {
+   "adm": 5,
+   "exceed_bench": 0,
+   "ci": [
+    -0.0,
+    0.4345
+   ],
+   "exceed_strict": 0
+  },
+  "reduction": {
+   "adm": 12,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.2425
+   ],
+   "exceed_strict": 0
+  },
+  "softmax": {
+   "adm": 2,
+   "exceed_bench": 0,
+   "ci": [
+    0.0,
+    0.6576
+   ],
+   "exceed_strict": 0
+  }
+ },
+ "exceedance": {
+  "bench_default": {
+   "count": 0,
+   "n": 192,
+   "rate": 0.0,
+   "ci": [
+    0.0,
+    0.0196
+   ]
+  },
+  "bench_tf32off": {
+   "count": 1,
+   "n": 192,
+   "rate": 0.0052,
+   "ci": [
+    0.0009,
+    0.0289
+   ]
+  },
+  "strict_default": {
+   "count": 54,
+   "n": 192,
+   "rate": 0.2812,
+   "ci": [
+    0.2224,
+    0.3487
+   ]
+  },
+  "strict_tf32off": {
+   "count": 2,
+   "n": 192,
+   "rate": 0.0104,
+   "ci": [
+    0.0029,
+    0.0372
+   ]
+  },
+  "ab_bench": {
+   "count": 1,
+   "n": 200
+  },
+  "ab_strict": {
+   "count": 54,
+   "n": 200
+  }
+ },
+ "exceeding_tasks": [],
+ "near_tasks": [],
+ "strict_exceeding_tasks": [
+  {
+   "level": 1,
+   "id": 54,
+   "name": "54_conv_standard_3D__square_input__square_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.17463461840798186,
+   "ew_count_1e-4": 42619207,
+   "rho_global_1e-4": 1.9345441561522443,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 42619249
+  },
+  {
+   "level": 1,
+   "id": 55,
+   "name": "55_conv_standard_2D__asymmetric_input__square_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.18309618314363416,
+   "ew_count_1e-4": 97723794,
+   "rho_global_1e-4": 1.9700861806231251,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 97724058
+  },
+  {
+   "level": 1,
+   "id": 56,
+   "name": "56_conv_standard_2D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.20340893362450788,
+   "ew_count_1e-4": 26452925,
+   "rho_global_1e-4": 2.0075615263769717,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 26453084
+  },
+  {
+   "level": 1,
+   "id": 57,
+   "name": "57_conv_transposed_2D__square_input__square_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.18234146720180283,
+   "ew_count_1e-4": 98276601,
+   "rho_global_1e-4": 2.147440278596021,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 98276655
+  },
+  {
+   "level": 1,
+   "id": 58,
+   "name": "58_conv_transposed_3D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.21269410686728396,
+   "ew_count_1e-4": 2469838,
+   "rho_global_1e-4": 2.2050304139798746,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 2470010
+  },
+  {
+   "level": 1,
+   "id": 60,
+   "name": "60_conv_standard_3D__square_input__asymmetric_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.16147082551214312,
+   "ew_count_1e-4": 35675080,
+   "rho_global_1e-4": 2.0749426296277957,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 35675044
+  },
+  {
+   "level": 1,
+   "id": 61,
+   "name": "61_conv_transposed_3D__square_input__square_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.1803635691887887,
+   "ew_count_1e-4": 19911861,
+   "rho_global_1e-4": 1.9397791935723543,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 19912295
+  },
+  {
+   "level": 1,
+   "id": 62,
+   "name": "62_conv_standard_2D__square_input__asymmetric_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.16968637739862596,
+   "ew_count_1e-4": 22243913,
+   "rho_global_1e-4": 1.9867989776476587,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 22243785
+  },
+  {
+   "level": 1,
+   "id": 63,
+   "name": "63_conv_standard_2D__square_input__square_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.20382926942349644,
+   "ew_count_1e-4": 436011849,
+   "rho_global_1e-4": 2.135761484825917,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 436010633
+  },
+  {
+   "level": 1,
+   "id": 64,
+   "name": "64_conv_transposed_1D.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.1666824185759836,
+   "ew_count_1e-4": 89489673,
+   "rho_global_1e-4": 1.9563701644659377,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 89490071
+  },
+  {
+   "level": 1,
+   "id": 65,
+   "name": "65_conv_transposed_2D__square_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.172948810889214,
+   "ew_count_1e-4": 23576559,
+   "rho_global_1e-4": 2.0598547621500343,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 23576461
+  },
+  {
+   "level": 1,
+   "id": 66,
+   "name": "66_conv_standard_3D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.1614926511034411,
+   "ew_count_1e-4": 17511860,
+   "rho_global_1e-4": 2.154066051752005,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 17511790
+  },
+  {
+   "level": 1,
+   "id": 67,
+   "name": "67_conv_standard_1D.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.18420993359345197,
+   "ew_count_1e-4": 98895446,
+   "rho_global_1e-4": 1.7935491355548272,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 98895374
+  },
+  {
+   "level": 1,
+   "id": 68,
+   "name": "68_conv_transposed_3D__square_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.05885721490457396,
+   "ew_count_1e-4": 18393375,
+   "rho_global_1e-4": 1.7632059636592614,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 18393670
+  },
+  {
+   "level": 1,
+   "id": 69,
+   "name": "69_conv_transposed_2D__asymmetric_input__asymmetric_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.0606088238778199,
+   "ew_count_1e-4": 16781953,
+   "rho_global_1e-4": 1.5606232391223058,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 16781648
+  },
+  {
+   "level": 1,
+   "id": 70,
+   "name": "70_conv_transposed_3D__asymmetric_input__square_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.28766223111224914,
+   "ew_count_1e-4": 51983115,
+   "rho_global_1e-4": 2.1177336415386296,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 51983514
+  },
+  {
+   "level": 1,
+   "id": 71,
+   "name": "71_conv_transposed_2D__asymmetric_input__square_kernel.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.17153996101364521,
+   "ew_count_1e-4": 23158784,
+   "rho_global_1e-4": 2.0418551028264837,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 23158797
+  },
+  {
+   "level": 1,
+   "id": 73,
+   "name": "73_conv_transposed_3D_asymmetric_input_square_kernel__strided_padded__grouped.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.005939423013299808,
+   "ew_count_1e-4": 1551096,
+   "rho_global_1e-4": 1.5180756338870394,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1551168
+  },
+  {
+   "level": 1,
+   "id": 74,
+   "name": "74_conv_transposed_1D_dilated.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.07894833671181266,
+   "ew_count_1e-4": 21194473,
+   "rho_global_1e-4": 1.9435815726187136,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 21194169
+  },
+  {
+   "level": 1,
+   "id": 79,
+   "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.03820908767690591,
+   "ew_count_1e-4": 10256713,
+   "rho_global_1e-4": 1.6950875438149655,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 10256740
+  },
+  {
+   "level": 1,
+   "id": 80,
+   "name": "80_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.16890585746503525,
+   "ew_count_1e-4": 21790142,
+   "rho_global_1e-4": 1.9593241263313144,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 21789979
+  },
+  {
+   "level": 1,
+   "id": 81,
+   "name": "81_conv_transposed_2D_asymmetric_input_square_kernel___dilated____padded____strided__.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 3.831468967488811e-06,
+   "ew_count_1e-4": 796,
+   "rho_global_1e-4": 0.9521408884523317,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 796
+  },
+  {
+   "level": 1,
+   "id": 86,
+   "name": "86_conv_depthwise_separable_2D.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.0404776856303215,
+   "ew_count_1e-4": 21731292,
+   "rho_global_1e-4": 1.8192374727440894,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 21731227
+  },
+  {
+   "level": 1,
+   "id": 87,
+   "name": "87_conv_pointwise_2D.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.15750349685549736,
+   "ew_count_1e-4": 338236184,
+   "rho_global_1e-4": 1.9320012992432676,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 338235919
+  },
+  {
+   "level": 2,
+   "id": 10,
+   "name": "10_ConvTranspose2d_MaxPool_Hardtanh_Mean_Tanh.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.015625,
+   "ew_count_1e-4": 128,
+   "rho_global_1e-4": 0.9063852557432663,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 128
+  },
+  {
+   "level": 2,
+   "id": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.5495157208822178,
+   "ew_count_1e-4": 10407775,
+   "rho_global_1e-4": 3.985023170301035,
+   "tf32off_ew_count_1e-4": 4991815,
+   "ab_ew_count_1e-4": 11728901
+  },
+  {
+   "level": 2,
+   "id": 14,
+   "name": "14_Gemm_Divide_Sum_Scaling.py",
+   "op": "gemm",
+   "ew_frac_1e-4": 0.00390625,
+   "ew_count_1e-4": 4,
+   "rho_global_1e-4": 0.013856733296352721,
+   "tf32off_ew_count_1e-4": 4,
+   "ab_ew_count_1e-4": 0
+  },
+  {
+   "level": 2,
+   "id": 15,
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.00015786724636090996,
+   "ew_count_1e-4": 9945,
+   "rho_global_1e-4": 1.1056677943188233,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 9943
+  },
+  {
+   "level": 2,
+   "id": 16,
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.0019033979624509811,
+   "ew_count_1e-4": 1021879,
+   "rho_global_1e-4": 1.659770478651031,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1021856
+  },
+  {
+   "level": 2,
+   "id": 17,
+   "name": "17_Conv2d_InstanceNorm_Divide.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.518532658560386,
+   "ew_count_1e-4": 134876766,
+   "rho_global_1e-4": 3.2767251134724433,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 134877819
+  },
+  {
+   "level": 2,
+   "id": 19,
+   "name": "19_ConvTranspose2d_GELU_GroupNorm.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.5035473232293357,
+   "ew_count_1e-4": 274580472,
+   "rho_global_1e-4": 3.5923511784357993,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 274583284
+  },
+  {
+   "level": 2,
+   "id": 1,
+   "name": "1_Conv2D_ReLU_BiasAdd.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.050970583545918366,
+   "ew_count_1e-4": 13258080,
+   "rho_global_1e-4": 1.1684333065180228,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 13258022
+  },
+  {
+   "level": 2,
+   "id": 20,
+   "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.013172179460525513,
+   "ew_count_1e-4": 1767940,
+   "rho_global_1e-4": 1.8733450836330439,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1767888
+  },
+  {
+   "level": 2,
+   "id": 25,
+   "name": "25_Conv2d_Min_Tanh_Tanh.py",
+   "op": "conv",
+   "ew_frac_1e-4": 2.421879843759688e-07,
+   "ew_count_1e-4": 2,
+   "rho_global_1e-4": 0.9610362679769463,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 2
+  },
+  {
+   "level": 2,
+   "id": 26,
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 3.911927342414856e-05,
+   "ew_count_1e-4": 10501,
+   "rho_global_1e-4": 1.1440804513591807,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 10501
+  },
+  {
+   "level": 2,
+   "id": 27,
+   "name": "27_Conv3d_HardSwish_GroupNorm_Mean.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.4375,
+   "ew_count_1e-4": 7168,
+   "rho_global_1e-4": 1.6295472004442704,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 7168
+  },
+  {
+   "level": 2,
+   "id": 2,
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.003012910485267639,
+   "ew_count_1e-4": 1617544,
+   "rho_global_1e-4": 2.2515007796578925,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1617545
+  },
+  {
+   "level": 2,
+   "id": 31,
+   "name": "31_Conv2d_Min_Add_Multiply.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.20638873541676508,
+   "ew_count_1e-4": 53684266,
+   "rho_global_1e-4": 1.4462293959802,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 53685024
+  },
+  {
+   "level": 2,
+   "id": 32,
+   "name": "32_Conv2d_Scaling_Min.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.08272802483104966,
+   "ew_count_1e-4": 341586,
+   "rho_global_1e-4": 1.9739476802603648,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 341760
+  },
+  {
+   "level": 2,
+   "id": 34,
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.31833621487021446,
+   "ew_count_1e-4": 85452727,
+   "rho_global_1e-4": 5.320031005340675,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 85453026
+  },
+  {
+   "level": 2,
+   "id": 35,
+   "name": "35_Conv2d_Subtract_HardSwish_MaxPool_Mish.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.0004961393918099647,
+   "ew_count_1e-4": 32263,
+   "rho_global_1e-4": 1.4882932019044652,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 32315
+  },
+  {
+   "level": 2,
+   "id": 3,
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.07713136076927185,
+   "ew_count_1e-4": 2588099,
+   "rho_global_1e-4": 2.4579661168123077,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 2588294
+  },
+  {
+   "level": 2,
+   "id": 46,
+   "name": "46_Conv2d_Subtract_Tanh_Subtract_AvgPool.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.022049484579711513,
+   "ew_count_1e-4": 1433836,
+   "rho_global_1e-4": 1.427989790917011,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1434629
+  },
+  {
+   "level": 2,
+   "id": 47,
+   "name": "47_Conv3d_Mish_Tanh.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.06835609777412852,
+   "ew_count_1e-4": 8072013,
+   "rho_global_1e-4": 2.0859817346753045,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 8072137
+  },
+  {
+   "level": 2,
+   "id": 48,
+   "name": "48_Conv3d_Scaling_Tanh_Multiply_Sigmoid.py",
+   "op": "conv",
+   "ew_frac_1e-4": 4.5365806637431245e-08,
+   "ew_count_1e-4": 5,
+   "rho_global_1e-4": 0.9315312940584621,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 5
+  },
+  {
+   "level": 2,
+   "id": 4,
+   "name": "4_Conv2d_Mish_Mish.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.01703379047627236,
+   "ew_count_1e-4": 9002615,
+   "rho_global_1e-4": 1.980826200423961,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 9004858
+  },
+  {
+   "level": 2,
+   "id": 52,
+   "name": "52_Conv2d_Activation_BatchNorm.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.05670599674331538,
+   "ew_count_1e-4": 7374966,
+   "rho_global_1e-4": 2.0850959186699063,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 7374727
+  },
+  {
+   "level": 2,
+   "id": 54,
+   "name": "54_Conv2d_Multiply_LeakyReLU_GELU.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.04106274569971015,
+   "ew_count_1e-4": 10851140,
+   "rho_global_1e-4": 2.9156123799074916,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 10851767
+  },
+  {
+   "level": 2,
+   "id": 5,
+   "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.002829329430423036,
+   "ew_count_1e-4": 1524924,
+   "rho_global_1e-4": 1.2854476631485166,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 1524888
+  },
+  {
+   "level": 2,
+   "id": 61,
+   "name": "61_ConvTranspose3d_ReLU_GroupNorm.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.33959137279682095,
+   "ew_count_1e-4": 27335269,
+   "rho_global_1e-4": 3.381724413748498,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 27335520
+  },
+  {
+   "level": 2,
+   "id": 74,
+   "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.0009634494781494141,
+   "ew_count_1e-4": 8082,
+   "rho_global_1e-4": 1.583485313237324,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 8083
+  },
+  {
+   "level": 2,
+   "id": 77,
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 0.0078125,
+   "ew_count_1e-4": 16,
+   "rho_global_1e-4": 0.7715261035884707,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 16
+  },
+  {
+   "level": 2,
+   "id": 79,
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "op": "conv",
+   "ew_frac_1e-4": 0.26875248015873016,
+   "ew_count_1e-4": 433444,
+   "rho_global_1e-4": 11.937019451959705,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 433433
+  },
+  {
+   "level": 2,
+   "id": 93,
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "op": "conv_transpose",
+   "ew_frac_1e-4": 7.223095414201183e-09,
+   "ew_count_1e-4": 2,
+   "rho_global_1e-4": 1.0120058100776357,
+   "tf32off_ew_count_1e-4": 0,
+   "ab_ew_count_1e-4": 2
+  }
+ ],
+ "strict_exceed_tf32off_tasks": [
+  {
+   "level": 2,
+   "id": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "op": "conv_transpose",
+   "ew_count": 4991815,
+   "rho_global": 58.65616061889761
+  },
+  {
+   "level": 2,
+   "id": 14,
+   "name": "14_Gemm_Divide_Sum_Scaling.py",
+   "op": "gemm",
+   "ew_count": 4,
+   "rho_global": 0.013856733296352721
+  }
+ ],
+ "bench_exceed_tf32off_tasks": [
+  {
+   "level": 2,
+   "id": 11,
+   "name": "11_ConvTranspose2d_BatchNorm_Tanh_MaxPool_GroupNorm.py",
+   "op": "conv_transpose",
+   "ew_count": 237,
+   "ew_frac": 1.2513263002811419e-05,
+   "rho_global": 0.586561606188976
+  }
+ ],
+ "max_ew_frac_bench": 0.0,
+ "median_ew_frac_bench": 0.0,
+ "zero_diff_tasks": 14,
+ "max_rho_global_bench_default": 0.11937019451959704,
+ "max_rho_global_bench_tf32off": 0.586561606188976,
+ "decisions": {
+  "K1_anchor_admissibility_below_50pct": false,
+  "reconsider_ge_5pct": false,
+  "reconsider_lt_1pct": true,
+  "verdict": "NEGATIVE: reference inside benchmark tolerance on >99% of admissible tasks"
+ }
+}

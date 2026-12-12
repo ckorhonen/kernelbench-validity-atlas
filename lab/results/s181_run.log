@@ -1,0 +1,57 @@
+anchor FLIP 4 2048
+anchor FLIP 47 524160
+anchor FLIP 48 524160
+anchor FLIP 52 524160
+anchor FLIP 16 8388608
+anchor FLIP 17 8388608
+anchor FLIP 2 8388608
+anchor FLIP 10 12582912
+anchor CTRL 61 110398464
+anchor CTRL 54 244047872
+{"problem_id": 4, "arm": "off0", "status": "ok", "input_ptr_mod16": [0, 0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0015543883158234812} 
+{"problem_id": 4, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 4, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 4, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 47, "arm": "off0", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0020158650107617907} 
+{"problem_id": 47, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 47, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 47, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 48, "arm": "off0", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0006750035303730255} 
+{"problem_id": 48, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 48, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 48, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 52, "arm": "off0", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0} 
+{"problem_id": 52, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 52, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 52, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 16, "arm": "off0", "status": "ok", "input_ptr_mod16": [0, 0]} ['void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)'] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.02463536525614919} 
+{"problem_id": 16, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 16, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 16, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 17, "arm": "off0", "status": "ok", "input_ptr_mod16": [0, 0]} ['void magma_sgemmEx_kernel<float, float, float, true, false, 6, 4, 6, 3, 4>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, 
+{"problem_id": 17, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 17, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 17, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 2, "arm": "off0", "status": "ok", "input_ptr_mod16": [0, 0]} ['void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)'] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.02469295291735207} 
+{"problem_id": 2, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 2, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 2, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 10, "arm": "off0", "status": "ok", "input_ptr_mod16": [0, 0]} ['void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)'] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.03227685382606561} 
+{"problem_id": 10, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 10, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 10, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 61, "arm": "off0", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 14180449, 'frac': 0.12844788311547523, 'rho_max': 4.769305041004041} 
+{"problem_id": 61, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 61, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 61, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 54, "arm": "off0", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 45000671, 'frac': 0.18439280224496282, 'rho_max': 4.655213627744845} 
+{"problem_id": 54, "arm": "off1", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 54, "arm": "off2", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 54, "arm": "off3", "status": "error", "input_ptr_mod16": null} None None 
+{"problem_id": 4, "arm": "mem", "status": "ok", "input_ptr_mod16": [0, 0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0015543883158234812} 
+{"problem_id": 47, "arm": "mem", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0020158650107617907} 
+{"problem_id": 48, "arm": "mem", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0006750035303730255} 
+{"problem_id": 52, "arm": "mem", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 0, 'frac': 0.0, 'rho_max': 0.0} 
+{"problem_id": 61, "arm": "mem", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 14180449, 'frac': 0.12844788311547523, 'rho_max': 4.769305041004041} 
+{"problem_id": 54, "arm": "mem", "status": "ok", "input_ptr_mod16": [0]} [] {'n_over': 45000671, 'frac': 0.18439280224496282, 'rho_max': 4.655213627744845} 
+SUMMARY {"n_cells": 46, "n_ok": 16, "n_error": 30, "r1_pass_n": 9, "r1_verdict": "REPRODUCES", "a1_verdict": "ALIGNMENT_INERT", "a1_FLIP_moving": 0, "a1_CTRL_moving": 0, "a2_engine_varies": 0, "m1_verdict": "WORKSPACE_INERT", "wall_s": 224.6}

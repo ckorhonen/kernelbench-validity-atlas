@@ -1,0 +1,22 @@
+{
+ "rows": [
+  {
+   "shape": [
+    16,
+    64,
+    256,
+    256
+   ],
+   "A_repeat_exact_frac": 1.0
+  },
+  {
+   "shape": [
+    16,
+    32,
+    128,
+    128
+   ],
+   "A_repeat_exact_frac": 1.0
+  }
+ ]
+}
