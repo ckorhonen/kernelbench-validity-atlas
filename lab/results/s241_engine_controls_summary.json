@@ -1,0 +1,74 @@
+{
+ "prereg_sha": "57807abb91a09cf40c1685cdf53e21787c2b99e2c92c82d5c0c3a891e94e7e40",
+ "task": {
+  "tid": "T1",
+  "level": "2",
+  "pid": 34,
+  "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py"
+ },
+ "arms": [
+  "CTRL",
+  "PW",
+  "AL"
+ ],
+ "n_reps": 12,
+ "n_rows": 36,
+ "n_ok": 36,
+ "n_fail": 0,
+ "arm_summary": {
+  "CTRL": {
+   "n": 12,
+   "counts": {
+    "triton": 9,
+    "cudnn_xmma_dgrad": 3,
+    "NONE": 0
+   },
+   "triton_frac": 0.75,
+   "triton_ci95": [
+    0.4026,
+    0.7333
+   ],
+   "distinct_hashes": 1,
+   "none_keys": 0
+  },
+  "PW": {
+   "n": 12,
+   "counts": {
+    "triton": 6,
+    "cudnn_xmma_dgrad": 6,
+    "NONE": 0
+   },
+   "triton_frac": 0.5,
+   "triton_ci95": [
+    0.1891,
+    0.8109
+   ],
+   "distinct_hashes": 1,
+   "none_keys": 0
+  },
+  "AL": {
+   "n": 12,
+   "counts": {
+    "triton": 11,
+    "cudnn_xmma_dgrad": 1,
+    "NONE": 0
+   },
+   "triton_frac": 0.9167,
+   "triton_ci95": [
+    0.5891,
+    0.8667
+   ],
+   "distinct_hashes": 1,
+   "none_keys": 0
+  }
+ },
+ "verdict": "COIN_FLIP_UNEXPLAINED",
+ "verdict_reason": "all three arms mixed",
+ "fails": [],
+ "s239_tieout": {
+  "s239_T1_C": "4 cudnn / 4 triton at n=8",
+  "s241_CTRL": "3 cudnn / 9 triton at n=12"
+ },
+ "defect_recorded": "s241's own binomial CI was computed on the majority class and printed the complement interval (CTRL printed 0.0776-0.4989 for a 0.75 majority); recomputed here on the cudnn fraction. Verdict unchanged.",
+ "ci_note": "CP upper bound is conservative at n=12 (AL's 11/12 gives upper 0.8667 < 0.9167 by the standard construction); lower bounds are the operative reading."
+}
