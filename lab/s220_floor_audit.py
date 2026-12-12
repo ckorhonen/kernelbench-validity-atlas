@@ -182,6 +182,34 @@ else:
     check("manu_set_identity_correction", "Set identity is unverifiable rather than asserted" in flat)
     check("manu_no_set_identity_overclaim", "element set *is* the" not in flat)
 
+# --- §3.6 s232/s235 interval-column sentences (recompute from the artifacts) --------------
+try:
+    s232 = load("s232_interval_column.json")
+    s235 = load("s235_composition_residual.json")
+except FileNotFoundError as e:
+    s232 = s235 = None
+    check("s232_s235_artifacts_shipped", False, str(e))
+if s232 is not None and s235 is not None:
+    res = s232["residual"]
+    check("s232_unexplained_span_104", near(res["unexplained_span_ge"], 10.436, 1e-3),
+          f"{res['unexplained_span_ge']:.3f}")
+    check("s232_sampling_frac_038", near(res["sampling_explained_frac"], 0.3798, 1e-4),
+          f"{res['sampling_explained_frac']:.4f}")
+    check("s232_n_tasks_17", s232["n_tasks"] == 17, f"{s232['n_tasks']}")
+    check("s232_excluded_two", sorted(s232["excluded_tasks"]) == ["L2/93", "L?/58"], str(s232["excluded_tasks"]))
+    check("s232_five_below_gate", len(s232["below_gate_all_draws"]) == 5, f"{len(s232['below_gate_all_draws'])}")
+    widths = [c["interval_width"] for c in s232["columns"] if c.get("interval_width")]
+    check("s232_median_width_289", near(sorted(widths)[len(widths) // 2], 2.89, 0.05),
+          f"{sorted(widths)[len(widths) // 2]:.3f}")
+    check("s232_max_width_639", near(max(widths), 6.39, 0.01), f"{max(widths):.3f}")
+    check("s235_eta2_0029", near(s235["eta2"], 0.0289, 5e-4), f"{s235['eta2']:.4f}")
+    check("s235_verdict_flat", s235["verdict"] == "BRANCH_COMPOSITION_FLAT", s235["verdict"])
+    maxpair = max(s235["pairwise_median_ratios"].values())
+    check("s235_max_pair_134", near(maxpair, 1.336, 5e-3), f"{maxpair:.3f}")
+    flat = re.sub(r"\s+", " ", manu)
+    check("manu_interval_sentence", "10.4x is unexplained" in flat and "16.8x" in flat)
+    check("manu_composition_sentence", "eta2 0.029" in flat and "BRANCH_COMPOSITION_FLAT" in flat)
+
 # --- no forbidden claims -------------------------------------------------
 check("no_283x_hidden_pass_claim", "283x" not in manu,
       "283x belongs to s219's proxy; evaluator-exact says 278x on a rejected row")

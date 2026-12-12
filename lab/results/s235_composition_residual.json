@@ -1,0 +1,516 @@
+{
+ "prereg": "lab/s235_prereg.md @ bf2d868 (frozen before script)",
+ "k1": {
+  "n_tasks": 17,
+  "census_span_recomputed": 16.824989936611654,
+  "recorded": 16.825
+ },
+ "k2_stage_count": {
+  "agree_exact": 0,
+  "n": 17,
+  "rows": [
+   [
+    "L1/79",
+    2,
+    16,
+    14
+   ],
+   [
+    "L2/15",
+    4,
+    11,
+    7
+   ],
+   [
+    "L2/16",
+    6,
+    16,
+    10
+   ],
+   [
+    "L2/2",
+    7,
+    17,
+    10
+   ],
+   [
+    "L2/20",
+    7,
+    16,
+    9
+   ],
+   [
+    "L2/26",
+    5,
+    20,
+    15
+   ],
+   [
+    "L2/3",
+    6,
+    17,
+    11
+   ],
+   [
+    "L2/34",
+    6,
+    21,
+    15
+   ],
+   [
+    "L2/5",
+    4,
+    10,
+    6
+   ],
+   [
+    "L2/74",
+    6,
+    15,
+    9
+   ],
+   [
+    "L2/77",
+    5,
+    11,
+    6
+   ],
+   [
+    "L2/93",
+    6,
+    14,
+    8
+   ],
+   [
+    "L?/58",
+    6,
+    14,
+    8
+   ],
+   [
+    "L?/68",
+    4,
+    8,
+    4
+   ],
+   [
+    "L?/73",
+    4,
+    10,
+    6
+   ],
+   [
+    "L?/79",
+    7,
+    15,
+    8
+   ],
+   [
+    "L?/81",
+    8,
+    16,
+    8
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "task": "L1/79",
+   "name": "79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py",
+   "group": "G1",
+   "n_stages": 2,
+   "conv_idx": 1,
+   "stage_kinds": [
+    "OTHER",
+    "CONV"
+   ],
+   "census_rho": 3.1065382097912924,
+   "rho_median": 4.96976735830231,
+   "rho_min": 2.5502775928979102,
+   "rho_max": 7.66156942147776,
+   "spread": 3.0042099898512733
+  },
+  {
+   "task": "L2/15",
+   "name": "15_ConvTranspose3d_BatchNorm_Subtract.py",
+   "group": "G2",
+   "n_stages": 4,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "OTHER",
+    "NORM",
+    "OTHER"
+   ],
+   "census_rho": 1.7068556288402417,
+   "rho_median": 2.4006843895617624,
+   "rho_min": 1.1908826849104472,
+   "rho_max": 3.940657662649257,
+   "spread": 3.3090225532547644
+  },
+  {
+   "task": "L2/16",
+   "name": "16_ConvTranspose2d_Mish_Add_Hardtanh_Scaling.py",
+   "group": "G3",
+   "n_stages": 6,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 2.0787856264216784,
+   "rho_median": 2.892393623546381,
+   "rho_min": 1.3996276571828992,
+   "rho_max": 4.78387979206311,
+   "spread": 3.4179660336891775
+  },
+  {
+   "task": "L2/2",
+   "name": "2_ConvTranspose2d_BiasAdd_Clamp_Scaling_Clamp_Divide.py",
+   "group": "G3",
+   "n_stages": 7,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 3.0613420010290224,
+   "rho_median": 4.0950060815036355,
+   "rho_min": 2.0027935287773264,
+   "rho_max": 6.410229875595552,
+   "spread": 3.200644391690688
+  },
+  {
+   "task": "L2/20",
+   "name": "20_ConvTranspose3d_Sum_ResidualAdd_Multiply_ResidualAdd.py",
+   "group": "G3",
+   "n_stages": 7,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 4.361002864612633,
+   "rho_median": 6.3514823528875635,
+   "rho_min": 3.152870230037814,
+   "rho_max": 9.675105582830671,
+   "spread": 3.068665970027771
+  },
+  {
+   "task": "L2/26",
+   "name": "26_ConvTranspose3d_Add_HardSwish.py",
+   "group": "G3",
+   "n_stages": 5,
+   "conv_idx": 1,
+   "stage_kinds": [
+    "ELEMENTWISE",
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 1.5140821234607298,
+   "rho_median": 2.253637106456859,
+   "rho_min": 0.9396095878346158,
+   "rho_max": 3.963111279572436,
+   "spread": 4.217827628500102
+  },
+  {
+   "task": "L2/3",
+   "name": "3_ConvTranspose3d_Sum_LayerNorm_AvgPool_GELU.py",
+   "group": "G2",
+   "n_stages": 6,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "NORM",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 4.350677148743034,
+   "rho_median": 3.950797953610958,
+   "rho_min": 3.803142837235501,
+   "rho_max": 4.49677042614119,
+   "spread": 1.182382734120469
+  },
+  {
+   "task": "L2/34",
+   "name": "34_ConvTranspose3d_LayerNorm_GELU_Scaling.py",
+   "group": "G3",
+   "n_stages": 6,
+   "conv_idx": 1,
+   "stage_kinds": [
+    "OTHER",
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 18.199758545241135,
+   "rho_median": 13.303600234732174,
+   "rho_min": 11.253353109825165,
+   "rho_max": 15.063477879693524,
+   "spread": 1.3385768430692702
+  },
+  {
+   "task": "L2/5",
+   "name": "5_ConvTranspose2d_Subtract_Tanh.py",
+   "group": "G3",
+   "n_stages": 4,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 2.4830341261054465,
+   "rho_median": 2.9541611092696094,
+   "rho_min": 1.4634837061038302,
+   "rho_max": 4.902307426597786,
+   "spread": 3.349751969325978
+  },
+  {
+   "task": "L2/74",
+   "name": "74_ConvTranspose3d_LeakyReLU_Multiply_LeakyReLU_Max.py",
+   "group": "G3",
+   "n_stages": 6,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER",
+    "OTHER"
+   ],
+   "census_rho": 2.785279681356873,
+   "rho_median": 4.123049115935753,
+   "rho_min": 2.2376169749925245,
+   "rho_max": 6.462126887361345,
+   "spread": 2.887950422070307
+  },
+  {
+   "task": "L2/77",
+   "name": "77_ConvTranspose3d_Scale_BatchNorm_GlobalAvgPool.py",
+   "group": "G2",
+   "n_stages": 5,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "NORM",
+    "OTHER"
+   ],
+   "census_rho": 1.0817099215992958,
+   "rho_median": 0.03744182063276469,
+   "rho_min": 0.026265766076404042,
+   "rho_max": 0.04397545481555661,
+   "spread": 1.6742498462689859
+  },
+  {
+   "task": "L2/93",
+   "name": "93_ConvTranspose2d_Add_Min_GELU_Multiply.py",
+   "group": "G3",
+   "n_stages": 6,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 1.1380542660101192,
+   "rho_median": 2.945687702274053,
+   "rho_min": 2.84887360565378,
+   "rho_max": 3.457104538341293,
+   "spread": 1.213498742618991
+  },
+  {
+   "task": "L?/58",
+   "name": "58_ConvTranspose3d_LogSumExp_HardSwish_Subtract_Clamp.py",
+   "group": "G2",
+   "n_stages": 6,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "NORM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 5.971899249014439,
+   "rho_median": 0.000506669880833349,
+   "rho_min": 0.0004729521788891156,
+   "rho_max": 0.0005993168043974702,
+   "spread": 1.267182669091754
+  },
+  {
+   "task": "L?/68",
+   "name": "68_Matmul_Min_Subtract.py",
+   "group": "G4",
+   "n_stages": 4,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "GEMM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 3.3620609161009654,
+   "rho_median": 0.0646176325013521,
+   "rho_min": 0.020684671191171757,
+   "rho_max": 0.1321636155037904,
+   "spread": 6.389447252137032
+  },
+  {
+   "task": "L?/73",
+   "name": "73_Conv2d_BatchNorm_Scaling.py",
+   "group": "G3",
+   "n_stages": 4,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 2.5315521230875446,
+   "rho_median": 0.008814677993196851,
+   "rho_min": 0.005039627326958941,
+   "rho_max": 0.01442438387673438,
+   "spread": 2.8621925672108133
+  },
+  {
+   "task": "L?/79",
+   "name": "79_Conv3d_Multiply_InstanceNorm_Clamp_Multiply_Max.py",
+   "group": "G3",
+   "n_stages": 7,
+   "conv_idx": 0,
+   "stage_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 3.1065382097912924,
+   "rho_median": 13.892417263834716,
+   "rho_min": 12.366365380163195,
+   "rho_max": 18.01543216435704,
+   "spread": 1.4568089823106372
+  },
+  {
+   "task": "L?/81",
+   "name": "81_Gemm_Swish_Divide_Clamp_Tanh_Clamp.py",
+   "group": "G4",
+   "n_stages": 8,
+   "conv_idx": 1,
+   "stage_kinds": [
+    "OTHER",
+    "GEMM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "census_rho": 1.2897998494548077,
+   "rho_median": 0.020476573404863085,
+   "rho_min": 0.011984204870458773,
+   "rho_max": 0.031580113394049494,
+   "spread": 2.6351446537679695
+  }
+ ],
+ "group_stats": {
+  "G1": {
+   "n": 1,
+   "median_census_rho": 3.1065382097912924,
+   "max_census_rho": 3.1065382097912924,
+   "min_census_rho": 3.1065382097912924,
+   "median_spread": 3.0042099898512733,
+   "tasks": [
+    "L1/79"
+   ]
+  },
+  "G2": {
+   "n": 4,
+   "median_census_rho": 3.028766388791638,
+   "max_census_rho": 5.971899249014439,
+   "min_census_rho": 1.0817099215992958,
+   "median_spread": 1.4707162576803698,
+   "tasks": [
+    "L2/15",
+    "L2/3",
+    "L2/77",
+    "L?/58"
+   ]
+  },
+  "G3": {
+   "n": 10,
+   "median_census_rho": 2.6584159022222087,
+   "max_census_rho": 18.199758545241135,
+   "min_census_rho": 1.1380542660101192,
+   "median_spread": 2.9783081960490394,
+   "tasks": [
+    "L2/16",
+    "L2/2",
+    "L2/20",
+    "L2/26",
+    "L2/34",
+    "L2/5",
+    "L2/74",
+    "L2/93",
+    "L?/73",
+    "L?/79"
+   ]
+  },
+  "G4": {
+   "n": 2,
+   "median_census_rho": 2.3259303827778863,
+   "max_census_rho": 3.3620609161009654,
+   "min_census_rho": 1.2897998494548077,
+   "median_spread": 4.512295952952501,
+   "tasks": [
+    "L?/68",
+    "L?/81"
+   ]
+  }
+ },
+ "eta2": 0.02893323560149638,
+ "pairwise_median_ratios": {
+  "G1|G2": 1.0256777218894992,
+  "G1|G3": 1.1685674191139512,
+  "G1|G4": 1.3356110022867997,
+  "G2|G3": 1.1393124703549389,
+  "G2|G4": 1.3021741369465867,
+  "G3|G4": 1.1429473220291446
+ },
+ "population_median_census_rho": 2.785279681356873,
+ "verdict": "BRANCH_COMPOSITION_FLAT",
+ "verdict_reason": "eta2 < 0.30 and all group medians within 2x of population median"
+}

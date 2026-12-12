@@ -1,0 +1,541 @@
+{
+ "agree": 16,
+ "n": 17,
+ "rows": [
+  {
+   "task": "L1/79",
+   "ast_group": "G1",
+   "regex_group": "G3",
+   "agree": false,
+   "ast_kinds": [
+    "OTHER",
+    "CONV"
+   ],
+   "regex_kinds": [
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "CONV",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/15",
+   "ast_group": "G2",
+   "regex_group": "G2",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "OTHER",
+    "NORM",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "NORM",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/16",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/2",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/20",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "OTHER",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/26",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "ELEMENTWISE",
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "OTHER",
+    "OTHER",
+    "EW",
+    "EW",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "CONV",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/3",
+   "ast_group": "G2",
+   "regex_group": "G2",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "NORM",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "NORM",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/34",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "OTHER",
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "OTHER",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "EW",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/5",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/74",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/77",
+   "ast_group": "G2",
+   "regex_group": "G2",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "NORM",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "NORM",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L2/93",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L?/58",
+   "ast_group": "G2",
+   "regex_group": "G2",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "NORM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "NORM",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L?/68",
+   "ast_group": "G4",
+   "regex_group": "G4",
+   "agree": true,
+   "ast_kinds": [
+    "GEMM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L?/73",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "OTHER",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L?/79",
+   "ast_group": "G3",
+   "regex_group": "G3",
+   "agree": true,
+   "ast_kinds": [
+    "CONV",
+    "ELEMENTWISE",
+    "OTHER",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "CONV",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "EW",
+    "OTHER"
+   ]
+  },
+  {
+   "task": "L?/81",
+   "ast_group": "G4",
+   "regex_group": "G4",
+   "agree": true,
+   "ast_kinds": [
+    "OTHER",
+    "GEMM",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "ELEMENTWISE",
+    "OTHER"
+   ],
+   "regex_kinds": [
+    "OTHER",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "EW",
+    "OTHER",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "EW",
+    "OTHER",
+    "OTHER",
+    "OTHER",
+    "OTHER"
+   ]
+  }
+ ],
+ "within_group_span": {
+  "G1": {
+   "n": 1,
+   "span": 1.0
+  },
+  "G2": {
+   "n": 4,
+   "span": 5.520795482937841
+  },
+  "G3": {
+   "n": 10,
+   "span": 15.99199536332067
+  },
+  "G4": {
+   "n": 2,
+   "span": 2.6066532086525616
+  }
+ },
+ "logo_eta2": {
+  "G1": 0.026981512851352616,
+  "G2": 0.03672971314705286,
+  "G3": 0.04992775234434636,
+  "G4": 0.00592092154569679
+ },
+ "full_eta2": 0.02893323560149638
+}

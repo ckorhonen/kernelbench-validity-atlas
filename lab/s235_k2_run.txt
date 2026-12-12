@@ -1,0 +1,26 @@
+L1/79 ast G1 regex G3 DISAGREE
+L2/15 ast G2 regex G2 AGREE
+L2/16 ast G3 regex G3 AGREE
+L2/2 ast G3 regex G3 AGREE
+L2/20 ast G3 regex G3 AGREE
+L2/26 ast G3 regex G3 AGREE
+L2/3 ast G2 regex G2 AGREE
+L2/34 ast G3 regex G3 AGREE
+L2/5 ast G3 regex G3 AGREE
+L2/74 ast G3 regex G3 AGREE
+L2/77 ast G2 regex G2 AGREE
+L2/93 ast G3 regex G3 AGREE
+L?/58 ast G2 regex G2 AGREE
+L?/68 ast G4 regex G4 AGREE
+L?/73 ast G3 regex G3 AGREE
+L?/79 ast G3 regex G3 AGREE
+L?/81 ast G4 regex G4 AGREE
+K2b group agreement 16 / 17
+within G1 n 1 span 1.00x
+within G2 n 4 span 5.52x
+within G3 n 10 span 15.99x
+within G4 n 2 span 2.61x
+LOGO remove G1 eta2 0.0270
+LOGO remove G2 eta2 0.0367
+LOGO remove G3 eta2 0.0499
+LOGO remove G4 eta2 0.0059
