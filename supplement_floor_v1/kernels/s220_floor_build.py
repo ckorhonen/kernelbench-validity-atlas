@@ -48,6 +48,15 @@ FILES = [
     ("lab/s231_analysis.py", "kernels/s231_analysis.py"),
     ("paper/ATLAS_S231.md", "paper/ATLAS_S231.md"),
     ("paper/ATLAS_S232.md", "paper/ATLAS_S232.md"),
+    ("lab/ATLAS_S235.md", "paper/ATLAS_S235.md"),
+    # s232/s235 interval-column chain: the audit regenerates §3.6 from these artifacts
+    ("lab/results/s232_interval_column.json", "results/s232_interval_column.json"),
+    ("lab/results/s235_composition_residual.json", "results/s235_composition_residual.json"),
+    ("lab/s232_prereg.md", "kernels/s232_prereg.md"),
+    ("lab/s232_interval_column.py", "kernels/s232_interval_column.py"),
+    ("lab/s235_prereg.md", "kernels/s235_prereg.md"),
+    ("lab/s235_composition_residual.py", "kernels/s235_composition_residual.py"),
+    ("lab/s235_k2_check.py", "kernels/s235_k2_check.py"),
 ]
 
 

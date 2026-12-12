@@ -959,6 +959,22 @@ property, not an estimator property). Prose: ATLAS_E2.md section + column-note a
 ## (7) 24h-E1/CTA-edge/bt parked.
 
 
+## s237 DONE 2026-12-12 ~04:1xZ EST — D19 floor package rebuild EXECUTED: the shipped copy was a real defect
+## (39-check audit vs repo's 51, no s232/s235 artifacts) so §3.6 was ungated in the download; now 58 files / 124,828 B,
+## manifest 58/58, audit 51/51, provenance 29/29, builder-in-package verify-only, all from a fresh unpack.
+
+Reflection 90CzGW7DZsEsWZ7B ("Revisit an abandoned direction") answered 09:15:45Z (961 words; next 2026-12-12T12:15:45Z).
+Decision: the parked elementwise 24h-E1 boundary returns as a REALIZATION-CONDITIONED KNEE-STABILITY leg — three
+realizations (default/tf32-off/fp64-anchor), s222 ladder, 8 fresh-process repeats/cell, deliverable = repeats-to-stability
+rather than a boundary location, with the kill declared as "knees stable to ladder resolution across repeats => the
+boundary is realization-independent and ships as a positive, not a null". Magnitude-coordinate search stays closed
+(reflection 67). Rationale recorded: the continuous-collapse falsification was earned on conv only; s222/s223's
+family-level knees are a positive observation left unexplained, and P1's harness audit (no cudnn flag anywhere) plus
+s236's engine-alternation-with-bit-identical-output make realization-dependence the untested part.
+Next: (1) LEAD that knee-stability leg, prereg first; (2) D18 engine-alternation n>6 rides the same leg with the engine
+criterion declared in its prereg; (3) floor package is shippable now (slot free, next_submission_at 2026-12-06); (4)
+standing list unchanged; (5) CTA-edge/bt parked.
+
 ## DONE ~13:3xZ EST 11-14: s103/s103b — the order-term magnitude is owned by accumulation depth, not the engine instance
 
 U1 (1x1, C_in=576 = T1's K; reference dispatched the SAME cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align1 that

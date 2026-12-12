@@ -71,11 +71,26 @@ candidate is itself **278x** over budget from truth, and the evaluator's rejecti
 genuinely bad, not better than the reference. So the defect is directional and measurable: 10 of 25 tasks reject a
 near-truth kernel, 11th is a true negative, and no pass on this stratum hides a badly wrong candidate.
 
-**3.4 Magnitude and the population.** On the strict-gate stratum the reference is median 5.09x over budget from
+**3.5 Magnitude and the population.** On the strict-gate stratum the reference is median 5.09x over budget from
 truth, maximum 110.2x (from the committed s219 reanalysis of the same rows). The delivered slice — the 130 tasks
 where a candidate passes against the reference — sits at median 0.0092x of the budget from truth, a ratio of 0.0080
 to the ceiling: for most tasks the gate's verdict is harmless. The defect is confined to the measured stratum, which
 is why it is stated as a population with a rate rather than as a general claim.
+
+**3.6 On the dgrad stratum the deviation is an interval, and its width has a measured ceiling.** The 17 dgrad tasks
+of the same audit carry 12 declared input draws each (`s229`), and the per-task reference deviation against the fp64
+anchor moves across those draws by a median 2.89x and at most 6.39x (`s232` column artifact, `COLUMN_PACKAGEABLE`,
+17/17). The census's own across-task span on the same population is 16.8x, so the draws explain 0.38 of it and
+10.4x is unexplained. That residual is now bracketed from four directions and unattributed: engine class, geometry,
+depth-plus-extent, and (this tick) composition structure, where a syntactic grouping of the 17 tasks by stage count
+and by the kind of stage adjacent to the conv yields eta2 0.029 with every group median within 1.34x of the
+population median (`s235`, BRANCH_COMPOSITION_FLAT). What the column ships is therefore an interval with a declared
+ceiling and a magnitude-scaling term, not a point estimate: a deviation quoted from one draw of a dgrad task can be
+6.4x off the task's own range, and the across-task span is not a property of composition, sampling or scale. Two
+tasks (`L2/93`, `L?/58`) are excluded where blurred-family draws saturate to exact zero deviation, and five are
+flagged below-gate on every draw. The consequence for this paper's rate is narrow: the 11/25 reject rate is a
+one-draw measurement on tasks whose own deviation is a distribution, and the interval column is the artifact that
+carries that caveat per task.
 
 ## 4. What this implies for the benchmark
 

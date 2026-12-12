@@ -27,6 +27,15 @@ CITED = [
     "lab/s231_joint_mask.py",
     "lab/s231_analysis.py",
     "paper/ATLAS_S231.md",
+    "results/s232_interval_column.json",
+    "lab/s232_prereg.md",
+    "lab/s232_interval_column.py",
+    "paper/ATLAS_S232.md",
+    "results/s235_composition_residual.json",
+    "lab/s235_prereg.md",
+    "lab/s235_composition_residual.py",
+    "lab/s235_k2_check.py",
+    "paper/ATLAS_S235.md",
 ]
 
 

@@ -37,18 +37,18 @@
   },
   {
    "path": "kernels/s220_floor_audit.py",
-   "sha256": "93ad216b114d9894e97285054699eb84eece7758a4b3f32cdd0ca841eef7c30c",
-   "bytes": 8505
+   "sha256": "49118ddd94a7b1ce8a974d7ffd07a90b37045a51f509d2d94592468a4b79141f",
+   "bytes": 10305
   },
   {
    "path": "kernels/s220_floor_build.py",
-   "sha256": "7324a3129de56ef77796894c7141040d3fbae6fe1d4afe0c920f952f6cb57b69",
-   "bytes": 8032
+   "sha256": "1eb42b3e8364adf171fd39e1b0fe782c891aa21245f96fefcc2d5ab580772ad3",
+   "bytes": 8668
   },
   {
    "path": "kernels/s220_floor_provenance.py",
-   "sha256": "e679c266bd27794166529c18accbb93ea26dc0870a2477268b2539e06c7412bb",
-   "bytes": 1756
+   "sha256": "1aa4742db8675ee306fa7b5ac82fd4ee9c3e0ea88839db25d83f8c6ff85a8d5f",
+   "bytes": 2052
   },
   {
    "path": "kernels/s231_analysis.py",
@@ -66,6 +66,31 @@
    "bytes": 3170
   },
   {
+   "path": "kernels/s232_interval_column.py",
+   "sha256": "775e539346a1e2475c479862b1c868998873ef00381d24e64358b39dcec81d15",
+   "bytes": 8856
+  },
+  {
+   "path": "kernels/s232_prereg.md",
+   "sha256": "85e76ebce4427035545d9d43d5390102e8c1819c95233d0ce54f33ec39a71287",
+   "bytes": 4440
+  },
+  {
+   "path": "kernels/s235_composition_residual.py",
+   "sha256": "7850a3ba953876795c526c7cab94a3bacb647a35ab5f5c5807a2ab3a5bc79267",
+   "bytes": 6883
+  },
+  {
+   "path": "kernels/s235_k2_check.py",
+   "sha256": "d34b6d5977ed88562577d5825abe0dbd9c58d7b9668cff11ecc855a723d17d7c",
+   "bytes": 3620
+  },
+  {
+   "path": "kernels/s235_prereg.md",
+   "sha256": "664dacbefc1b9a7d8fe068754c8c247c467af88d02f5fec8a368a888cdc6b369",
+   "bytes": 3089
+  },
+  {
    "path": "paper/ATLAS_S219B.md",
    "sha256": "3ff87d005bee5b3379bf554166eaf24b1d0fb0f137018107bbeedbe69e939e20",
    "bytes": 2517
@@ -81,9 +106,14 @@
    "bytes": 3185
   },
   {
+   "path": "paper/ATLAS_S235.md",
+   "sha256": "c93369702c8524b4611f414613d2198fd6373f3542b810696f2768c2431bc377",
+   "bytes": 2708
+  },
+  {
    "path": "paper/FLOOR_MANUSCRIPT.md",
-   "sha256": "972bfeb5dcbc46c6435d3624cdd7e0d5481fffe4a4183c17e9d875f75fa5b624",
-   "bytes": 9204
+   "sha256": "f555c38cafd54e0fc84ce14d7c12964769665d34fb11cc4a0132d3e7af9dc981",
+   "bytes": 10715
   },
   {
    "path": "paper/FLOOR_PROVENANCE.md",
@@ -102,7 +132,7 @@
   },
   {
    "path": "results/s219b_evaluator_exact.jsonl.gz",
-   "sha256": "d739f68e240b0c662317d88f2dd8f8066e2e4fe63f4230ea338efa0053f56d4d",
+   "sha256": "da6875c7dae27b5a5e70d89dd3f856718eaa477ea7b5b19ad2c3cfbcff51f1f4",
    "bytes": 4921
   },
   {
@@ -246,10 +276,20 @@
    "bytes": 434
   },
   {
+   "path": "results/s232_interval_column.json",
+   "sha256": "4f116931fab0220e0153cd214f8d2bdac1ae91a32d8c767cf311becf8ac8f29a",
+   "bytes": 13258
+  },
+  {
+   "path": "results/s235_composition_residual.json",
+   "sha256": "3381add609dd1f2f1ced69bc3bfed6437b1749f17036f7f3ad1e4be222f22c9a",
+   "bytes": 9807
+  },
+  {
    "path": "results/s71_full_audit.jsonl",
    "sha256": "c065925d778630b465b9ebfe5a0bf3fbe462dc7cb0bcdfff00f6530c10c9a69c",
    "bytes": 270839
   }
  ],
- "count": 50
+ "count": 58
 }
