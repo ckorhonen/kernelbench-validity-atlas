@@ -1,0 +1,138 @@
+{
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "rows": [
+  {
+   "ref": 10000.0,
+   "cand": 10000.990000000002,
+   "fwd": true,
+   "rev": true,
+   "symmetric": true,
+   "diff": 0.9900000000016007,
+   "thr_maxabs": 1.0001990000000003,
+   "thr_ref": 1.0001
+  },
+  {
+   "ref": 10000.0,
+   "cand": 10001.009999999998,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 1.0099999999983993,
+   "thr_maxabs": 1.000201,
+   "thr_ref": 1.0001
+  },
+  {
+   "ref": 10000.990000000002,
+   "cand": 10000.0,
+   "fwd": true,
+   "rev": true,
+   "symmetric": true,
+   "diff": 0.9900000000016007,
+   "thr_maxabs": 1.0001990000000003,
+   "thr_ref": 1.0001990000000003
+  },
+  {
+   "ref": 10001.009999999998,
+   "cand": 10000.0,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 1.0099999999983993,
+   "thr_maxabs": 1.000201,
+   "thr_ref": 1.000201
+  },
+  {
+   "ref": 0.001,
+   "cand": 0.0015,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 0.0005,
+   "thr_maxabs": 0.00010015000000000001,
+   "thr_ref": 0.00010010000000000001
+  },
+  {
+   "ref": 0.0015,
+   "cand": 0.001,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 0.0005,
+   "thr_maxabs": 0.00010015000000000001,
+   "thr_ref": 0.00010015000000000001
+  },
+  {
+   "ref": 1.0,
+   "cand": 1.0002,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 0.00019999999999997797,
+   "thr_maxabs": 0.00020002000000000003,
+   "thr_ref": 0.0002
+  },
+  {
+   "ref": 1.0002,
+   "cand": 1.0,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 0.00019999999999997797,
+   "thr_maxabs": 0.00020002000000000003,
+   "thr_ref": 0.00020002000000000003
+  },
+  {
+   "ref": 100.0,
+   "cand": 10000.0,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 9900.0,
+   "thr_maxabs": 1.0001,
+   "thr_ref": 0.0101
+  },
+  {
+   "ref": 10000.0,
+   "cand": 100.0,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 9900.0,
+   "thr_maxabs": 1.0001,
+   "thr_ref": 1.0001
+  },
+  {
+   "ref": 1.0,
+   "cand": 100.0101,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 99.0101,
+   "thr_maxabs": 0.010101009999999999,
+   "thr_ref": 0.0002
+  },
+  {
+   "ref": 100.0101,
+   "cand": 1.0,
+   "fwd": false,
+   "rev": false,
+   "symmetric": true,
+   "diff": 99.0101,
+   "thr_maxabs": 0.010101009999999999,
+   "thr_ref": 0.010101009999999999
+  }
+ ],
+ "boundary": {
+  "ref": 10000.0,
+  "bisect_up": 0.00010004882812518193,
+  "bisect_dn": 0.00010004882812472717,
+  "rtol_only": 0.0001,
+  "max_scaled_pred": 0.0001,
+  "ref_scaled_pred": 0.0001,
+  "note": "at ref==cand magnitude both scalings coincide; symmetry is the discriminator"
+ },
+ "symmetric_all": true,
+ "n_rows": 12,
+ "device": "cpu (probe only; no CUDA work)"
+}

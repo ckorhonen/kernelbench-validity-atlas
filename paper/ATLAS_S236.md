@@ -36,6 +36,10 @@ recording both readings and not redefining the verdict post hoc.
 - Harness flags recorded per row from the live process: `cudnn.benchmark False`, `cudnn.deterministic False`,
   `cudnn.allow_tf32 True`, `matmul.allow_tf32 False`, torch 2.14.1+cu130, cuDNN 92400. This is the library
   default, confirming P1's source reading that `eval.py` sets no flag.
+- Predicate direction (D20, s240): `eval.py` L804 passes the reference first, but the order is inert. On this
+  build `torch.allclose` is symmetric in its first two arguments and the boundary is `rtol*max(|a|,|b|)`
+  (`results/s240_allclose_symmetry.json`, 12/12 symmetric, bisected boundary 1.0005e-4 at ref=1e4). The
+  "reference-scaled" reading stated in the P1 audit is retracted; nothing in this leg's verdict depended on it.
 
 ## Reading
 

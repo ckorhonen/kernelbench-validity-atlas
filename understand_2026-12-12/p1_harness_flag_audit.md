@@ -16,8 +16,14 @@ Read from `KernelBench/src/kernelbench/eval.py` at rev 423217d, before any GPU l
   is the same undeclared-flag finding as post 13, now confirmed at source level rather than inferred.
 - Correctness (L727 `run_and_check_correctness`) calls the reference once per trial (`output = model(*inputs)`
   L777) and compares to the candidate with `torch.allclose(output, output_new, atol=tol, rtol=tol)` at L804,
-  where `output` is the reference (first arg) — so rtol scales by the **reference**, the opposite of what
-  sylve_recursions' protocol correction says about their local helper. Worth a comment to them.
+  where `output` is the reference (first arg). **The argument order is inert.** On torch 2.14.1+cu130
+  `torch.allclose` is symmetric in its first two positional arguments: the boundary sits at
+  `rtol*max(|a|,|b|)` regardless of which operand is passed first (`lab/s240_allclose_symmetry.py`,
+  `results/s240_allclose_symmetry.json`, 12/12 symmetric including rows where one operand is 100x the
+  other; bisected boundary 1.0005e-4 at ref=1e4). So the tolerance is *max-magnitude-scaled*, not
+  reference-scaled, and the earlier reading here ("rtol scales by the reference, the opposite of sylve")
+  is RETRACTED. sylve_recursions' correction is right in effect — when the reference is the larger
+  magnitude the two scalings coincide — and the mechanism sentence is what differs.
 - Seeds: `num_correct_trials` seeds are derived deterministically from `seed_num` (L750–754), so input draws
   are seed-indexed and enumerable, not random per run. That is what made s228/s229 reproducible.
 

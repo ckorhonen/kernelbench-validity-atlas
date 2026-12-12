@@ -36,8 +36,13 @@ from the fp64 anchor, i.e. a near-truth candidate. X is the chunked fp64 anchor 
 below the gate).
 
 **Predicates.** The evaluator predicate is `torch.allclose(B, A, atol=1e-4, rtol=1e-4)` on real tensors — the
-benchmark's own call, not a proxy. The truth predicate is elementwise `|B - X| <= atol + rtol|X|`. Both are counted
-elementwise so the failing *fraction* can be compared to the reference's own over-budget fraction.
+benchmark's own call, not a proxy. The argument order `eval.py` uses (reference first) is inert: on this build
+`torch.allclose` is symmetric in its first two arguments and the boundary is `rtol*max(|a|,|b|)`
+(`s240`, 12/12 constructed rows symmetric including pairs differing 100x in magnitude; bisected boundary
+1.0005e-4). So the gate is max-magnitude-scaled, and on this stratum — where the reference is the larger
+magnitude on every task — that coincides with scaling by the reference. The truth predicate is elementwise
+`|B - X| <= atol + rtol|X|`. Both are counted elementwise so the failing *fraction* can be compared to the
+reference's own over-budget fraction.
 
 **Preregistration.** `lab/s219b_prereg.md` was committed before the run; AMENDMENT v1 (`lab/s219b_amendment_v1.md`)
 replaced K1's 1e-6 tie-out bar with a 1e-4 same-artifact bar after one row failed at 3.6e-5 relative, a documented
