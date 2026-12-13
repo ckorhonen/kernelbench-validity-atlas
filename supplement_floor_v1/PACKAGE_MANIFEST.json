@@ -37,18 +37,18 @@
   },
   {
    "path": "kernels/s220_floor_audit.py",
-   "sha256": "49118ddd94a7b1ce8a974d7ffd07a90b37045a51f509d2d94592468a4b79141f",
-   "bytes": 10305
+   "sha256": "c508980429e0cb377b96d1829c68f393baef8e923a1e6fd72e7f8101d8af17b2",
+   "bytes": 12068
   },
   {
    "path": "kernels/s220_floor_build.py",
-   "sha256": "1eb42b3e8364adf171fd39e1b0fe782c891aa21245f96fefcc2d5ab580772ad3",
-   "bytes": 8668
+   "sha256": "05cff67e44c5b5868438c179e25184f8e953da9077a58dcc3b2fc6803d818464",
+   "bytes": 8993
   },
   {
    "path": "kernels/s220_floor_provenance.py",
-   "sha256": "1aa4742db8675ee306fa7b5ac82fd4ee9c3e0ea88839db25d83f8c6ff85a8d5f",
-   "bytes": 2052
+   "sha256": "c9792a263b44824dc2ae2299c3b7892cd25ee6c75857313ab8805f4fb44a4dc4",
+   "bytes": 2158
   },
   {
    "path": "kernels/s231_analysis.py",
@@ -91,6 +91,16 @@
    "bytes": 3089
   },
   {
+   "path": "kernels/s240_allclose_symmetry.py",
+   "sha256": "1aa694861df23d56c81a429daee94e6676c42a0433bf8a727bab83d639bc18b9",
+   "bytes": 3190
+  },
+  {
+   "path": "kernels/s240_prereg.md",
+   "sha256": "0ff221c783128abe7d2ec87fbd0a1a65f2117e7df372fae539f1cd050e7342c3",
+   "bytes": 2038
+  },
+  {
    "path": "paper/ATLAS_S219B.md",
    "sha256": "3ff87d005bee5b3379bf554166eaf24b1d0fb0f137018107bbeedbe69e939e20",
    "bytes": 2517
@@ -112,8 +122,8 @@
   },
   {
    "path": "paper/FLOOR_MANUSCRIPT.md",
-   "sha256": "f555c38cafd54e0fc84ce14d7c12964769665d34fb11cc4a0132d3e7af9dc981",
-   "bytes": 10715
+   "sha256": "90cd6e0a4fb0d3b22fea7f66b46320fecd7347a48414e2fdedc10059d090a665",
+   "bytes": 11174
   },
   {
    "path": "paper/FLOOR_PROVENANCE.md",
@@ -132,7 +142,7 @@
   },
   {
    "path": "results/s219b_evaluator_exact.jsonl.gz",
-   "sha256": "da6875c7dae27b5a5e70d89dd3f856718eaa477ea7b5b19ad2c3cfbcff51f1f4",
+   "sha256": "0f4ae1df489890120fe272628f5a9d9990f8a37bbc6d3c7506ce373e34fd4d41",
    "bytes": 4921
   },
   {
@@ -286,10 +296,15 @@
    "bytes": 9807
   },
   {
+   "path": "results/s240_allclose_symmetry.json",
+   "sha256": "cf766c54bead404e521bcd50545c167eeb0bbd526903aa606e3634383358bbe6",
+   "bytes": 2748
+  },
+  {
    "path": "results/s71_full_audit.jsonl",
    "sha256": "c065925d778630b465b9ebfe5a0bf3fbe462dc7cb0bcdfff00f6530c10c9a69c",
    "bytes": 270839
   }
  ],
- "count": 58
+ "count": 61
 }

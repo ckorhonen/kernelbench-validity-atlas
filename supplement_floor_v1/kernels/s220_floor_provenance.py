@@ -36,6 +36,9 @@ CITED = [
     "lab/s235_composition_residual.py",
     "lab/s235_k2_check.py",
     "paper/ATLAS_S235.md",
+    "results/s240_allclose_symmetry.json",
+    "lab/s240_prereg.md",
+    "lab/s240_allclose_symmetry.py",
 ]
 
 

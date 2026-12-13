@@ -57,6 +57,10 @@ FILES = [
     ("lab/s235_prereg.md", "kernels/s235_prereg.md"),
     ("lab/s235_composition_residual.py", "kernels/s235_composition_residual.py"),
     ("lab/s235_k2_check.py", "kernels/s235_k2_check.py"),
+    # D20 s240 allclose-symmetry leg: the audit's six recompute checks read this artifact and its producer
+    ("lab/results/s240_allclose_symmetry.json", "results/s240_allclose_symmetry.json"),
+    ("lab/s240_prereg.md", "kernels/s240_prereg.md"),
+    ("lab/s240_allclose_symmetry.py", "kernels/s240_allclose_symmetry.py"),
 ]
 
 

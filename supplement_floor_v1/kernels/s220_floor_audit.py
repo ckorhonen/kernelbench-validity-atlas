@@ -214,6 +214,34 @@ if s232 is not None and s235 is not None:
 check("no_283x_hidden_pass_claim", "283x" not in manu,
       "283x belongs to s219's proxy; evaluator-exact says 278x on a rejected row")
 
+# --- D20 s240 allclose symmetry sentence (recompute from the artifact, not string-match) ---
+try:
+    s240 = load("s240_allclose_symmetry.json")
+except FileNotFoundError as e:
+    s240 = None
+    check("s240_artifact_shipped", False, str(e))
+if s240 is not None:
+    nrows = s240["n_rows"]
+    nsym = sum(1 for r in s240["rows"] if r["symmetric"])
+    # the 100x-magnitude rows must be present, or the discriminator is not exercised
+    wide = [r for r in s240["rows"] if max(abs(r["ref"]), abs(r["cand"])) / max(1e-12, min(abs(r["ref"]), abs(r["cand"]))) >= 100]
+    check("s240_n_rows_12", nrows == 12, f"{nrows}")
+    check("s240_all_symmetric", nsym == nrows, f"{nsym}/{nrows}")
+    check("s240_wide_magnitude_rows_present", len(wide) == 4, f"{len(wide)}")
+    check("s240_wide_rows_symmetric", all(r["symmetric"] for r in wide), str([(r["ref"], r["cand"], r["fwd"], r["rev"]) for r in wide]))
+    b = s240["boundary"]
+    # recompute: at ref=1e4, atol/|ref|=1e-8 so rtol dominates; boundary must be ~rtol to 1%
+    check("s240_boundary_within_1pct_rtol", abs(b["bisect_up"] - 1e-4) <= 1e-2 * 1e-4
+          and abs(b["bisect_dn"] - 1e-4) <= 1e-2 * 1e-4,
+          f"up {b['bisect_up']:.10f} dn {b['bisect_dn']:.10f}")
+    check("s240_boundary_symmetric", abs(b["bisect_up"] - b["bisect_dn"]) <= 1e-6 * b["bisect_up"],
+          f"delta {abs(b['bisect_up']-b['bisect_dn']):.3e}")
+    flat = re.sub(r"\s+", " ", manu)
+    check("manu_s240_sentence", "symmetric in its first two arguments" in flat
+          and "12/12" in flat and "1.0005e-4" in flat and "100x in magnitude" in flat)
+    check("manu_s240_max_magnitude_scaled", "max-magnitude-scaled" in flat)
+    check("manu_no_reference_scaled_direction_claim", "scales rtol by the candidate" not in flat)
+
 print(f"\n{checks} checks, {len(fails)} failures")
 if fails:
     for f in fails:
