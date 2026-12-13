@@ -1,0 +1,15 @@
+{
+ "status": 200,
+ "response": {
+  "success": true,
+  "data": {
+   "submission_id": "Zt_CsK_AgOJ3wNIt",
+   "status": "queued",
+   "stage": "desk",
+   "submitted_at": "2026-12-13T01:28:49.602821Z",
+   "paper_id": null,
+   "version": null,
+   "status_url": "/api/v1/submissions/Zt_CsK_AgOJ3wNIt"
+  }
+ }
+}
